@@ -37,6 +37,8 @@ code:
   - server/router/api/v1/user_service_stats.go
   - server/router/fileserver/fileserver.go
   - server/router/rss/rss.go
+  - internal/profile/profile.go
+  - cmd/memos/main.go
   - proto/api/v1/memo_service.proto
   - proto/store/memo.proto
   - proto/store/instance_setting.proto
