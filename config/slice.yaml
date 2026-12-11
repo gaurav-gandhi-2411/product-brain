@@ -1,0 +1,96 @@
+# Slice: memo visibility and sharing. Paths are release-local (R1 names).
+# Scoping cut: sqlite driver only. mysql/postgres under store/db/ duplicate it.
+upstream: usememos/memos
+upstream_clone: D:/ml-projects/_upstream/memos
+docs_repo: usememos/dotcom
+
+code:
+  - store/memo.go
+  - store/memo_relation.go
+  - store/memo_share.go
+  - store/instance_setting.go
+  - store/db/sqlite/memo.go
+  - store/db/sqlite/memo_relation.go
+  - store/db/sqlite/memo_share.go
+  - store/db/sqlite/instance_setting.go
+  - server/auth/authenticator.go
+  - server/auth/context.go
+  - server/auth/extract.go
+  - server/auth/token.go
+  - server/router/api/v1/acl_config.go
+  - server/router/api/v1/authz.go
+  - server/router/api/v1/attachment_service.go
+  - server/router/api/v1/instance_service.go
+  - server/router/api/v1/memo_attachment_service.go
+  - server/router/api/v1/memo_relation_service.go
+  - server/router/api/v1/memo_service.go
+  - server/router/api/v1/memo_service_comments.go
+  - server/router/api/v1/memo_service_converter.go
+  - server/router/api/v1/memo_service_filter.go
+  - server/router/api/v1/memo_service_query.go
+  - server/router/api/v1/memo_share_service.go
+  - server/router/api/v1/memo_update_helpers.go
+  - server/router/api/v1/reaction_service.go
+  - server/router/api/v1/user_service.go
+  - server/router/api/v1/user_service_converters.go
+  - server/router/api/v1/user_service_settings.go
+  - server/router/api/v1/user_service_stats.go
+  - server/router/fileserver/fileserver.go
+  - server/router/rss/rss.go
+  - proto/api/v1/memo_service.proto
+  - proto/store/memo.proto
+  - proto/store/instance_setting.proto
+  - web/src/components/VisibilityIcon.tsx
+  - web/src/components/MemoEditor/Toolbar/VisibilitySelector.tsx
+  - web/src/components/MemoDetailSidebar/MemoSharePanel.tsx
+  - web/src/components/MemoActionMenu/MemoShareImageDialog.tsx
+  - web/src/hooks/useMemoShareQueries.ts
+  - web/src/hooks/useMemoDetailError.ts
+  - web/src/contexts/InstanceContext.tsx
+  - web/src/pages/MemoDetail.tsx
+  - web/src/pages/Explore.tsx
+  - web/src/pages/PermissionDenied.tsx
+  - web/src/utils/auth-redirect.ts
+
+tests:
+  - server/router/api/v1/acl_config_test.go
+  - server/router/api/v1/authz_test.go
+  - server/router/api/v1/test/memo_share_service_test.go
+  - server/router/api/v1/test/memo_service_test.go
+  - server/router/api/v1/test/user_email_visibility_test.go
+  - server/auth/authenticator_test.go
+  - server/auth/token_test.go
+  - server/router/rss/rss_test.go
+  - server/router/fileserver/fileserver_test.go
+
+docs_prefix: content/docs/
+docs:
+  - usage/index.mdx
+  - usage/memos.mdx
+  - usage/sharing.mdx
+  - usage/attachments.mdx
+  - usage/reactions-comments.mdx
+  - usage/tags.mdx
+  - usage/search-archive.mdx
+  - configuration/security.mdx
+  - configuration/authentication.mdx
+  - configuration/environment-variables.mdx
+  - faq.mdx
+  - getting-started.mdx
+  - integrations/rss.mdx
+  - admin/instance-settings.mdx
+  - admin/users-roles.mdx
+  - api/0-28/memoservice/CreateMemo.mdx
+  - api/0-28/memoservice/UpdateMemo.mdx
+  - api/0-28/memoservice/GetMemo.mdx
+  - api/0-28/memoservice/ListMemos.mdx
+  - api/0-28/memoservice/CreateMemoShare.mdx
+  - api/0-28/memoservice/DeleteMemoShare.mdx
+  - api/0-28/memoservice/GetMemoByShare.mdx
+  - api/0-28/memoservice/ListMemoShares.mdx
+
+issues:
+  repo: usememos/memos
+  cutoff: "2026-07-26"
+  cap: 250
+  keywords: [visibility, private, protected, public, share, sharing, shared, guest, unlisted, access mode, rss]

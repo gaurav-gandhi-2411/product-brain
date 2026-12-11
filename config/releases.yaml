@@ -1,0 +1,10 @@
+R1:
+  tag: v0.30.0
+  image: neosmemo/memos:0.30.0
+  docs_sha: 4b5df50858a2c52d03d289e56a9198752b16b41d
+  date: 2026-07-26
+R2:
+  tag: v0.31.0
+  image: neosmemo/memos:0.31.0
+  docs_sha: 47d9f262d8aa3673f6d12c0b8c70ae9501d270b3
+  date: 2026-09-19
