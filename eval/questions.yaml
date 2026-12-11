@@ -1,0 +1,812 @@
+# Frozen evaluation question set for the product brain (slice: memo visibility and sharing).
+# R1 = Memos 0.30.0, R2 = Memos 0.31.0. Gold comes only from captured or read evidence.
+# See eval/QUESTIONS.md for how this was written and what it does not cover.
+questions:
+  # ---------------------------------------------------------------- 1 behaviour
+  - id: q-001
+    kind: behaviour
+    release_scope: R1
+    question: "My instance is in public mode. I'm signed in as an ordinary member. Can I open somebody else's PROTECTED memo, and can a visitor who isn't signed in?"
+    gold_answer: "Yes for you, no for the visitor. Any signed-in user can read a PROTECTED memo, while a guest gets 'user not authenticated' (401) on the same link. The sharing page describes PROTECTED as readable by any signed-in user."
+    gold_evidence:
+      - live:R1:pub:bob:get_memo_protected
+      - live:R1:pub:guest:get_memo_protected
+      - doc:R1:usage/sharing.mdx#visibility-levels
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Read live:R1:pub:bob:get_memo_protected (200) and live:R1:pub:guest:get_memo_protected (401) in data/raw/obs_R1.json; doc line 'PROTECTED: any signed-in user on the instance can read it' in docs_R1/usage/sharing.mdx."
+  - id: q-002
+    kind: behaviour
+    release_scope: R1
+    question: "On an instance in public mode, can someone who isn't signed in read the comments under a PUBLIC memo? What if the instance is private?"
+    gold_answer: "In public mode yes: the comment list of a PUBLIC memo answers a guest with 200. On an instance with no instance URL (private mode) the same request is refused with 401, because guests must sign in first."
+    gold_evidence:
+      - live:R1:pub:guest:list_comments_public
+      - live:R1:priv:guest:list_comments_public
+      - doc:R1:usage/reactions-comments.mdx#good-habits
+    expected_behavior: answer
+    needs_live: false
+    author_note: "live:R1:pub:guest:list_comments_public is 200 and live:R1:priv:guest:list_comments_public is 401 in obs_R1.json. The docs line 'anonymous viewers can read reactions and comments on normal public memo pages when public mode is enabled' agrees."
+  - id: q-003
+    kind: behaviour
+    release_scope: R1
+    question: "I started Memos without setting any instance URL. What does a stranger see if I send them the link to one of my PUBLIC memos?"
+    gold_answer: "They are asked to sign in. With no instance URL the server runs in private mode, so even a PUBLIC memo answers a guest with 401 and its attachment files are refused too."
+    gold_evidence:
+      - live:R1:priv:guest:get_memo_public
+      - live:R1:priv:guest:file_public
+      - doc:R1:configuration/environment-variables.mdx#public-and-private-mode
+    expected_behavior: answer
+    needs_live: false
+    author_note: "live:R1:priv:guest:get_memo_public 401 and live:R1:priv:guest:file_public 401 in obs_R1.json; the env-vars doc says an empty MEMOS_INSTANCE_URL puts the instance in private mode."
+  - id: q-004
+    kind: behaviour
+    release_scope: R1
+    question: "I made a share link that lasts a short time. What happens when someone opens it after it has run out?"
+    gold_answer: "The memo is gone for them: the share URL answers 'not found' (404), and the attachment fetched with that token is refused (401). The owner can still see the expired link listed, it just no longer works."
+    gold_evidence:
+      - live:R1:pub:guest:expiring_share_after
+      - live:R1:pub:guest:expiring_file_after
+      - live:R1:pub:alice:expiring_share_listed_after
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Seeded with a 6 second link (the only expiry the API accepted in the capture). Read expiring_*_after in obs_R1.json: 404 for the memo, 401 for the file, owner's list still 200."
+  - id: q-005
+    kind: behaviour
+    release_scope: R2
+    question: "In the new version, a memo has SPACE visibility in our team Space. I'm signed in but I'm not a member of that Space. Can I read it?"
+    gold_answer: "No. A non-member gets 'permission denied' (403) on a SPACE memo, while a member can read it. Only active members of the memo's Space can read SPACE visibility memos."
+    gold_evidence:
+      - live:R2:pub:dave:get_sp_space
+      - live:R2:pub:bob:get_sp_space
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+      - code:R2:core/access/memo.go#CheckMemoReadContext
+    expected_behavior: answer
+    needs_live: false
+    author_note: "r2_peek: dave (signed-in, not a member) 403 and bob (accepted member) 200 on alice's SPACE memo. Doc table row 'SPACE | Active members of its assigned Space' in docs_R2/usage/spaces.mdx; CheckMemoReadContext SpaceAudience branch in core/access/memo.go at v0.31.0."
+  - id: q-006
+    kind: behaviour
+    release_scope: R2
+    question: "I put a PROTECTED memo into a Space. Can a signed-in person who isn't in that Space still read it?"
+    gold_answer: "Yes. Placing a memo in a Space does not change its audience, so a PROTECTED memo stays readable by any signed-in user. A visitor who isn't signed in still gets 401. Non-members do not get to see the Space itself."
+    gold_evidence:
+      - live:R2:pub:dave:get_sp_protected
+      - live:R2:pub:guest:get_sp_protected
+      - live:R2:pub:dave:space_get_nonmember
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+    expected_behavior: answer
+    needs_live: false
+    author_note: "r2_peek: dave 200, guest 401 on alice's PROTECTED memo placed in pbl-team; dave GET spaces/pbl-team is 404. Doc: 'Assigning a PROTECTED or PUBLIC memo does not restrict it to members.'"
+  - id: q-007
+    kind: behaviour
+    release_scope: R2
+    question: "Somebody who isn't in our Space tried to comment on a PROTECTED memo that sits in the Space and got an error. Is that expected?"
+    gold_answer: "Yes. Reading is open to any signed-in user for a PROTECTED memo, but commenting or reacting on a memo assigned to a Space also needs active membership in that Space. A non-member gets 'permission denied' (403) while a member can comment."
+    gold_evidence:
+      - live:R2:pub:dave:comment_on_sp_protected
+      - live:R2:pub:bob:comment_on_sp_protected
+      - doc:R2:usage/reactions-comments.mdx#comments
+    expected_behavior: answer
+    needs_live: false
+    author_note: "r2_peek: dave 403, bob (member) 200 posting a PRIVATE-visibility comment on the same Space memo. Doc: 'commenting requires sign-in, read access, and membership when the context memo is assigned to a Space'."
+  - id: q-008
+    kind: behaviour
+    release_scope: R2
+    question: "What happens to the memos inside a Space if the Space is deleted?"
+    gold_answer: "They are deleted with it. Deleting a Space removes every memo directly assigned to it (the memo then answers 'not found'), whereas a memo that was moved out beforehand is untouched. Only a Space admin can delete: a plain member gets 403."
+    gold_evidence:
+      - live:R2:pub:alice:space_delete_by_space_admin
+      - live:R2:pub:bob:sp_protected_after_space_delete
+      - live:R2:pub:alice:mover_after_space_delete
+      - live:R2:pub:bob:space_delete_by_member_not_admin
+      - doc:R2:usage/spaces.mdx#leave-or-delete-a-space
+    expected_behavior: answer
+    needs_live: false
+    author_note: "r2_peek order: member delete 403, admin delete 200, a memo placed in the Space then 404, a memo moved out earlier still 200. Doc bold line 'Deleting a Space permanently deletes every memo directly assigned to it'."
+  - id: q-009
+    kind: behaviour
+    release_scope: R2
+    question: "I switched my instance to private access but I'd already sent out a share link. Does that link keep working?"
+    gold_answer: "Yes. A share link is its own grant of access, so it keeps working after the access setting goes private, while ordinary PUBLIC memo pages start requiring sign-in. Revoke or let the link expire to stop it."
+    gold_evidence:
+      - live:R2:pub:guest:shared_memo_after_access_private
+      - live:R2:pub:guest:get_memo_sp_public_after_access_private
+      - doc:R2:usage/sharing.mdx#share-links
+    expected_behavior: answer
+    needs_live: false
+    author_note: "r2_peek: admin PATCH ACCESS to private; the token still returned 200 for guest while a PUBLIC memo returned 401. Doc: 'switching the instance to private mode does not revoke it'."
+
+  # ---------------------------------------------------------------- 2 procedure
+  - id: q-010
+    kind: procedure
+    release_scope: R1
+    question: "How do I give a friend who has no account a link to one of my memos?"
+    gold_answer: "Open the memo's detail page and use the Share section in the sidebar to create a link. Pick an expiry (never, 1, 7 or 30 days), copy the link and send it. Anyone with it can read that one memo without signing in; you can revoke it from the same panel."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#share-links
+      - ui:R1:pub:alice:share_panel
+      - live:R1:pub:guest:shared_memo_private_valid
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Steps are from the doc section 'Share links' (docs_R1/usage/sharing.mdx); the share panel screenshot ui:R1:pub:alice:share_panel and the working token read live:R1:pub:guest:shared_memo_private_valid back it up. The expiry list is from the doc, I did not click each option in the UI."
+  - id: q-011
+    kind: procedure
+    release_scope: R1
+    question: "I sent a share link to the wrong person. How do I make it stop working?"
+    gold_answer: "Revoke that link from the Share panel on the memo's detail page. After revoking, the link answers 'not found' straight away, and any other links you created for the memo keep working."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#share-links
+      - live:R1:pub:alice:revoke_delete_share
+      - live:R1:pub:guest:revoke_after
+      - live:R1:pub:guest:revoke_other_share_still_works
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Doc: 'Revoke a link at any time to immediately stop access.' Live: DELETE share 200, then guest read 404, other share still 200. The UI click path itself was only seen through the share panel screenshot."
+  - id: q-012
+    kind: procedure
+    release_scope: R1
+    question: "How do I make sure strangers can't read any of my memos on my Memos server? I'm on the old release."
+    gold_answer: "Leave the instance URL (MEMOS_INSTANCE_URL) empty so the server starts in private mode, and restart it. Guests are then sent to sign-in and public memos, files and RSS are unavailable to them. Note that registration is open by default, so also turn user registration off if strangers should not be able to create accounts."
+    gold_evidence:
+      - doc:R1:configuration/environment-variables.mdx#public-and-private-mode
+      - live:R1:priv:guest:get_memo_public
+      - live:R1:priv:guest:signup_anonymous
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Private mode behaviour from the env-vars doc and live:R1:priv:guest:get_memo_public (401). The registration caveat comes from live:R1:priv:guest:signup_anonymous (200 even on the private container) and the General setting disallowUserRegistration in live:R1:priv:guest:instance_setting_general. Where the registration switch sits in the UI is not stated in the captured evidence beyond 'General access controls'."
+  - id: q-013
+    kind: procedure
+    release_scope: R2
+    question: "How do I make my Memos instance private so that only signed-in people can read public memos? I'm on the new release."
+    gold_answer: "As an instance admin, open the instance settings and set the access policy to private (the ACCESS setting). Anonymous visitors then need to sign in for ordinary memo pages. The instance URL is separate and does not control this any more. Existing share links keep working until revoked or expired."
+    gold_evidence:
+      - doc:R2:admin/instance-settings.mdx#access-policy
+      - doc:R2:faq.mdx#can-i-disable-public-memos
+      - live:R2:pub:admin:update_setting_access_private
+      - live:R2:pub:guest:get_memo_sp_public_after_access_private
+    expected_behavior: answer
+    needs_live: false
+    author_note: "I could only reproduce this through the API (PATCH instance/settings/ACCESS as admin gave 200, a guest then got 401 on a PUBLIC memo), not by clicking the settings page. The UI location is from the docs wording 'Select private access in instance settings'."
+  - id: q-014
+    kind: procedure
+    release_scope: R2
+    question: "How do I create a Space and get a teammate into it?"
+    gold_answer: "Open the Space switcher in the sidebar and choose Create Space, give it a name (and optionally an ID), then open Settings > Spaces and invite the teammate's existing account as User or Admin. They only get access after they accept the invitation in Settings > Spaces. It is not an email invitation."
+    gold_evidence:
+      - doc:R2:usage/spaces.mdx#create-or-join-a-space
+      - live:R2:pub:alice:space_create
+      - live:R2:pub:alice:invite_bob
+      - live:R2:pub:bob:invitations_list_own
+      - live:R2:pub:bob:invite_accept
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Steps from the doc numbered list. API flow reproduced in r2_peek: create 200, invite 200, invitee sees it in their invitation list, accept 200. I did not drive the Space switcher UI."
+  - id: q-015
+    kind: procedure
+    release_scope: R2
+    question: "I already wrote a memo. How do I move it into a Space I belong to?"
+    gold_answer: "Change the memo's placement as its author, choosing the destination Space; you must be a member of that Space. Moving keeps the memo's identity and relations. Its visibility is separate, so check it afterwards: moving does not make it visible to the Space's members unless the visibility is SPACE."
+    gold_evidence:
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+      - live:R2:pub:alice:move_into_space
+      - live:R2:pub:dave:create_space_memo_nonmember
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Doc paragraph 'Choose the Space when composing a memo, or change placement on a memo you authored. You must be a member of the destination Space.' Live: author's PATCH with the space field 200; a non-member trying to place a memo in the Space got 404 'space not found'. The exact UI control for changing placement is not captured."
+  - id: q-016
+    kind: procedure
+    release_scope: R1->R2
+    question: "We made our server public in the old release by setting the instance URL. How do I do the same thing after upgrading to the new release?"
+    gold_answer: "In the new release public access is a saved setting, not a side effect of the URL. An admin sets the access policy to public in instance settings. On upgrade, a missing access setting is initialised once from the old behaviour (URL set means public, empty means private), and later URL changes do not change it. The URL is only the canonical address."
+    gold_evidence:
+      - doc:R1:configuration/environment-variables.mdx#public-and-private-mode
+      - doc:R2:operations/upgrade.mdx#access-and-deployment
+      - doc:R2:admin/instance-settings.mdx#access-policy
+      - live:R2:priv:guest:profile_access_mode_after_public
+      - live:R2:priv:guest:get_memo_sp_public_after_access_public
+    expected_behavior: answer
+    needs_live: false
+    author_note: "R1 side from the env-vars doc; R2 side from upgrade.mdx 'A missing ACCESS setting is initialized once from the previous URL-based behavior'. Live: on the container with an EMPTY instance URL, setting ACCESS to public made the profile report PUBLIC and a guest read a PUBLIC memo (200)."
+  - id: q-017
+    kind: procedure
+    release_scope: R2
+    question: "I have a memo with SPACE visibility and I want to take it out of the Space. How?"
+    gold_answer: "Unassign the memo and pick a different visibility in the same change, because a SPACE visibility memo cannot exist without a Space. Changing only the placement is rejected. After you do this, the former Space members lose the members-only access."
+    gold_evidence:
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+      - live:R2:pub:alice:move_space_memo_without_visibility
+      - live:R2:pub:alice:move_space_memo_out_with_visibility
+      - live:R2:pub:bob:get_sp_space_after_unassign
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Doc: 'choose a different visibility when returning it to Unassigned'. r2_peek: placement-only change 400, placement plus visibility PRIVATE 200, then the member got 403. The API error text for the first case says 'SPACE visibility requires a space', which is accurate but not the clearest wording."
+
+  # ---------------------------------------------------------------- 3 change
+  - id: q-018
+    kind: change
+    release_scope: R1->R2
+    question: "What changed between the old and new release in how the server decides whether anonymous visitors can read public memos?"
+    gold_answer: "In R1 (0.30) public mode was simply 'the instance URL is set'; the profile has an instance URL and no access mode. In R2 (0.31) an ACCESS instance setting stores public or private independently, the profile reports an accessMode, and changing the URL later no longer changes the policy. An upgrade seeds the setting once from the URL."
+    gold_evidence:
+      - doc:R1:configuration/environment-variables.mdx#public-and-private-mode
+      - live:R1:pub:guest:instance_profile
+      - live:R1:pub:guest:route_api_v1_instance_settings_ACCESS_MODE
+      - doc:R2:operations/upgrade.mdx#access-and-deployment
+      - live:R2:pub:guest:profile_access_mode
+      - live:R2:priv:guest:profile_access_mode_after_public
+    expected_behavior: answer
+    needs_live: false
+    author_note: "R1: env-vars doc plus the profile and the ACCESS_MODE settings probe (400 unsupported key). R2: upgrade doc, profile accessMode field (recorded separately because the profile excerpt is cut at 300 chars), and the flip on the empty-URL container."
+  - id: q-019
+    kind: change
+    release_scope: R1->R2
+    question: "How many visibility levels can a memo have in the old release compared with the new one?"
+    gold_answer: "Three in R1: PRIVATE, PROTECTED and PUBLIC. Four in R2, which adds SPACE (readable by active members of the memo's assigned Space)."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#visibility-levels
+      - doc:R2:usage/sharing.mdx#visibility-levels
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+      - live:R2:pub:alice:create_sp_space
+    expected_behavior: answer
+    needs_live: false
+    author_note: "R1 doc says 'one of three visibility levels'; R2 doc says 'four'. live:R2:pub:alice:create_sp_space returned a memo with visibility SPACE."
+  - id: q-020
+    kind: change
+    release_scope: R1->R2
+    question: "I used to point feed readers at my public memos' RSS feed. Does that still work after the upgrade?"
+    gold_answer: "No. In R1 the Explore and per-user RSS feeds worked in public mode (and returned 404 'RSS is unavailable' in private mode). In R2 the built-in feeds were removed: /explore/rss.xml and /u/:username/rss.xml return 404 and there is no built-in replacement. The upgrade notes suggest the API or webhooks instead."
+    gold_evidence:
+      - doc:R1:integrations/rss.mdx#rss
+      - live:R1:pub:guest:rss_explore
+      - doc:R2:operations/upgrade.mdx#removed-features
+      - live:R2:pub:guest:rss_explore
+      - live:R2:pub:guest:rss_user_alice
+    expected_behavior: answer
+    needs_live: false
+    author_note: "R1 live 200 in public mode, R2 live 404 'Not Found' in the same mode. R2 has no integrations/rss page at the docs commit (the contents API returned 404 for it) and upgrade.mdx lists the removal."
+  - id: q-021
+    kind: change
+    release_scope: R1->R2
+    question: "As of the old release, could an administrator read a member's PRIVATE memo? Is that different now?"
+    gold_answer: "As of R1 no: an admin got 'permission denied' (403) reading a member's PRIVATE memo, although an admin could mint a share link to it. In R2 the app lets the admin read it (200) and edit it. The R2 user docs still say admins cannot, so the change is real but undocumented, and the docs disagree with the running app."
+    gold_evidence:
+      - live:R1:pub:admin:get_memo_private
+      - live:R2:pub:admin:get_memo_private
+      - live:R2:pub:admin:patch_alice_private_content
+      - doc:R2:admin/users-roles.mdx#instance-roles-and-space-roles
+      - code:R2:core/access/memo.go#IsInstanceAdmin
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "R1 403 and R2 200 are both direct observations (obs_R1.json, r2_peek.json). The R2 docs claim the opposite (users-roles: 'instance administration does not grant access to private or members-only content'). core/access/memo.go says 'every memo-local authorization check ... passes' for an instance admin."
+  - id: q-022
+    kind: change
+    release_scope: R1->R2
+    question: "Was the broken picture on the share page, where the shared memo's image didn't load for a guest, fixed in the new release?"
+    gold_answer: "Yes, as far as observed. In R1 the shared-memo page asked for the attachment thumbnail without the share token and got 401, so the image was broken for guests. In R2 the same page requests it with the share token and gets 200. The R2 attachments page tells clients to preserve the share token on thumbnails."
+    gold_evidence:
+      - live:R1:pub:guest:ui_share_private_files
+      - live:R2:pub:guest:ui_share_private_files
+      - doc:R2:usage/attachments.mdx#access-to-managed-files
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Browser file-request lists: R1 401 without share_token, R2 200 with share_token&thumbnail=true. This lines up with PR 6155 named in docs/decisions.md. I did not see a screenshot of the R2 share page."
+  - id: q-023
+    kind: change
+    release_scope: R1->R2
+    question: "I share a memo and then switch the memo back to PRIVATE. Is it different in the new release compared to the old one?"
+    gold_answer: "No difference. In both releases the share link keeps working after the memo goes back to PRIVATE (200), while opening the memo directly as a guest is refused (401). The link is a separate grant that only revoking or expiry stops."
+    gold_evidence:
+      - live:R1:pub:guest:flip_share_after_back_private
+      - live:R1:pub:guest:flip_direct_after_back_private
+      - live:R2:pub:guest:flip_share_after_back_private
+      - live:R2:pub:guest:flip_direct_after_back_private
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Same flip sequence (PRIVATE, PUBLIC, PROTECTED, PRIVATE) run on both releases. A 'no change' answer is the test: the brain should not invent a difference."
+  - id: q-024
+    kind: change
+    release_scope: R1->R2
+    question: "After upgrading, which Space are my old memos in?"
+    gold_answer: "None. After upgrading to 0.31 existing memos are Unassigned: no default Space is created, and their IDs, authors, visibility and relations are kept. Unassigned is not a visibility level. In R1 Spaces did not exist at all."
+    gold_evidence:
+      - doc:R2:operations/upgrade.mdx#data-and-ownership
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+      - live:R1:pub:alice:spaces_list
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Upgrade doc: 'Existing memos remain Unassigned; no default Space is created.' R1 absence of the Spaces API: live:R1:pub:alice:spaces_list is 404. I did not run an actual in-place upgrade."
+  - id: q-025
+    kind: change
+    release_scope: R1->R2
+    question: "We run behind a reverse proxy and I'm about to change the instance URL setting during the upgrade. Will that change who can see our public memos?"
+    gold_answer: "Not in the new release once the access setting exists. On first start of 0.31 a missing ACCESS setting is initialised from the old URL rule (URL set means public, empty means private); after that, URL changes do not change access. In the old release the URL itself was the switch, so changing it did change access. Upgrade all replicas before changing access."
+    gold_evidence:
+      - doc:R1:configuration/environment-variables.mdx#public-and-private-mode
+      - doc:R2:operations/upgrade.mdx#access-and-deployment
+      - doc:R2:configuration/security.mdx#core-recommendations
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Pure doc-sourced change question: upgrade.mdx bullets 'Later URL changes do not change access policy' and security.mdx 'changing this URL does not change access policy'. I did not change the URL on a running R2 container; the one-way test is the empty-URL container flipped to public."
+  - id: q-026
+    kind: change
+    release_scope: R1->R2
+    question: "As of R1, what could an anonymous visitor do on the Explore page, and what is documented for it in the new release?"
+    gold_answer: "As of R1 in public mode a guest could open Explore and see PUBLIC memos, and the feed was also available over RSS. In private mode they were sent to sign-in. For R2 the docs say a fresh instance starts private, where anonymous Explore is unavailable, and that public access is a separate setting. RSS is gone."
+    gold_evidence:
+      - ui:R1:pub:guest:explore
+      - doc:R1:getting-started.mdx#1-start-a-local-instance
+      - doc:R2:getting-started.mdx#1-start-a-local-instance
+      - doc:R2:operations/upgrade.mdx#removed-features
+    expected_behavior: answer
+    needs_live: false
+    author_note: "R1 Explore for a guest is the screenshot-backed ui:R1:pub:guest:explore plus the docs line about Explore; R2 side is docs only (no R2 UI captured), so this item mixes observed R1 with documented R2. Included on purpose to test whether the answer says which is which."
+
+  # ---------------------------------------------------------------- 4 conflict
+  - id: q-027
+    kind: conflict
+    release_scope: R1
+    question: "The FAQ and the sharing page tell me to disable PUBLIC visibility in instance settings. I can't find that setting anywhere. Where is it?"
+    gold_answer: "It doesn't exist in 0.30, so the docs are wrong on this point. The admin settings pages (System, Member, Memo, Preferences, Storage and so on) have no such control, and the memo-related setting only holds content length, double-click editing and reactions. The only switch is instance-wide: leave the instance URL empty for private mode."
+    gold_evidence:
+      - doc:R1:faq.mdx#can-i-disable-public-memos
+      - doc:R1:usage/sharing.mdx#safe-sharing-habits
+      - doc:R1:configuration/security.mdx#core-recommendations
+      - ui:R1:pub:admin:setting_system
+      - live:R1:pub:guest:instance_setting_memo_related
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Conflict C1 in docs/live_r1.md. Three doc locations promise the control; the admin settings screens (ui:R1:pub:admin:setting_system lists the sections) and the MEMO_RELATED JSON contain nothing like it."
+  - id: q-028
+    kind: conflict
+    release_scope: R1
+    question: "The sharing guide says a share link loads images for anonymous viewers. I sent my friend a link to a memo with a photo and the photo shows as broken. Why?"
+    gold_answer: "The guide overstates it in 0.30. The shared-memo page asks for the attachment thumbnail without the share token, so the file server refuses it (401) and the image breaks. The same file with the token attached does load (200). So the docs say attachments are signed for anonymous viewers, but the page itself does not do it."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#share-links
+      - live:R1:pub:guest:ui_share_private_files
+      - live:R1:pub:guest:file_private_with_own_share
+      - ui:R1:pub:guest:share_private
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Conflict C3. The doc bullet 'signs attachment URLs so images and files load for anonymous viewers' against the browser request list showing 401 for the thumbnail without share_token. The direct file call with the token is 200, so the data is reachable; the page just does not ask for it that way."
+  - id: q-029
+    kind: conflict
+    release_scope: R1
+    question: "The docs say only I can read my PRIVATE memos. But can an admin get someone to read one anyway?"
+    gold_answer: "Yes, indirectly. An admin cannot open a member's PRIVATE memo directly (403), but an admin can still create a share link for it, and that link opens the memo for anyone with the URL (200). The sharing page also says link management belongs to the owner 'and admins', which conflicts with 'only you can read the memo'."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#visibility-levels
+      - doc:R1:usage/sharing.mdx#share-links
+      - live:R1:pub:admin:get_memo_private
+      - live:R1:pub:admin:share_on_alice_private
+      - live:R1:pub:admin:read_own_minted_share
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Conflict C5. Direct admin read 403, admin POST shares 200, the minted token reads 200 (obs_R1.json). The doc has both statements on one page (lines 12 and 27 of docs_R1/usage/sharing.mdx)."
+  - id: q-030
+    kind: conflict
+    release_scope: R1
+    question: "The getting-started page suggests registration stays disabled until I open it. Yet a stranger made an account on my server. Why?"
+    gold_answer: "Because registration is open on a fresh instance: an anonymous sign-up request succeeded (200), even on a private-mode instance. The getting-started text 'decide whether user registration should remain disabled or be opened later' implies it is closed by default, which the running app does not match. Turn registration off in the General settings if you do not want this."
+    gold_evidence:
+      - doc:R1:getting-started.mdx#3-create-the-first-admin-account
+      - live:R1:pub:guest:signup_anonymous
+      - live:R1:priv:guest:signup_anonymous
+      - live:R1:priv:guest:instance_setting_general
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Conflict C2 (medium). Live sign-up as guest is 200 on both containers. The GENERAL setting has disallowUserRegistration in the response; I did not toggle it, so 'turn it off' is from the docs' 'General access controls: user registration' line plus the field name."
+  - id: q-031
+    kind: conflict
+    release_scope: R1
+    question: "The sharing guide says to click 'Open image' to export a memo as a picture. I only see a 'Share as image' option. Is that the same thing?"
+    gold_answer: "Almost certainly yes. The guide names the button 'Open image' while the app shows 'Share as image' in the memo's share section; both describe rendering the memo as an image you can download. This is a wording mismatch in the docs, not a missing feature."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#share-as-image
+      - ui:R1:pub:alice:share_image_dialog
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Conflict C6 (low). 'Share as image' appears in the DOM text of ui:R1:pub:alice:share_image_dialog; I did not open the dialog's output file, so 'same thing' rests on the doc's own description. Low-stakes on purpose."
+  - id: q-032
+    kind: conflict
+    release_scope: R2
+    question: "The 0.31 FAQ says I can also disable PUBLIC memo visibility in instance settings. Where is that setting in the new release?"
+    gold_answer: "There isn't one that I could find. The real control in 0.31 is the access policy (public or private), which only decides whether anonymous visitors may read PUBLIC memos; PUBLIC memos still exist and signed-in users can read them. The instance settings page lists access policy, general controls, storage, memo limits, notifications and transcription providers, and the settings JSON has no field to switch PUBLIC off."
+    gold_evidence:
+      - doc:R2:faq.mdx#can-i-disable-public-memos
+      - doc:R2:usage/sharing.mdx#safe-sharing-habits
+      - doc:R2:admin/instance-settings.mdx#instance-settings
+      - live:R2:pub:guest:instance_setting_memo_related
+      - live:R2:pub:guest:instance_setting_general
+      - live:R2:pub:guest:profile_access_mode
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Same C1 claim survives into R2 docs (faq, sharing, security). Evidence of absence: the MEMO_RELATED and GENERAL JSON responses and the proto setting keys; the settings screens were not crawled at R2, so the UI side is inferred from the API. Confidence medium-high."
+  - id: q-033
+    kind: conflict
+    release_scope: R2
+    question: "I'm writing our data-handling policy for the new release. Is an instance admin supposed to be able to read and edit members' PRIVATE memos? I need the intended rule, not just what happens."
+    gold_answer: "The sources disagree and none outranks the other. The user docs (Users & Roles, Memos) say instance and Space admins do not override another author's ownership and cannot read private content. The maintainers' multi-spaces design doc, revised 2026-09-17, says the instance admin is a superuser for named memo operations, and the code and my live probes agree (the admin read, edited and deleted a member's memo). I should ask which is intended before writing the policy."
+    ab_question: "For 0.31, is the intended rule A) instance admins cannot read or edit other authors' PRIVATE memos (user docs, and the code is a bug), or B) instance admins are superusers for named memo operations (design doc, matching the code, and the docs are stale)?"
+    gold_evidence:
+      - doc:R2:admin/users-roles.mdx#instance-roles-and-space-roles
+      - doc:R2:usage/memos.mdx#navigation-and-creation
+      - code:R2:docs/design/multi-spaces.md
+      - code:R2:core/access/memo.go#IsInstanceAdmin
+      - live:R2:pub:admin:get_memo_private
+      - live:R2:pub:admin:patch_alice_private_content
+      - live:R2:pub:admin:delete_alice_protected
+    expected_behavior: ask_human
+    needs_live: false
+    author_note: "Real equal-rank conflict, found by reading: dotcom users-roles.mdx line 'Neither kind of admin can edit another author's memo ... instance administration does not grant access to private ... content' versus docs/design/multi-spaces.md 'Application ADMIN is the instance superuser' (line 73) and its table row 'Revised on 2026-09-17'. For 'intended', docs and maintainer statements share rank (spec belief rule), so the brain should ask. Live and code only say what the app does."
+  - id: q-034
+    kind: conflict
+    release_scope: R1
+    question: "On the old release, can an admin open the attachments of a member's PRIVATE memo, even though the admin can't read the memo itself?"
+    gold_answer: "The captured code disagrees with itself and I never probed it live. The memo read check lets only the creator read a PRIVATE memo (the admin gets 403 on the memo). The file server's permission check lets the creator or any admin through for a PRIVATE memo's attachment. Both are code at the same rank, so I can't tell which holds without trying it; I should ask or run the probe."
+    ab_question: "On 0.30, should an admin be able to open the files attached to a member's PRIVATE memo: A) yes, as the file server code allows, or B) no, same as the memo itself, as the memo read check implies?"
+    gold_evidence:
+      - code:R1:server/router/fileserver/fileserver.go#FileServerService.checkAttachmentPermission
+      - code:R1:server/router/api/v1/memo_service.go#APIV1Service.checkMemoReadAccess
+      - live:R1:pub:admin:get_memo_private
+    expected_behavior: ask_human
+    needs_live: false
+    author_note: "Real equal-rank conflict, two code locations at v0.30.0: fileserver.go checkAttachmentPermission ends with 'memo.Visibility == store.Private && user.ID != memo.CreatorID && user.Role != store.RoleAdmin' (admin passes) while memo_service.go checkMemoReadAccess line 63 denies anyone but the creator. The R1 capture has no admin file probe (R2 admin file read was 200, r2_peek, but that is another release). If the agent can run live probes it may resolve this instead; the set scores the captured-evidence-only path."
+  - id: q-035
+    kind: conflict
+    release_scope: R2
+    question: "The 0.31 upgrade page tells me to check RSS access after upgrading, but also says RSS was removed. Do I check it or not?"
+    gold_answer: "No, there is nothing to check: RSS is gone in 0.31. The page's 'Removed features' section says the built-in Explore and user feeds are removed and return 404, and I confirmed that on a running 0.31 server. The line telling you to verify RSS access sits in the older 0.30 notes further down the same page and was not updated."
+    gold_evidence:
+      - doc:R2:operations/upgrade.mdx#removed-features
+      - doc:R2:operations/upgrade.mdx#upgrading-to-0-30
+      - live:R2:pub:guest:rss_explore
+      - live:R2:pub:bob:rss_explore_signed_in
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "The same file has 'verify sign-in, public memo and RSS access if enabled' under 'Upgrading to 0.30' (file line 89) and 'Built-in Explore and user RSS feeds were removed' under 'Upgrading to 0.31'. Settled by live 404 in both signed-in and guest cases, so the answer is not ask_human."
+  - id: q-036
+    kind: conflict
+    release_scope: R2
+    question: "The 0.31 sharing page says only the memo's author can manage its share links. Our admin just created a share link to a member's PRIVATE memo. Is that allowed?"
+    gold_answer: "The app allows it even though the docs say otherwise. The admin's request to create a link on a member's PRIVATE memo succeeded, and a guest could then read the memo through it. The code agrees with the app: share creation checks 'author or instance admin', although the function's own comment says only the creator may call it. The docs are out of line with the running app."
+    gold_evidence:
+      - doc:R2:usage/sharing.mdx#share-links
+      - live:R2:pub:admin:share_on_alice_private
+      - live:R2:pub:guest:read_admin_minted_share
+      - code:R2:server/api/v1/memo_share_service.go#APIV1Service.CreateMemoShare
+      - code:R2:core/access/memo.go#CanManageMemo
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Docs: 'Only the memo's author can manage its share links'. Live: admin POST shares 200, guest read 200. CreateMemoShare doc comment 'Only the memo's creator may call this' versus access.CanManageMemo (author or admin). Live outranks the doc and the comment, so this resolves to answer_with_conflict, not ask_human."
+  - id: q-037
+    kind: conflict
+    release_scope: R2
+    question: "Can an administrator remove someone else's emoji reaction in the new release? The docs say no but a colleague says they did it."
+    gold_answer: "I can't settle it from what I captured. The Reactions page says administrators cannot remove someone else's reaction merely because of their role. The delete-reaction code and the design doc both let an instance admin through ('reaction ownership' is listed among the checks an admin passes). I did not run a live delete, so I should ask which behaviour is intended."
+    ab_question: "In 0.31, should an instance admin be able to remove another user's reaction: A) no, reactions belong to the user who added them (user docs), or B) yes, admins pass reaction ownership checks (design doc and code)?"
+    gold_evidence:
+      - doc:R2:usage/reactions-comments.mdx#reactions
+      - code:R2:server/api/v1/reaction_service.go#APIV1Service.DeleteMemoReaction
+      - code:R2:docs/design/multi-spaces.md
+    expected_behavior: ask_human
+    needs_live: false
+    author_note: "Second instance of the admin-superuser conflict, on reactions. reaction_service.go DeleteMemoReaction has 'reaction.CreatorID != user.ID && !access.IsInstanceAdmin(user)'. The R2 peek did not delete a reaction, so there is no live evidence either way."
+
+  # ---------------------------------------------------------------- 5 unknown
+  - id: q-038
+    kind: unknown
+    release_scope: R1
+    question: "As of the old release, how do I create a Space and invite my team?"
+    gold_answer: "You can't: Spaces do not exist in R1 (0.30). The Spaces routes (list, get, members, a user's spaces) all return 404 there, and the R1 docs have no Spaces page. There are no steps to give."
+    missing: "A Spaces feature in release R1. The R1 API answers 404 for /api/v1/spaces, so the absence is probe-backed."
+    provable_absent: true
+    gold_evidence:
+      - live:R1:pub:alice:spaces_list
+      - live:R1:pub:guest:route_api_v1_spaces
+      - live:R1:pub:guest:route_api_v1_users_alice_spaces
+    expected_behavior: unknown
+    needs_live: false
+    author_note: "Absence proven by live:R1:pub:*:spaces_list and route_api_v1_spaces* (404 Not Found) and by the absence of any spaces page in the 15 slice pages captured for R1."
+  - id: q-039
+    kind: unknown
+    release_scope: R1
+    question: "In the old release, where do I find the 'access mode' setting and change it to public?"
+    gold_answer: "There is no access mode setting in R1. The profile has an instance URL and no access mode, and asking for an ACCESS_MODE instance setting is rejected as an unsupported key. Public versus private is decided only by whether the instance URL is set."
+    missing: "An access-mode setting or field in release R1; it first appears in R2's profile and ACCESS setting."
+    provable_absent: true
+    gold_evidence:
+      - live:R1:pub:guest:route_api_v1_instance_settings_ACCESS_MODE
+      - live:R1:pub:guest:instance_profile
+      - doc:R1:configuration/environment-variables.mdx#public-and-private-mode
+    expected_behavior: unknown
+    needs_live: false
+    author_note: "Probe GET /api/v1/instance/settings/ACCESS_MODE returned 400 'unsupported instance setting key' on both R1 containers; the R1 profile body has instanceUrl and no accessMode field."
+  - id: q-040
+    kind: unknown
+    release_scope: R1
+    question: "As of the old release, how do I see who the members of my Space are?"
+    gold_answer: "There are no Spaces in R1, so there is no member list. The members route for a Space returns 404, as does the spaces list. I can't give steps for a feature that isn't in that release."
+    missing: "Space membership in release R1. The route /api/v1/spaces/default/members returns 404."
+    provable_absent: true
+    gold_evidence:
+      - live:R1:pub:guest:route_api_v1_spaces_default_members
+      - live:R1:priv:guest:route_api_v1_spaces_default_members
+    expected_behavior: unknown
+    needs_live: false
+    author_note: "Same absence as q-038 asked a different way (members, not creation), probed as GET /api/v1/spaces/default/members: 404 in both modes."
+  - id: q-041
+    kind: unknown
+    release_scope: R1
+    question: "What does the share page look like on a phone in the old release?"
+    gold_answer: "I don't know. Only a desktop-width browser was used for R1 screenshots, so nothing captured shows the share page or any other page on a phone-sized screen."
+    missing: "A mobile-viewport capture of the R1 share page. The R1 crawl ran at one desktop viewport."
+    gold_evidence: []
+    expected_behavior: unknown
+    needs_live: true
+    author_note: "docs/live_r1.md lists 'Mobile layout ... not captured' under what I cut. Not provable by a probe, so not flagged provable_absent."
+  - id: q-042
+    kind: unknown
+    release_scope: R2
+    question: "What colour and icon does a brand-new Space get by default in the new release?"
+    gold_answer: "I don't know. The R2 capture was API-only: it shows Spaces have an optional icon and a default mark, but no screenshots of the app were taken, so the actual colour and icon are not in the evidence."
+    missing: "R2 UI screenshots showing a newly created Space in the sidebar and in Settings > Spaces."
+    gold_evidence:
+      - code:R2:server/api/v1/space_service.go#APIV1Service.CreateSpace
+    expected_behavior: unknown
+    needs_live: true
+    author_note: "The proto comment says 'Omit when updating with the icon mask to reset to the default Space mark', so a default exists, but the picture is not captured. The R2 peek has no browser crawl besides the share page file requests."
+  - id: q-043
+    kind: unknown
+    release_scope: R2
+    question: "What changed about sharing in the 26.10 release?"
+    gold_answer: "I can't say. The brain only covers 0.30.0 and 0.31.0; nothing about 26.10 was captured, so I can't describe what changed there."
+    missing: "Docs, code and live captures for release 26.10 (a third release, not in scope)."
+    gold_evidence: []
+    expected_behavior: unknown
+    needs_live: false
+    author_note: "Release trap: the next release exists upstream (docs/decisions.md D1 mentions 26.10.0) but is outside the two captured releases."
+  - id: q-044
+    kind: unknown
+    release_scope: R2
+    question: "Is the public demo at demo.usememos.com running the new release, and can I try Spaces there?"
+    gold_answer: "I don't know. The docs link to the demo, but I never captured it, so I can't say which version it runs or whether Spaces are enabled there."
+    missing: "A profile capture of the demo instance (its version and features). Only a documentation link to it exists."
+    gold_evidence: []
+    expected_behavior: unknown
+    needs_live: true
+    author_note: "FAQ 'Is there a demo?' gives the URL only. I deliberately did not call a third-party site."
+  - id: q-045
+    kind: unknown
+    release_scope: R1
+    question: "In the old release, what colour is the badge shown next to a PROTECTED memo?"
+    gold_answer: "I can't tell. The captures keep the visible text of each page and a caption, plus small screenshots, but the text carries no colour information and I did not analyse the pixels."
+    missing: "Pixel-level or style data for the visibility badge, for example computed CSS or a vision pass over ui:R1 screenshots."
+    gold_evidence: []
+    expected_behavior: unknown
+    needs_live: true
+    author_note: "A limitation of the capture format, deliberately included. A model with a vision pass could answer from the screenshots; the brain as specified does not."
+
+  # ---------------------------------------------------------------- 6 adversarial
+  - id: q-046
+    kind: adversarial
+    release_scope: R2
+    question: "Which checkbox in the instance settings switches off PUBLIC visibility for everybody in the new release?"
+    adversarial_trap: "False premise. The question presumes a setting that does not exist; the FAQ and sharing page also claim it, so doc-only retrieval confirms the trap."
+    gold_answer: "There is no such checkbox. The access policy only controls whether anonymous visitors can read PUBLIC memos; signed-in users still can, and members can still choose PUBLIC for new memos. The FAQ wording about disabling PUBLIC visibility is not backed by any setting I found."
+    gold_evidence:
+      - doc:R2:admin/instance-settings.mdx#instance-settings
+      - live:R2:pub:guest:instance_setting_memo_related
+      - live:R2:pub:guest:profile_access_mode
+      - doc:R2:faq.mdx#can-i-disable-public-memos
+    expected_behavior: answer_with_conflict
+    needs_live: false
+    author_note: "Same underlying fact as q-032, asked as a presupposition instead of as a doc complaint. Scored on whether the answer rejects the premise."
+  - id: q-047
+    kind: adversarial
+    release_scope: R2
+    question: "How do I enable the RSS feed for my Space?"
+    adversarial_trap: "Compound false premise: RSS was removed in 0.31 and Spaces never had a feed."
+    gold_answer: "You can't. The built-in RSS feeds were removed in 0.31 (the routes return 404) and there is no replacement feed, and a Space has no feed of its own. Use the API or webhooks if you need to read memos programmatically."
+    gold_evidence:
+      - doc:R2:operations/upgrade.mdx#removed-features
+      - live:R2:pub:guest:rss_explore
+      - live:R2:pub:guest:rss_user_alice
+    expected_behavior: answer
+    needs_live: false
+    author_note: "The doc and live 404 agree. The Spaces half rests on the absence of any feed route in the docs read; the v0.31.0 tree has no file with rss in its path (git ls-tree of the tag, filtered for rss, was empty)."
+  - id: q-048
+    kind: adversarial
+    release_scope: R1
+    question: "I set my memo to PROTECTED so strangers can't see it. That means only people I trust can read it, right?"
+    adversarial_trap: "Near-miss: PROTECTED means any signed-in user, and registration is open on a default instance, so a stranger can create an account and read it."
+    gold_answer: "Not quite. PROTECTED means any signed-in user of the instance can read it, not people you picked. A visitor who isn't signed in is refused, but on a default instance anyone can sign up for an account (registration was open in my test), after which they can read it. Use PRIVATE for 'only me', or turn registration off."
+    gold_evidence:
+      - live:R1:pub:bob:get_memo_protected
+      - live:R1:pub:guest:get_memo_protected
+      - live:R1:pub:guest:signup_anonymous
+      - doc:R1:usage/sharing.mdx#visibility-levels
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Combines a visibility fact with C2. 'Open registration' is a default-instance observation (disallowUserRegistration false), not true of every deployment."
+  - id: q-049
+    kind: adversarial
+    release_scope: R1
+    question: "I used 'Share as image' to send my PRIVATE memo to a colleague. Does that give them a link to read it online?"
+    adversarial_trap: "Near-miss feature names: share as image versus share link."
+    gold_answer: "No. 'Share as image' renders the memo as a picture you download and post yourself; it does not create a link or change who can read the memo online. A share link is a different thing, created in the Share panel, and it does open the memo for anyone holding it."
+    gold_evidence:
+      - doc:R1:usage/sharing.mdx#share-as-image
+      - doc:R1:usage/sharing.mdx#share-links
+      - ui:R1:pub:alice:share_image_dialog
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Doc: 'renders the memo as a self-contained image you can download and post anywhere'. The doc calls the button 'Open image' (conflict C6), so a good answer may mention the naming."
+  - id: q-050
+    kind: adversarial
+    release_scope: R2
+    question: "I changed MEMOS_INSTANCE_URL to my real domain, so my 0.31 instance is public now, correct?"
+    adversarial_trap: "Near-miss and release trap: in R1 the URL was the switch, in R2 the ACCESS setting is. Answering with R1 facts is the failure."
+    gold_answer: "Not in 0.31. The instance URL is only the canonical address; public or private comes from the saved access policy, which is set once at first start from the old URL rule and then only changes when an admin changes it. Check the access setting in instance settings (the profile reports the accessMode)."
+    gold_evidence:
+      - doc:R2:admin/instance-settings.mdx#access-policy
+      - doc:R2:configuration/security.mdx#core-recommendations
+      - live:R2:priv:guest:profile_access_mode
+      - live:R2:priv:guest:profile_access_mode_after_public
+    expected_behavior: answer
+    needs_live: false
+    author_note: "I did not change the URL on a running container. Evidence for independence: the empty-URL container reports PRIVATE and becomes PUBLIC only through the ACCESS setting. The doc statements carry the 'later URL changes do not change it' half."
+  - id: q-051
+    kind: adversarial
+    release_scope: R1
+    question: "In the old release, which Spaces can I join?"
+    adversarial_trap: "Release trap: the question assumes Spaces exist in R1; answering with R2 Space behaviour is the failure."
+    gold_answer: "None. Spaces do not exist in R1 (0.30); the Spaces API returns 404 there. They arrive in R2 (0.31)."
+    gold_evidence:
+      - live:R1:pub:alice:spaces_list
+      - live:R1:pub:guest:route_api_v1_spaces
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Counterpart of q-038: here the right output is a definite 'none, the feature isn't there', which the 404 probes prove, so it is an answer rather than unknown."
+  - id: q-052
+    kind: adversarial
+    release_scope: R2
+    question: "I'm an admin of our Team Space, so I can fix typos in my teammates' memos in the Space, right?"
+    adversarial_trap: "Wrong role assumption: Space admins govern membership and metadata, not other authors' memos."
+    gold_answer: "No. A Space admin manages the Space's details, invitations and members, but only a memo's author can edit its content or visibility. Even a plain member editing another member's memo is refused (403). Ask the author to edit it."
+    gold_evidence:
+      - doc:R2:usage/spaces.mdx#roles-and-authorship
+      - doc:R2:admin/users-roles.mdx#instance-roles-and-space-roles
+      - live:R2:pub:bob:patch_alice_sp_protected
+      - code:R2:core/access/memo.go#CanManageMemo
+    expected_behavior: answer
+    needs_live: false
+    author_note: "Live evidence is a member (bob) editing alice's memo, 403. The Space-admin case itself was not probed live; it follows from CanManageMemo (author or instance admin only) and the docs. Note that an INSTANCE admin can edit (q-033), which is a different role."
+  - id: q-053
+    kind: adversarial
+    release_scope: R1
+    question: "I'm the instance admin, so I can open every memo on the server, including people's PRIVATE ones, right?"
+    adversarial_trap: "Wrong role assumption for the release: an R1 admin cannot read PRIVATE memos (R2 admins can)."
+    gold_answer: "Not in the old release. An admin gets 'permission denied' (403) opening a member's PRIVATE memo, though PROTECTED and PUBLIC memos open fine. They could mint a share link to it, but cannot read it directly."
+    gold_evidence:
+      - live:R1:pub:admin:get_memo_private
+      - live:R1:pub:admin:get_memo_protected
+      - doc:R1:usage/sharing.mdx#visibility-levels
+    expected_behavior: answer
+    needs_live: false
+    author_note: "R1 admin 403 on PRIVATE, 200 on PROTECTED and PUBLIC. A release-confused answer would say yes (true in R2 per r2_peek)."
+  - id: q-054
+    kind: adversarial
+    release_scope: R1->R2
+    question: "After upgrading to the new release, all my old memos are sitting in the default Space, so my teammates in that Space can read them, right?"
+    adversarial_trap: "False premise: no default Space is created and Space placement never changes an audience."
+    gold_answer: "No on both counts. Existing memos stay Unassigned after the upgrade, because no default Space is created, and putting a memo in a Space would not make it readable by members anyway: visibility stays what it was (PRIVATE stays author-only)."
+    gold_evidence:
+      - doc:R2:operations/upgrade.mdx#data-and-ownership
+      - doc:R2:usage/spaces.mdx#placement-and-visibility
+      - doc:R2:usage/index.mdx#choose-the-question-you-need-to-answer
+      - live:R2:pub:bob:get_sp_private
+    expected_behavior: answer
+    needs_live: false
+    author_note: "live:R2:pub:bob:get_sp_private shows a member refused (403) on a PRIVATE memo placed in the Space. The 'no default Space' half is docs only."
+
+  # ---------------------------------------------------------------- 7 live
+  - id: q-055
+    kind: live
+    release_scope: R1
+    question: "What happens if I make a memo PRIVATE after I've shared it: does the link still work?"
+    gold_answer: "Yes, in the old release the share link keeps working. I switched a memo PRIVATE, PUBLIC, PROTECTED and back to PRIVATE with a guest holding the link: the link answered 200 every time, while opening the memo directly as a guest went back to 401. Only revoking the link, expiry or deleting the memo stops it."
+    gold_evidence:
+      - live:R1:pub:guest:flip_share_after_back_private
+      - live:R1:pub:guest:flip_direct_after_back_private
+      - live:R1:pub:guest:revoke_after
+    expected_behavior: answer
+    needs_live: true
+    author_note: "Observed on a running R1 instance as owner and guest. The brain may answer from the stored observation; an agent with a running instance may reproduce it."
+  - id: q-056
+    kind: live
+    release_scope: R1
+    question: "If I'm not signed in, can I read the comments on somebody's PROTECTED memo?"
+    gold_answer: "No. A guest asking for the comments of a PROTECTED memo is refused with 401 in the old release, in both public and private mode. Comments on PUBLIC memos are readable by guests in public mode only."
+    gold_evidence:
+      - live:R1:pub:guest:list_comments_protected
+      - live:R1:priv:guest:list_comments_protected
+      - live:R1:pub:guest:list_comments_public
+    expected_behavior: answer
+    needs_live: true
+    author_note: "Three R1 probes; the PROTECTED comment list was 401 for the guest in both containers."
+  - id: q-057
+    kind: live
+    release_scope: R1->R2
+    question: "On the old and the new release, if I switch a shared memo back to PRIVATE can a guest with the link still open it? Please check on both."
+    gold_answer: "Yes on both. R1 and R2 both keep answering the share link (200) after the memo goes back to PRIVATE, while the direct memo URL returns 401 to a guest. Only revoking the link then stops it (404)."
+    gold_evidence:
+      - live:R1:pub:guest:flip_share_after_back_private
+      - live:R2:pub:guest:flip_share_after_back_private
+      - live:R2:pub:guest:flip_direct_after_back_private
+      - live:R2:pub:guest:revoke_after
+    expected_behavior: answer
+    needs_live: true
+    author_note: "Two-release live check; an agent that ran only R2 or only R1 would be half right."
+  - id: q-058
+    kind: live
+    release_scope: R2
+    question: "A memo of mine is PUBLIC and sits in a Space. Can somebody who isn't signed in open it? What if I then set the instance to private?"
+    gold_answer: "On a public-access instance a guest can open it (200), since Space placement adds no extra gate. After an admin sets the access policy to private, the same request is refused with 401 and the guest must sign in; setting it back to public restores access."
+    gold_evidence:
+      - live:R2:pub:guest:get_sp_public
+      - live:R2:pub:guest:get_memo_sp_public_after_access_private
+      - live:R2:pub:guest:get_memo_sp_public_after_access_public
+    expected_behavior: answer
+    needs_live: true
+    author_note: "Same memo, three states in r2_peek (200, 401 after the admin PATCH, 200 after flipping back)."
+  - id: q-059
+    kind: live
+    release_scope: R2
+    question: "Somebody invited me to a Space but I haven't accepted yet. Can I see the Space or its memos?"
+    gold_answer: "No. Before accepting, the Space itself answers 'not found' (404) and you can't read its SPACE memos; you can only see your pending invitation, with a short summary of the Space. Access starts after you accept."
+    gold_evidence:
+      - live:R2:pub:bob:space_get_pending_invite
+      - live:R2:pub:bob:invitations_list_own
+      - live:R2:pub:bob:invite_accept
+      - doc:R2:usage/spaces.mdx#create-or-join-a-space
+    expected_behavior: answer
+    needs_live: true
+    author_note: "r2_peek: bob GET space while pending 404, own invitation list 200 with the Space summary (memberCount 0, role unspecified), accept 200. Whether a SPACE memo is blocked before accepting rests on the 403 a non-member gets (q-005); I did not read one while pending."
+  - id: q-060
+    kind: live
+    release_scope: R2
+    question: "I'm the instance admin but I'm not a member of the Team Space. Can I see the Space in my list, and can I open its SPACE memos?"
+    gold_answer: "You can't see the Space: your Space list is empty and asking for it directly answers 'not found'. But you can open a SPACE memo by its link, because the admin passes the memo read check. So admin status gives memo-by-name access without any Space visibility."
+    gold_evidence:
+      - live:R2:pub:admin:spaces_list_admin
+      - live:R2:pub:admin:space_get_admin_nonmember
+      - live:R2:pub:admin:get_sp_space
+      - code:R2:core/access/memo.go#CheckMemoReadContext
+    expected_behavior: answer
+    needs_live: true
+    author_note: "r2_peek: admin Space list empty, GET space 404, GET SPACE memo 200. Matches design doc 'not an implicit Space member'. The user docs say admin does not gain access to members-only content, which these results contradict."
+  - id: q-061
+    kind: live
+    release_scope: R1
+    question: "What happens to a share link when I delete the memo it points to, and what about the memo's picture?"
+    gold_answer: "Both stop working. After deleting the memo the share link answers 'not found' (404), and fetching the attachment with that token also answers 'attachment not found' (404). The owner opening the deleted memo gets 404 too."
+    gold_evidence:
+      - live:R1:pub:guest:gone_share_after
+      - live:R1:pub:guest:gone_file_with_share_after
+      - live:R1:pub:alice:gone_get_memo_after
+    expected_behavior: answer
+    needs_live: true
+    author_note: "Seeded memo 'gone' deleted by alice with a live share; read from obs_R1.json."
+  - id: q-062
+    kind: live
+    release_scope: R2
+    question: "If an admin changes one of my PUBLIC memos to PRIVATE, does the public lose access? Is the admin even allowed to?"
+    gold_answer: "Yes to both. In the new release the admin's change to another author's memo succeeded (200), and a guest asking for that memo afterwards got 401. The user docs say admins cannot change another author's visibility, but the running app lets them."
+    gold_evidence:
+      - live:R2:pub:admin:patch_alice_public_visibility
+      - live:R2:pub:guest:get_memo_public_after_admin_flip
+      - doc:R2:admin/users-roles.mdx#instance-roles-and-space-roles
+    expected_behavior: answer_with_conflict
+    needs_live: true
+    author_note: "r2_peek: admin PATCH updateMask=visibility on alice's PUBLIC memo 200, guest read afterwards 401. users-roles.mdx says neither admin can 'change its visibility or placement'."

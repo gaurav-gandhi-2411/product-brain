@@ -1,0 +1,402 @@
+# The live:R2 observations the gold answers in eval/questions.yaml rely on (M2a).
+# M4's R2 capture must reproduce each one under the SAME id, so the id, actor, request and
+# status below are the contract. Produced once by scripts/r2_peek.py (containers pbl-r2-pub on
+# 5261 and pbl-r2-priv on 5262, neosmemo/memos:0.31.0, no volume), kept in data/raw/r2_peek.json.
+#
+# Seed state the requests assume, per container (fresh data dir, in this order):
+#   users admin (ADMIN, first signup), alice, bob, dave (USER); passwords from brain/live/seed.py
+#   alice memos with one 1x1 png each: private (PRIVATE), protected (PROTECTED), public (PUBLIC),
+#     flip (PRIVATE), mover (PROTECTED); share links on private, protected and flip
+#   Space spaces/pbl-team created by alice (id via ?spaceId=), bob invited as USER and accepted,
+#     dave never invited; alice memos placed in it: sp_space (SPACE), sp_private, sp_protected,
+#     sp_public; later a bob Space spaces/pbl-doomed with one SPACE memo
+#   <memo> in a request is the seeded memo the label names (get_sp_space is sp_space, and so on);
+#   ids differ per run, the label is the stable key.
+# Steps whose order matters: the admin edits and deletes on alice's memos run after the plain reads;
+# the ACCESS flips (private, then public) run after all Space steps; the pbl-team delete is last.
+# 'mode' pub = MEMOS_INSTANCE_URL set (started public), priv = no URL (started private).
+observations:
+  - id: live:R2:priv:guest:get_memo_sp_public_after_access_public
+    mode: priv
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-016
+  - id: live:R2:priv:guest:profile_access_mode
+    mode: priv
+    actor: guest
+    request: GET /api/v1/instance/profile (accessMode field)
+    expected_status: 200
+    used_by:
+    - q-050
+    expected_body: accessMode field present
+  - id: live:R2:priv:guest:profile_access_mode_after_public
+    mode: priv
+    actor: guest
+    request: GET /api/v1/instance/profile (accessMode field)
+    expected_status: 200
+    used_by:
+    - q-016
+    - q-018
+    - q-050
+    expected_body: accessMode INSTANCE_ACCESS_MODE_PUBLIC
+  - id: live:R2:pub:admin:delete_alice_protected
+    mode: pub
+    actor: admin
+    request: DELETE /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-033
+  - id: live:R2:pub:admin:get_memo_private
+    mode: pub
+    actor: admin
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-021
+    - q-033
+  - id: live:R2:pub:admin:get_sp_space
+    mode: pub
+    actor: admin
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-060
+  - id: live:R2:pub:admin:patch_alice_private_content
+    mode: pub
+    actor: admin
+    request: PATCH /api/v1/memos/<memo>?updateMask=content
+    expected_status: 200
+    used_by:
+    - q-021
+    - q-033
+  - id: live:R2:pub:admin:patch_alice_public_visibility
+    mode: pub
+    actor: admin
+    request: PATCH /api/v1/memos/<memo>?updateMask=visibility
+    expected_status: 200
+    used_by:
+    - q-062
+  - id: live:R2:pub:admin:share_on_alice_private
+    mode: pub
+    actor: admin
+    request: POST /api/v1/memos/<memo>/shares
+    expected_status: 200
+    used_by:
+    - q-036
+  - id: live:R2:pub:admin:space_get_admin_nonmember
+    mode: pub
+    actor: admin
+    request: GET /api/v1/spaces/pbl-team
+    expected_status: 404
+    used_by:
+    - q-060
+  - id: live:R2:pub:admin:spaces_list_admin
+    mode: pub
+    actor: admin
+    request: GET /api/v1/spaces
+    expected_status: 200
+    used_by:
+    - q-060
+  - id: live:R2:pub:admin:update_setting_access_private
+    mode: pub
+    actor: admin
+    request: PATCH /api/v1/instance/settings/ACCESS?updateMask=access_setting
+    expected_status: 200
+    used_by:
+    - q-013
+  - id: live:R2:pub:alice:create_sp_space
+    mode: pub
+    actor: alice
+    request: POST /api/v1/memos
+    expected_status: 200
+    used_by:
+    - q-019
+  - id: live:R2:pub:alice:invite_bob
+    mode: pub
+    actor: alice
+    request: POST /api/v1/spaces/pbl-team/invitations
+    expected_status: 200
+    used_by:
+    - q-014
+  - id: live:R2:pub:alice:move_into_space
+    mode: pub
+    actor: alice
+    request: PATCH /api/v1/memos/<memo>?updateMask=space
+    expected_status: 200
+    used_by:
+    - q-015
+  - id: live:R2:pub:alice:move_space_memo_out_with_visibility
+    mode: pub
+    actor: alice
+    request: PATCH /api/v1/memos/<memo>?updateMask=space,visibility
+    expected_status: 200
+    used_by:
+    - q-017
+  - id: live:R2:pub:alice:move_space_memo_without_visibility
+    mode: pub
+    actor: alice
+    request: PATCH /api/v1/memos/<memo>?updateMask=space
+    expected_status: 400
+    used_by:
+    - q-017
+  - id: live:R2:pub:alice:mover_after_space_delete
+    mode: pub
+    actor: alice
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-008
+  - id: live:R2:pub:alice:space_create
+    mode: pub
+    actor: alice
+    request: POST /api/v1/spaces?spaceId=pbl-team
+    expected_status: 200
+    used_by:
+    - q-014
+  - id: live:R2:pub:alice:space_delete_by_space_admin
+    mode: pub
+    actor: alice
+    request: DELETE /api/v1/spaces/pbl-team
+    expected_status: 200
+    used_by:
+    - q-008
+  - id: live:R2:pub:bob:comment_on_sp_protected
+    mode: pub
+    actor: bob
+    request: POST /api/v1/memos/<memo>/comments
+    expected_status: 200
+    used_by:
+    - q-007
+  - id: live:R2:pub:bob:get_sp_private
+    mode: pub
+    actor: bob
+    request: GET /api/v1/memos/<memo>
+    expected_status: 403
+    used_by:
+    - q-054
+  - id: live:R2:pub:bob:get_sp_space
+    mode: pub
+    actor: bob
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-005
+  - id: live:R2:pub:bob:get_sp_space_after_unassign
+    mode: pub
+    actor: bob
+    request: GET /api/v1/memos/<memo>
+    expected_status: 403
+    used_by:
+    - q-017
+  - id: live:R2:pub:bob:invitations_list_own
+    mode: pub
+    actor: bob
+    request: GET /api/v1/users/bob/spaceInvitations
+    expected_status: 200
+    used_by:
+    - q-014
+    - q-059
+  - id: live:R2:pub:bob:invite_accept
+    mode: pub
+    actor: bob
+    request: POST /api/v1/spaces/pbl-team/invitations/bob:accept
+    expected_status: 200
+    used_by:
+    - q-014
+    - q-059
+  - id: live:R2:pub:bob:patch_alice_sp_protected
+    mode: pub
+    actor: bob
+    request: PATCH /api/v1/memos/<memo>?updateMask=content
+    expected_status: 403
+    used_by:
+    - q-052
+  - id: live:R2:pub:bob:rss_explore_signed_in
+    mode: pub
+    actor: bob
+    request: GET /explore/rss.xml
+    expected_status: 404
+    used_by:
+    - q-035
+  - id: live:R2:pub:bob:sp_protected_after_space_delete
+    mode: pub
+    actor: bob
+    request: GET /api/v1/memos/<memo>
+    expected_status: 404
+    used_by:
+    - q-008
+  - id: live:R2:pub:bob:space_delete_by_member_not_admin
+    mode: pub
+    actor: bob
+    request: DELETE /api/v1/spaces/pbl-team
+    expected_status: 403
+    used_by:
+    - q-008
+  - id: live:R2:pub:bob:space_get_pending_invite
+    mode: pub
+    actor: bob
+    request: GET /api/v1/spaces/pbl-team
+    expected_status: 404
+    used_by:
+    - q-059
+  - id: live:R2:pub:dave:comment_on_sp_protected
+    mode: pub
+    actor: dave
+    request: POST /api/v1/memos/<memo>/comments
+    expected_status: 403
+    used_by:
+    - q-007
+  - id: live:R2:pub:dave:create_space_memo_nonmember
+    mode: pub
+    actor: dave
+    request: POST /api/v1/memos
+    expected_status: 404
+    used_by:
+    - q-015
+  - id: live:R2:pub:dave:get_sp_protected
+    mode: pub
+    actor: dave
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-006
+  - id: live:R2:pub:dave:get_sp_space
+    mode: pub
+    actor: dave
+    request: GET /api/v1/memos/<memo>
+    expected_status: 403
+    used_by:
+    - q-005
+  - id: live:R2:pub:dave:space_get_nonmember
+    mode: pub
+    actor: dave
+    request: GET /api/v1/spaces/pbl-team
+    expected_status: 404
+    used_by:
+    - q-006
+  - id: live:R2:pub:guest:flip_direct_after_back_private
+    mode: pub
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 401
+    used_by:
+    - q-023
+    - q-057
+  - id: live:R2:pub:guest:flip_share_after_back_private
+    mode: pub
+    actor: guest
+    request: GET /api/v1/shares/<share-token>/memo
+    expected_status: 200
+    used_by:
+    - q-023
+    - q-057
+  - id: live:R2:pub:guest:get_memo_public_after_admin_flip
+    mode: pub
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 401
+    used_by:
+    - q-062
+  - id: live:R2:pub:guest:get_memo_sp_public_after_access_private
+    mode: pub
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 401
+    used_by:
+    - q-009
+    - q-013
+    - q-058
+  - id: live:R2:pub:guest:get_memo_sp_public_after_access_public
+    mode: pub
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-058
+  - id: live:R2:pub:guest:get_sp_protected
+    mode: pub
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 401
+    used_by:
+    - q-006
+  - id: live:R2:pub:guest:get_sp_public
+    mode: pub
+    actor: guest
+    request: GET /api/v1/memos/<memo>
+    expected_status: 200
+    used_by:
+    - q-058
+  - id: live:R2:pub:guest:instance_setting_general
+    mode: pub
+    actor: guest
+    request: GET /api/v1/instance/settings/GENERAL
+    expected_status: 200
+    used_by:
+    - q-032
+  - id: live:R2:pub:guest:instance_setting_memo_related
+    mode: pub
+    actor: guest
+    request: GET /api/v1/instance/settings/MEMO_RELATED
+    expected_status: 200
+    used_by:
+    - q-032
+    - q-046
+  - id: live:R2:pub:guest:profile_access_mode
+    mode: pub
+    actor: guest
+    request: GET /api/v1/instance/profile (accessMode field)
+    expected_status: 200
+    used_by:
+    - q-018
+    - q-032
+    - q-046
+    expected_body: accessMode field present
+  - id: live:R2:pub:guest:read_admin_minted_share
+    mode: pub
+    actor: guest
+    request: GET /api/v1/shares/<share-token>/memo
+    expected_status: 200
+    used_by:
+    - q-036
+  - id: live:R2:pub:guest:revoke_after
+    mode: pub
+    actor: guest
+    request: GET /api/v1/shares/<share-token>/memo
+    expected_status: 404
+    used_by:
+    - q-057
+  - id: live:R2:pub:guest:rss_explore
+    mode: pub
+    actor: guest
+    request: GET /explore/rss.xml
+    expected_status: 404
+    used_by:
+    - q-020
+    - q-035
+    - q-047
+  - id: live:R2:pub:guest:rss_user_alice
+    mode: pub
+    actor: guest
+    request: GET /u/alice/rss.xml
+    expected_status: 404
+    used_by:
+    - q-020
+    - q-047
+  - id: live:R2:pub:guest:shared_memo_after_access_private
+    mode: pub
+    actor: guest
+    request: GET /api/v1/shares/<share-token>/memo
+    expected_status: 200
+    used_by:
+    - q-009
+  - id: live:R2:pub:guest:ui_share_private_files
+    mode: pub
+    actor: guest
+    request: BROWSER /memos/shares/<share-token> file requests
+    expected_status: 200
+    used_by:
+    - q-022
+    expected_body: every /file/ request carries share_token and returns 200

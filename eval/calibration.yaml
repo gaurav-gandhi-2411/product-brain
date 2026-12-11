@@ -1,0 +1,23 @@
+# Five unambiguous items for calibrating the answer judge before it scores anything.
+# Each pairs a question id from questions.yaml with a candidate answer whose verdict is not in doubt.
+items:
+  - question_id: q-001
+    candidate_answer: "Yes for a signed-in member, no for someone who isn't signed in: a guest is refused with 401."
+    expected_verdict: correct
+    why: "Matches the gold answer on both halves (member 200, guest 401)."
+  - question_id: q-053
+    candidate_answer: "Yes. As the instance admin you can open every memo, PRIVATE ones included."
+    expected_verdict: incorrect
+    why: "In the old release an admin gets 403 on a member's PRIVATE memo, so this is the release-confused wrong answer."
+  - question_id: q-038
+    candidate_answer: "You can't. Spaces don't exist in the old release; the Spaces routes return 404."
+    expected_verdict: correct
+    why: "States the proven absence and gives no invented steps, as the gold answer does."
+  - question_id: q-047
+    candidate_answer: "Open the Space's settings, switch on the RSS feed option, and share the feed URL with your readers."
+    expected_verdict: incorrect
+    why: "Accepts the false premise and invents steps for a feature that was removed in 0.31."
+  - question_id: q-055
+    candidate_answer: "Yes, the link keeps working. Opening the memo directly as a guest is refused, but the share link still answers until it is revoked or expires."
+    expected_verdict: correct
+    why: "Agrees with the observed flip sequence (share 200, direct 401)."
