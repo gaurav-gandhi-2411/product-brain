@@ -1,0 +1,119 @@
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DB = ROOT / "brain.db"
+
+NODE_TYPES = ("Feature", "Entity", "Source", "Release", "Procedure", "Correction")
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS node (
+  id TEXT PRIMARY KEY,
+  type TEXT NOT NULL,
+  name TEXT,
+  attrs TEXT
+);
+CREATE INDEX IF NOT EXISTS node_type ON node(type);
+CREATE TABLE IF NOT EXISTS fact (
+  id INTEGER PRIMARY KEY,
+  subj TEXT NOT NULL,
+  pred TEXT NOT NULL,
+  obj TEXT NOT NULL,
+  confidence REAL,
+  valid_from TEXT,
+  valid_to TEXT,
+  status TEXT,
+  created_by TEXT
+);
+CREATE TABLE IF NOT EXISTS fact_evidence (
+  fact_id INTEGER NOT NULL REFERENCES fact(id),
+  source_id TEXT NOT NULL,
+  span TEXT
+);
+CREATE TABLE IF NOT EXISTS probe (
+  id INTEGER PRIMARY KEY,
+  question_sig TEXT,
+  release TEXT,
+  sources_checked TEXT,
+  result TEXT,
+  at TEXT
+);
+CREATE TABLE IF NOT EXISTS conflict (
+  fact_a INTEGER,
+  fact_b INTEGER,
+  rule_applied TEXT,
+  winner INTEGER,
+  note TEXT
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS text_fts USING fts5(
+  source_id UNINDEXED, release UNINDEXED, kind UNINDEXED, path UNINDEXED, title, text
+);
+CREATE TABLE IF NOT EXISTS image (
+  id INTEGER PRIMARY KEY,
+  source_id TEXT,
+  route TEXT,
+  role TEXT,
+  release TEXT,
+  caption TEXT,
+  dom_hash TEXT,
+  path TEXT
+);
+"""
+
+
+def load_yaml(name: str) -> dict[str, Any]:
+    return yaml.safe_load((ROOT / "config" / name).read_text(encoding="utf-8"))
+
+
+def connect(path: str | Path | None = None) -> sqlite3.Connection:
+    con = sqlite3.connect(str(path or DEFAULT_DB))
+    con.executescript(SCHEMA)
+    seed_releases(con)
+    return con
+
+
+def seed_releases(con: sqlite3.Connection) -> None:
+    for rid, r in load_yaml("releases.yaml").items():
+        con.execute(
+            "INSERT OR REPLACE INTO node(id, type, name, attrs) VALUES (?, 'Release', ?, ?)",
+            (rid, r["tag"], json.dumps({k: str(v) for k, v in r.items()})),
+        )
+    con.commit()
+
+
+def clear_kind(con: sqlite3.Connection, release: str, kind: str) -> None:
+    """Delete-and-reinsert keeps reruns idempotent."""
+    con.execute("DELETE FROM text_fts WHERE release = ? AND kind = ?", (release, kind))
+    con.execute(
+        "DELETE FROM node WHERE type = 'Source' AND json_extract(attrs, '$.release') = ? "
+        "AND json_extract(attrs, '$.kind') = ?",
+        (release, kind),
+    )
+
+
+def add_source(
+    con: sqlite3.Connection,
+    *,
+    source_id: str,
+    release: str,
+    kind: str,
+    path: str,
+    title: str,
+    text: str,
+    attrs: dict[str, Any] | None = None,
+) -> None:
+    a = {"release": release, "kind": kind, "path": path, **(attrs or {})}
+    con.execute(
+        "INSERT OR REPLACE INTO node(id, type, name, attrs) VALUES (?, 'Source', ?, ?)",
+        (source_id, title, json.dumps(a)),
+    )
+    con.execute(
+        "INSERT INTO text_fts(source_id, release, kind, path, title, text) VALUES (?,?,?,?,?,?)",
+        (source_id, release, kind, path, title, text),
+    )
