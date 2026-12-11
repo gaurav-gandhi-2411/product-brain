@@ -1,0 +1,474 @@
+[
+  {
+    "id": "bug-01",
+    "issue_number": 6131,
+    "url": "https://github.com/usememos/memos/issues/6131",
+    "title": "Public shares do not work for me",
+    "body": "### Pre-submission Checklist\n\n- [x] I have searched existing issues and confirmed this has not already been reported\n- [x] I have reproduced this bug on the latest Memos release, current `main`, or the demo site, or this report is specifically about upgrading to the latest release\n- [x] This is a bug report, not a question or configuration request\n\n### Affected Area\n\nWeb UI\n\n### Reproduced On\n\nLatest release\n\n### Memos Version Tested\n\nv0.30.0\n\n### Previous Version\n\nunknows\n\n### Environment Details\n\n- Run on Docker\n- I have multiple public notes that now directed to the login page (serious bug in my opinion)\n\n### Reproduction Frequency\n\nAlways\n\n### Steps to Reproduce\n\n1. Create a public note\n2. Copy the link\n3. Verify that you can't enter to the link in private windows (the link redirect you to the login page)\n\n### Current Behavior\n\nNo message\n\n### Expected Behavior\n\nThat I get share public notes to my clients\n\n### Regression Information\n\n_No response_\n\n### Logs\n\n```shell\n\n```\n\n### Additional Context\n\n_No response_",
+    "created_at": "2026-08-01T20:43:29Z",
+    "closed_at": "2026-08-02T14:05:49Z",
+    "reported_against": "v0.30.0",
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "instances without it now run in private mode, so anonymous visitors are redirected to sign-in. Set it to your public instance URL to keep the previous behavior.",
+          "url": "https://github.com/usememos/memos/issues/6131#issuecomment-5158320476"
+        },
+        {
+          "kind": "reporter_confirms",
+          "ref": "comment:ilsh1964",
+          "quote": "and it works perfect",
+          "url": "https://github.com/usememos/memos/issues/6131#issuecomment-5158400066"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "access_mode",
+    "label_confidence": "high"
+  },
+  {
+    "id": "bug-02",
+    "issue_number": 6140,
+    "url": "https://github.com/usememos/memos/issues/6140",
+    "title": "Public notes require authentication after enabling OIDC SSO",
+    "body": "After configuring Pocket ID OIDC SSO in Memos, shared/public memo links started requiring authentication. Before enabling OIDC, the same public links worked anonymously.\n\nSetup details:\n- Memos configured with Pocket ID as OIDC provider\n- Redirect URL: https://memos.domain.com/auth/callback\n- Authorization endpoint: https://domain.com/authorize\n- Token endpoint: https://domain.com/api/oidc/token\n- User endpoint: https://domain.com/api/oidc/userinfo\n- Scopes: openid email profile\n- Claims mapping: identifier = preferred_username, email = email, display name = profile\n- Pangolin is only reverse proxying and is not enforcing auth\n\nObserved behavior:\n- Public/shared note links now redirect to login / authentication\n- Anonymous users can no longer open public notes\n- This started immediately after enabling Pocket ID OIDC in Memos\n\nExpected behavior:\n- Public/shared notes should remain accessible anonymously\n- OIDC should only affect authenticated user login, not public note sharing\n\nIt would be helpful to clarify whether Memos supports anonymous access/public sharing when OIDC SSO is enabled, or whether this is a regression.",
+    "created_at": "2026-08-03T00:32:07Z",
+    "closed_at": "2026-08-03T12:57:29Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "duplicate",
+    "resolution": {
+      "type": "duplicate",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:johnnyjoygh",
+          "quote": "Please check if it's similar problem to https://github.com/usememos/memos/issues/6131",
+          "url": "https://github.com/usememos/memos/issues/6140#issuecomment-5163043960"
+        },
+        {
+          "kind": "reporter_confirms",
+          "ref": "comment:diegoaragunde",
+          "quote": "`MEMOS_INSTANCE_URL` was the missing piece.",
+          "url": "https://github.com/usememos/memos/issues/6140#issuecomment-5166323983"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null,
+      "duplicate_of": 6131
+    },
+    "slice_topic": "access_mode",
+    "label_confidence": "high"
+  },
+  {
+    "id": "bug-03",
+    "issue_number": 6128,
+    "url": "https://github.com/usememos/memos/issues/6128",
+    "title": "Shared memo: inline image thumbnail returns 401 for anonymous viewers (missing share_token), download link for same file works fine",
+    "body": "### Pre-submission Checklist\n\n- [x] I have searched existing issues and confirmed this has not already been reported\n- [x] I have reproduced this bug on the latest Memos release, current `main`, or the demo site, or this report is specifically about upgrading to the latest release\n- [x] This is a bug report, not a question or configuration request\n\n### Affected Area\n\nResources / attachments\n\n### Reproduced On\n\nLatest release\n\n### Memos Version Tested\n\nTODO: fill in before submitting (Cloudron app details show the image/version tag)\n\n### Previous Version\n\n_No response_\n\n### Environment Details\n\nDeployment: Cloudron (Docker). Database: PostgreSQL via Cloudron's Postgres add-on. Client: reproduced in both Safari and Chrome on desktop, not browser-specific — the deciding factor is whether the client has an authenticated Memos session or not. Reverse proxy: Cloudron's built-in reverse proxy. Related settings: memo shared via the dedicated Share-link feature (memo_share table), memo visibility PRIVATE.\n\n### Reproduction Frequency\n\nAlways\n\n### Steps to Reproduce\n\n1. Create a memo with visibility: PRIVATE.\n2. Attach an image (e.g. .png) plus a non-image file (e.g. .pdf).\n3. Create a Share-link for that memo.\n4. Open the share URL in a private/incognito window (no active Memos session).\n5. Observe: the image attachment renders as a blank/broken placeholder in the memo body; DevTools Network tab shows a 401 on the image request. The PDF attachment loads/downloads fine on the same page.",
+    "created_at": "2026-07-31T07:30:59Z",
+    "closed_at": "2026-08-06T16:21:55Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6155",
+          "quote": "The thumbnail and motion-clip URL builders (`getAttachmentThumbnailUrl`, `getAttachmentMotionClipUrl`) ignored `externalLink` entirely and always built `?thumbnail=true` without the token, so anonymous viewers got 401s on every inline preview.",
+          "url": "https://github.com/usememos/memos/pull/6155"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:web/src/utils/attachment.ts",
+          "quote": "export const getAttachmentThumbnailUrl = (attachment: Attachment) => { return `${window.location.origin}/file/${attachment.name}/${attachment.filename}?thumbnail=true`; };",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/web/src/utils/attachment.ts"
+        }
+      ],
+      "fix_pr": 6155,
+      "shipped_in": "v0.31.0-rc.1",
+      "shipped_in_stable": "v0.31.0",
+      "merged_at": "2026-08-06T16:21:54Z",
+      "fix_title": "fix(web): keep share token on shared-memo attachment thumbnails",
+      "fix_commit": "3f567fda4"
+    },
+    "slice_topic": "share",
+    "label_confidence": "medium"
+  },
+  {
+    "id": "bug-04",
+    "issue_number": 6268,
+    "url": "https://github.com/usememos/memos/issues/6268",
+    "title": "S3 key expired, no way to update presigned url manually",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nJust add a button to trigger updating memos presigned url action.\n\nIt is a automatic action while it will not start until links are 4 days before expiration.\n\n## Just add a button for users to trigger updating memos presigned url action manually.\n\nThanks for your great job.\n\n### Steps to reproduce\n\nnone\n\n### Memos version\n\n0.30.0\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-09-04T02:53:30Z",
+    "closed_at": "2026-09-14T14:19:50Z",
+    "reported_against": "0.30.0",
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "#6210 removes stored presigned URLs and serves S3 attachments through Memos, so manual URL refresh is no longer needed.",
+          "url": "https://github.com/usememos/memos/issues/6268#issuecomment-5547660506"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "It is a automatic action while it will not start until links are 4 days before expiration.",
+          "url": "https://github.com/usememos/memos/issues/6268"
+        }
+      ],
+      "fix_pr": 6210,
+      "shipped_in": "v0.31.0-rc.1",
+      "shipped_in_stable": "v0.31.0",
+      "merged_at": "2026-08-18T15:38:35Z",
+      "fix_title": "fix(storage): proxy S3 attachments through authenticated routes",
+      "fix_commit": "38412eb75"
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "low"
+  },
+  {
+    "id": "bug-05",
+    "issue_number": 6366,
+    "url": "https://github.com/usememos/memos/issues/6366",
+    "title": "Space User in Web UI cannot see all space memos that have visiblity space",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nI tested with API and there I can see all memos that belong to the space and have visibility space.\nBut when I check in the user web UI I can only see the creator messages. I think this is obivously a bug as the space is the feature to share memos.\n\nTracing the api calls of the web UI I can find\ncreate_time desc*X(space == \"spaces/50585872-88a1-4fce-b974-f640aabf116c\") && ((creator == \"users/richi\"))\n\nSo It filters based on the creator which I think is a bug.\n\nThe location is in web/src/pages/Home.tsx\n\nconst memoFilter = useMemoFilters({\n  creatorName: user?.name,\n  includeMemoViews: true,\n  includePinned: true,\n});\n\nSo I guess for space you need a separate useMemoFilters.\n\n\n### Steps to reproduce\n\n1. Create a space\n2. Invite second user to space\n3. Accept invitation by second user\n4. Write first user message to space with visibility space\n5. check second user if it can see the message\n\nYou can use the API with curl and Token to see that in this case second users can see the message but in the UI it does not.\n\n\n### Memos version\n\nv0.31\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-09-22T13:09:47Z",
+    "closed_at": "2026-09-27T00:33:56Z",
+    "reported_against": "v0.31",
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "Home shows your memos. - Explore shows all memos you can access, including your own.",
+          "url": "https://github.com/usememos/memos/issues/6366#issuecomment-5842867101"
+        },
+        {
+          "kind": "reporter_comment",
+          "ref": "comment:rbock44",
+          "quote": "In hindsight it may be a feature :-) Switching to explore shows all messages and home only shows the ones that are mine.",
+          "url": "https://github.com/usememos/memos/issues/6366#issuecomment-5796349372"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "spaces",
+    "label_confidence": "low",
+    "note": "maintainer also shipped #6378 to make Home/Explore clearer; reference label is the maintainer's explanation, not a code fix"
+  },
+  {
+    "id": "bug-06",
+    "issue_number": 6489,
+    "url": "https://github.com/usememos/memos/issues/6489",
+    "title": "GetInstanceProfile exposes the admin's username to unauthenticated visitors, even in Private access mode",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nGET /api/v1/instance/profile is on the public ACL allowlist. It returns the full admin user object to anonymous callers, including the admin's username. The username is the login identifier of the most privileged account, so anyone can learn it without authenticating.\n\n### Steps to reproduce\n\ncurl -s https://<memos-host>/api/v1/instance/profile\n\n\n### Memos version\n\nv0.31.0\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-10-21T18:37:02Z",
+    "closed_at": "2026-10-22T00:26:34Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6491",
+          "quote": "It returned the first admin's user object to every caller, which disclosed the admin's username to anyone who could reach the instance.",
+          "url": "https://github.com/usememos/memos/pull/6491"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/api/v1/instance_service.go",
+          "quote": "Admin: admin, // for display only; may be nil even on a populated instance",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/api/v1/instance_service.go"
+        }
+      ],
+      "fix_pr": 6491,
+      "shipped_in": "26.10.0-rc.2",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-22T00:26:33Z",
+      "fix_title": "fix(api): hide the instance admin from anonymous profile requests",
+      "fix_commit": "5cdb9ee39"
+    },
+    "slice_topic": "visibility",
+    "label_confidence": "medium"
+  },
+  {
+    "id": "bug-07",
+    "issue_number": 6573,
+    "url": "https://github.com/usememos/memos/issues/6573",
+    "title": "Attachments with EXTERNAL storage type render as blank thumbnails (file route returns 200 with empty body)",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nAttachments whose `storage_type` is `EXTERNAL` are served by the file route as **HTTP 200 with `Content-Length: 0`**. The response looks successful to the browser, so the inline image renders as a **blank placeholder** in the memo list / gallery instead of showing a broken-image indicator.\n\nThe full-size preview of the same attachment works correctly, because the preview uses `externalLink` directly and never touches the file route.\n\nSo the symptom is: **thumbnail blank, click to enlarge shows the image fine.**\n\nExpected: inline thumbnails of `EXTERNAL` attachments should render (either the external URL itself, or a thumbnail generated/proxied by the server).\n\n### Steps to reproduce\n\n1. Use an instance in which some attachment rows have `storage_type = EXTERNAL` — the row carries an external URL in `reference` and has no local blob. (Observed on a self-hosted instance where 116 of 117 attachment rows are `EXTERNAL`.) The memo import path is what creates such rows: `server/api/user_service_memo_import.go` stores `StorageType: AttachmentStorageType_EXTERNAL` with `Reference: entry.ExternalLink`, so importing a memo archive whose attachment entries contain an `externalLink` should also produce them.\n2. Open any memo that references such an attachment.\n3. Observe: the inline thumbnail area is blank, with only the file name / alt text shown.\n4. Inspect the `<img>` elem",
+    "created_at": "2026-11-16T16:02:08Z",
+    "closed_at": "2026-11-18T00:21:34Z",
+    "reported_against": "26.11.0",
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6574",
+          "quote": "attachments whose `storage_type` is `EXTERNAL` are served by the file route as **HTTP 200 with `Content-Length: 0`**.",
+          "url": "https://github.com/usememos/memos/pull/6574"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/fileserver/fileserver.go",
+          "quote": "default: // Database storage fallback. modTime := time.Unix(attachment.UpdatedTs, 0) http.ServeContent(c.Response(), c.Request(), attachment.Filename, modTime, bytes.NewReader(attachment.Blob))",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/fileserver/fileserver.go"
+        }
+      ],
+      "fix_pr": 6574,
+      "shipped_in": "26.11.2",
+      "shipped_in_stable": "26.11.2",
+      "merged_at": "2026-11-17T00:58:22Z",
+      "fix_title": "fix(server): redirect external attachments to their reference URL",
+      "fix_commit": "14a45a8e0"
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "medium"
+  },
+  {
+    "id": "bug-08",
+    "issue_number": 6575,
+    "url": "https://github.com/usememos/memos/issues/6575",
+    "title": "Share link's copy button throws and copies nothing over plain HTTP (navigator.clipboard is undefined)",
+    "body": "https://github.com/user-attachments/assets/fe46e743-afda-49f2-abd5-234abb7c4231\n\nOn a Memos reached over plain HTTP from another machine (the usual home setup, e.g. `http://192.168.1.10:5230`), the copy button of a share link copies nothing and shows nothing: `navigator.clipboard` is undefined there, so the click throws an unhandled rejection. Seen on 26.11.0, and `main` (`7afb4f36`) has the same code.\n\n**How it was found**\nFound autonomously by [hydo](https://github.com/kakoc/hydo), an open-source tool that runs the whole system in a VM where every run repeats exactly. It looks for bugs on its own and can replay anything it finds.\n- hydo walked through Memos's pages on its own (no tests written for it) and watched every page for uncaught errors; the walk saved a memo, opened Share, Manage share links, created a link and clicked its copy button\n- the page logged `TypeError: Cannot read properties of undefined (reading 'writeText')` and showed no check mark and no message\n- the attached video is a plain Playwright run against `neosmemo/memos:26.11.0` in Docker, opened as `http://memos:5230` (`window.isSecureContext` is `false`)\n\n**Steps to reproduce**\n1. open Memos over HTTP on an address that is not `localhost`\n2. open a memo, then Share → Manage share links → Create new link\n3. click the link's copy button: nothing is copied, no check mark, no message, and the console shows the `writeText` error\n\nThe memo menu's \"Copy Link\" works on the same page, because it uses `copy-to-cl",
+    "created_at": "2026-11-16T18:34:40Z",
+    "closed_at": "2026-11-17T11:35:51Z",
+    "reported_against": "26.11.0",
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6576",
+          "quote": "`navigator.clipboard` only exists in secure contexts (HTTPS / localhost), so on a plain-HTTP self-hosted instance (`http://192.168.x.x:5230`) it is `undefined`",
+          "url": "https://github.com/usememos/memos/pull/6576"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx",
+          "quote": "await navigator.clipboard.writeText(url);",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/web/src/components/MemoDetailSidebar/MemoSharePanel.tsx"
+        }
+      ],
+      "fix_pr": 6576,
+      "shipped_in": "26.11.2",
+      "shipped_in_stable": "26.11.2",
+      "merged_at": "2026-11-17T11:35:49Z",
+      "fix_title": "fix(web): copy share link when Clipboard API is unavailable",
+      "fix_commit": "6251f8ae8"
+    },
+    "slice_topic": "share",
+    "label_confidence": "medium"
+  },
+  {
+    "id": "bug-09",
+    "issue_number": 6605,
+    "url": "https://github.com/usememos/memos/issues/6605",
+    "title": "All spaces dropdown overflows and overlaps sidebar labels with 8 or more spaces",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nThe **All spaces** dropdown in the top-left menu displays the **All spaces** option and up to seven Space items inside the popup. Starting with the eighth Space, the extra rows extend outside the popup and their text overlaps the labels in the left sidebar.\n\n**Expected behavior:** All Space items should stay inside the dropdown. When the list exceeds the available height, the dropdown should scroll so every Space remains visible and selectable without overlapping the sidebar.\n\n### Steps to reproduce\n\n1. Sign in to the desktop web UI with an account that has access to at least eight Spaces.\n2. Open the menu at the top left of the sidebar.\n3. Expand the **All spaces** dropdown under **Spaces**.\n4. Look at the eighth Space item and any later items. Their rows appear below the popup boundary and overlap the sidebar labels.\n\n### Memos version\n\nObserved on an up-to-date self-hosted installation. The exact deployed version is unconfirmed. The dropdown implementation was checked against release 26.11.2.\n\n### Additional context\n\nThe [Space switcher in 26.11.2](https://github.com/usememos/memos/blob/26.11.2/web/src/components/AppSidebar/SpaceSwitcher.tsx#L229-L247) caps the popup height with `max-h-64` and renders all Space items in it.\n",
+    "created_at": "2026-11-22T15:29:09Z",
+    "closed_at": "2026-11-23T00:30:38Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "Fixed in 1ef51894a. Verified with 40 Spaces.",
+          "url": "https://github.com/usememos/memos/issues/6605#issuecomment-7088407874"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "Starting with the eighth Space, the extra rows extend outside the popup and their text overlaps the labels in the left sidebar.",
+          "url": "https://github.com/usememos/memos/issues/6605"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": "26.11.3",
+      "shipped_in_stable": "26.11.3",
+      "merged_at": "2026-11-23T00:24:43Z",
+      "fix_title": null,
+      "fix_commit": "1ef51894a"
+    },
+    "slice_topic": "spaces",
+    "label_confidence": "high",
+    "note": "PR #6609 was closed unmerged; the maintainer landed the fix as a direct commit. Spaces do not exist at R1 (GET /api/v1/spaces is 404 on v0.30.0, docs/decisions.md D1)"
+  },
+  {
+    "id": "bug-10",
+    "issue_number": 6736,
+    "url": "https://github.com/usememos/memos/issues/6736",
+    "title": "Pinned memos are only for logged-in users.",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nWhen a logged-in user pins a memo, the pin effect is not reflected for users who are not logged in.\n\n### Steps to reproduce\n\n1. Login memos\n2. Pin a memo\n3. The memos is pinned for current logged-in user\n4. Logout\n5. There is no pinned memo\n\n### Memos version\n\n26.11.3\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-12-09T12:16:53Z",
+    "closed_at": "2026-12-10T13:37:14Z",
+    "reported_against": "26.11.3",
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "contributor_comment",
+          "ref": "comment:g4lb",
+          "quote": "This is by design. without a login, `/` opens Explore, which does not put pinned memos first",
+          "url": "https://github.com/usememos/memos/issues/6736#issuecomment-7579955439"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "access_mode",
+    "label_confidence": "low",
+    "note": "the statement is from a contributor, not a core maintainer"
+  },
+  {
+    "id": "bug-11",
+    "issue_number": 6503,
+    "url": "https://github.com/usememos/memos/issues/6503",
+    "title": "REST API auth errors are sent as `text/plain`, so JSON clients can't read them",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nWhen the REST gateway (`/api/v1/*`) refuses a request in its auth middleware, the body is JSON but the response says `Content-Type: text/plain; charset=utf-8`, with `X-Content-Type-Options: nosniff`. Clients that check the content type before parsing can't read the error.\n\nWe hit this with [MoeMemos](https://github.com/mudkipme/MoeMemos) on iOS. While its access token wasn't being accepted, all it showed was \"unexpected content type, expected JSON\", so the real message (\"authentication required\") never reached us. It looked like a server crash rather than an auth problem.\n\nOther gateway errors are `application/json`. I checked a 404 and a 501 from the same gateway, and the throttle refusal right after the auth check goes through `writeGatewayStatusError`, which sets the JSON header.\n\n**What happened:** `401` with `Content-Type: text/plain; charset=utf-8` and a JSON body.\n**What I expected:** `401` with `Content-Type: application/json` and the same body shape as other gateway errors (`{\"code\":16,\"message\":\"authentication required\",\"details\":[]}`).\n\n### Steps to reproduce\n\n1. Run Memos with default settings: `docker run -d -p 127.0.0.1:5230:5230 neosmemo/memos:0.31.0`\n2. Call a protected REST endpoint without a token (or with an invalid one):\n   ```\n   curl -i http://127.0.0.1:5230/api/v1/auth/me\n   curl -i -H 'Authorization: Bearer memos_pat_invalid' http://127.0.0",
+    "created_at": "2026-10-25T19:03:42Z",
+    "closed_at": "2026-10-26T13:13:10Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6504",
+          "quote": "That helper forces `text/plain; charset=utf-8` and adds `nosniff`, so clients that require a JSON media type could not parse the actual authentication failure.",
+          "url": "https://github.com/usememos/memos/pull/6504"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/api/v1/v1.go",
+          "quote": "http.Error(w, `{\"code\": 16, \"message\": \"authentication required\"}`, http.StatusUnauthorized)",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/api/v1/v1.go"
+        }
+      ],
+      "fix_pr": 6504,
+      "shipped_in": "26.10.0-rc.2",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-26T13:13:09Z",
+      "fix_title": "fix(api): return JSON media type for authorization errors",
+      "fix_commit": "e0b336ce0"
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "note": "auth-adjacent, not a visibility bug"
+  },
+  {
+    "id": "bug-12",
+    "issue_number": 6458,
+    "url": "https://github.com/usememos/memos/issues/6458",
+    "title": "PAT: unexpected store errors silently become 401 — no log, resolveBearer contract mismatch",
+    "body": "## Summary\n\nWhen PAT resolution hits an **unexpected store error** (not simply \"token not found\"), `resolveBearer` converts it into a bare `401 authentication required` and logs nothing. Data-layer failures become indistinguishable from wrong credentials — for clients and for operators alike.\n\n## Details\n\n`Authenticator.resolveBearer` (`server/auth/authenticator.go`) documents:\n\n> - `(nil, err)` on an unexpected store error\n\nbut the implementation never returns `err` for PATs:\n\n```go\nif user, pat, err := a.AuthenticateByPAT(ctx, token); err == nil && user != nil {\n    a.recordPATUsage(user.ID, pat.TokenId)\n    return &bearerAuth{user: user, pat: pat}, nil\n}\nreturn nil, nil // <- unexpected store errors land here too\n```\n\n`AuthenticateByPAT` wraps **every** failure — including store errors — with `errors.Wrap(err, \"invalid PAT\")`, so the caller cannot tell \"no such token\" from \"the stored row is unreadable\".\n\n## Reproduction (self-hosted, sqlite)\n\nCorrupt one field in the `PERSONAL_ACCESS_TOKENS` `user_setting` row, e.g. `\"lastUsedAt\": \"\"` (not a valid `google.protobuf.Timestamp`):\n\n1. `GetUserByPATHash` finds the row via the `json_each` hash match ✅\n2. then `protojsonUnmarshaler.Unmarshal(...)` fails ❌ → error propagates → swallowed → `401`\n3. server logs: **nothing**; session/cookie auth keeps working\n\nObserved symptom: \"PATs suddenly return 401 while everything else works\", with zero breadcrumbs. Locating it took a real-vs-fake-token differential probe on our instance, beca",
+    "created_at": "2026-10-12T11:15:59Z",
+    "closed_at": "2026-10-12T22:52:59Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "fix_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6461",
+          "quote": "`resolveBearer` swallowed the error and returned anonymous. Clients got a bare 401 and the server logged nothing",
+          "url": "https://github.com/usememos/memos/pull/6461"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/auth/authenticator.go",
+          "quote": "if user, pat, err := a.AuthenticateByPAT(ctx, token); err == nil && user != nil {",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/auth/authenticator.go"
+        }
+      ],
+      "fix_pr": 6461,
+      "shipped_in": "26.10.0-rc.2",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-12T22:52:58Z",
+      "fix_title": "fix(auth): surface PAT store failures instead of a silent 401",
+      "fix_commit": "2487db7c7"
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "note": "auth-adjacent, not a visibility bug"
+  },
+  {
+    "id": "bug-13",
+    "issue_number": 6419,
+    "url": "https://github.com/usememos/memos/issues/6419",
+    "title": "Regression in the way delete memo works",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nWhat should happen: \n\nWhen I delete a memo I expect all child comments to be deleted as well as per https://github.com/usememos/memos/pull/3491 \n\nWhat happens in v0.31.0 :\nWhen I delete a memo, the comments are unparented and become parent memos on the main timeline of the user that posed the comments;\n\n### Steps to reproduce\n\n1. Create a memo\n2. Add a comment to the memo \n3. Delete the parent memo \n4. The comment memo now shows up in the timeline as a parent memo\n\n### Memos version\n\nv0.31.0\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-10-02T15:12:33Z",
+    "closed_at": "2026-10-06T23:08:22Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6424",
+          "quote": "This regresses the behavior from #3491, where deleting a memo also deleted its comments.",
+          "url": "https://github.com/usememos/memos/pull/6424"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/api/v1/memo_service.go",
+          "quote": "// Delete memo comments first (store.DeleteMemo handles their relations and attachments)",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/api/v1/memo_service.go"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "What happens in v0.31.0 : When I delete a memo, the comments are unparented",
+          "url": "https://github.com/usememos/memos/issues/6419"
+        }
+      ],
+      "fix_pr": 6424,
+      "shipped_in": "26.10-rc.1",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-06T23:08:21Z",
+      "fix_title": "fix: delete comment subtree when a memo is deleted",
+      "fix_commit": "5d1649bec"
+    },
+    "slice_topic": "other",
+    "label_confidence": "high",
+    "note": "outside the visibility slice (memo deletion); kept because it is the only clean regression-vs-R1 report found in the window"
+  }
+]
