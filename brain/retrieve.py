@@ -18,6 +18,8 @@ from brain.redact import mask
 MAX_TEXT = 400
 ROUTES = ("graph", "text", "image", "code_rg", "live")
 TEXT_KINDS = ("doc", "test", "issue", "pr", "live_observation", "code")
+KIND_GROUPS = (("live_observation",), ("doc",), ("test",), ("code",), ("issue", "pr"))
+PER_GROUP = 3
 # `correction` is what M5 writes; `learned` is what the live investigator will write in M2c.
 MEMORY_CREATORS = ("correction", "learned")
 PROBE_BASE = 0.95  # a probe is a live look at the running app
@@ -287,19 +289,24 @@ class Retriever:
         use = [k for k in (kinds or TEXT_KINDS) if k in TEXT_KINDS] or list(TEXT_KINDS)
         if not fq:
             return []
+        # one pool for everything lets the 250 issues and PRs crowd out the few live rows
+        groups = [[k for k in g if k in use] for g in KIND_GROUPS]
+        groups = [g for g in groups if g]
+        per = limit if len(groups) == 1 else PER_GROUP
         out: list[Hit] = []
         for rel in releases:
-            kq = ",".join("?" * len(use))
-            rows = self.con.execute(
-                "SELECT source_id, release, kind, path, title, "
-                "snippet(text_fts, 5, '', '', ' ... ', 60), substr(text, 1, 600), bm25(text_fts) "
-                f"FROM text_fts WHERE text_fts MATCH ? AND release = ? AND kind IN ({kq}) "
-                "ORDER BY bm25(text_fts) LIMIT ?", (fq, rel, *use, limit),
-            ).fetchall()  # fmt: skip
-            for sid, r, kind, path, title, snip, head, bm in rows:
-                body = head if kind in ("live_observation", "ui") else snip
-                out.append(Hit(sid, r, kind, base_conf(sid), _clip(f"{title}: {body}"),
-                               {"path": path, "rank": round(-bm, 3)}))  # fmt: skip
+            for g in groups:
+                kq = ",".join("?" * len(g))
+                rows = self.con.execute(
+                    "SELECT source_id, release, kind, path, title, "
+                    "snippet(text_fts, 5, '', '', ' ... ', 60), substr(text, 1, 600), "
+                    f"bm25(text_fts) FROM text_fts WHERE text_fts MATCH ? AND release = ? "
+                    f"AND kind IN ({kq}) ORDER BY bm25(text_fts) LIMIT ?", (fq, rel, *g, per),
+                ).fetchall()  # fmt: skip
+                for sid, r, kind, path, title, snip, head, bm in rows:
+                    body = head if kind in ("live_observation", "ui") else snip
+                    out.append(Hit(sid, r, kind, base_conf(sid), _clip(f"{title}: {body}"),
+                                   {"path": path, "rank": round(-bm, 3)}))  # fmt: skip
         return out
 
     # ---- image ---------------------------------------------------------------------------
