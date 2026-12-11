@@ -19,3 +19,4 @@ data/shots_full/
 # scratch
 tmp/
 .tmp/
+*.egg-info/
