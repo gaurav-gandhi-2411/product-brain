@@ -55,7 +55,7 @@ def build(path: Path) -> Path:
           "ingest", [(CODE_A, "Role admin may read")])  # fmt: skip
     _fact(con, 5, "private memo", "visible_to", "admin: no", 0.85, "R1", None, "conflicted",
           "ingest", [(CODE_B, "only creator may read")])  # fmt: skip
-    _fact(con, 6, "private memo", "needs", "correction note", 0.99, "R1", None, "current",
+    _fact(con, 6, "private memo", "needs", "correction note", 0.9, "R1", None, "current",
           "correction", [(SHARING, "fixed by a person")])  # fmt: skip
     con.execute(
         "INSERT INTO conflict VALUES (4, 5, 'equal rank: no winner, both conflicted', NULL, "
