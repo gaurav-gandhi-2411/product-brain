@@ -169,7 +169,10 @@ ROUTE_HELP = {
     "found'). query = a few plain keywords.",
     "text": "full-text search over docs, tests, issues, PRs, code chunks and raw live request "
     "observations (GET ... as guest -> 401). query = keywords. optional "
-    '"kinds": subset of [doc,test,issue,pr,live_observation,code].',
+    '"kinds": subset of [doc,test,issue,pr,live_observation,code]. Raw live observations show '
+    "what the running app really answered and are the strongest evidence; their ids end in a "
+    "scenario label such as expiring_share_after or list_comments_public, so a query with "
+    'scenario words and kinds ["live_observation"] works well.',
     "image": "search the captions and page text of UI screenshots. query = keywords, optional "
     '"role": guest|alice|bob|admin.',
     "code_rg": "literal search in the source code. query = identifiers or strings separated by "
@@ -631,6 +634,12 @@ class Agent:
             todo = self._clean_specs(specs, allowed, ran)
             if rnd == 1 and not todo:
                 todo = self._clean_specs(self._default_routes(question, allowed), allowed, ran)
+            if rnd == 1 and "text" in allowed:
+                # dev runs showed the planner favouring code and docs queries and skipping the
+                # live request observations, which are the best evidence; always look there once
+                auto = {"route": "text", "kinds": ["live_observation"], "why": "auto",
+                        "query": " ".join(terms(question, 10))}  # fmt: skip
+                todo += self._clean_specs([auto], allowed, ran)
             if not todo:
                 break
             rounds = rnd

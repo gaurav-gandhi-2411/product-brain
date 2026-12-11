@@ -125,6 +125,12 @@ def test_image_route_and_live_fake(tmp_path: Path) -> None:
     assert rt.Retriever(p).run({"route": "nope"}, ["R1"]).error
 
 
+def test_label_index_finds_observation_by_scenario_words(r: rt.Retriever) -> None:
+    hits = r._by_label(rt.fts_query("protected memo bob"), "R1", 3)
+    assert [h.source_id for h in hits] == [LIVE_PROT]
+    assert r._by_label(rt.fts_query("protected"), "R2", 3) == []
+
+
 def test_old_only_text_hit_is_release_scoped(r: rt.Retriever) -> None:
     ids = {h.source_id for h in r.text("rss feed served", ["R2"])}
     assert OLD_ONLY_LIVE not in ids

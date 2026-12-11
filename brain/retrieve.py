@@ -124,6 +124,22 @@ def ensure_fact_fts(path: str | Path | None = None) -> None:
                 (fid, f"{s} {p.replace('_', ' ')} {o} {blob}"),
             )
         con.commit()
+    # The labels in live ids (expiring_share_after, gone_file_with_share_after) name the scenario
+    # and appear nowhere in the observation text, so they get their own small index.
+    con.execute(
+        "CREATE VIRTUAL TABLE IF NOT EXISTS source_fts USING fts5("
+        "source_id UNINDEXED, name, tokenize='porter unicode61')"
+    )
+    ids = [
+        r[0] for r in con.execute("SELECT source_id FROM text_fts WHERE kind = 'live_observation'")
+    ]
+    if con.execute("SELECT count(*) FROM source_fts").fetchone()[0] != len(ids):
+        con.execute("DELETE FROM source_fts")
+        con.executemany(
+            "INSERT INTO source_fts(source_id, name) VALUES (?, ?)",
+            [(i, re.sub(r"[:_]", " ", i)) for i in ids],
+        )
+        con.commit()
     con.close()
 
 
@@ -296,6 +312,8 @@ class Retriever:
         out: list[Hit] = []
         for rel in releases:
             for g in groups:
+                if g[0] == "live_observation":
+                    out += self._by_label(fq, rel, per)
                 kq = ",".join("?" * len(g))
                 rows = self.con.execute(
                     "SELECT source_id, release, kind, path, title, "
@@ -307,6 +325,24 @@ class Retriever:
                     body = head if kind in ("live_observation", "ui") else snip
                     out.append(Hit(sid, r, kind, base_conf(sid), _clip(f"{title}: {body}"),
                                    {"path": path, "rank": round(-bm, 3)}))  # fmt: skip
+        return out
+
+    def _by_label(self, fq: str, rel: str, per: int) -> list[Hit]:
+        try:
+            ids = self.con.execute(
+                "SELECT source_id FROM source_fts WHERE source_fts MATCH ? AND source_id LIKE ? "
+                "ORDER BY bm25(source_fts) LIMIT ?", (fq, f"live:{rel}:%", per),
+            ).fetchall()  # fmt: skip
+        except sqlite3.OperationalError:
+            return []  # index not built, the plain text search still runs
+        out: list[Hit] = []
+        for (sid,) in ids:
+            r = self.con.execute(
+                "SELECT title, substr(text, 1, 600), path FROM text_fts WHERE source_id = ?", (sid,)
+            ).fetchone()
+            if r:
+                out.append(Hit(sid, rel, "live_observation", base_conf(sid),
+                               _clip(f"{r[0]}: {r[1]}"), {"path": r[2], "rank": 0.0, "by": "label"}))  # fmt: skip
         return out
 
     # ---- image ---------------------------------------------------------------------------
