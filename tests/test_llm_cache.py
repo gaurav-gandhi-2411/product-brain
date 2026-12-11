@@ -31,6 +31,18 @@ def test_cache_hit_skips_subprocess():
     assert [r["cached"] for r in log] == [False, True]
 
 
+def test_last_call_reports_cache_and_tokens():
+    def runner(argv, stdin):
+        return 0, ok("x"), ""
+
+    llm.call("haiku", "stats", runner=runner)
+    first = llm.last_call()
+    llm.call("haiku", "stats", runner=runner)
+    second = llm.last_call()
+    assert first["cached"] is False and first["tokens_in"] == 3 and first["tokens_out"] == 1
+    assert second["cached"] is True and second["wall_s"] == 0.0
+
+
 def test_backoff_retries_then_succeeds():
     seq = [(1, "", "overloaded"), (1, "", "429"), (0, ok("fine"), "")]
     sleeps = []

@@ -47,6 +47,21 @@ def _subprocess_runner(argv: list[str], stdin_text: str) -> tuple[int, str, str]
     return p.returncode, p.stdout, p.stderr
 
 
+_tls = threading.local()
+
+
+def _stats(cached: bool, wall: float, u: dict[str, Any]) -> dict[str, Any]:
+    tin = (u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
+           + u.get("cache_read_input_tokens", 0))  # fmt: skip
+    return {"cached": cached, "wall_s": round(wall, 2), "tokens_in": tin,
+            "tokens_out": u.get("output_tokens", 0) or 0}  # fmt: skip
+
+
+def last_call() -> dict[str, Any]:
+    """Stats of the calling thread's most recent call(). Lets the agent trace without a new API."""
+    return dict(getattr(_tls, "last", {}))
+
+
 def _key(model: str, system: str | None, prompt: str, json_mode: bool) -> str:
     raw = json.dumps([model, system or "", prompt, json_mode])
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -99,6 +114,7 @@ def call(
     hit = _cached(key)
     if hit is not None:
         _log({"ts": time.time(), "model": model, "cached": True, "wall_s": 0.0, "prompt_sig": sig})
+        _tls.last = _stats(True, 0.0, hit.get("usage") or {})
         return hit["text"]
     sys_prompt = system or DEFAULT_SYSTEM
     if json_mode:
@@ -132,6 +148,7 @@ def call(
         "cost_usd": data.get("total_cost_usd"),
     }
     _store(key, rec)
+    _tls.last = _stats(False, wall, u)
     _log({
         "ts": time.time(), "model": model, "cached": False, "wall_s": round(wall, 2),
         "tokens_in": (u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0)
