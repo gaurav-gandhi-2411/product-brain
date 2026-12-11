@@ -1,0 +1,83 @@
+# canonical name -> aliases. Matching is on the lowercased, stripped, de-pluralised form.
+public:
+  - PUBLIC
+  - public memo visibility
+  - public visibility
+protected:
+  - PROTECTED
+  - protected visibility
+private:
+  - PRIVATE
+  - private visibility
+share link:
+  - share token
+  - shared link
+  - shared memo link
+  - memo share
+  - share url
+  - sharing link
+guest:
+  - anonymous
+  - anonymous user
+  - anonymous visitor
+  - unauthenticated user
+  - not signed in user
+  - logged-out user
+  - visitor
+  - public visitor
+admin:
+  - host
+  - administrator
+  - instance admin
+  - instance host
+instance url:
+  - memos_instance_url
+  - instance_url
+  - instanceurl
+public mode:
+  - public instance
+  - allow anonymous
+  - allowanonymous
+private mode:
+  - private instance
+rss feed:
+  - rss
+  - rss.xml
+  - rss feeds
+attachment:
+  - file
+  - attachment file
+  - uploaded file
+memo:
+  - note
+comment:
+  - memo comment
+reaction:
+  - emoji reaction
+signed-in user:
+  - member
+  - user
+  - logged-in user
+  - authenticated user
+  - signed in user
+memo owner:
+  - owner
+  - creator
+  - author
+  - memo creator
+  - memo author
+instance settings:
+  - admin settings
+  - instance setting
+  - settings page
+  - admin instance settings
+public memo:
+  - public memo
+  - memo with public visibility
+protected memo:
+  - memo with protected visibility
+private memo:
+  - memo with private visibility
+share page:
+  - shared memo page
+  - shared page

@@ -1,0 +1,91 @@
+# Controlled predicate vocabulary for the visibility and sharing slice.
+# shape decides how two facts compare in brain/conflicts.py:
+#   single: one object per subject, so (subj, pred) equality with a different obj is a conflict
+#   keyed:  obj is "<key>: <value>", a conflict is the same (subj, pred, key) with another value
+#   set:    many objects per subject are fine, never a conflict by itself
+# bool: true means obj must be the word yes or no.
+# Boolean values are always the words yes or no.
+visible_to:
+  shape: keyed
+  meaning: 'who can read this kind of memo or thing. obj is "<audience>: yes|no".'
+requires_auth_for:
+  shape: set
+  meaning: 'the route, action or resource needs a signed-in user. obj says for what case.'
+exposes_via:
+  shape: set
+  meaning: 'a thing is exposed over a channel, such as rss, an api route or a share link.'
+grants_access_to:
+  shape: set
+  meaning: 'a mechanism (share link, role, token) lets someone reach a resource.'
+expires_after:
+  shape: single
+  meaning: 'how long a link, token or session lasts. obj is a duration or condition.'
+default_value_of:
+  shape: single
+  meaning: 'the default of a setting, field or state at creation.'
+can_be_disabled_in:
+  shape: keyed
+  meaning: 'a feature can be switched off in a given place. obj is "<place>: yes|no".'
+setting_controls:
+  shape: set
+  meaning: 'an instance or user setting changes this behaviour.'
+endpoint_allows_anonymous:
+  shape: single
+  bool: true
+  meaning: 'an api route or file route answers a guest. obj is yes or no.'
+token_valid_after_state_change:
+  shape: keyed
+  meaning: 'a share token still works after a change. obj is "<change>: yes|no".'
+rss_available_when:
+  shape: set
+  meaning: 'the condition under which rss feeds are served.'
+share_link_exposes:
+  shape: set
+  meaning: 'what a valid share link lets the holder see or load.'
+share_link_hides:
+  shape: set
+  meaning: 'what a valid share link does not show.'
+visibility_levels:
+  shape: set
+  meaning: 'the visibility values a memo can have. obj is one level.'
+role_can:
+  shape: keyed
+  meaning: 'a role can or cannot do an action. obj is "<action>: yes|no".'
+instance_mode_determined_by:
+  shape: single
+  meaning: 'what decides public mode versus private mode for the whole instance.'
+attachment_access_rule:
+  shape: set
+  meaning: 'a rule for who can fetch an attachment file.'
+ui_control_exists_at:
+  shape: keyed
+  meaning: 'a ui control exists in a place. obj is "<place>: yes|no".'
+not_present_in_release:
+  shape: single
+  bool: true
+  meaning: 'a feature, route or setting does not exist in this release. obj is yes.'
+can_comment:
+  shape: keyed
+  meaning: 'who can comment on this kind of memo. obj is "<audience>: yes|no".'
+can_react:
+  shape: keyed
+  meaning: 'who can react to this kind of memo. obj is "<audience>: yes|no".'
+can_create_share_link:
+  shape: keyed
+  meaning: 'who can create a share link for this memo. obj is "<audience>: yes|no".'
+share_link_revocable:
+  shape: single
+  bool: true
+  meaning: 'a share link can be revoked by its creator. obj is yes or no.'
+registration_default:
+  shape: single
+  meaning: 'whether sign-up is open or closed on a fresh instance.'
+visibility_change_effect:
+  shape: set
+  meaning: 'what happens to access when a memo changes visibility.'
+reported_issue:
+  shape: set
+  meaning: 'an issue or pr reports this behaviour as wrong or changes it. obj is a short summary.'
+intended_behavior:
+  shape: single
+  meaning: 'a maintainer or design note says this is how it should work. docs win over code here.'
