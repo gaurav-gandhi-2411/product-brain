@@ -263,6 +263,12 @@ RULES
   it exists, status is "unknown", and one claim states "I looked and it is not there" citing the
   probe id. If a doc says it exists but the probe shows it does not, the status is "answer": say
   it is not there and put the doc disagreement in conflict_note.
+- If the question asks WHAT or WHICH things exist and a NOT FOUND line shows there are none in this
+  release, status is "answer": say there are none, citing the probe id. Use "unknown" for a "how
+  do I" or "where is the setting" question about something that does not exist.
+- If two pieces of code of the same rank apply different rules to the same case and no live
+  observation tests that exact case, status is "ask_human" with an ab_question naming both
+  readings, with one claim per piece of code.
 - conflict_note is for a disagreement between sources that bears on THIS question and is visible in
   the evidence. Leave it empty otherwise; do not mention old issues unless they are the point.
 - Cite the one to three most direct ids per claim (the exact request line that shows the result),
