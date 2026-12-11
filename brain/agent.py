@@ -17,6 +17,8 @@ from brain.retrieve import ROUTES, Hit, Retriever, base_conf, terms
 
 MIN_CLAIM_CONF = 0.6
 MAX_ROUTES_PER_ROUND = 4
+MAX_CLAIMS = 5
+MAX_IDS_PER_CLAIM = 4  # the first dev run listed 13 evidence lines for one answer
 PLANNER_VIEW_BUDGET = 2500
 ANSWER_STATUSES = ("answer", "unknown", "ask_human")
 RELEASE_NAMES = {"R1": "Memos 0.30.0", "R2": "Memos 0.31.0"}
@@ -257,8 +259,14 @@ RULES
   one and describe the disagreement in "conflict_note". A CONFLICT marker on a line tells you the
   stored conflict. If two sources of the same rank disagree and nothing settles it, set status
   "ask_human" and write an "ab_question" naming the two options (A: ..., B: ...).
-- If a NOT FOUND line shows the feature or setting is absent, status is "unknown", and one claim
-  states "I looked and it is not there" citing the probe id.
+- If a NOT FOUND line shows the feature or setting is absent and nothing in the evidence claims
+  it exists, status is "unknown", and one claim states "I looked and it is not there" citing the
+  probe id. If a doc says it exists but the probe shows it does not, the status is "answer": say
+  it is not there and put the doc disagreement in conflict_note.
+- conflict_note is for a disagreement between sources that bears on THIS question and is visible in
+  the evidence. Leave it empty otherwise; do not mention old issues unless they are the point.
+- Cite the one to three most direct ids per claim (the exact request line that shows the result),
+  at most five claims, and no ids that merely sit nearby.
 - For a question about two releases, answer for each release and say what differs.
 - Write for a non-engineer: say "a signed-in user", not "authenticated principal". Short.
 
@@ -435,7 +443,9 @@ def validate(raw: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if conf < MIN_CLAIM_CONF:
             rejected.append({"claim": text[:160], "ids": good, "reason": f"confidence_{conf:.2f}"})
             continue
-        claims.append({"text": text, "evidence_ids": good, "confidence": round(conf, 2)})
+        claims.append({"text": text, "evidence_ids": good[:MAX_IDS_PER_CLAIM],
+                       "confidence": round(conf, 2)})  # fmt: skip
+    claims = claims[:MAX_CLAIMS]
 
     note = str(raw.get("conflict_note") or "").strip()
     ab = str(raw.get("ab_question") or "").strip()
@@ -483,7 +493,8 @@ def validate(raw: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 def _answer_line(line: str, claims: list[dict[str, Any]], status: str) -> tuple[str, int]:
     """Keep only sentences some surviving claim backs; the rest become 'unknown'."""
-    if status == "unknown" and not claims:
+    if status == "unknown":
+        # an unknown answer explains what is missing; its sentences are not factual claims
         return (line or "unknown").strip(), 0
     claim_words = [_content_words(c["text"]) for c in claims]
     out: list[str] = []

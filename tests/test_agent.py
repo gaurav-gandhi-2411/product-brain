@@ -175,6 +175,20 @@ def test_unsupported_answer_sentence_becomes_unknown(dbp: Path) -> None:
     assert a.answer_line.endswith("unknown.") and a.rewritten_sentences == 1
 
 
+def test_claims_and_ids_are_capped(dbp: Path) -> None:
+    claims = [{"text": f"In R1 claim number {n} about protected memos.",
+               "evidence_ids": [LIVE_PROT, SHARING]} for n in range(8)]  # fmt: skip
+    a = run(dbp, Fake([ROUND1, ENOUGH], good_answer(claims=claims)))
+    assert len(a.claims) == ag.MAX_CLAIMS
+
+
+def test_unknown_answer_line_is_not_rewritten(dbp: Path) -> None:
+    ans = good_answer(status="unknown", claims=[], answer_line="Nothing covers the badge colour.",
+                      missing=["badge colour"])  # fmt: skip
+    a = run(dbp, Fake([ROUND1, ENOUGH], ans))
+    assert "unknown." not in a.rendered and a.rewritten_sentences == 0
+
+
 def test_equal_rank_conflict_forces_ask_human(dbp: Path) -> None:
     plan = {"routes": [{"route": "graph", "query": "private memo admin"}]}
     claims = [
