@@ -1,0 +1,24 @@
+[project]
+name = "product-brain"
+version = "0.0.1"
+description = "A release-aware knowledge layer for a web product, built on Memos."
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.50",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-playwright>=0.5", "ruff>=0.5"]
+
+[project.scripts]
+brain = "brain.cli:main"
+
+[tool.setuptools]
+packages = ["brain"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

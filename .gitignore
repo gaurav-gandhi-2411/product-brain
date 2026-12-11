@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# the brain and everything derived from calls
+brain.db
+brain.db-*
+*.sqlite
+.cache/
+
+# raw captures; small curated screenshots live in out/screens/
+data/raw/
+data/shots_full/
+*.png.tmp
+*.webm
+
+# scratch
+tmp/
+.tmp/
