@@ -34,6 +34,10 @@ class LLMError(RuntimeError):
     pass
 
 
+class UsageLimit(LLMError):
+    """The subscription window is used up. Retrying inside the run is pointless."""
+
+
 def _subprocess_runner(argv: list[str], stdin_text: str) -> tuple[int, str, str]:
     p = subprocess.run(
         argv,
@@ -92,6 +96,8 @@ def _with_retries(fn: Callable[[], Any], sleep: Callable[[int], None]) -> Any:
     for attempt in range(MAX_TRIES):
         try:
             return fn()
+        except UsageLimit:
+            raise  # waiting a few seconds cannot lift a 5-hour window
         except LLMError as e:
             last = e
             if attempt < MAX_TRIES - 1:
@@ -128,6 +134,12 @@ def call(
     def once() -> tuple[str, dict[str, Any]]:
         with _sem:
             rc, out, err = run(argv, prompt)
+        try:
+            head = json.loads(out)
+        except json.JSONDecodeError:
+            head = None
+        if isinstance(head, dict) and head.get("api_error") == "usage_limit_reached":
+            raise UsageLimit(str(head.get("result"))[:200])
         if rc != 0:
             raise LLMError(f"exit {rc}: {err.strip()[:200] or out.strip()[:200]}")
         try:

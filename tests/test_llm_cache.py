@@ -43,6 +43,19 @@ def test_last_call_reports_cache_and_tokens():
     assert second["cached"] is True and second["wall_s"] == 0.0
 
 
+def test_usage_limit_is_not_retried():
+    n = []
+
+    def runner(argv, stdin):
+        n.append(1)
+        body = {"is_error": True, "api_error": "usage_limit_reached", "result": "5-hour limit"}
+        return 1, json.dumps(body), ""
+
+    with pytest.raises(llm.UsageLimit):
+        llm.call("sonnet", "x", runner=runner, sleep=lambda a: None)
+    assert len(n) == 1
+
+
 def test_backoff_retries_then_succeeds():
     seq = [(1, "", "overloaded"), (1, "", "429"), (0, ok("fine"), "")]
     sleeps = []

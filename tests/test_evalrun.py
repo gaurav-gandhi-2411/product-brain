@@ -126,6 +126,28 @@ def test_run_eval_records_a_failed_question_and_goes_on(tmp_path: Path) -> None:
     assert scores["overall"]["behaviour_exact"] == 0.0
 
 
+def test_usage_limit_halts_the_run_without_retrying_every_question(tmp_path: Path) -> None:
+    from brain import llm
+
+    seen: list[str] = []
+
+    def factory(c: Any, k: int) -> Any:
+        def fn(prompt: str, system: str) -> str:
+            seen.append(prompt)
+            raise llm.UsageLimit("You've hit your 5-hour limit")
+
+        return fn
+
+    p = build(tmp_path / "h.db")
+    scores = evalrun.run_eval(
+        "R1", "full", "dev", workers=1, run_name="halt", db_path=p, llm_factory=factory,
+        out_root=tmp_path / "out", traces_root=tmp_path / "tr",
+    )  # fmt: skip
+    meta = json.loads((tmp_path / "out" / "halt" / "run.json").read_text())
+    assert meta["halted_on_usage_limit"] is True
+    assert len(seen) == 1 and scores["overall"]["errors"] == scores["overall"]["n"]
+
+
 def test_runstats_reads_window_and_cache_rate(tmp_path: Path) -> None:
     run = tmp_path / "r"
     run.mkdir()

@@ -11,7 +11,7 @@ from typing import Any, TypeVar
 import yaml
 
 from brain import agent as ag
-from brain import db, retrieve
+from brain import db, llm, retrieve
 from brain.redact import mask
 from brain.score_det import score_answers, table
 
@@ -124,8 +124,9 @@ def run_eval(
     cfg = ag.config_from_name(config_name)
     have = available_releases(db_path, release)
     qs, skipped = select_questions(questions or load_questions(), split, have)
-    for qid, why in skipped:
-        print(f"skip {qid}: {why}, and brain.db has no data for it yet")
+    if skipped:
+        need = sorted({why for _, why in skipped})
+        print(f"skipped {len(skipped)} questions, brain.db has no data for them yet: {need}")
     out_dir = (out_root or OUT_EVAL) / run_name
     trace_dir = (traces_root or OUT_TRACES) / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -133,13 +134,20 @@ def run_eval(
     tasks = [(q, k) for k in range(repeats) for q in qs]
     t0 = time.time()
 
+    halt = threading.Event()  # set when the subscription window runs out; the rest would just fail
+
     def work(task: tuple[dict[str, Any], int]) -> dict[str, Any]:
         q, k = task
+        if halt.is_set():
+            raise llm.UsageLimit("run halted: usage limit hit earlier in this run")
         fn = (llm_factory or (lambda c, r: ag.default_llm(c.model, r)))(cfg, k)
         agent = ag.build_agent(cfg, db_path=db_path, llm_fn=fn, trace_dir=trace_dir)
         tag = q["id"] if k == 0 else f"{q['id']}_r{k}"
         try:
             ans = agent.run(q["question"], ag.releases_for_scope(q["release_scope"]), tag, k)
+        except llm.UsageLimit:
+            halt.set()
+            raise
         finally:
             agent.r.close()
         row = ans.to_json()
@@ -160,7 +168,10 @@ def run_eval(
             f.write(json.dumps(r) + "\n")
     meta = {"run": run_name, "release": release, "config": cfg.name, "split": split,
             "repeats": repeats, "workers": workers, "t_start": t0, "t_end": t1,
-            "n_questions": len(qs), "n_skipped": len(skipped), "wall_s": round(t1 - t0, 1)}  # fmt: skip
+            "n_questions": len(qs), "n_skipped": len(skipped), "wall_s": round(t1 - t0, 1),
+            "halted_on_usage_limit": halt.is_set()}  # fmt: skip
+    if halt.is_set():
+        print("usage limit reached: rerun the same command later, finished calls come from cache")
     (out_dir / "run.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     scores = score_answers(rows, qs, db_path)
     scores["run"] = meta
