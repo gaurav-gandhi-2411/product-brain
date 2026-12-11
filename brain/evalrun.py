@@ -108,6 +108,17 @@ def select_questions(
     return run, skipped
 
 
+def _load_done(path: Path) -> dict[tuple[str, int], dict[str, Any]]:
+    if not path.exists():
+        return {}
+    out: dict[tuple[str, int], dict[str, Any]] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r.get("status") != "error":
+            out[(r["qid"], r.get("repeat", 0))] = r
+    return out
+
+
 def run_eval(
     release: str,
     config_name: str = "full",
@@ -131,7 +142,11 @@ def run_eval(
     trace_dir = (traces_root or OUT_TRACES) / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
     retrieve.ensure_fact_fts(db_path)  # built once here, workers only read
-    tasks = [(q, k) for k in range(repeats) for q in qs]
+    all_tasks = [(q, k) for k in range(repeats) for q in qs]
+    done = _load_done(out_dir / "answers.jsonl")  # a rerun after a halt skips finished questions
+    tasks = [(q, k) for q, k in all_tasks if (q["id"], k) not in done]
+    if done:
+        print(f"resuming: {len(all_tasks) - len(tasks)} of {len(all_tasks)} already answered")
     t0 = time.time()
 
     halt = threading.Event()  # set when the subscription window runs out; the rest would just fail
@@ -155,14 +170,18 @@ def run_eval(
         return row
 
     results = pool_map(work, tasks, workers)
-    rows: list[dict[str, Any]] = []
+    fresh: dict[tuple[str, int], dict[str, Any]] = {}
     for (q, k), res in zip(tasks, results, strict=True):
         if isinstance(res, Exception):
-            rows.append({"qid": q["id"], "kind": q["kind"], "scope": q["release_scope"],
-                         "repeat": k, "status": "error", "error": mask(str(res))[:300]})  # fmt: skip
+            fresh[(q["id"], k)] = {"qid": q["id"], "kind": q["kind"], "scope": q["release_scope"],
+                                   "repeat": k, "status": "error",
+                                   "error": mask(str(res))[:300]}  # fmt: skip
         else:
-            rows.append(res)
+            fresh[(q["id"], k)] = res
+    rows = [done.get((q["id"], k)) or fresh[(q["id"], k)] for q, k in all_tasks]
     t1 = time.time()
+    answered = sum(r.get("status") != "error" for r in rows)
+    print(f"answered {answered} of {len(all_tasks)}")
     with (out_dir / "answers.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")

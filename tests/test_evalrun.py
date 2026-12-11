@@ -148,6 +148,25 @@ def test_usage_limit_halts_the_run_without_retrying_every_question(tmp_path: Pat
     assert len(seen) == 1 and scores["overall"]["errors"] == scores["overall"]["n"]
 
 
+def test_rerun_skips_questions_already_answered(tmp_path: Path) -> None:
+    p = build(tmp_path / "r.db")
+    kw = {"db_path": p, "out_root": tmp_path / "out", "traces_root": tmp_path / "tr",
+          "run_name": "res", "workers": 1}  # fmt: skip
+    first = evalrun.run_eval("R1", "full", "dev", llm_factory=lambda c, k: ScriptLLM(), **kw)
+    n = first["overall"]["n"]
+    calls: list[int] = []
+
+    def counting(c: Any, k: int) -> Any:
+        def fn(prompt: str, system: str) -> str:
+            calls.append(1)
+            return ScriptLLM()(prompt, system)
+
+        return fn
+
+    again = evalrun.run_eval("R1", "full", "dev", llm_factory=counting, **kw)
+    assert calls == [] and again["overall"]["n"] == n and again["overall"]["errors"] == 0
+
+
 def test_runstats_reads_window_and_cache_rate(tmp_path: Path) -> None:
     run = tmp_path / "r"
     run.mkdir()
