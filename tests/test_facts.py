@@ -191,3 +191,10 @@ def test_live_facts_from_observations_and_idempotence(tmp_path: Path) -> None:
         "live:R1:pub:guest:get_memo_public",
         "GET /api/v1/memos/abc as guest (pub) -> 200",
     )
+
+
+def test_free_text_single_predicates_are_not_compared(tmp_path: Path) -> None:
+    con = con_at(tmp_path)
+    add_fact(con, "15 minutes", ["doc:R1:a#x"], pred="expires_after")
+    add_fact(con, "access token duration", ["code:R1:c"], pred="expires_after")
+    assert conflicts.detect(con, "R1")["pairs"] == 0

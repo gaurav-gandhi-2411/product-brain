@@ -3,6 +3,8 @@
 #   single: one object per subject, so (subj, pred) equality with a different obj is a conflict
 #   keyed:  obj is "<key>: <value>", a conflict is the same (subj, pred, key) with another value
 #   set:    many objects per subject are fine, never a conflict by itself
+# compare: false keeps a single-shaped predicate out of conflict detection, because its obj is
+# free text and two paraphrases of the same thing would show up as a conflict.
 # bool: true means obj must be the word yes or no.
 # Boolean values are always the words yes or no.
 visible_to:
@@ -19,9 +21,11 @@ grants_access_to:
   meaning: 'a mechanism (share link, role, token) lets someone reach a resource.'
 expires_after:
   shape: single
+  compare: false
   meaning: 'how long a link, token or session lasts. obj is a duration or condition.'
 default_value_of:
   shape: single
+  compare: false
   meaning: 'the default of a setting, field or state at creation.'
 can_be_disabled_in:
   shape: keyed
@@ -53,6 +57,7 @@ role_can:
   meaning: 'a role can or cannot do an action. obj is "<action>: yes|no".'
 instance_mode_determined_by:
   shape: single
+  compare: false
   meaning: 'what decides public mode versus private mode for the whole instance.'
 attachment_access_rule:
   shape: set
@@ -88,4 +93,5 @@ reported_issue:
   meaning: 'an issue or pr reports this behaviour as wrong or changes it. obj is a short summary.'
 intended_behavior:
   shape: single
+  compare: false
   meaning: 'a maintainer or design note says this is how it should work. docs win over code here.'

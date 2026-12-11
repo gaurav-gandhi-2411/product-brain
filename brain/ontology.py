@@ -83,6 +83,8 @@ def norm_obj(pred: str, obj: str) -> str:
 
 def fact_key(pred: str, subj: str, obj: str) -> tuple[str, str] | None:
     """Comparison key for conflicts, or None for set-shaped predicates."""
+    if predicates()[pred].get("compare") is False:
+        return None
     shape = predicates()[pred]["shape"]
     if shape == "single":
         return subj, pred
