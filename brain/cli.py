@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import time
 
 from brain import db
@@ -43,6 +44,21 @@ def build(
     return out
 
 
+def _ask(args: argparse.Namespace) -> None:
+    from brain import agent, retrieve
+    from brain.evalrun import OUT_TRACES
+
+    cfg = agent.Config(no_graph=args.no_graph, no_live=args.no_live, no_memory=args.no_memory)
+    retrieve.ensure_fact_fts(args.db)
+    ag = agent.build_agent(cfg, db_path=args.db, trace_dir=OUT_TRACES / "ask")
+    qid = "ask-" + hashlib.sha256(args.question.encode("utf-8")).hexdigest()[:8]
+    ans = ag.run(args.question, agent.releases_for_scope(args.release), qid=qid)
+    ag.r.close()
+    print(ans.rendered)
+    print(f"-- {ans.status}, {ans.rounds} retrieval rounds, {ans.calls} model calls, "
+          f"{ans.wall_s:.1f} s, trace out/traces/ask/{qid}.jsonl")  # fmt: skip
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="brain")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -58,8 +74,39 @@ def main(argv: list[str] | None = None) -> None:
     f.add_argument("--release", default="R1")
     f.add_argument("--subj", required=True)
     f.add_argument("--db", default=None)
+    a = sub.add_parser("ask", help="answer one question from the brain")
+    a.add_argument("question")
+    a.add_argument("--release", default="R1", help="R1, R2 or R1,R2")
+    a.add_argument("--no-graph", action="store_true")
+    a.add_argument("--no-live", action="store_true")
+    a.add_argument("--no-memory", action="store_true")
+    a.add_argument("--db", default=None)
+    e = sub.add_parser("eval", help="run the frozen question set through the agent")
+    e.add_argument("--release", default="R1", choices=["R1", "R2"])
+    e.add_argument("--config", default="full", choices=["full", "no-graph", "no-live", "no-memory"])
+    e.add_argument("--split", default="dev", choices=["dev", "test", "all"])
+    e.add_argument("--repeats", type=int, default=1)
+    e.add_argument("--workers", type=int, default=3)
+    e.add_argument("--run-name", default="run")
+    e.add_argument("--db", default=None)
+    s = sub.add_parser("stats", help="latency and cost numbers for one finished eval run")
+    s.add_argument("run_name")
     args = ap.parse_args(argv)
-    if args.cmd == "build":
+    if args.cmd == "ask":
+        _ask(args)
+    elif args.cmd == "eval":
+        from brain.evalrun import run_eval
+
+        run_eval(args.release, args.config, args.split, args.repeats, args.workers,
+                 args.run_name, args.db)  # fmt: skip
+    elif args.cmd == "stats":
+        import json
+
+        from brain import runstats
+        from brain.evalrun import OUT_EVAL
+
+        print(json.dumps(runstats.summarise(OUT_EVAL / args.run_name), indent=1))
+    elif args.cmd == "build":
         build(args.release, args.stage, args.db, args.with_live, args.keep)
     elif args.cmd == "facts":
         from brain.facts import show
