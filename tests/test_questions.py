@@ -163,6 +163,22 @@ def test_ui_wording_matches_the_running_app(qs: list[dict]) -> None:
         assert (EVAL / "author_probes" / ui_file).is_file(), ui_file
 
 
+def test_update_mask_claim_is_backed_by_the_raw_probe(qs: list[dict]) -> None:
+    # q-072 once said an update with no field list works; the code says a mask is required and
+    # the gateway only derives one from the body. The raw probe log must hold both outcomes.
+    import json
+
+    rows = json.loads(
+        (EVAL / "author_probes" / "observations_r1_mask_enum.json").read_text("utf-8")
+    )
+    by_tag = {r["tag"]: r["status"] for r in rows}
+    assert by_tag["M1-no-query-body-content"] == 200
+    assert by_tag["M11-no-query-no-body"] == 400
+    assert by_tag["E1-create-unknown-SPACE"] == 200
+    q = {x["id"]: x for x in qs}["q-072"]
+    assert "update mask is required" in q["gold_answer"]
+
+
 def test_calibration_items_exist(qs: list[dict]) -> None:
     cal = yaml.safe_load((EVAL / "calibration.yaml").read_text("utf-8"))["items"]
     assert len(cal) == 5
