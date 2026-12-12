@@ -47,6 +47,26 @@ def test_app_locators_never_resolve_and_are_counted_apart() -> None:
     assert len(locs) == 1 and n_app == 2
 
 
+def test_repo_doc_path_resolves_for_code_and_doc_locators() -> None:
+    sid = "doc:R2:docs/design/multi-spaces.md#core-model"
+    as_code = lc.parse({"type": "code", "release": "R2", "path": "docs/design/multi-spaces.md"})
+    as_doc = lc.parse({"type": "doc", "release": "R2", "path": "docs/design/multi-spaces.md",
+                       "heading": "Core model"})  # fmt: skip
+    assert lc.matches(as_code, sid)
+    assert lc.matches(as_doc, sid)
+    assert not lc.matches(as_code, "doc:R2:docs/design/other.md#core-model")
+    assert not lc.matches(as_code, "doc:R1:docs/design/multi-spaces.md#core-model")
+    assert not lc.matches(lc.parse({**CODE, "release": "R2"}), sid)
+
+
+def test_release_prefixed_issue_ids_match_by_number() -> None:
+    loc = lc.parse({"type": "issue", "release": "R2", "number": 7})
+    assert lc.matches(loc, "issue:R2:#7")
+    assert lc.matches(loc, "issue:#7")
+    assert not lc.matches(loc, "issue:R1:#7")
+    assert not lc.matches(loc, "issue:R2:#77")
+
+
 def test_recall_is_over_resolvable_locators_only() -> None:
     got = ["doc:R1:usage/sharing.mdx#visibility-levels"]
     assert lc.locator_recall([DOC, CODE, APP], got) == 0.5

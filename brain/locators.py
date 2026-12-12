@@ -10,6 +10,7 @@ DOCS_PREFIX = "content/docs/"
 _CODE = re.compile(r"^code:(?P<rel>[^:]+):(?P<path>.+?)(?:@[0-9a-f]{4,40})?(?:#(?P<sym>.*))?$")
 _DOC = re.compile(r"^doc:(?P<rel>[^:]+):(?P<path>[^#]+)(?:#(?P<slug>.*))?$")
 _DEDUP = re.compile(r"-\d+$")
+_NUM = re.compile(r"^(?P<type>issue|pr):(?:(?P<rel>R\d+):)?#(?P<n>\d+)$")
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,11 @@ def _doc_match(loc: Locator, sid: str) -> bool:
 
 
 def _code_match(loc: Locator, sid: str) -> bool:
+    if sid.startswith("doc:"):
+        # the maintainers' repo docs (docs/design/*.md, CHANGELOG.md) are located as code paths
+        # in the questions but stored as doc sources
+        m = _DOC.match(sid)
+        return bool(m) and (not loc.release or m["rel"] == loc.release) and m["path"] == loc.path
     m = _CODE.match(sid)
     if not m or (loc.release and m["rel"] != loc.release) or m["path"] != loc.path:
         return False
@@ -72,7 +78,11 @@ def matches(loc: Locator, sid: str) -> bool:
     if loc.type == "code":
         return _code_match(loc, sid)
     if loc.type in ("pr", "issue"):
-        return sid == f"{loc.type}:#{loc.number}"
+        # a number that already had an R1 node is stored again as issue:R2:#N
+        m = _NUM.match(sid)
+        return bool(m) and m["type"] == loc.type and int(m["n"]) == loc.number and (
+            not loc.release or not m["rel"] or m["rel"] == loc.release
+        )
     return False
 
 
