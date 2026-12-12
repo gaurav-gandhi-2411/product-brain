@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from fixture_db import LIVE_PROT, SHARING, build
+from fixture_db import CODE_A, LIVE_PROT, SHARING, build
 
 from brain import evalrun, runstats, score_det
 from brain.evalrun import Counter, pool_map
@@ -33,13 +33,6 @@ def test_pool_returns_exceptions_in_order() -> None:
     assert out[0] == 0 and isinstance(out[1], ValueError) and out[2] == 2
 
 
-def test_gold_recall_matches_prefix_ignoring_sha() -> None:
-    gold = ["code:R1:store/memo.go#Visibility", "doc:R1:a.mdx#x", "live:R1:pub:g:y"]
-    got = ["code:R1:store/memo.go@ce6cde2#Visibility.String", "doc:R1:a.mdx#x"]
-    assert score_det.gold_recall(gold, got) == 2 / 3
-    assert score_det.gold_recall([], got) is None
-
-
 def test_select_questions_skips_scopes_without_data() -> None:
     qs = evalrun.load_questions()
     run, skipped = evalrun.select_questions(qs, "dev", ["R1"])
@@ -49,9 +42,18 @@ def test_select_questions_skips_scopes_without_data() -> None:
     assert {q["release_scope"] for q in both} == {"R1", "R2", "R1->R2"}
 
 
+GOLD = [
+    {"type": "doc", "release": "R1", "path": "content/docs/usage/sharing.mdx",
+     "heading": "Visibility levels"},
+    {"type": "code", "release": "R1", "path": "server/a.go", "symbol": "CheckA"},
+    {"type": "app", "release": "R1", "mode": "pub", "actor": "bob", "request": "GET /x",
+     "status": 200, "observed": "visibility PROTECTED"},
+]  # fmt: skip
+
+
 def _q(**kw: Any) -> dict[str, Any]:
     base = {"id": "q-001", "kind": "behaviour", "release_scope": "R1",
-            "expected_behavior": "answer", "gold_evidence": [LIVE_PROT]}  # fmt: skip
+            "expected_behavior": "answer", "gold_evidence": GOLD}  # fmt: skip
     return {**base, **kw}
 
 
@@ -60,8 +62,8 @@ def test_score_one_flags_stale_and_wrong_behaviour(tmp_path: Path) -> None:
 
     p = build(tmp_path / "s.db")
     con = db.connect(p)
-    row = {"behaviour": "unknown", "evidence_ids": [LIVE_PROT, "doc:R2:usage/spaces.mdx#spaces"],
-           "retrieved_ids": [LIVE_PROT],
+    row = {"behaviour": "unknown", "evidence_ids": [SHARING, "doc:R2:usage/spaces.mdx#spaces"],
+           "retrieved_ids": [SHARING, CODE_A],
            "served_facts": [{"fact_id": 9, "release": "R1", "valid_from": "R2", "valid_to": None},
                             {"fact_id": 8, "release": "R1", "valid_from": "R1", "valid_to": "R1"},
                             {"fact_id": 7, "release": "R1", "valid_from": "R1", "valid_to": None}],
@@ -69,7 +71,10 @@ def test_score_one_flags_stale_and_wrong_behaviour(tmp_path: Path) -> None:
     s = score_det.score_one(row, _q(), con)
     assert s["stale_free"] == 0.0 and s["stale_facts"] == [9, 8]
     assert s["behaviour_exact"] == 0.0 and s["release_ok"] == 0.0 and s["ids_exist"] == 1.0
-    assert s["recall_cited"] == 1.0 and s["recall_retrieved"] == 1.0
+    # two of three locators resolve to ids; the app one is counted apart, not as a miss
+    assert s["recall_cited"] == 0.5 and s["recall_retrieved"] == 1.0
+    assert s["resolvable"] == 2 / 3 and s["app_locators"] == 1
+    assert s["abstain_ok"] is None and s["absent_probe"] is None
     row2 = {
         **row,
         "behaviour": "answer_with_conflict",
@@ -79,6 +84,23 @@ def test_score_one_flags_stale_and_wrong_behaviour(tmp_path: Path) -> None:
     s2 = score_det.score_one(row2, _q(), con)
     assert s2["behaviour_exact"] == 0.0 and s2["behaviour_loose"] == 1.0
     assert s2["ids_exist"] == 1.0 and s2["release_ok"] == 1.0 and s2["stale_free"] == 1.0
+
+
+def test_score_one_abstain_and_provable_absent(tmp_path: Path) -> None:
+    from brain import db
+
+    p = build(tmp_path / "a.db")
+    con = db.connect(p)
+    pid = con.execute("SELECT id FROM probe").fetchone()[0]
+    q = _q(expected_behavior="unknown", gold_evidence=[], provable_absent=True)
+    hit = score_det.score_one({"behaviour": "unknown", "evidence_ids": [f"probe:{pid}"]}, q, con)
+    assert hit["abstain_ok"] == 1.0 and hit["absent_probe"] == 1.0
+    assert hit["recall_cited"] is None and hit["resolvable"] is None
+    miss = score_det.score_one({"behaviour": "answer", "evidence_ids": [SHARING]}, q, con)
+    assert miss["abstain_ok"] == 0.0 and miss["absent_probe"] == 0.0
+    # a query-time observation is not in the db; it must not read as a made-up id
+    live = score_det.score_one({"behaviour": "answer", "evidence_ids": ["live:R1:r1:1"]}, _q(), con)
+    assert live["ids_exist"] == 1.0
 
 
 class ScriptLLM:
