@@ -1,0 +1,335 @@
+[
+ {
+  "tag": "X01-archive",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/MStM2toRjdWyq2upDMKL78?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "X01-react-on-archived",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/MStM2toRjdWyq2upDMKL78/reactions",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "X01-comment-on-archived",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/MStM2toRjdWyq2upDMKL78/comments",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "X02-SPACE-without-space",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"SPACE visibility requires a space\",\"details\":[]}"
+ },
+ {
+  "tag": "X02-spaces-route",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/spaces",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X03-rss",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /explore/rss.xml",
+  "status": 404,
+  "observed": "{\"items\":0,\"has_public\":false,\"has_protected\":false,\"has_comment\":false,\"ct\":\"application/json\"}"
+ },
+ {
+  "tag": "X03-rss",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /u/alice/rss.xml",
+  "status": 404,
+  "observed": "{\"items\":0,\"has_public\":false,\"has_protected\":false,\"has_comment\":false,\"ct\":\"application/json\"}"
+ },
+ {
+  "tag": "X03-rss",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /u/nobody/rss.xml",
+  "status": 404,
+  "observed": "{\"items\":0,\"has_public\":false,\"has_protected\":false,\"has_comment\":false,\"ct\":\"application/json\"}"
+ },
+ {
+  "tag": "X04-public-file",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/3tELGJMQ8BFuHrmj5xDxkC/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"x04 file\"}",
+  "note": "cache-control: public, no-cache"
+ },
+ {
+  "tag": "X04-public-file",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/3tELGJMQ8BFuHrmj5xDxkC/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"x04 file\"}",
+  "note": "cache-control: public, no-cache"
+ },
+ {
+  "tag": "X05-user-profile",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/users/alice",
+  "status": 200,
+  "observed": "{\"name\":\"users/alice\"}"
+ },
+ {
+  "tag": "X05-instance-setting-general",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/instance/settings/GENERAL",
+  "status": 200,
+  "observed": "[\"additionalScript\",\"additionalStyle\",\"disallowChangeNickname\",\"disallowChangeUsername\",\"disallowPasswordAuth\",\"disallowUserRegistration\",\"weekStartDayOffset\"]"
+ },
+ {
+  "tag": "X05-memo-related-setting",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/instance/settings/MEMO_RELATED",
+  "status": 200,
+  "observed": "[\"contentLengthLimit\",\"enableDoubleClickEdit\",\"reactions\"]"
+ },
+ {
+  "tag": "X06-far-expiry",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos/LphyeARaKGjKT3LdjVfPoY/shares",
+  "status": 200,
+  "observed": "{\"created\":true}"
+ },
+ {
+  "tag": "X06-bob-share-public-memo",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/LphyeARaKGjKT3LdjVfPoY/shares",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X06-list-many",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/LphyeARaKGjKT3LdjVfPoY/shares",
+  "status": 200,
+  "observed": "{\"count\":4}"
+ },
+ {
+  "tag": "X01-archive",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/babGj2XvqM5ikd6HByMC2T?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "X01-react-on-archived",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/babGj2XvqM5ikd6HByMC2T/reactions",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "X01-comment-on-archived",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/babGj2XvqM5ikd6HByMC2T/comments",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "X02-SPACE-without-space",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"SPACE visibility requires a space\",\"details\":[]}"
+ },
+ {
+  "tag": "X02-spaces-route",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/spaces",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X03-rss",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /explore/rss.xml",
+  "status": 404,
+  "observed": "{\"items\":0,\"has_public\":false,\"has_protected\":false,\"has_comment\":false,\"ct\":\"application/json\"}"
+ },
+ {
+  "tag": "X03-rss",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /u/alice/rss.xml",
+  "status": 404,
+  "observed": "{\"items\":0,\"has_public\":false,\"has_protected\":false,\"has_comment\":false,\"ct\":\"application/json\"}"
+ },
+ {
+  "tag": "X03-rss",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /u/nobody/rss.xml",
+  "status": 404,
+  "observed": "{\"items\":0,\"has_public\":false,\"has_protected\":false,\"has_comment\":false,\"ct\":\"application/json\"}"
+ },
+ {
+  "tag": "X04-public-file",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/HVjJvX8gCeg2LD3TS9qgJF/a.txt",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}",
+  "note": "cache-control: private, no-store"
+ },
+ {
+  "tag": "X04-public-file",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/HVjJvX8gCeg2LD3TS9qgJF/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"x04 file\"}",
+  "note": "cache-control: private, no-store"
+ },
+ {
+  "tag": "X05-user-profile",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/users/alice",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X05-instance-setting-general",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/instance/settings/GENERAL",
+  "status": 200,
+  "observed": "[\"additionalScript\",\"additionalStyle\",\"disallowChangeNickname\",\"disallowChangeUsername\",\"disallowPasswordAuth\",\"disallowUserRegistration\",\"weekStartDayOffset\"]"
+ },
+ {
+  "tag": "X05-memo-related-setting",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/instance/settings/MEMO_RELATED",
+  "status": 200,
+  "observed": "[\"contentLengthLimit\",\"enableDoubleClickEdit\",\"reactions\"]"
+ },
+ {
+  "tag": "X06-far-expiry",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos/VCNgFU5jnAcqk64WjmBZjb/shares",
+  "status": 200,
+  "observed": "{\"created\":true}"
+ },
+ {
+  "tag": "X06-bob-share-public-memo",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/VCNgFU5jnAcqk64WjmBZjb/shares",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X06-list-many",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/VCNgFU5jnAcqk64WjmBZjb/shares",
+  "status": 200,
+  "observed": "{\"count\":4}"
+ },
+ {
+  "tag": "X09-revoke",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/SK2szwP6Wztb7Wgyrreiim/shares/<tok12>",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X09-owner-file-after-revoke",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/3AEgzZU3XduCt5L2XU6cnA/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"x09 file\"}",
+  "note": "cache-control: private, no-store"
+ },
+ {
+  "tag": "X09-owner-memo-after-revoke",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/SK2szwP6Wztb7Wgyrreiim",
+  "status": 200,
+  "observed": "{\"attachments\":1}"
+ },
+ {
+  "tag": "X10-create-space",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/spaces?spaceId=pbqx1797048539",
+  "status": 200,
+  "observed": "{\"role\":\"ADMIN\"}"
+ },
+ {
+  "tag": "X10-clear-space-only",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/Lx2U8r4RaWqGK3VXCj87E6?updateMask=space",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"SPACE visibility requires a space\",\"details\":[]}"
+ },
+ {
+  "tag": "X10-withdraw-with-visibility",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/Lx2U8r4RaWqGK3VXCj87E6?updateMask=space,visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"space\":null}"
+ },
+ {
+  "tag": "X10-visibility-only-to-space",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/Lx2U8r4RaWqGK3VXCj87E6?updateMask=visibility",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"SPACE visibility requires a space\",\"details\":[]}"
+ },
+ {
+  "tag": "X10-delete-space",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/spaces/pbqx1797048539",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X08-share-burst-130",
+  "mode": "pub",
+  "actor": "frank",
+  "request": "POST /api/v1/memos/<id>/shares",
+  "status": 200,
+  "observed": "{\"status_counts\":{\"200\":119,\"429\":11},\"refusal\":\"{'code': 8, 'message': 'too many requests, try again later', 'details': [{'@type': 'type.googleapis.com/google."
+ }
+]

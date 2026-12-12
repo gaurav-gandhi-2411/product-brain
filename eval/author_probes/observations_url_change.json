@@ -1,0 +1,66 @@
+[
+ {
+  "tag": "U01-profile",
+  "mode": "r1",
+  "actor": "anon",
+  "request": "GET /api/v1/instance/profile",
+  "status": 200,
+  "observed": "{\"instanceUrl\":\"http://localhost:5276\",\"accessMode\":null}"
+ },
+ {
+  "tag": "U01-anon-read-public-memo",
+  "mode": "r1",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/<id>",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\"}"
+ },
+ {
+  "tag": "U01-anon-list",
+  "mode": "r1",
+  "actor": "anon",
+  "request": "GET /api/v1/memos",
+  "status": 200,
+  "observed": "{\"count\":5}"
+ },
+ {
+  "tag": "U01-anon-rss",
+  "mode": "r1",
+  "actor": "anon",
+  "request": "GET /explore/rss.xml",
+  "status": 200,
+  "observed": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><r"
+ },
+ {
+  "tag": "U01-profile",
+  "mode": "r2",
+  "actor": "anon",
+  "request": "GET /api/v1/instance/profile",
+  "status": 200,
+  "observed": "{\"instanceUrl\":\"http://localhost:5275\",\"accessMode\":\"INSTANCE_ACCESS_MODE_PRIVATE\"}"
+ },
+ {
+  "tag": "U01-anon-read-public-memo",
+  "mode": "r2",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/<id>",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "U01-anon-list",
+  "mode": "r2",
+  "actor": "anon",
+  "request": "GET /api/v1/memos",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "U01-anon-rss",
+  "mode": "r2",
+  "actor": "anon",
+  "request": "GET /explore/rss.xml",
+  "status": 404,
+  "observed": "{\"message\":\"Not Found\"}\n"
+ }
+]
