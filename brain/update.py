@@ -18,6 +18,10 @@ OUT = ROOT / "out"
 SAMPLES = 25
 
 
+class UpdateIncompleteError(RuntimeError):
+    """A model batch failed, so nothing past extraction ran and no fact was retired."""
+
+
 @contextmanager
 def phase(stats: dict[str, Any], name: str) -> Iterator[dict[str, Any]]:
     """Wall seconds and the model calls made inside the block."""
@@ -165,6 +169,10 @@ def run(
         chunks, info = touched_chunks(con, to)
         drafts, more = extract.draft_chunks(chunks, runner)
         rec.update({**info, **more})
+        lost = {k: v for k, v in more["drops"].items() if k.startswith("batch_")}
+        if lost:
+            # a missing batch would read as "no longer stated" and retire facts that still hold
+            raise UpdateIncompleteError(f"extraction incomplete {lost}; rerun resumes from cache")
     with phase(stats, "ui_facts") as rec:
         ui = livefacts.derive(con, to)
         rec["facts"] = len(ui)

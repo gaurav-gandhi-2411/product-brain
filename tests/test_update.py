@@ -6,6 +6,8 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from brain import db, delta, reconcile, update
 from brain.extract import Draft, insert_draft
 from brain.ontology import norm_entity, norm_obj
@@ -160,6 +162,17 @@ def test_rerun_changes_nothing_and_asks_nothing(tmp_path: Path) -> None:
                        "ORDER BY id").fetchall() == snap  # fmt: skip
     again = con.execute("SELECT fact_id, source_id FROM fact_evidence ORDER BY fact_id, source_id")
     assert again.fetchall() == ev_first
+
+
+def test_a_failed_batch_stops_before_anything_is_retired(tmp_path: Path) -> None:
+    con, ids = make(tmp_path)
+
+    def down(reqs: list[dict[str, Any]]) -> list[Any]:
+        return [RuntimeError("usage limit") for _ in reqs]
+
+    with pytest.raises(update.UpdateIncompleteError):
+        update.run(con, runner=down, canon_runner=CanonFake(), out_dir=None)
+    assert row(con, ids["gone"])[2:] == (None, "current")
 
 
 def test_triple_index_finds_a_paraphrase_that_canon_folded_in(tmp_path: Path) -> None:
