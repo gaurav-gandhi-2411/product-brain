@@ -80,6 +80,7 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--db", default=None)
     b.add_argument("--with-live", action="store_true", help="include the docker live stage in all")
     b.add_argument("--keep", action="store_true", help="leave pbl- containers running")
+    sub.add_parser("sandbox-clean", help="remove leftover pbi- investigation containers")
     rt = sub.add_parser("retag", help="move build-time crawl observations from live to ui")
     rt.add_argument("--release", default="R1")
     rt.add_argument("--db", default=None)
@@ -121,6 +122,11 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(runstats.summarise(OUT_EVAL / args.run_name), indent=1))
     elif args.cmd == "build":
         build(args.release, args.stage, args.db, args.with_live, args.keep)
+    elif args.cmd == "sandbox-clean":
+        from brain.live import sandbox
+
+        gone = sandbox.clean()
+        print(f"removed {len(gone)} container(s): {', '.join(gone) or 'none'}")
     elif args.cmd == "retag":
         from brain import migrate_retag
 
