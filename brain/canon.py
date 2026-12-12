@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable
 from typing import Any
 
-from brain import llm
+from brain import asof, llm
 from brain.extract import conf_of, llm_stats, log_offset, parse_json_list
 from brain.ontology import norm_entity, norm_obj, predicates, split_keyed
 from brain.redact import mask
@@ -186,11 +186,28 @@ def merge_facts(
     return keep
 
 
-def normalise_and_dedupe(con: sqlite3.Connection, release: str) -> dict[str, int]:
+Scope = tuple[bool, "set[tuple[str, str]] | None"]
+WHOLE: Scope = (False, None)  # facts that start at the release, as at R1
+
+
+def _rows(con: sqlite3.Connection, release: str, scope: Scope) -> list[tuple[int, str, str, str]]:
+    """span: every fact valid at the release (an update, D8). groups: only these (subj, pred)."""
+    span, groups = scope
+    if span:
+        rows = asof.valid_facts(con, release)
+    else:
+        rows = [(int(a), b, c, d) for a, b, c, d in con.execute(
+            "SELECT id, subj, pred, obj FROM fact WHERE valid_from = ? ORDER BY id", (release,))]  # fmt: skip
+    if groups is not None:
+        rows = [r for r in rows if (r[1], r[2]) in groups]
+    return rows
+
+
+def normalise_and_dedupe(
+    con: sqlite3.Connection, release: str, scope: Scope = WHOLE
+) -> dict[str, int]:  # fmt: skip
     """Deterministic pass: closed entity map on subjects and objects, then exact duplicates."""
-    rows = con.execute(
-        "SELECT id, subj, pred, obj FROM fact WHERE valid_from = ? ORDER BY id", (release,)
-    ).fetchall()  # fmt: skip
+    rows = _rows(con, release, scope)
     changed = 0
     by: dict[tuple[str, str, str], list[int]] = defaultdict(list)
     for fid, subj, pred, obj in rows:
@@ -209,17 +226,15 @@ def normalise_and_dedupe(con: sqlite3.Connection, release: str) -> dict[str, int
     return {"renormalised": changed, "exact_merged": merged}
 
 
-def type_counts(con: sqlite3.Connection, release: str) -> dict[str, int]:
+def type_counts(con: sqlite3.Connection, release: str, scope: Scope = WHOLE) -> dict[str, int]:
     from brain.ontology import source_type
 
+    ids = {r[0] for r in _rows(con, release, scope)}
     types: dict[int, set[str]] = defaultdict(set)
-    for fid, sid in con.execute(
-        "SELECT e.fact_id, e.source_id FROM fact_evidence e JOIN fact f ON f.id = e.fact_id "
-        "WHERE f.valid_from = ?", (release,)
-    ):  # fmt: skip
-        types[fid].add(source_type(sid))
-    n = con.execute("SELECT COUNT(*) FROM fact WHERE valid_from = ?", (release,)).fetchone()[0]
-    return {"facts": n, "types_ge2": sum(1 for t in types.values() if len(t) >= 2),
+    for fid, sid in con.execute("SELECT fact_id, source_id FROM fact_evidence"):
+        if fid in ids:
+            types[fid].add(source_type(sid))
+    return {"facts": len(ids), "types_ge2": sum(1 for t in types.values() if len(t) >= 2),
             "types_ge3": sum(1 for t in types.values() if len(t) >= 3)}  # fmt: skip
 
 
@@ -227,22 +242,24 @@ def _sig(objs: list[str]) -> str:
     return hashlib.sha1("\n".join(sorted(objs)).encode("utf-8")).hexdigest()[:16]
 
 
-def _groups(con: sqlite3.Connection, release: str) -> dict[tuple[str, str], dict[int, str]]:
+def _groups(
+    con: sqlite3.Connection, release: str, scope: Scope = WHOLE
+) -> dict[tuple[str, str], dict[int, str]]:  # fmt: skip
     out: dict[tuple[str, str], dict[int, str]] = defaultdict(dict)
-    for fid, subj, pred, obj in con.execute(
-        "SELECT id, subj, pred, obj FROM fact WHERE valid_from = ? ORDER BY id", (release,)
-    ):  # fmt: skip
+    for fid, subj, pred, obj in _rows(con, release, scope):
         out[(subj, pred)][fid] = obj
     return out
 
 
-def unmapped_subjects(con: sqlite3.Connection, release: str) -> Counter[str]:
+def unmapped_subjects(
+    con: sqlite3.Connection, release: str, scope: Scope = WHOLE
+) -> Counter[str]:  # fmt: skip
     from brain.db import load_yaml
     from brain.ontology import MODE_SUFFIX
 
     known = set(load_yaml("entities.yaml"))
     out: Counter[str] = Counter()
-    for (s,) in con.execute("SELECT subj FROM fact WHERE valid_from = ?", (release,)):
+    for _, s, _, _ in _rows(con, release, scope):
         base = s.removesuffix(MODE_SUFFIX)
         if base not in known:
             out[s] += 1
@@ -253,18 +270,21 @@ def unmapped_subjects(con: sqlite3.Connection, release: str) -> Counter[str]:
 
 
 def run(
-    con: sqlite3.Connection, release: str, runner: Runner | None = None
+    con: sqlite3.Connection, release: str, runner: Runner | None = None, scope: Scope = WHOLE,
 ) -> dict[str, Any]:  # fmt: skip
-    """normalise -> group -> one batched call per 8 groups -> guards -> merge. Idempotent."""
+    """normalise -> group -> one batched call per 8 groups -> guards -> merge. Idempotent.
+
+    An update passes scope (True, groups): every fact valid at the release, but only the
+    (subject, predicate) groups that got a new fact, so paraphrases merge into R1 facts."""
     t0 = time.time()
     off = log_offset()
-    before = type_counts(con, release)
-    det = normalise_and_dedupe(con, release)
-    pre = type_counts(con, release)
-    un = unmapped_subjects(con, release)
+    before = type_counts(con, release, scope)
+    det = normalise_and_dedupe(con, release, scope)
+    pre = type_counts(con, release, scope)
+    un = unmapped_subjects(con, release, scope)
     work: list[tuple[str, str, dict[int, str]]] = []
     skipped = 0
-    for (subj, pred), facts in sorted(_groups(con, release).items()):
+    for (subj, pred), facts in sorted(_groups(con, release, scope).items()):
         if len(facts) < 2:
             continue
         done = con.execute(
@@ -306,16 +326,17 @@ def run(
                 merge_facts(con, ids, canon, note)
                 classes_merged += 1
                 absorbed += len(ids) - 1
-    post = normalise_and_dedupe(con, release)  # two classes can end on the same canonical phrase
+    post = normalise_and_dedupe(con, release, scope)  # two classes can end on one phrase
     # a group that went through the model, even with every class rejected, is not asked again
     sent = {(s, p) for s, p, _ in work} - failed_groups
-    for (subj, pred), facts in _groups(con, release).items():
+    for (subj, pred), facts in _groups(con, release, scope).items():
         if len(facts) >= 2 and (subj, pred) in sent:
             con.execute("INSERT OR IGNORE INTO canon_group VALUES (?,?,?,?)",
                         (release, subj, pred, _sig(list(facts.values()))))  # fmt: skip
     con.commit()
     return {
-        "before": before, "after_deterministic": pre, "after": type_counts(con, release),
+        "before": before, "after_deterministic": pre,
+        "after": type_counts(con, release, scope),
         "deterministic": det,
         "unmapped_subjects": {"distinct": len(un), "facts": sum(un.values()),
                               "top20": un.most_common(20)},

@@ -107,6 +107,26 @@ def test_rerun_asks_nothing_and_changes_nothing(tmp_path: Path) -> None:
     assert snap == [(1, "memo content", 0.9), (3, "other thing", 0.5)]
 
 
+def test_scope_spans_releases_and_skips_retired_and_other_groups(tmp_path: Path) -> None:
+    con = db.connect(tmp_path / "t.db")
+    add(con, 1, "memo body", ["doc:R1:a#x"])
+    add(con, 2, "memo bodies", ["doc:R1:a#y"])
+    con.execute("UPDATE fact SET valid_to = 'R1', status = 'retired' WHERE id = 2")
+    add(con, 3, "other thing", ["doc:R1:a#z"], subj="other")
+    add(con, 4, "the memo content", ["doc:R2:a#x"])
+    add(con, 5, "other stuff", ["doc:R2:a#w"], subj="other")
+    con.execute("UPDATE fact SET valid_from = 'R2' WHERE id IN (4, 5)")
+    con.commit()
+    fake = FakeRunner([{"ids": [1, 4], "canonical_object": "memo content"}])
+    scope = (True, {("share link", "share_link_exposes")})
+    out = canon.run(con, "R2", runner=fake, scope=scope)
+    assert out["classes_merged"] == 1 and fake.calls == 1
+    rows = con.execute("SELECT id, obj, valid_from FROM fact ORDER BY id").fetchall()
+    # the R1 fact survives with the R2 phrase merged in, the retired one is untouched
+    assert rows == [(1, "memo content", "R1"), (2, "memo bodies", "R1"),
+                    (3, "other thing", "R1"), (5, "other stuff", "R2")]  # fmt: skip
+
+
 def test_keyed_keys_must_overlap() -> None:
     mem = [(1, "guest: yes"), (2, "admin: yes")]
     assert canon.check_class("visible_to", mem, "guest: yes")[1] == "keyed_key_mismatch"
