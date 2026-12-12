@@ -1,0 +1,1028 @@
+[
+ {
+  "tag": "X1-bob-content",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=content",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X1-bob-pin",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=pinned",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X1-bob-archive",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=state",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X1-anon-content",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=content",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X1-admin-content",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PUBLIC\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-admin-vis",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-admin-pin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=pinned",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-admin-archive",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=state",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-owner-sees",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/e4i6dTtZixzLjDHPxauhEj",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-unknown-mask",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=colour",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X1-empty-mask",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj",
+  "status": 200,
+  "observed": "{\"content\":\"no mask\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-bad-enum",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"content\":\"no mask\",\"vis\":\"PRIVATE\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-mask-no-body-field",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/e4i6dTtZixzLjDHPxauhEj?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"vis\":\"PRIVATE\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-owner-after",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/e4i6dTtZixzLjDHPxauhEj",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"vis\":\"PRIVATE\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-no-visibility-create",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-bad-visibility-create",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-anon-create",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "POST /api/v1/memos",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X1-empty-content-create",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X2-limit",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET settings/MEMO_RELATED",
+  "status": 200,
+  "observed": "{\"limit\":8192}"
+ },
+ {
+  "tag": "X2-ascii-at-limit-len8192-bytes8192",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-ascii-over-len8193-bytes8193",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-accent-under-chars-len4097-bytes8194",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-cjk-under-chars-len2731-bytes8193",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-cjk-at-bytes-len2730-bytes8190",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-comment-over-len8193-bytes8193",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/4G5VxKPYk9Vnj6mmYmQpdR/comments",
+  "status": 500,
+  "observed": "{\"code\":13,\"message\":\"failed to create memo\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-update-over",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/4G5VxKPYk9Vnj6mmYmQpdR?updateMask=content",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-admin-lower-limit",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED?updateMask=memoRelatedSetting",
+  "status": 200,
+  "observed": "{\"limit\":100}"
+ },
+ {
+  "tag": "X2-get-after-lower",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/instance/settings/MEMO_RELATED",
+  "status": 200,
+  "observed": "{\"limit\":8192}"
+ },
+ {
+  "tag": "X2-after-lower-150-len150-bytes150",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-after-lower-8193-len8193-bytes8193",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-admin-raise-limit",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED?updateMask=memoRelatedSetting",
+  "status": 200,
+  "observed": "{\"limit\":20000}"
+ },
+ {
+  "tag": "X2-after-raise-10000-len10000-bytes10000",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-after-raise-20001-len20001-bytes20001",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 20000 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-admin-restore-limit",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED?updateMask=memoRelatedSetting",
+  "status": 200,
+  "observed": "{\"limit\":8192}"
+ },
+ {
+  "tag": "X2-bob-sets-limit",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X3-alice-setting-before",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/users/alice/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"en\",\"memoVisibility\":\"PRIVATE\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-bob-setting-before",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/users/bob/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"en\",\"memoVisibility\":\"PRIVATE\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-alice-default-public",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/users/alice/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-bob-default-public",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/users/bob/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-alice-edit-bobs-setting",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/users/bob/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X3-alice-setting-after",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/users/alice/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-bob-setting-after",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/users/bob/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-alice-memo-no-visibility",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"X3 no visibility given\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X3-bob-comment-no-visibility",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/JwKfEKLtVutFwKthoj2FDZ/comments",
+  "status": 200,
+  "observed": "{\"content\":\"bob comment\",\"vis\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/bob\"}"
+ },
+ {
+  "tag": "X3-bob-comment-explicit-public",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/JwKfEKLtVutFwKthoj2FDZ/comments",
+  "status": 200,
+  "observed": "{\"content\":\"bob public comment\",\"vis\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/bob\"}"
+ },
+ {
+  "tag": "X3-anon-comment-protected",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "POST /api/v1/memos/JwKfEKLtVutFwKthoj2FDZ/comments",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X3-anon-comments-list",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/JwKfEKLtVutFwKthoj2FDZ/comments",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"user not authenticated\",\"details\":[]}"
+ },
+ {
+  "tag": "X3-bob-comments-list",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/JwKfEKLtVutFwKthoj2FDZ/comments",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PROTECTED\"]}"
+ },
+ {
+  "tag": "X3-bad-setting-value",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/users/alice/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X4-link-initial",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok4>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PRIVATE\",\"atts\":[\"one.txt\",\"two.txt\"],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-set-public",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/K6iUyBR2eEs4jjSC4xGABc?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "X4-link-after-public",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok4>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PUBLIC\",\"atts\":[\"one.txt\",\"two.txt\"],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-set-private",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/K6iUyBR2eEs4jjSC4xGABc?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "X4-drop-second-from-list",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/K6iUyBR2eEs4jjSC4xGABc/attachments",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X4-link-after-list-edit",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok4>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PRIVATE\",\"atts\":[\"one.txt\"],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-file2-owner",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/nJcnGwGbLG8s428wSLLpiK/two.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-file2-with-token",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/nJcnGwGbLG8s428wSLLpiK/two.txt?share_token=<tok4>",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-file1-with-token",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/VJ9mqJkNEBMYawEhfkNbns/one.txt?share_token=<tok4>",
+  "status": 200,
+  "observed": "{\"body\":\"file one\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "X4-delete-attachment-record",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/attachments/VJ9mqJkNEBMYawEhfkNbns",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X4-link-after-attachment-delete",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok4>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PRIVATE\",\"atts\":[],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-file1-after",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/VJ9mqJkNEBMYawEhfkNbns/one.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-file1-token-after",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/VJ9mqJkNEBMYawEhfkNbns/one.txt?share_token=<tok4>",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-share-list",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/K6iUyBR2eEs4jjSC4xGABc/shares",
+  "status": 200,
+  "observed": "{\"n\":1}"
+ },
+ {
+  "tag": "X4-memo-still",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/K6iUyBR2eEs4jjSC4xGABc",
+  "status": 200,
+  "observed": "{\"content\":\"X4 shared memo\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-bob-content",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=content",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X1-bob-pin",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=pinned",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X1-bob-archive",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=state",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X1-anon-content",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=content",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X1-admin-content",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PUBLIC\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-admin-vis",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-admin-pin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=pinned",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-admin-archive",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=state",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-owner-sees",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK",
+  "status": 200,
+  "observed": "{\"content\":\"admin wrote\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-unknown-mask",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=colour",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X1-empty-mask",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK",
+  "status": 200,
+  "observed": "{\"content\":\"no mask\",\"vis\":\"PROTECTED\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-bad-enum",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"content\":\"no mask\",\"vis\":\"PRIVATE\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-mask-no-body-field",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"vis\":\"PRIVATE\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-owner-after",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/3qpkkSVzuBTdk7wcn9sBJK",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"vis\":\"PRIVATE\",\"pinned\":true,\"state\":\"ARCHIVED\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-no-visibility-create",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-bad-visibility-create",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X1-anon-create",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "POST /api/v1/memos",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X1-empty-content-create",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X2-limit",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET settings/MEMO_RELATED",
+  "status": 200,
+  "observed": "{\"limit\":8192}"
+ },
+ {
+  "tag": "X2-ascii-at-limit-len8192-bytes8192",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-ascii-over-len8193-bytes8193",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-accent-under-chars-len4097-bytes8194",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-cjk-under-chars-len2731-bytes8193",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-cjk-at-bytes-len2730-bytes8190",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-comment-over-len8193-bytes8193",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/cSX3hS3frMHmrCeTnzWLHj/comments",
+  "status": 500,
+  "observed": "{\"code\":13,\"message\":\"failed to create memo\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-update-over",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/cSX3hS3frMHmrCeTnzWLHj?updateMask=content",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-admin-lower-limit",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED?updateMask=memoRelatedSetting",
+  "status": 200,
+  "observed": "{\"limit\":100}"
+ },
+ {
+  "tag": "X2-get-after-lower",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/instance/settings/MEMO_RELATED",
+  "status": 200,
+  "observed": "{\"limit\":8192}"
+ },
+ {
+  "tag": "X2-after-lower-150-len150-bytes150",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-after-lower-8193-len8193-bytes8193",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 8192 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-admin-raise-limit",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED?updateMask=memoRelatedSetting",
+  "status": 200,
+  "observed": "{\"limit\":20000}"
+ },
+ {
+  "tag": "X2-after-raise-10000-len10000-bytes10000",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X2-after-raise-20001-len20001-bytes20001",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"content too long (max 20000 characters)\",\"details\":[]}"
+ },
+ {
+  "tag": "X2-admin-restore-limit",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED?updateMask=memoRelatedSetting",
+  "status": 200,
+  "observed": "{\"limit\":8192}"
+ },
+ {
+  "tag": "X2-bob-sets-limit",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/instance/settings/MEMO_RELATED",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X3-alice-setting-before",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/users/alice/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"en\",\"memoVisibility\":\"PRIVATE\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-bob-setting-before",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/users/bob/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"en\",\"memoVisibility\":\"PRIVATE\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-alice-default-public",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/users/alice/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-bob-default-public",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/users/bob/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-alice-edit-bobs-setting",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/users/bob/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "X3-alice-setting-after",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/users/alice/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-bob-setting-after",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/users/bob/settings/GENERAL",
+  "status": 200,
+  "observed": "{\"general\":{\"locale\":\"\",\"memoVisibility\":\"\",\"theme\":\"\"}}"
+ },
+ {
+  "tag": "X3-alice-memo-no-visibility",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"X3 no visibility given\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ },
+ {
+  "tag": "X3-bob-comment-no-visibility",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/BqFvVurTuuk8asBFBnX4Sb/comments",
+  "status": 200,
+  "observed": "{\"content\":\"bob comment\",\"vis\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/bob\"}"
+ },
+ {
+  "tag": "X3-bob-comment-explicit-public",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/BqFvVurTuuk8asBFBnX4Sb/comments",
+  "status": 200,
+  "observed": "{\"content\":\"bob public comment\",\"vis\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/bob\"}"
+ },
+ {
+  "tag": "X3-anon-comment-protected",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "POST /api/v1/memos/BqFvVurTuuk8asBFBnX4Sb/comments",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X3-anon-comments-list",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/BqFvVurTuuk8asBFBnX4Sb/comments",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "X3-bob-comments-list",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/BqFvVurTuuk8asBFBnX4Sb/comments",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PROTECTED\"]}"
+ },
+ {
+  "tag": "X3-bad-setting-value",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/users/alice/settings/GENERAL?updateMask=generalSetting.memoVisibility",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X4-link-initial",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok9>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PRIVATE\",\"atts\":[\"one.txt\",\"two.txt\"],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-set-public",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/GCpKw2Z5xs4jnxFkyL4VmU?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "X4-link-after-public",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok9>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PUBLIC\",\"atts\":[\"one.txt\",\"two.txt\"],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-set-private",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/GCpKw2Z5xs4jnxFkyL4VmU?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "X4-drop-second-from-list",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/GCpKw2Z5xs4jnxFkyL4VmU/attachments",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X4-link-after-list-edit",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok9>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PRIVATE\",\"atts\":[\"one.txt\"],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-file2-owner",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/9iTfuGUmjGUqfFnVpjDuzD/two.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-file2-with-token",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/9iTfuGUmjGUqfFnVpjDuzD/two.txt?share_token=<tok9>",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-file1-with-token",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/QPjsxM6tEPpGns3hZGiotG/one.txt?share_token=<tok9>",
+  "status": 200,
+  "observed": "{\"body\":\"file one\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "X4-delete-attachment-record",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/attachments/QPjsxM6tEPpGns3hZGiotG",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "X4-link-after-attachment-delete",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok9>/memo",
+  "status": 200,
+  "observed": "{\"vis\":\"PRIVATE\",\"atts\":[],\"content\":\"X4 shared memo\"}"
+ },
+ {
+  "tag": "X4-file1-after",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/QPjsxM6tEPpGns3hZGiotG/one.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-file1-token-after",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/QPjsxM6tEPpGns3hZGiotG/one.txt?share_token=<tok9>",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "X4-share-list",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/GCpKw2Z5xs4jnxFkyL4VmU/shares",
+  "status": 200,
+  "observed": "{\"n\":1}"
+ },
+ {
+  "tag": "X4-memo-still",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/GCpKw2Z5xs4jnxFkyL4VmU",
+  "status": 200,
+  "observed": "{\"content\":\"X4 shared memo\",\"vis\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\",\"creator\":\"users/alice\"}"
+ }
+]
