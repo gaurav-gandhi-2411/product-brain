@@ -1,0 +1,15 @@
+{
+ "source": ".cache/llm_log.jsonl lines 741..first cached; first (cold) incremental run",
+ "calls": 86,
+ "tokens_in": 8742723,
+ "tokens_out": 332879,
+ "cost_usd": 4.005,
+ "wall_s_sum_calls": 2035.1,
+ "total_lines_after": 912,
+ "cached_lines_after": 86,
+ "phase_wall_s_first_run": {
+  "extract": 632.41,
+  "canon": 65.87,
+  "total": 698.52
+ }
+}

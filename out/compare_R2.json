@@ -1,0 +1,133 @@
+{
+ "incremental_facts": 617,
+ "full_facts": 544,
+ "strict_common": 212,
+ "strict_precision_of_incremental": 0.344,
+ "strict_recall_of_full": 0.39,
+ "lenient_incremental_found_in_full": 223,
+ "lenient_full_found_in_incremental": 228,
+ "lenient_precision_of_incremental": 0.361,
+ "lenient_recall_of_full": 0.419,
+ "groups_incremental": 356,
+ "groups_full": 314,
+ "groups_common": 158,
+ "group_precision": 0.444,
+ "group_recall": 0.503,
+ "incremental_only": 394,
+ "full_only": 316,
+ "samples": [
+  {
+   "side": "incremental only",
+   "id": 694,
+   "triple": [
+    "space placement",
+    "visible_to",
+    "memo owner: yes"
+   ],
+   "cause": "from a source that changed at R2, batches differed so the model stated it differently (types code)"
+  },
+  {
+   "side": "incremental only",
+   "id": 213,
+   "triple": [
+    "disable public memos system setting",
+    "setting_controls",
+    "changing memo to public"
+   ],
+   "cause": "its only evidence is an R1 issue or PR outside the R2 window, the full build reads R2 only (types issue)"
+  },
+  {
+   "side": "incremental only",
+   "id": 67,
+   "triple": [
+    "refresh token",
+    "expires_after",
+    "more than 29 days"
+   ],
+   "cause": "extracted at R1 from a source that did not change, the full R2 pass did not state it (types test)"
+  },
+  {
+   "side": "incremental only",
+   "id": 761,
+   "triple": [
+    "public memo link",
+    "reported_issue",
+    "requires authentication after enabling oidc sso"
+   ],
+   "cause": "from a source that changed at R2, batches differed so the model stated it differently (types issue)"
+  },
+  {
+   "side": "incremental only",
+   "id": 440,
+   "triple": [
+    "space audience memo in former space",
+    "visible_to",
+    "removed author: no"
+   ],
+   "cause": "from a source that changed at R2, batches differed so the model stated it differently (types docs)"
+  },
+  {
+   "side": "full only",
+   "id": 190,
+   "triple": [
+    "instance and space admin",
+    "role_can",
+    "edit another author's content: no"
+   ],
+   "cause": "from a source new at R2, and the incremental run phrased or batched it differently (types docs)"
+  },
+  {
+   "side": "full only",
+   "id": 174,
+   "triple": [
+    "sharing control",
+    "ui_control_exists_at",
+    "memo detail property rail: yes"
+   ],
+   "cause": "the full pass found it in an unchanged source that the R1 pass phrased differently or missed (types docs)"
+  },
+  {
+   "side": "full only",
+   "id": 106,
+   "triple": [
+    "public memo",
+    "visible_to",
+    "permitted caller: yes"
+   ],
+   "cause": "from a source new at R2, and the incremental run phrased or batched it differently; other side has public memo / visible_to as 'guest: yes' (types docs)"
+  },
+  {
+   "side": "full only",
+   "id": 83,
+   "triple": [
+    "space memo",
+    "visible_to",
+    "active member of assigned space: yes"
+   ],
+   "cause": "from a source new at R2, and the incremental run phrased or batched it differently; other side has space memo / visible_to as 'active space member: yes' (types docs)"
+  },
+  {
+   "side": "full only",
+   "id": 413,
+   "triple": [
+    "share link",
+    "expires_after",
+    "expires_ts timestamp"
+   ],
+   "cause": "the full pass found it in an unchanged source that the R1 pass phrased differently or missed; other side has share link / expires_after as 'never, 1 day, 7 days, or 30 days' (types code)"
+  }
+ ],
+ "types_incremental": {
+  "4": 4,
+  "2": 24,
+  "3": 4,
+  "1": 583,
+  "5": 2
+ },
+ "types_full": {
+  "1": 512,
+  "2": 21,
+  "4": 6,
+  "3": 5
+ }
+}

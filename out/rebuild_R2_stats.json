@@ -1,0 +1,116 @@
+{
+ "release": "R2",
+ "phases": {
+  "extract": {
+   "chunks": 716,
+   "batches": 97,
+   "raw_facts": 654,
+   "valid_facts": 642,
+   "facts": 465,
+   "drops": {
+    "missing_field": 1,
+    "span_not_verbatim": 11
+   },
+   "replaced": 0,
+   "cuts": {
+    "docs": "250 of 250 kept",
+    "tests": "95 of 95 kept",
+    "code": "355 of 653 kept (hints or memo/share/acl/fileserver/auth/profile/rss/visib path)",
+    "issues_prs": {
+     "issues_total": 16,
+     "prs_total": 40,
+     "no_keyword_title": 40,
+     "ranked_below_cap": 0,
+     "kept": 16
+    },
+    "code_truncated_to_chars": 2500,
+    "issue_truncated_to_chars": 1200
+   },
+   "llm": {
+    "calls": 97,
+    "cache_hits": 0,
+    "tokens_in": 9832613,
+    "tokens_out": 358000,
+    "cost_usd": 4.4583,
+    "wall_s_sum": 2265.8
+   },
+   "wall_s": 764.83
+  },
+  "ui_facts": {
+   "facts": 110,
+   "evidence_rows": 126,
+   "replaced": 0,
+   "wall_s": 0.04,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "canon": {
+   "groups_sent": 75,
+   "batches": 10,
+   "classes_merged": 20,
+   "facts_absorbed": 24,
+   "guard_rejections": {
+    "keyed_key_mismatch": 2,
+    "polarity_or_number_mismatch": 3
+   },
+   "wall_s": 72.09,
+   "llm": {
+    "calls": 10,
+    "cache_hits": 0,
+    "tokens_in": 995677,
+    "tokens_out": 29743,
+    "cost_usd": 0.0848,
+    "wall_s_sum": 199.1
+   }
+  },
+  "conflicts": {
+   "detect": {
+    "pairs": 2,
+    "same_types_skipped": 0,
+    "with_winner": 2,
+    "ties": 0
+   },
+   "conflict_rows": 2,
+   "doc_vs_app": 2,
+   "wall_s": 0.05,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  }
+ },
+ "wall_s_total": 837.03,
+ "llm_total": {
+  "calls": 107,
+  "cache_hits": 0,
+  "tokens_in": 10828290,
+  "tokens_out": 387743,
+  "cost_usd": 4.5431
+ },
+ "counts": {
+  "facts_valid": 544,
+  "types": {
+   "facts": 544,
+   "types_ge2": 32,
+   "types_ge3": 11
+  }
+ },
+ "cleared_rows": {
+  "fact": 722,
+  "fact_evidence": 1370,
+  "fact_merge": 57,
+  "conflict": 8,
+  "canon_group": 125,
+  "update_log": 2
+ }
+}

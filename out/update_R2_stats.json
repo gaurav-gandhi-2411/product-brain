@@ -1,0 +1,326 @@
+{
+ "from": "R1",
+ "to": "R2",
+ "phases": {
+  "delta": {
+   "classes": {
+    "doc": {
+     "unchanged": 52,
+     "changed": 40,
+     "added": 158,
+     "removed": 5
+    },
+    "code": {
+     "unchanged": 212,
+     "changed": 128,
+     "added": 313,
+     "removed": 51
+    },
+    "test": {
+     "unchanged": 35,
+     "changed": 7,
+     "added": 53,
+     "removed": 5
+    },
+    "ui": {
+     "unchanged": 195,
+     "changed": 49,
+     "added": 10,
+     "removed": 0
+    },
+    "shot": {
+     "unchanged": 11,
+     "changed": 66,
+     "added": 0,
+     "removed": 0
+    },
+    "issue": {
+     "unchanged": 0,
+     "changed": 0,
+     "added": 16,
+     "removed": 145
+    },
+    "pr": {
+     "unchanged": 0,
+     "changed": 2,
+     "added": 38,
+     "removed": 103
+    }
+   },
+   "wall_s": 0.02,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "extend_unchanged": {
+   "rows": 0,
+   "facts": 0,
+   "wall_s": 0.0,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "extract": {
+   "selected": 716,
+   "touched": 496,
+   "skipped_unchanged": 220,
+   "cuts": {
+    "docs": "250 of 250 kept",
+    "tests": "95 of 95 kept",
+    "code": "355 of 653 kept (hints or memo/share/acl/fileserver/auth/profile/rss/visib path)",
+    "issues_prs": {
+     "issues_total": 16,
+     "prs_total": 40,
+     "no_keyword_title": 40,
+     "ranked_below_cap": 0,
+     "kept": 16
+    },
+    "code_truncated_to_chars": 2500,
+    "issue_truncated_to_chars": 1200
+   },
+   "chunks": 496,
+   "batches": 78,
+   "raw_facts": 595,
+   "valid_facts": 585,
+   "facts": 429,
+   "drops": {
+    "span_not_verbatim": 10
+   },
+   "wall_s": 0.16,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 78,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "ui_facts": {
+   "facts": 110,
+   "wall_s": 0.0,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "reconcile": {
+   "drafts": 539,
+   "extended_now": 0,
+   "new_now": 0,
+   "retirement_candidates": 0,
+   "wall_s": 0.01,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "canon": {
+   "groups": 0,
+   "wall_s": 0.0,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "retire": {
+   "candidates": 0,
+   "rescued_now": 0,
+   "retired_now": 0,
+   "confidence_changed": 0,
+   "wall_s": 0.03,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  },
+  "conflicts": {
+   "import": {
+    "imported": 0,
+    "items": []
+   },
+   "detect": {
+    "pairs": 2,
+    "same_types_skipped": 3,
+    "with_winner": 2,
+    "ties": 0
+   },
+   "conflict_rows": 2,
+   "doc_vs_app": 2,
+   "doc_vs_app_items": [
+    {
+     "fact_a": 15,
+     "fact_b": 380,
+     "rule": "does: live > ui > test > code > docs > issue",
+     "winner": 380,
+     "note": "public / can_be_disabled_in|instance settings: 'yes' from ['docs'] vs 'no' from ['ui']",
+     "sides": [
+      {
+       "fact": 15,
+       "types": [
+        "docs"
+       ],
+       "evidence": [
+        {
+         "source_id": "doc:R2:usage/sharing.mdx#safe-sharing-habits",
+         "span": "disable public memos entirely (Admin \u2192 Instance Settings) if your instance is private"
+        }
+       ],
+       "triple": [
+        "public",
+        "can_be_disabled_in",
+        "instance settings: yes"
+       ]
+      },
+      {
+       "fact": 380,
+       "types": [
+        "ui"
+       ],
+       "evidence": [
+        {
+         "source_id": "ui:R2:pub:guest:instance_setting_memo_related",
+         "span": "GET /api/v1/instance/settings/MEMO_RELATED as guest (pub) -> 200"
+        },
+        {
+         "source_id": "ui:R2:pub:admin:setting_system",
+         "span": "admin at /setting#system; title: Memos; heading: BASIC"
+        },
+        {
+         "source_id": "ui:R2:pub:admin:setting_member",
+         "span": "admin at /setting#member; title: Memos; heading: BASIC"
+        },
+        {
+         "source_id": "ui:R2:pub:admin:setting_memo",
+         "span": "admin at /setting#memo; title: Memos; heading: BASIC"
+        }
+       ],
+       "triple": [
+        "public",
+        "can_be_disabled_in",
+        "instance settings: no"
+       ]
+      }
+     ]
+    },
+    {
+     "fact_a": 113,
+     "fact_b": 405,
+     "rule": "does: live > ui > test > code > docs > issue",
+     "winner": 113,
+     "note": "admin / read|private: 'yes' from ['ui'] vs 'no' from ['docs']",
+     "sides": [
+      {
+       "fact": 113,
+       "types": [
+        "ui"
+       ],
+       "evidence": [
+        {
+         "source_id": "ui:R2:pub:admin:get_memo_private",
+         "span": "GET /api/v1/memos/eKNV2in6WWaQZcTh4UzEFD as admin (pub) -> 200"
+        }
+       ],
+       "triple": [
+        "private memo",
+        "visible_to",
+        "admin: yes"
+       ]
+      },
+      {
+       "fact": 405,
+       "types": [
+        "docs"
+       ],
+       "evidence": [
+        {
+         "source_id": "doc:R2:admin/users-roles.mdx#instance-roles-and-space-roles",
+         "span": "instance administration does not grant access to private or members-only content."
+        }
+       ],
+       "triple": [
+        "admin",
+        "role_can",
+        "read private memos: no"
+       ]
+      }
+     ]
+    }
+   ],
+   "wall_s": 0.06,
+   "llm": {
+    "calls": 0,
+    "cache_hits": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "wall_s_sum": 0.0
+   }
+  }
+ },
+ "before": {
+  "types_at_from": {
+   "facts": 357,
+   "types_ge2": 35,
+   "types_ge3": 10
+  }
+ },
+ "counts": {
+  "facts_valid_at_from": 357,
+  "facts_valid_at_to": 617,
+  "carried_from_r1": 252,
+  "carried_via": {
+   "re_extracted": 54,
+   "unchanged_twin_only": 128,
+   "carried_issue_only": 70
+  },
+  "new": 365,
+  "retired": 105,
+  "retirement_candidates": 111,
+  "rescued_by_canon": 6,
+  "types_at_from": {
+   "facts": 357,
+   "types_ge2": 35,
+   "types_ge3": 10
+  },
+  "types_at_to": {
+   "facts": 617,
+   "types_ge2": 34,
+   "types_ge3": 10
+  }
+ },
+ "wall_s_total": 0.37,
+ "llm_total": {
+  "calls": 0,
+  "cache_hits": 78,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost_usd": 0.0
+ }
+}
