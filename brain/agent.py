@@ -13,7 +13,7 @@ from brain.live.investigator import NotAvailable
 from brain.ontology import RANK_DOES, source_type
 from brain.pack import BUDGET_ANSWER, Item, Packed, pack
 from brain.redact import mask
-from brain.retrieve import ROUTES, Hit, Retriever, base_conf, terms
+from brain.retrieve import ROUTES, Hit, Retriever, base_conf, endpoint_hints, terms
 
 MIN_CLAIM_CONF = 0.6
 MAX_ROUTES_PER_ROUND = 4
@@ -619,6 +619,7 @@ class Agent:
         from brain.render import render
 
         self._steps, self._qid, self._t0 = [], qid, time.time()
+        self.r.live_calls, self.r.live_hints = 0, []
         if self.trace_dir and (self.trace_dir / f"{qid}.jsonl").exists():
             (self.trace_dir / f"{qid}.jsonl").unlink()  # one trace file per run of a question
         acc = {"calls": 0, "cached": 0, "tin": 0, "tout": 0}
@@ -664,7 +665,10 @@ class Agent:
             if not todo:
                 break
             rounds = rnd
+            todo.sort(key=lambda s: s.get("route") == "live")  # live last, so it sees the hints
             for spec in todo:
+                if spec.get("route") == "live":
+                    self.r.live_hints = endpoint_hints(list(hits.values()))
                 res = self.r.run(spec, releases)
                 new = 0
                 for h in res.hits:
@@ -750,6 +754,10 @@ def build_agent(
     config: Config, *, db_path: str | Path | None = None, llm_fn: LLMFn | None = None,
     trace_dir: Path | None = None, repeat: int = 0, investigator: Any = None,
 ) -> Agent:  # fmt: skip
+    if investigator is None and not config.no_live:
+        from brain.live.investigator import LiveInvestigator
+
+        investigator = LiveInvestigator()
     r = Retriever(db_path or db.DEFAULT_DB, memory=not config.no_memory, investigator=investigator)
     return Agent(r, llm_fn or default_llm(config.model, repeat), config, trace_dir)
 

@@ -128,7 +128,9 @@ def test_no_live_disables_only_the_live_route(dbp: Path) -> None:
 
 
 def test_query_time_observation_is_citable_without_being_stored(dbp: Path) -> None:
-    def investigator(goal: str, role: str, release: str, mode: str) -> dict[str, Any]:
+    def investigator(
+        goal: str, role: str, release: str, mode: str, hints: Any = None
+    ) -> dict[str, Any]:
         return {"observations": [{"source_id": f"live:{release}:r1:1",
                                   "text": "GET /api/v1/memos/<id> as bob -> 200"}],
                 "error": None}  # fmt: skip

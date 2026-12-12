@@ -31,6 +31,24 @@ _STOP_WORDS = (
     "you your not no should would could any"
 )
 _STOP = frozenset(_STOP_WORDS.split())
+LIVE_PER_QUESTION = 1  # one live route call per question; it runs one investigation per release
+HINT_KINDS = ("code", "doc", "test")
+_ENDPOINT = re.compile(
+    r"(?:\b(?:GET|POST|PUT|PATCH|DELETE)\s+)?/api/v\d/[A-Za-z0-9_./{}:<>%?=&*-]+"
+)
+
+
+def endpoint_hints(hits: list[Hit], cap: int = 10) -> list[str]:
+    """Api paths named in already retrieved code, doc and test rows, for the live investigator."""
+    out: list[str] = []
+    for h in hits:
+        if h.kind not in HINT_KINDS:
+            continue
+        for m in _ENDPOINT.finditer(h.text):
+            s = m.group(0).strip(".,;:)")
+            if s not in out:
+                out.append(s)
+    return out[:cap]
 
 
 @dataclass
@@ -158,6 +176,8 @@ class Retriever:
         self.con = sqlite3.connect(f"file:{p.as_posix()}?mode=ro", uri=True)
         self.memory = memory
         self.investigator: Investigator = investigator or NotAvailable()
+        self.live_calls = 0  # the agent resets this per question
+        self.live_hints: list[str] = []
         self.code_root = code_root or (db.ROOT / "data" / "raw")
         self._chunks: dict[tuple[str, str], list[tuple[int, str]]] = {}
 
@@ -429,8 +449,12 @@ class Retriever:
     def live(self, goal: str, role: str, releases: list[str], mode: str = "read") -> RouteResult:
         hits: list[Hit] = []
         err: str | None = None
+        if self.live_calls >= LIVE_PER_QUESTION:
+            return RouteResult("live", [], "live budget used: one investigation per question")
+        self.live_calls += 1
         for rel in releases:
-            res = self.investigator(goal, role or "guest", rel, mode)
+            extra = {"hints": self.live_hints} if self.live_hints else {}
+            res = self.investigator(goal, role or "guest", rel, mode, **extra)
             if res.get("error"):
                 err = str(res["error"])
             for o in res.get("observations", []):
