@@ -69,3 +69,11 @@ Everything `brain build --stage live` produces is evidence of type `ui`: the HTT
 | issue | 0.50 | 6 |
 
 A fresh query-time observation beats an older crawl, and a crawl beats the tests. I moved the 244 R1 observations and their 126 facts with `brain retag --release R1`, which is idempotent and backs up `brain.db` first. One id collided with a screenshot (`rss_explore`), so the HTTP observation carries a `~http` suffix.
+
+## D5. Question set v2 (Sat 12 Dec 2026)
+
+I replaced the first question set. The first one (sha256 `9a42241e...71e7`, archived in `eval/archive/`) was written by an executor that could read the brain, so its gold answers could echo what the brain stored. The second set was written by a separate executor that read only the upstream clone, the docs repo, GitHub and its own running containers, never `brain.db` or `data/`. It has 67 questions in seven kinds. Gold evidence is given as raw locators (doc path and heading, code path and symbol, PR or issue number, or an observed request and status on a container), not brain ids, so the brain cannot grade itself.
+
+I then leak-checked the 20 `live` questions against `brain.db`. The first draft failed: the R1 build-time crawl had already scripted the share lifecycle, so 4 of 5 R1-only live questions were answerable from stored rows. The author revised the set twice. Final check on the 12 R1-side live questions (read-only queries over `brain.db`, run by a separate verifier): reader reading 2 not answerable, 6 partial, 4 answerable (tally 5.0 of the 7 required); strict reading 3 not, 8 partial, 1 answerable (tally 7.0 of 7). I count the strict reading as meeting the target and the reader reading as missing it, and I will say both in the design doc. The revisions targeted coverage gaps by design, so live-kind scores measure the live route on behaviours the build did not capture. The 8 R2-scoped live questions get the same check once R2 is built.
+
+Frozen: `eval/FROZEN` = `ab3529b89b13840b26add7b7dae17af28247ef4af7430668be7c294394452781` (sha256 over LF-normalised `eval/questions.yaml`).

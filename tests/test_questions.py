@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import Counter
 from pathlib import Path
@@ -188,3 +189,11 @@ def test_calibration_items_exist(qs: list[dict]) -> None:
         assert it["question_id"] in ids
         assert it["expected_verdict"] in {"correct", "incorrect"}
         assert it["candidate_answer"].strip() and it["why"].strip()
+
+
+
+def test_frozen_hash_matches() -> None:
+    frozen = (EVAL / "FROZEN").read_text(encoding="utf-8").split()[0]
+    # LF-normalise so a CRLF checkout on Windows hashes the same as the frozen bytes.
+    raw = (EVAL / "questions.yaml").read_bytes().replace(b"\r\n", b"\n")
+    assert frozen == hashlib.sha256(raw).hexdigest()
