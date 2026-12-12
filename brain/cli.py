@@ -87,6 +87,10 @@ def main(argv: list[str] | None = None) -> None:
     vb = sub.add_parser("backfill-versions", help="rebuild source_version rows from the nodes")
     vb.add_argument("--release", default="R1")
     vb.add_argument("--db", default=None)
+    dl = sub.add_parser("delta", help="classify sources between two releases")
+    dl.add_argument("--from", dest="frm", default="R1")
+    dl.add_argument("--to", default="R2")
+    dl.add_argument("--db", default=None)
     f = sub.add_parser("facts", help="look up facts by subject")
     f.add_argument("--release", default="R1")
     f.add_argument("--subj", required=True)
@@ -139,6 +143,13 @@ def main(argv: list[str] | None = None) -> None:
 
         con = db.connect(args.db)
         print(f"{args.release}: {versions.backfill(con, args.release)} source_version rows")
+        con.close()
+    elif args.cmd == "delta":
+        from brain import delta
+
+        con = db.connect(args.db)
+        for kind, r in delta.run(con, args.frm, args.to).items():
+            print(kind, {c: r[c] for c in ("unchanged", "changed", "added", "removed")})
         con.close()
     elif args.cmd == "facts":
         from brain.facts import show
