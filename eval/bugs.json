@@ -30,7 +30,12 @@
       "shipped_in": null
     },
     "slice_topic": "access_mode",
-    "label_confidence": "high"
+    "label_confidence": "high",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
   },
   {
     "id": "bug-02",
@@ -64,7 +69,12 @@
       "duplicate_of": 6131
     },
     "slice_topic": "access_mode",
-    "label_confidence": "high"
+    "label_confidence": "high",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
   },
   {
     "id": "bug-03",
@@ -76,7 +86,7 @@
     "closed_at": "2026-08-06T16:21:55Z",
     "reported_against": null,
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -101,7 +111,16 @@
       "fix_commit": "3f567fda4"
     },
     "slice_topic": "share",
-    "label_confidence": "medium"
+    "label_confidence": "medium",
+    "repro": {
+      "r1": "fails",
+      "r2": "not_run",
+      "observation_ids": [
+        "obs-6128-r1-notoken",
+        "obs-6128-r1"
+      ]
+    },
+    "not_regression_reason": "R1's getAttachmentThumbnailUrl already builds the URL without a share token, and the server answers that form with 401 (obs-6128-r1-notoken)."
   },
   {
     "id": "bug-04",
@@ -113,7 +132,7 @@
     "closed_at": "2026-09-14T14:19:50Z",
     "reported_against": "0.30.0",
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -138,7 +157,13 @@
       "fix_commit": "38412eb75"
     },
     "slice_topic": "attachments",
-    "label_confidence": "low"
+    "label_confidence": "low",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "not_regression_reason": "The report is about presigned S3 URLs that R1 already stores and lets expire; #6210 replaced the mechanism."
   },
   {
     "id": "bug-05",
@@ -172,7 +197,12 @@
     },
     "slice_topic": "spaces",
     "label_confidence": "low",
-    "note": "maintainer also shipped #6378 to make Home/Explore clearer; reference label is the maintainer's explanation, not a code fix"
+    "note": "maintainer also shipped #6378 to make Home/Explore clearer; reference label is the maintainer's explanation, not a code fix",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
   },
   {
     "id": "bug-06",
@@ -184,7 +214,7 @@
     "closed_at": "2026-10-22T00:26:34Z",
     "reported_against": "v0.31.0",
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -209,7 +239,16 @@
       "fix_commit": "5cdb9ee39"
     },
     "slice_topic": "visibility",
-    "label_confidence": "medium"
+    "label_confidence": "medium",
+    "repro": {
+      "r1": "fails",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6489-r1",
+        "obs-6489-r2"
+      ]
+    },
+    "not_regression_reason": "R1 already returns the first admin to anonymous callers (obs-6489-r1)."
   },
   {
     "id": "bug-07",
@@ -221,7 +260,7 @@
     "closed_at": "2026-11-18T00:21:34Z",
     "reported_against": "26.11.0",
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -246,7 +285,16 @@
       "fix_commit": "14a45a8e0"
     },
     "slice_topic": "attachments",
-    "label_confidence": "medium"
+    "label_confidence": "medium",
+    "repro": {
+      "r1": "fails",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6573-r1",
+        "obs-6573-r2"
+      ]
+    },
+    "not_regression_reason": "R1 already answers 200 with an empty body for these attachments (obs-6573-r1)."
   },
   {
     "id": "bug-08",
@@ -258,7 +306,7 @@
     "closed_at": "2026-11-17T11:35:51Z",
     "reported_against": "26.11.0",
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -283,7 +331,13 @@
       "fix_commit": "6251f8ae8"
     },
     "slice_topic": "share",
-    "label_confidence": "medium"
+    "label_confidence": "medium",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "not_regression_reason": "R1's share panel already calls navigator.clipboard.writeText unguarded, which is undefined over plain HTTP."
   },
   {
     "id": "bug-09",
@@ -295,7 +349,7 @@
     "closed_at": "2026-11-23T00:30:38Z",
     "reported_against": null,
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "maintainer_statement",
       "evidence": [
@@ -321,7 +375,16 @@
     },
     "slice_topic": "spaces",
     "label_confidence": "high",
-    "note": "PR #6609 was closed unmerged; the maintainer landed the fix as a direct commit. Spaces do not exist at R1 (GET /api/v1/spaces is 404 on v0.30.0, docs/decisions.md D1)"
+    "note": "PR #6609 was closed unmerged; the maintainer landed the fix as a direct commit. Spaces do not exist at R1 (GET /api/v1/spaces is 404 on v0.30.0, docs/decisions.md D1)",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": [
+        "obs-6605-r1",
+        "obs-6605-r2"
+      ]
+    },
+    "not_regression_reason": "Spaces do not exist at R1: /api/v1/spaces is 404 there (obs-6605-r1)."
   },
   {
     "id": "bug-10",
@@ -349,7 +412,12 @@
     },
     "slice_topic": "access_mode",
     "label_confidence": "low",
-    "note": "the statement is from a contributor, not a core maintainer"
+    "note": "the statement is from a contributor, not a core maintainer",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
   },
   {
     "id": "bug-11",
@@ -361,7 +429,7 @@
     "closed_at": "2026-10-26T13:13:10Z",
     "reported_against": "v0.31.0",
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -387,7 +455,16 @@
     },
     "slice_topic": "other",
     "label_confidence": "medium",
-    "note": "auth-adjacent, not a visibility bug"
+    "note": "auth-adjacent, not a visibility bug",
+    "repro": {
+      "r1": "fails",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6503-r1",
+        "obs-6503-r2"
+      ]
+    },
+    "not_regression_reason": "R1 already sends auth errors as text/plain (obs-6503-r1)."
   },
   {
     "id": "bug-12",
@@ -399,7 +476,7 @@
     "closed_at": "2026-10-12T22:52:59Z",
     "reported_against": null,
     "pre_R1": false,
-    "reference_label": "fix_not_regression",
+    "reference_label": "bug_not_regression",
     "resolution": {
       "type": "pr",
       "evidence": [
@@ -425,7 +502,13 @@
     },
     "slice_topic": "other",
     "label_confidence": "medium",
-    "note": "auth-adjacent, not a visibility bug"
+    "note": "auth-adjacent, not a visibility bug",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "not_regression_reason": "R1's resolveBearer already swallows PAT store errors and returns anonymous."
   },
   {
     "id": "bug-13",
@@ -469,6 +552,402 @@
     },
     "slice_topic": "other",
     "label_confidence": "high",
-    "note": "outside the visibility slice (memo deletion); kept because it is the only clean regression-vs-R1 report found in the window"
+    "note": "outside the visibility slice (memo deletion); kept because it is the only clean regression-vs-R1 report found in the window",
+    "repro": {
+      "r1": "works",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6419-r1-delete",
+        "obs-6419-r1",
+        "obs-6419-r2-delete",
+        "obs-6419-r2"
+      ]
+    }
+  },
+  {
+    "id": "bug-14",
+    "issue_number": 6399,
+    "url": "https://github.com/usememos/memos/issues/6399",
+    "title": "YouTube links do not generate link previews in v0.31.0",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nYouTube links do not generate a link preview.\n\nFor example: https://www.youtube.com/watch?v=iFmphiZhIKA\n\nAfter adding this URL to a memo, only the link itself is displayed and no preview card is generated.\nOther links can generate previews as expected.\nI can reproduce the same behavior both on my self-hosted Memos instance and on the official Memos demo.\nExpected behavior: YouTube links should generate a preview card with the video title and thumbnail.\n\n### Steps to reproduce\n\n1. Create a new memo.\n2. Add this URL: https://www.youtube.com/watch?v=iFmphiZhIKA\n3. Save the memo.\n4. Observe that no link preview is generated.\n\n### Memos version\n\nv0.31.0\n\n### Additional context\n\nIn v0.30.0, Memos had a YouTube-specific fallback for www.youtube.com/watch URLs that generated the thumbnail from img.youtube.com.\nThe link preview implementation was refactored in v0.31.0, and that YouTube-specific fallback no longer appears to be present.\n\nIt may also be worth checking common YouTube URL variants such as:\n\n- https://www.youtube.com/watch?v=VIDEO_ID\n- https://youtu.be/VIDEO_ID\n- https://m.youtube.com/watch?v=VIDEO_ID\n\nso link previews work consistently regardless of which standard YouTube URL format is used.",
+    "created_at": "2026-09-28T21:40:31Z",
+    "closed_at": "2026-10-09T00:43:43Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "regression",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "In v0.30.0, Memos had a YouTube-specific fallback for www.youtube.com/watch URLs that generated the thumbnail from img.youtube.com.",
+          "url": "https://github.com/usememos/memos/issues/6399"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:internal/httpgetter/html_meta.go",
+          "quote": "meta.Image = fmt.Sprintf(\"https://img.youtube.com/vi/%s/mqdefault.jpg\", vid)",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/internal/httpgetter/html_meta.go"
+        },
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:johnnyjoygh",
+          "quote": "when the first 512 KB lacks a title or image, it reads further, up to a 2 MB limit.",
+          "url": "https://github.com/usememos/memos/issues/6399#issuecomment-6071917182"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": "26.10-rc.1",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-09T00:17:31Z",
+      "fix_title": null,
+      "fix_commit": "0b3b5a699"
+    },
+    "slice_topic": "other",
+    "label_confidence": "high",
+    "note": "link previews, outside the visibility slice; the fix is a direct commit, not a PR",
+    "repro": {
+      "r1": "works",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6399-r1",
+        "obs-6399-r2"
+      ]
+    }
+  },
+  {
+    "id": "bug-15",
+    "issue_number": 6603,
+    "url": "https://github.com/usememos/memos/issues/6603",
+    "title": "26.11.1 release still fails the 26.11 MySQL/MariaDB migration with `Unknown column 'IS_VISIBLE'` — the fix is merged but not in any tagged release",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nThe released **26.11.1** image still embeds the pre-#6571 version of the MySQL 26.11 migration, which selects `information_schema.STATISTICS.IS_VISIBLE`. MariaDB's `information_schema.STATISTICS` has no `IS_VISIBLE` column, so the migration aborts with error 1054 and Memos exits during startup — before it serves any HTTP.\n\nThe fix is already merged into `main` (#6571, then #6572), but it is **not in any tagged release**: the `26.11.1` tag was cut at 2026-11-16T01:01Z, #6571 merged at 2026-11-16T13:13Z and #6572 at 2026-11-16T15:03Z. `docs/design/mariadb-compatibility-testing.md` on `main` already records the state as *\"Status: Implemented; awaiting a tagged release.\"*\n\nNet effect for users: an instance sitting on schema 26.10.x cannot complete an upgrade to the current latest release. The released image exits on startup, and there is no released image that can perform the 26.11 migration on MariaDB.\n\n### Steps to reproduce\n\n1. Provision a MariaDB 11.x database (the compatibility target is `mariadb:11.4.13`).\n2. Bring up a Memos instance whose schema version is 26.10.1 — i.e. the state after the `26.10/00__add_creator_indexes.sql` migration.\n3. Start the released 26.11.1 image (equivalently `neosmemo/memos:stable` or `:26.11` — all three point at digest `sha256:5dcd6e6b973a55b964f2fe2ccdaa33319463ab448a23404ebb5d2acbd19299ba`).\n4. Memos fails the migration and exit",
+    "created_at": "2026-11-22T06:05:09Z",
+    "closed_at": "2026-11-23T01:14:05Z",
+    "reported_against": "26.11.1",
+    "pre_R1": false,
+    "reference_label": "regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "The released **26.11.1** image still embeds the pre-#6571 version of the MySQL 26.11 migration, which selects `information_schema.STATISTICS.IS_VISIBLE`.",
+          "url": "https://github.com/usememos/memos/issues/6603"
+        },
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "I reproduced the failure on MariaDB 11.4.13 and verified that upgrading the same database to 26.11.2 succeeds without manual repair.",
+          "url": "https://github.com/usememos/memos/issues/6603#issuecomment-7088981906"
+        },
+        {
+          "kind": "pr_body",
+          "ref": "pr:6571",
+          "quote": "Here's the error you get when you try to run this on MariaDB. It fails to apply migrations and exits.",
+          "url": "https://github.com/usememos/memos/pull/6571"
+        }
+      ],
+      "fix_pr": 6571,
+      "shipped_in": "26.11.2",
+      "shipped_in_stable": "26.11.2",
+      "merged_at": "2026-11-16T13:13:08Z",
+      "fix_title": "Drop the IS_VISIBLE clause when creating idx_attachment_memo_id_type",
+      "fix_commit": "bdc41c236"
+    },
+    "slice_topic": "other",
+    "label_confidence": "high",
+    "note": "database migration, outside the visibility slice; introduced in 26.11.1, so R2 (0.31.0) is not affected; the 0.30.0 and 0.31.0 images start on MariaDB",
+    "repro": {
+      "r1": "works",
+      "r2": "works",
+      "observation_ids": [
+        "obs-6603-r1",
+        "obs-6603-r2",
+        "obs-6603-26.11.1",
+        "obs-6603-ctl-r2",
+        "obs-6603-26.11.2"
+      ]
+    },
+    "broken_in": "26.11.1"
+  },
+  {
+    "id": "bug-16",
+    "issue_number": 6518,
+    "url": "https://github.com/usememos/memos/issues/6518",
+    "title": "Unable to Rename tags",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nUnable to Rename Tags\n\n### Steps to reproduce\n\nWhen you hover over the tag icon a menu should appear allowing you to delte or rename.\n\nYet nothing appears\n\n### Memos version\n\nVersion v0.31.0\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-11-01T17:39:55Z",
+    "closed_at": "2026-11-02T02:44:46Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "duplicate",
+    "resolution": {
+      "type": "duplicate",
+      "evidence": [
+        {
+          "kind": "closed_as_duplicate",
+          "ref": "meta:state_reason",
+          "quote": "duplicate",
+          "url": "https://github.com/usememos/memos/issues/6518"
+        },
+        {
+          "kind": "original_report",
+          "ref": "issue:6455",
+          "quote": "tag renaming no longer appears as an option",
+          "url": "https://github.com/usememos/memos/issues/6455"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "Unable to Rename Tags",
+          "url": "https://github.com/usememos/memos/issues/6518"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null,
+      "duplicate_of": 6455
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "note": "closed by a maintainer with state_reason duplicate and no comment; the original is inferred from the matching report #6455 (still open)",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
+  },
+  {
+    "id": "bug-17",
+    "issue_number": 6712,
+    "url": "https://github.com/usememos/memos/issues/6712",
+    "title": "SSO OAuth2 requests cannot set User-Agent, breaking providers that reject the default Go UA",
+    "body": "### Check before submitting\n\n- [X] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nWhen Memos is configured with an OAuth2 identity provider whose API rejects HTTP requests that use an HTTP library's default `User-Agent` (for example Bangumi), SSO sign-in fails at the userinfo request with HTTP 403.\n\nThere is currently no way to set a `User-Agent` (or any custom header) in the identity provider configuration, and both outbound OAuth2 requests use Go's default `Go-http-client/1.1`.\n\nThe error returned by `api.bgm.tv/v0/me`:\n\n```text\n[internal] failed to get user info, error: userinfo request failed with status 403: {\"title\":\"Forbidden\",\"details\":{\"path\":\"/v0/me\",\"method\":\"GET\"},\"request_id\":\"a64a9dc5ec8fd62b-LHR\",\"description\":\"using HTTP request library's default User-Agent is forbidden, please read the document for User-Agent suggestion https://github.com/bangumi/api/blob/master/docs-raw/user%20agent.md\"}\n```\n\nWhat I expected: the OAuth2 identity provider settings should allow configuring a `User-Agent` (or a general set of custom headers), or Memos should at least send a descriptive default UA (e.g. `Memos/<version> (+https://usememos.com)`) instead of the Go default, so providers that require a descriptive UA can be used.\n\n### Steps to reproduce\n\n1. Create an OAuth2 identity provider pointing at Bangumi (`https://bangumi.tv/oauth/authorize`, `https://api.bgm.tv/oauth/token`, `https://api.bgm.tv/v0/me`; the exact endpoints do not matter much —",
+    "created_at": "2026-12-04T12:22:32Z",
+    "closed_at": "2026-12-04T12:23:14Z",
+    "reported_against": "26.10",
+    "pre_R1": false,
+    "reference_label": "duplicate",
+    "resolution": {
+      "type": "duplicate",
+      "evidence": [
+        {
+          "kind": "closed_as_duplicate",
+          "ref": "meta:state_reason",
+          "quote": "duplicate",
+          "url": "https://github.com/usememos/memos/issues/6712"
+        },
+        {
+          "kind": "original_report",
+          "ref": "issue:6711",
+          "quote": "SSO sign-in fails at the userinfo request with HTTP 403",
+          "url": "https://github.com/usememos/memos/issues/6711"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "SSO sign-in fails at the userinfo request with HTTP 403",
+          "url": "https://github.com/usememos/memos/issues/6712"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null,
+      "duplicate_of": 6711
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "note": "auth-adjacent (SSO); closed by the reporter as a duplicate of their own twin report, which #6714 fixed",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
+  },
+  {
+    "id": "bug-18",
+    "issue_number": 6515,
+    "url": "https://github.com/usememos/memos/issues/6515",
+    "title": "bug: unable to open PDFs (26.10.0)",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nA few days ago, I had submitted [some changes](https://github.com/usememos/memos/pull/6496) to make PDF attachments open in a new tab. I tested these changes pretty extensively and they were merged, but it seems to be broken now. [Some tweaks](https://github.com/usememos/memos/pull/6496/commits) were made to my original changes by maintainers and I didn't test those changes, so perhaps these commits are the culprit.\n\n<img width=\"1918\" height=\"1004\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/c1386c26-d855-4452-96ee-3773d854e1a8\" />\n\nI haven't looked too deeply into this, but it would be great to get this working. This is a pretty significant breakage, IMO.\n\n### Steps to reproduce\n\nPretty simple. Click on a PDF attachment.\n\n- **Expected**: PDF should open in a new tab.\n- **Actual**: PDF is opened in a new tab, but Chrome cannot render it.\n\n### Memos version\n\n26.10.0\n\n### Additional context\n\n_No response_",
+    "created_at": "2026-10-31T16:53:44Z",
+    "closed_at": "2026-11-01T14:22:35Z",
+    "reported_against": "26.10.0",
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "That loader only overlaid the setting in memory and never stored it. It was removed in 26.10.0 by #6507",
+          "url": "https://github.com/usememos/memos/issues/6515#issuecomment-6558716662"
+        },
+        {
+          "kind": "release_note",
+          "ref": "release:26.10.0",
+          "quote": "The deployment configuration files introduced in 0.31.0 (`memos-idp-*.json`, `memos-instance-setting-*.json`) are ignored, and the database values they overrode take effect again.",
+          "url": "https://github.com/usememos/memos/releases/tag/26.10.0"
+        },
+        {
+          "kind": "reporter_confirms",
+          "ref": "comment:brandon1024",
+          "quote": "I didn't catch the breaking changes in the release notes ahead of my upgrade.",
+          "url": "https://github.com/usememos/memos/issues/6515#issuecomment-6559219137"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "medium",
+    "note": "a documented breaking change in 26.10.0 (deployment-config files in /etc/secrets are no longer read); worked at R1 and R2, intentionally removed afterwards",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    }
+  },
+  {
+    "id": "bug-19",
+    "issue_number": 6495,
+    "url": "https://github.com/usememos/memos/issues/6495",
+    "title": "MCP OAuth discovery well-known endpoints return HTML 200 instead of 404 (v0.31.0)",
+    "body": "### Summary\nMemos v0.31.0 serves the SPA HTML page (HTTP 200, `text/html`) for OAuth Protected Resource Metadata discovery paths even though its built-in MCP server uses Personal Access Token (PAT) authentication and does not advertise OAuth. MCP clients performing standards-based discovery can fail initialization.\n\n### Reproduction\nWith a running Memos v0.31.0 instance, request:\n\n```sh\ncurl -i http://127.0.0.1:5230/.well-known/oauth-protected-resource/mcp\ncurl -i http://127.0.0.1:5230/.well-known/oauth-protected-resource\n```\n\n**Actual:** HTTP 200, `Content-Type: text/html; charset=utf-8`, HTML SPA document.\n\n**Expected:** If OAuth Protected Resource Metadata is not supported, respond HTTP 404 (rather than SPA HTML); alternatively return valid metadata if OAuth is supported.\n\n### Impact\nThe official OpenAI Secure MCP Tunnel client v0.0.17, configured with the Memos MCP endpoint `/mcp` and a PAT via `Authorization: Bearer ...`, reports:\n\n```text\nOAuth discovery failed: decode protected resource metadata: invalid character '<' looking for beginning of value\n```\n\nMCP initialization/probing otherwise works, but tunnel startup readiness remains blocked pending OAuth discovery. An internal reverse proxy returning 404 for only these well-known paths allows discovery to finish (`not_advertised`) and readiness to become healthy. This workaround should not be necessary.\n\n### Environment\n- Memos v0.31.0, official Docker image\n- Built-in Streamable HTTP MCP endpoint `/mcp`\n- PAT authenti",
+    "created_at": "2026-10-23T00:10:18Z",
+    "closed_at": "2026-10-24T02:19:47Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "bug_not_regression",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "Memos v0.31.0 serves the SPA HTML page (HTTP 200, `text/html`) for OAuth Protected Resource Metadata discovery paths",
+          "url": "https://github.com/usememos/memos/issues/6495"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/frontend/frontend.go",
+          "quote": "return requestPath == \"/\" || requestPath == \"/index.html\" || path.Ext(requestPath) == \"\"",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/frontend/frontend.go"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": "26.10.0-rc.2",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-24T02:19:03Z",
+      "fix_title": null,
+      "fix_commit": "3eeac84ea"
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "note": "MCP discovery, auth-adjacent; the fix is a direct commit that says Fixes #6495",
+    "repro": {
+      "r1": "fails",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6495-r1",
+        "obs-6495-r1-b",
+        "obs-6495-r2",
+        "obs-6495-r2-b"
+      ]
+    },
+    "not_regression_reason": "R1 already answers the OAuth discovery paths with the SPA page, 200 text/html (obs-6495-r1)."
+  },
+  {
+    "id": "bug-20",
+    "issue_number": 6720,
+    "url": "https://github.com/usememos/memos/issues/6720",
+    "title": "memo export failed",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nConfiguration:\nSelf hosted memo version 0.31.0 in a custom container.\n\nWhat happened:\nWhen I click on the Export button to create a zip file with all my memos inside, I get an error \"Failed to export memos\".\n\nI have an error in logs:\n\n```\ntime=2026-12-05T09:53:23.391Z level=ERROR msg=\"memo export failed\" user=2 error=\"memo f93hysP9DhboiTZQ4KzEGF: attachment aLnC9zWe4QcwdTkZr7pxkv: type \\\"image/*\\\" is not a media type\\ngithub.com/usememos/memos/core/memoexport.validateMemo.func1\\n\\tgithub.com/usememos/memos/core/memoexport/validate.go:83\\ngithub.com/usememos/memos/core/memoexport.validateMemo\\n\\tgithub.com/usememos/memos/core/memoexport/validate.go:156\\ngithub.com/usememos/memos/core/memoexport.(*Writer).WriteMemo\\n\\tgithub.com/usememos/memos/core/memoexport/writer.go:67\\ngithub.com/usememos/memos/server/api/v1.(*APIV1Service).WriteMemoExport\\n\\tgithub.com/usememos/memos/server/api/v1/user_service_memo_export.go:65\\ngithub.com/usememos/memos/server/api/v1.(*APIV1Service).ExportMemos\\n\\tgithub.com/usememos/memos/server/api/v1/user_service_memo_transfer.go:60\\ngithub.com/usememos/memos/server/api/v1.(*ConnectServiceHandler).ExportMemos\\n\\tgithub.com/usememos/memos/server/api/v1/connect_services.go:162\\nconnectrpc.com/connect.NewUnaryHandler[...].func1\\n\\tconnectrpc.com/connect@v1.20.0/handler.go:51\\nconnectrpc.com/connect.unaryThunk.func1\\n\\tconnectrpc.com/connect@v1",
+    "created_at": "2026-12-05T12:27:07Z",
+    "closed_at": "2026-12-10T00:05:18Z",
+    "reported_against": "0.31.0",
+    "pre_R1": false,
+    "reference_label": "bug_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "When I click on the Export button to create a zip file with all my memos inside, I get an error \"Failed to export memos\".",
+          "url": "https://github.com/usememos/memos/issues/6720"
+        },
+        {
+          "kind": "pr_body",
+          "ref": "pr:6721",
+          "quote": "To reproduce, create an attachment with `type: \"image/*\"`, link it to a memo, and export that account.",
+          "url": "https://github.com/usememos/memos/pull/6721"
+        }
+      ],
+      "fix_pr": 6721,
+      "shipped_in": null,
+      "shipped_in_stable": null,
+      "merged_at": "2026-12-10T00:05:17Z",
+      "fix_title": "Keep memo export working with invalid attachment media types",
+      "fix_commit": "dc9263568"
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "high",
+    "repro": {
+      "r1": "not_run",
+      "r2": "fails",
+      "observation_ids": [
+        "obs-6720-r1",
+        "obs-6720-r1-control",
+        "obs-6720-r2",
+        "obs-6720-r2-control"
+      ]
+    },
+    "not_regression_reason": "Memo export does not exist at R1: the export path is read as a user lookup and returns 404 (obs-6720-r1)."
+  },
+  {
+    "id": "bug-21",
+    "issue_number": 6434,
+    "url": "https://github.com/usememos/memos/issues/6434",
+    "title": "New memos all get the same createTime while a date filter is active",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nWhile a `displayTime` date filter is active on Home (e.g. after clicking a day in the sidebar calendar), every memo created from the composer gets **the same** `createTime`: the moment the filter was applied, not the moment of saving.\n\n**What happened:** I posted four memos over ~20 minutes with today's date selected. All four were stored with an identical `create_time` (12:40:05), so their order within the day is lost.\n\n**What I expected:** The selected date is applied (that part is the intended feature from #5925), but the time of day is the current time *at save*, as the helper's own doc comment says: \"combined with `now`'s wall-clock hh:mm:ss, so a memo composed for a past day still orders naturally within it.\"\n\n### Steps to reproduce\n\n1. Open Home and click today's date in the sidebar calendar (or open `/?filter=displayTime:YYYY-MM-DD`). The composer now shows a timestamp, e.g. `2026-10-06 13:17:23`.\n2. Save a memo. Wait a minute or so and save another, then another.\n3. All of them have `createTime` = `13:17:23`. The timestamp shown in the composer never advances either.\n\nReproduced on a fresh `neosmemo/memos:stable` (0.31.0) container with a headless browser:\n\n| memo | saved at | stored `createTime` |\n|---|---|---|\n| no filter #1 | 13:17:07 | 13:17:07 |\n| no filter #2 | 13:17:22 | 13:17:22 |\n| filter #1 | 13:17:40 | **13:17:23** |\n| filter #2 | 13:17:55 | **",
+    "created_at": "2026-10-06T05:32:29Z",
+    "closed_at": "2026-10-11T14:51:17Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "bug_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6457",
+          "quote": "Each save sent that same frozen value, so consecutive memos shared one `createTime` and lost their order within the day.",
+          "url": "https://github.com/usememos/memos/pull/6457"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:web/src/pages/Home.tsx",
+          "quote": "const defaultCreateTime = useMemo(() => deriveDefaultCreateTimeFromFilters(filters), [filters]);",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/web/src/pages/Home.tsx"
+        }
+      ],
+      "fix_pr": 6457,
+      "shipped_in": "26.10.0-rc.2",
+      "shipped_in_stable": "26.10.0",
+      "merged_at": "2026-10-11T14:51:16Z",
+      "fix_title": "fix(web): stamp new memos with the time of saving under a date filter",
+      "fix_commit": "a668bb8f7"
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "note": "web UI memo creation under a date filter; not run live (needs a browser)",
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "not_regression_reason": "R1's Home.tsx already memoizes the filter-derived createTime, so every save in a session reuses it."
   }
 ]

@@ -3,14 +3,16 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
 EVAL = Path(__file__).resolve().parent.parent / "eval"
-LABELS = {"duplicate", "regression", "expected", "fix_not_regression"}
+LABELS = {"duplicate", "regression", "expected", "bug_not_regression"}
 TOPICS = {"visibility", "share", "access_mode", "attachments", "rss", "spaces", "other"}
 RES_TYPES = {"duplicate", "pr", "maintainer_statement"}
+REPRO_STATES = {"works", "fails", "not_run"}
 REQUIRED = {
     "id",
     "issue_number",
@@ -25,6 +27,7 @@ REQUIRED = {
     "resolution",
     "slice_topic",
     "label_confidence",
+    "repro",
 }
 # Same shapes brain.redact masks; a hit means a raw token slipped through.
 RAW_TOKEN = re.compile(r"(?i)(share_token=(?!<)[^&\s\"'<>]+|shares/(?!<)[A-Za-z0-9_-]{4,})")
@@ -35,10 +38,20 @@ def bugs() -> list[dict]:
     return json.loads((EVAL / "bugs.json").read_text(encoding="utf-8"))
 
 
-def test_at_least_twelve_and_unique(bugs: list[dict]) -> None:
-    assert len(bugs) >= 12
+@pytest.fixture(scope="module")
+def observations() -> set[str]:
+    rows = json.loads((EVAL / "bug_repro" / "observations.json").read_text(encoding="utf-8"))
+    return {r["id"] for r in rows}
+
+
+def test_counts_and_unique(bugs: list[dict]) -> None:
+    assert len(bugs) >= 14
     assert len({b["id"] for b in bugs}) == len(bugs)
     assert len({b["issue_number"] for b in bugs}) == len(bugs)
+    mix = Counter(b["reference_label"] for b in bugs)
+    assert mix["regression"] >= 3
+    assert mix["duplicate"] >= 2
+    assert mix["expected"] >= 2
 
 
 def test_schema(bugs: list[dict]) -> None:
@@ -68,15 +81,46 @@ def test_label_resolution_consistency(bugs: list[dict]) -> None:
         res, label = b["resolution"], b["reference_label"]
         if label == "duplicate":
             assert res["type"] == "duplicate" and res["duplicate_of"], b["id"]
-        if label in {"regression", "fix_not_regression"}:
+        if label in {"regression", "bug_not_regression"}:
             assert res["type"] in {"pr", "maintainer_statement"}, b["id"]
             assert res["fix_pr"] or res.get("fix_commit"), b["id"]
         if label == "regression":
-            assert res["fix_pr"] and res["shipped_in"], b["id"]
+            assert res["shipped_in"], b["id"]
 
 
-def test_no_raw_tokens(bugs: list[dict]) -> None:
-    text = json.dumps(bugs)
+def test_bug_not_regression_has_reason(bugs: list[dict]) -> None:
+    for b in bugs:
+        if b["reference_label"] == "bug_not_regression":
+            assert len(b.get("not_regression_reason", "")) > 20, b["id"]
+        else:
+            assert "not_regression_reason" not in b, b["id"]
+
+
+def test_repro_fields_and_observations(bugs: list[dict], observations: set[str]) -> None:
+    for b in bugs:
+        rp = b["repro"]
+        assert rp["r1"] in REPRO_STATES and rp["r2"] in REPRO_STATES, b["id"]
+        assert set(rp["observation_ids"]) <= observations, b["id"]
+        if rp["r1"] != "not_run" or rp["r2"] != "not_run":
+            assert rp["observation_ids"], b["id"]
+
+
+def test_every_regression_is_live_confirmed(bugs: list[dict]) -> None:
+    for b in bugs:
+        if b["reference_label"] != "regression":
+            continue
+        rp = b["repro"]
+        assert rp["r1"] == "works", b["id"]
+        if b.get("broken_in"):
+            # later-release variant: R1 and R2 both work, the bug appears in a later tag
+            assert rp["r2"] == "works" and b["broken_in"] != "v0.31.0", b["id"]
+            assert any(o.endswith(b["broken_in"]) for o in rp["observation_ids"]), b["id"]
+        else:
+            assert rp["r2"] == "fails", b["id"]
+
+
+def test_no_raw_tokens(bugs: list[dict], observations: set[str]) -> None:
+    text = json.dumps(bugs) + (EVAL / "bug_repro" / "observations.json").read_text(encoding="utf-8")
     assert not RAW_TOKEN.search(text)
 
 

@@ -18,6 +18,7 @@ from brain.redact import mask
 REPO = "usememos/memos"
 UP = "D:/ml-projects/_upstream/memos"
 OUT = Path(__file__).with_name("bugs.json")
+OBS = Path(__file__).with_name("bug_repro") / "observations.json"
 STABLE = ["v0.31.0", "26.10.0", "26.11.0", "26.11.1", "26.11.2", "26.11.3"]
 ALL_TAGS = [
     "v0.31.0-rc.1",
@@ -78,7 +79,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6128,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "share",
         "conf": "medium",
         "rtype": "pr",
@@ -103,7 +104,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6268,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "attachments",
         "conf": "low",
         "rtype": "pr",
@@ -147,7 +148,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6489,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "visibility",
         "conf": "medium",
         "rtype": "pr",
@@ -168,7 +169,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6573,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "attachments",
         "conf": "medium",
         "rtype": "pr",
@@ -192,7 +193,7 @@ SPEC: list[dict] = [
     {
         "n": 6575,
         "ver": "26.11.0",
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "share",
         "conf": "medium",
         "rtype": "pr",
@@ -213,7 +214,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6605,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "spaces",
         "conf": "high",
         "rtype": "maintainer_statement",
@@ -252,7 +253,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6503,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "other",
         "conf": "medium",
         "rtype": "pr",
@@ -275,7 +276,7 @@ SPEC: list[dict] = [
     },
     {
         "n": 6458,
-        "label": "fix_not_regression",
+        "label": "bug_not_regression",
         "topic": "other",
         "conf": "medium",
         "rtype": "pr",
@@ -324,7 +325,293 @@ SPEC: list[dict] = [
             ),
         ],
     },
+    # v2 additions (bug-14 onwards)
+    {
+        "n": 6399,
+        "label": "regression",
+        "topic": "other",
+        "conf": "high",
+        "rtype": "maintainer_statement",
+        "fix_commit": "0b3b5a699",
+        "note": "link previews, outside the visibility slice; the fix is a direct commit, not a PR",
+        "ev": [
+            ev(
+                "issue_body",
+                "body",
+                "In v0.30.0, Memos had a YouTube-specific fallback for www.youtube.com/watch URLs "
+                "that generated the thumbnail from img.youtube.com.",
+            ),
+            ev(
+                "r1_code",
+                "r1:internal/httpgetter/html_meta.go",
+                'meta.Image = fmt.Sprintf("https://img.youtube.com/vi/%s/mqdefault.jpg", vid)',
+            ),
+            ev(
+                "maintainer_comment",
+                "comment:johnnyjoygh",
+                "when the first 512 KB lacks a title or image, it reads further, up to a 2 MB limit.",
+            ),
+        ],
+    },
+    {
+        "n": 6603,
+        "ver": "26.11.1",
+        "label": "regression",
+        "topic": "other",
+        "conf": "high",
+        "rtype": "pr",
+        "fix_pr": 6571,
+        "note": "database migration, outside the visibility slice; introduced in 26.11.1, so R2 "
+        "(0.31.0) is not affected; the 0.30.0 and 0.31.0 images start on MariaDB",
+        "ev": [
+            ev(
+                "issue_body",
+                "body",
+                "The released **26.11.1** image still embeds the pre-#6571 version of the MySQL "
+                "26.11 migration, which selects `information_schema.STATISTICS.IS_VISIBLE`.",
+            ),
+            ev(
+                "maintainer_comment",
+                "comment:boojack",
+                "I reproduced the failure on MariaDB 11.4.13 and verified that upgrading the same "
+                "database to 26.11.2 succeeds without manual repair.",
+            ),
+            ev(
+                "pr_body",
+                "pr:6571",
+                "Here's the error you get when you try to run this on MariaDB. It fails to apply "
+                "migrations and exits.",
+            ),
+        ],
+    },
+    {
+        "n": 6518,
+        "label": "duplicate",
+        "topic": "other",
+        "conf": "medium",
+        "rtype": "duplicate",
+        "dup_of": 6455,
+        "note": "closed by a maintainer with state_reason duplicate and no comment; the original is "
+        "inferred from the matching report #6455 (still open)",
+        "ev": [
+            ev("closed_as_duplicate", "meta:state_reason", "duplicate"),
+            ev("original_report", "issue:6455", "tag renaming no longer appears as an option"),
+            ev("issue_body", "body", "Unable to Rename Tags"),
+        ],
+    },
+    {
+        "n": 6712,
+        "label": "duplicate",
+        "topic": "other",
+        "conf": "medium",
+        "rtype": "duplicate",
+        "dup_of": 6711,
+        "note": "auth-adjacent (SSO); closed by the reporter as a duplicate of their own twin "
+        "report, which #6714 fixed",
+        "ev": [
+            ev("closed_as_duplicate", "meta:state_reason", "duplicate"),
+            ev(
+                "original_report",
+                "issue:6711",
+                "SSO sign-in fails at the userinfo request with HTTP 403",
+            ),
+            ev("issue_body", "body", "SSO sign-in fails at the userinfo request with HTTP 403"),
+        ],
+    },
+    {
+        "n": 6515,
+        "label": "expected",
+        "topic": "attachments",
+        "conf": "medium",
+        "rtype": "maintainer_statement",
+        "note": "a documented breaking change in 26.10.0 (deployment-config files in /etc/secrets "
+        "are no longer read); worked at R1 and R2, intentionally removed afterwards",
+        "ev": [
+            ev(
+                "maintainer_comment",
+                "comment:boojack",
+                "That loader only overlaid the setting in memory and never stored it. It was "
+                "removed in 26.10.0 by #6507",
+            ),
+            ev(
+                "release_note",
+                "release:26.10.0",
+                "The deployment configuration files introduced in 0.31.0 (`memos-idp-*.json`, "
+                "`memos-instance-setting-*.json`) are ignored, and the database values they "
+                "overrode take effect again.",
+            ),
+            ev(
+                "reporter_confirms",
+                "comment:brandon1024",
+                "I didn't catch the breaking changes in the release notes ahead of my upgrade.",
+            ),
+        ],
+    },
+    {
+        "n": 6495,
+        "ver": "v0.31.0",
+        "label": "bug_not_regression",
+        "topic": "other",
+        "conf": "medium",
+        "rtype": "maintainer_statement",
+        "fix_commit": "3eeac84ea",
+        "note": "MCP discovery, auth-adjacent; the fix is a direct commit that says Fixes #6495",
+        "ev": [
+            ev(
+                "issue_body",
+                "body",
+                "Memos v0.31.0 serves the SPA HTML page (HTTP 200, `text/html`) for OAuth Protected "
+                "Resource Metadata discovery paths",
+            ),
+            ev(
+                "r1_code",
+                "r1:server/router/frontend/frontend.go",
+                'return requestPath == "/" || requestPath == "/index.html" || '
+                'path.Ext(requestPath) == ""',
+            ),
+        ],
+    },
+    {
+        "n": 6720,
+        "ver": "0.31.0",
+        "label": "bug_not_regression",
+        "topic": "attachments",
+        "conf": "high",
+        "rtype": "pr",
+        "fix_pr": 6721,
+        "ev": [
+            ev(
+                "issue_body",
+                "body",
+                "When I click on the Export button to create a zip file with all my memos inside, "
+                'I get an error "Failed to export memos".',
+            ),
+            ev(
+                "pr_body",
+                "pr:6721",
+                'To reproduce, create an attachment with `type: "image/*"`, link it to a memo, '
+                "and export that account.",
+            ),
+        ],
+    },
+    {
+        "n": 6434,
+        "label": "bug_not_regression",
+        "topic": "other",
+        "conf": "medium",
+        "rtype": "pr",
+        "fix_pr": 6457,
+        "note": "web UI memo creation under a date filter; not run live (needs a browser)",
+        "ev": [
+            ev(
+                "pr_body",
+                "pr:6457",
+                "Each save sent that same frozen value, so consecutive memos shared one "
+                "`createTime` and lost their order within the day.",
+            ),
+            ev(
+                "r1_code",
+                "r1:web/src/pages/Home.tsx",
+                "const defaultCreateTime = useMemo(() => "
+                "deriveDefaultCreateTimeFromFilters(filters), [filters]);",
+            ),
+        ],
+    },
 ]
+
+NOT_RUN = {"r1": "not_run", "r2": "not_run", "observation_ids": []}
+
+
+def _r(r1: str, r2: str, *obs: str) -> dict:
+    return {"r1": r1, "r2": r2, "observation_ids": list(obs)}
+
+
+# issue -> live-repro result (observation ids live in eval/bug_repro/observations.json) and, for
+# bug_not_regression, the one-line reason the bug is not a regression.
+EXTRA: dict[int, dict] = {
+    6128: {
+        "repro": _r("fails", "not_run", "obs-6128-r1-notoken", "obs-6128-r1"),
+        "reason": "R1's getAttachmentThumbnailUrl already builds the URL without a share token, and "
+        "the server answers that form with 401 (obs-6128-r1-notoken).",
+    },
+    6268: {
+        "repro": NOT_RUN,
+        "reason": "The report is about presigned S3 URLs that R1 already stores and lets expire; "
+        "#6210 replaced the mechanism.",
+    },
+    6489: {
+        "repro": _r("fails", "fails", "obs-6489-r1", "obs-6489-r2"),
+        "reason": "R1 already returns the first admin to anonymous callers (obs-6489-r1).",
+    },
+    6573: {
+        "repro": _r("fails", "fails", "obs-6573-r1", "obs-6573-r2"),
+        "reason": "R1 already answers 200 with an empty body for these attachments (obs-6573-r1).",
+    },
+    6575: {
+        "repro": NOT_RUN,
+        "reason": "R1's share panel already calls navigator.clipboard.writeText unguarded, which "
+        "is undefined over plain HTTP.",
+    },
+    6605: {
+        "repro": _r("not_run", "not_run", "obs-6605-r1", "obs-6605-r2"),
+        "reason": "Spaces do not exist at R1: /api/v1/spaces is 404 there (obs-6605-r1).",
+    },
+    6503: {
+        "repro": _r("fails", "fails", "obs-6503-r1", "obs-6503-r2"),
+        "reason": "R1 already sends auth errors as text/plain (obs-6503-r1).",
+    },
+    6458: {
+        "repro": NOT_RUN,
+        "reason": "R1's resolveBearer already swallows PAT store errors and returns anonymous.",
+    },
+    6495: {
+        "repro": _r(
+            "fails", "fails", "obs-6495-r1", "obs-6495-r1-b", "obs-6495-r2", "obs-6495-r2-b"
+        ),
+        "reason": "R1 already answers the OAuth discovery paths with the SPA page, 200 text/html "
+        "(obs-6495-r1).",
+    },
+    6720: {
+        "repro": _r(
+            "not_run",
+            "fails",
+            "obs-6720-r1",
+            "obs-6720-r1-control",
+            "obs-6720-r2",
+            "obs-6720-r2-control",
+        ),
+        "reason": "Memo export does not exist at R1: the export path is read as a user lookup and "
+        "returns 404 (obs-6720-r1).",
+    },
+    6434: {
+        "repro": NOT_RUN,
+        "reason": "R1's Home.tsx already memoizes the filter-derived createTime, so every save in "
+        "a session reuses it.",
+    },
+    6419: {
+        "repro": _r(
+            "works",
+            "fails",
+            "obs-6419-r1-delete",
+            "obs-6419-r1",
+            "obs-6419-r2-delete",
+            "obs-6419-r2",
+        ),
+    },
+    6399: {"repro": _r("works", "fails", "obs-6399-r1", "obs-6399-r2")},
+    6603: {
+        "repro": _r(
+            "works",
+            "works",
+            "obs-6603-r1",
+            "obs-6603-r2",
+            "obs-6603-26.11.1",
+            "obs-6603-ctl-r2",
+            "obs-6603-26.11.2",
+        ),
+        "broken_in": "26.11.1",
+    },
+}
 
 
 def gh(path: str, jq: str | None = None) -> str:
@@ -362,6 +649,7 @@ def version_of(body: str) -> str | None:
 
 
 def main() -> int:
+    OBS_IDS = {r["id"] for r in json.loads(OBS.read_text(encoding="utf-8"))}
     items = []
     for i, spec in enumerate(SPEC, start=1):
         n = spec["n"]
@@ -393,6 +681,14 @@ def main() -> int:
             elif src.startswith("pr:"):
                 p = prs[int(src[3:])]
                 text, url = p["body"] or "", p["html_url"]
+            elif src == "meta:state_reason":
+                text = f"state_reason: {iss.get('state_reason')}"
+            elif src.startswith("issue:"):
+                other = json.loads(gh(f"repos/{REPO}/issues/{src[6:]}"))
+                text, url = other["body"] or "", other["html_url"]
+            elif src.startswith("release:"):
+                rel = json.loads(gh(f"repos/{REPO}/releases/tags/{src[8:]}"))
+                text, url = rel["body"] or "", rel["html_url"]
             else:
                 path = src[3:]
                 text = subprocess.run(
@@ -454,6 +750,18 @@ def main() -> int:
         }
         if spec.get("note"):
             item["note"] = spec["note"]
+        extra = EXTRA.get(n, {})
+        repro = extra.get("repro", NOT_RUN)
+        for oid in repro["observation_ids"]:
+            if oid not in OBS_IDS:
+                raise SystemExit(f"#{n}: observation {oid} is not in observations.json")
+        item["repro"] = repro
+        if spec["label"] == "bug_not_regression":
+            if not extra.get("reason"):
+                raise SystemExit(f"#{n}: bug_not_regression needs a not_regression_reason")
+            item["not_regression_reason"] = extra["reason"]
+        if extra.get("broken_in"):
+            item["broken_in"] = extra["broken_in"]
         items.append(item)
         print(item["id"], n, spec["label"], item["reported_against"], shipped, stable)
     OUT.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
