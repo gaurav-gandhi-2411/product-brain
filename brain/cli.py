@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import time
+from pathlib import Path
 
 from brain import db
 from brain.ingest import code, docs, issues, tests
@@ -95,6 +96,15 @@ def main(argv: list[str] | None = None) -> None:
     up.add_argument("--from", dest="frm", default="R1")
     up.add_argument("--to", default="R2")
     up.add_argument("--db", default=None)
+    rb = sub.add_parser("rebuild-full", help="cost run: full rebuild of one release on a copy")
+    rb.add_argument("--db", required=True, help="a throwaway copy, never the real brain.db")
+    rb.add_argument("--release", default="R2")
+    rb.add_argument("--out", required=True)
+    cp = sub.add_parser("compare", help="agreement between the updated db and a full rebuild")
+    cp.add_argument("--full", required=True)
+    cp.add_argument("--release", default="R2")
+    cp.add_argument("--db", default=None)
+    cp.add_argument("--out", required=True)
     f = sub.add_parser("facts", help="look up facts by subject")
     f.add_argument("--release", default="R1")
     f.add_argument("--subj", required=True)
@@ -168,6 +178,35 @@ def main(argv: list[str] | None = None) -> None:
             print(mask(f"{name}: {p['wall_s']} s, llm {p['llm']['calls']} calls "
                        f"({p['llm']['cache_hits']} cached)"))  # fmt: skip
         print(mask(json.dumps({"counts": s["counts"], "llm_total": s["llm_total"]}, indent=1)))
+    elif args.cmd == "rebuild-full":
+        import json
+        import os
+
+        from brain import rebuild
+        from brain.redact import mask
+
+        if not os.environ.get("BRAIN_LLM_CACHE_DIR"):
+            raise SystemExit("set BRAIN_LLM_CACHE_DIR to an empty dir, or the cost is polluted")
+        con = rebuild.open_copy(args.db)
+        cleared = rebuild.clear_derived(con)
+        s = rebuild.full_rebuild(con, args.release)
+        s["cleared_rows"] = cleared
+        Path(args.out).write_text(mask(json.dumps(s, indent=1)), encoding="utf-8")
+        print(mask(json.dumps({"counts": s["counts"], "llm_total": s["llm_total"],
+                               "wall_s_total": s["wall_s_total"]}, indent=1)))  # fmt: skip
+        con.close()
+    elif args.cmd == "compare":
+        import json
+
+        from brain import rebuild
+        from brain.redact import mask
+
+        inc, full = db.connect(args.db), rebuild.open_copy(args.full)
+        res = rebuild.agreement(inc, full, args.release)
+        res["types_incremental"] = rebuild.evidence_types(inc, args.release)
+        res["types_full"] = rebuild.evidence_types(full, args.release)
+        Path(args.out).write_text(mask(json.dumps(res, indent=1)), encoding="utf-8")
+        print(mask(json.dumps({k: v for k, v in res.items() if k != "samples"}, indent=1)))
     elif args.cmd == "facts":
         from brain.facts import show
 
