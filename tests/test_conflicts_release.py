@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import shutil
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from brain import conflicts, db
+
+REAL = db.DEFAULT_DB
+
+
+def node(con: sqlite3.Connection, sid: str, rel: str) -> None:
+    db.add_source(con, source_id=sid, release=rel, kind=sid.split(":")[0], path=sid, title=sid,
+                  text=sid + " " + rel)  # fmt: skip
+
+
+def fact(con: sqlite3.Connection, fid: int, obj: str, vf: str, vt: str | None, ev: list[str],
+         status: str = "current") -> None:  # fmt: skip
+    con.execute(
+        "INSERT INTO fact(id, subj, pred, obj, confidence, valid_from, valid_to, status, "
+        "created_by) VALUES (?, 'private memo', 'visible_to', ?, 0.7, ?, ?, ?, 'ingest')",
+        (fid, obj, vf, vt, status),
+    )
+    for s in ev:
+        con.execute("INSERT INTO fact_evidence VALUES (?, ?, 'q')", (fid, s))
+
+
+def make(tmp_path: Path) -> sqlite3.Connection:
+    con = db.connect(tmp_path / "t.db")
+    for sid, rel in [("doc:R1:a#x", "R1"), ("ui:R1:pub:admin:m", "R1"), ("doc:R2:a#x", "R2"),
+                     ("ui:R2:pub:admin:m", "R2")]:  # fmt: skip
+        node(con, sid, rel)
+    # R1: docs say no, the app said no too (same types, no conflict). R2: docs still say no,
+    # the app now says yes.
+    fact(con, 1, "admin: no", "R1", None, ["doc:R1:a#x", "doc:R2:a#x"])
+    fact(con, 2, "admin: no", "R1", "R1", ["ui:R1:pub:admin:m"], status="retired")
+    fact(con, 3, "admin: yes", "R2", None, ["ui:R2:pub:admin:m"])
+    con.commit()
+    return con
+
+
+def test_a_change_between_releases_is_not_a_conflict(tmp_path: Path) -> None:
+    con = make(tmp_path)
+    r1 = conflicts.run(con, "R1")
+    assert r1["conflict_rows"] == 0  # fact 3 does not exist at R1
+    r2 = conflicts.run(con, "R2")
+    assert r2["conflict_rows"] == 1 and r2["detect"]["with_winner"] == 1
+    # fact 2 is retired at R1 and never meets fact 3, fact 1 (docs only) is the one in conflict
+    rows = con.execute("SELECT fact_a, fact_b, winner, release FROM conflict").fetchall()
+    assert rows == [(1, 3, 3, "R2")]
+    st = dict(con.execute("SELECT id, status FROM fact"))
+    assert st == {1: "conflicted", 2: "retired", 3: "current"}
+
+
+def test_doc_vs_app_is_found_without_ids(tmp_path: Path) -> None:
+    con = make(tmp_path)
+    conflicts.run(con, "R2")
+    found = conflicts.doc_vs_app(con, "R2")
+    assert len(found) == 1
+    sides = {tuple(s["types"]): s["triple"] for s in found[0]["sides"]}
+    assert sides == {("docs",): ["private memo", "visible_to", "admin: no"],
+                     ("ui",): ["private memo", "visible_to", "admin: yes"]}  # fmt: skip
+    # a rerun drops and rebuilds only this release's rows
+    assert conflicts.run(con, "R2")["conflict_rows"] == 1
+
+
+@pytest.mark.skipif(not REAL.exists(), reason="no brain.db")
+def test_r1_conflicts_are_the_same_on_the_real_db(tmp_path: Path) -> None:
+    q = "SELECT fact_a, fact_b, rule_applied, winner, note FROM conflict WHERE release = 'R1' "
+    q += "ORDER BY fact_a, fact_b"
+    copy = tmp_path / "copy.db"
+    shutil.copy(REAL, copy)
+    con = db.connect(copy)  # adds the release column to a db from before D8
+    before = con.execute(q).fetchall()
+    conflicts.run(con, "R1")
+    assert con.execute(q).fetchall() == before and len(before) == 6

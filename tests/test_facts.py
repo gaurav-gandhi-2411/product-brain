@@ -101,6 +101,9 @@ def add_fact(
     fid = int(cur.lastrowid or 0)
     for s in sources:
         con.execute("INSERT INTO fact_evidence VALUES (?,?,?)", (fid, s, "q"))
+        # evidence counts only while its source exists, so the source needs a node
+        con.execute("INSERT OR IGNORE INTO node(id, type, name, attrs) VALUES (?, 'Source', ?, ?)",
+                    (s, s, json.dumps({"release": "R1", "kind": s.split(":")[0]})))  # fmt: skip
     return fid
 
 

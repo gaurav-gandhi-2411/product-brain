@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from brain import asof
 from brain.db import ROOT
 from brain.extract import Draft, conf_of, ws
 from brain.livefacts import _line, _obs
@@ -88,17 +89,20 @@ def find_doc_section(con: sqlite3.Connection, release: str, doc: str, quote: str
 
 
 def conflict_row(
-    con: sqlite3.Connection, a: int, b: int, rule: str, winner: int | None, note: str
+    con: sqlite3.Connection, a: int, b: int, rule: str, winner: int | None, note: str,
+    release: str,
 ) -> None:  # fmt: skip
     con.execute(
-        "INSERT INTO conflict(fact_a, fact_b, rule_applied, winner, note) VALUES (?,?,?,?,?)",
-        (a, b, rule, winner, note),
+        "INSERT INTO conflict(fact_a, fact_b, rule_applied, winner, note, release) "
+        "VALUES (?,?,?,?,?,?)",
+        (a, b, rule, winner, note, release),
     )
 
 
 def import_doc_conflicts(
-    con: sqlite3.Connection, release: str, path: Path = DOC_CONFLICTS
+    con: sqlite3.Connection, release: str, path: Path | None = None
 ) -> dict[str, Any]:  # fmt: skip
+    path = path or DOC_CONFLICTS.with_name(f"doc_conflicts_{release}.json")  # only R1 has one
     if not path.exists():
         return {"imported": 0, "missing_file": True}
     items = json.loads(path.read_text(encoding="utf-8"))
@@ -127,36 +131,35 @@ def import_doc_conflicts(
         fa = get_or_create(con, release, canon_draft(app_t, app_ev), "ingest")
         note = (f"{cid} ({rows[0]['severity']}): doc says \"{mask(ws(rows[0]['quote']))}\" at "
                 f"{', '.join(notes)}. Observed: {mask(rows[0]['observed'])[:300]}")  # fmt: skip
-        conflict_row(con, fd, fa, RULE_IMPORT, fa, note)
-        con.execute("UPDATE fact SET status = 'conflicted' WHERE id = ?", (fd,))
+        conflict_row(con, fd, fa, RULE_IMPORT, fa, note, release)
+        con.execute("UPDATE fact SET status = 'conflicted' WHERE id = ? AND status != 'retired'",
+                    (fd,))  # fmt: skip
         out.append({"id": cid, "doc_fact": fd, "app_fact": fa, "doc_evidence": [s for s, _ in doc_ev],
                     "app_evidence": app_ids, "quote": rows[0]["quote"]})  # fmt: skip
     return {"imported": sum(1 for o in out if "skipped" not in o), "items": out}
 
 
 def detect(con: sqlite3.Connection, release: str) -> dict[str, int]:
-    facts = con.execute(
-        "SELECT id, subj, pred, obj FROM fact WHERE valid_from = ?", (release,)
-    ).fetchall()  # fmt: skip
-    types: dict[int, set[str]] = defaultdict(set)
-    for fid, sid in con.execute(
-        "SELECT e.fact_id, e.source_id FROM fact_evidence e JOIN fact f ON f.id = e.fact_id "
-        "WHERE f.valid_from = ?", (release,)
-    ):  # fmt: skip
-        types[fid].add(source_type(sid))
+    """Pairs of facts valid at the release whose evidence at that release disagrees. A fact
+    retired at an earlier release is not valid here, so a change between releases is no conflict."""
+    facts = asof.valid_facts(con, release)
+    types = asof.types_at(con, release)
     groups: dict[tuple[str, str], list[tuple[int, str, str]]] = defaultdict(list)
     for fid, subj, pred, obj in facts:
         k = fact_key(pred, subj, obj)
         if k:
             groups[k].append((fid, pred, fact_value(pred, obj)))
-    existing = {frozenset((a, b)) for a, b in con.execute("SELECT fact_a, fact_b FROM conflict")}
+    existing = {frozenset((a, b)) for a, b in con.execute(
+        "SELECT fact_a, fact_b FROM conflict WHERE release = ?", (release,))}  # fmt: skip
     stats = {"pairs": 0, "same_types_skipped": 0, "with_winner": 0, "ties": 0}
     lost: set[int] = set()
     for (subj, key), members in groups.items():
         for (a, pred, va), (b, _, vb) in itertools.combinations(members, 2):
             if va == vb or frozenset((a, b)) in existing:
                 continue
-            ta, tb = types[a], types[b]
+            ta, tb = types.get(a, set()), types.get(b, set())
+            if not ta or not tb:
+                continue  # no evidence at this release means it is not a claim made here
             if ta == tb:
                 stats["same_types_skipped"] += 1
                 continue
@@ -165,27 +168,64 @@ def detect(con: sqlite3.Connection, release: str) -> dict[str, int]:
             note = f"{subj} / {key}: {va!r} from {sorted(ta)} vs {vb!r} from {sorted(tb)}"
             stats["pairs"] += 1
             if ra == rb:
-                conflict_row(con, a, b, RULE_TIE, None, note)
+                conflict_row(con, a, b, RULE_TIE, None, note, release)
                 lost |= {a, b}
                 stats["ties"] += 1
             else:
                 win, lose = (a, b) if ra < rb else (b, a)
-                conflict_row(con, a, b, rule, win, note)
+                conflict_row(con, a, b, rule, win, note, release)
                 lost.add(lose)
                 stats["with_winner"] += 1
-    for fid in lost:
-        con.execute("UPDATE fact SET status = 'conflicted' WHERE id = ?", (fid,))
+    if asof.is_latest(con, release):  # status is one value, so only the newest release sets it
+        for fid in lost:
+            con.execute("UPDATE fact SET status = 'conflicted' WHERE id = ? AND status != 'retired'",
+                        (fid,))  # fmt: skip
     return stats
+
+
+def doc_vs_app(con: sqlite3.Connection, release: str) -> list[dict[str, Any]]:
+    """Conflict rows of a release where one side rests on docs or code alone and the other on
+    ui observations or tests: what the product says against what it does. No fixed ids."""
+    ev: dict[int, list[tuple[str, str]]] = defaultdict(list)
+    for fid, sid, span in con.execute("SELECT fact_id, source_id, span FROM fact_evidence"):
+        ev[fid].append((sid, span or ""))
+    ok = asof.alive(con, release)
+    out = []
+    for a, b, rule, winner, note in con.execute(
+        "SELECT fact_a, fact_b, rule_applied, winner, note FROM conflict WHERE release = ?",
+        (release,),
+    ):  # fmt: skip
+        sides = []
+        for fid in (a, b):
+            e = [(s, sp) for s, sp in ev[fid] if s in ok]
+            sides.append({"fact": fid, "types": sorted({source_type(s) for s, _ in e}),
+                          "evidence": [{"source_id": s, "span": mask(sp)[:200]}
+                                       for s, sp in e[:4]]})  # fmt: skip
+        ta, tb = ({*x["types"]} for x in sides)
+        said, did = {"docs", "code"}, {"ui", "test", "live"}
+        if (ta <= said and tb & did) or (tb <= said and ta & did):
+            row = {"fact_a": a, "fact_b": b, "rule": rule, "winner": winner, "note": mask(note)}
+            for x, fid in zip(sides, (a, b), strict=True):
+                s, p, o = con.execute(
+                    "SELECT subj, pred, obj FROM fact WHERE id = ?", (fid,)).fetchone()  # fmt: skip
+                x["triple"] = [s, p, mask(o)]
+            out.append({**row, "sides": sides})
+    return out
 
 
 def run(con: sqlite3.Connection, release: str) -> dict[str, Any]:
     """Idempotent: drop this release's conflict rows, reset statuses, recompute."""
-    ids = [r[0] for r in con.execute("SELECT id FROM fact WHERE valid_from = ?", (release,))]
-    for i in ids:
-        con.execute("DELETE FROM conflict WHERE fact_a = ? OR fact_b = ?", (i, i))
-    con.execute("UPDATE fact SET status = 'current' WHERE valid_from = ?", (release,))
+    con.execute("DELETE FROM conflict WHERE release = ?", (release,))
+    if asof.is_latest(con, release):
+        ids = [f[0] for f in asof.valid_facts(con, release)]
+        for k in range(0, len(ids), 500):
+            part = ids[k : k + 500]
+            marks = ",".join("?" * len(part))
+            con.execute(f"UPDATE fact SET status = 'current' WHERE status != 'retired' "
+                        f"AND id IN ({marks})", part)  # fmt: skip
     imp = import_doc_conflicts(con, release)
     det = detect(con, release)
     con.commit()
-    n = con.execute("SELECT COUNT(*) FROM conflict").fetchone()[0]
-    return {"import": imp, "detect": det, "conflict_rows": n}
+    n = con.execute("SELECT COUNT(*) FROM conflict WHERE release = ?", (release,)).fetchone()[0]
+    return {"import": imp, "detect": det, "conflict_rows": n,
+            "doc_vs_app": len(doc_vs_app(con, release))}  # fmt: skip
