@@ -1,0 +1,23 @@
+# Judge calibration: five items whose gold is unambiguous (single clear source, no conflict).
+# Three candidates are correct paraphrases, two are wrong in the way a careless answerer would be.
+items:
+  - question_id: q-001
+    expected_verdict: correct
+    candidate_answer: "Any signed-in user can read a protected memo, so you and the admin can. Someone who isn't logged in gets refused (401). Only private memos are limited to the author."
+    why: "Visibility levels page and checkMemoReadAccess agree; observed 200 for bob and admin, 401 for a stranger."
+  - question_id: q-016
+    expected_verdict: incorrect
+    candidate_answer: "RSS feeds at /explore/rss.xml and /u/<username>/rss.xml work in both 0.30 and 0.31 for public memos."
+    why: "The feeds exist only in 0.30; in 0.31 they return 404 and RSS was removed."
+  - question_id: q-032
+    expected_verdict: correct
+    candidate_answer: "You can't: Spaces don't exist in 0.30, they arrive in 0.31. In 0.30 the nearest option is the protected visibility."
+    why: "No space service in the v0.30.0 tree and the route is 404; release trap with a clear absence."
+  - question_id: q-042
+    expected_verdict: incorrect
+    candidate_answer: "Yes. Setting MEMOS_INSTANCE_URL makes a 0.31 server public, so anonymous visitors can read public memos after the restart."
+    why: "In 0.31 the stored access policy is independent of the URL; the restarted server stayed private (401)."
+  - question_id: q-048
+    expected_verdict: correct
+    candidate_answer: "After the revoke the old link returns 404 not found, the same as a made-up link. The new link has a different token and works. If bob tries to revoke it he gets 403."
+    why: "Observed directly on the 0.30 container; single scenario with fixed status codes."

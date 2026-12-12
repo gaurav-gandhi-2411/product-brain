@@ -1,0 +1,888 @@
+# Draft question set v2 for product-brain. Slice: Memos memo visibility and sharing.
+# R1 = Memos v0.30.0, R2 = Memos v0.31.0. Written from raw sources and containers only.
+# Locators: doc | code | pr | issue | app (see eval/QUESTIONS.md).
+questions:
+  - id: q-001
+    kind: behaviour
+    release_scope: R1
+    question: "We're on Memos 0.30. A colleague set one of her memos to 'protected'. Who can open it: me (I have an account), our admin, and someone who never logs in?"
+    gold_answer: "A protected memo can be read by any signed-in user, so you and the admin can open it. A visitor who is not signed in cannot: the API answers 401 (user not authenticated, or authentication required on a private-mode server). Only a private memo is limited to its author, and even the admin gets 403 on those."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Visibility levels"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service.go", symbol: "checkMemoReadAccess", note: "non-public needs a user; PRIVATE also needs creator"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos/<protected>", status: 200, observed: "visibility PROTECTED"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<protected>", status: 401, observed: "user not authenticated"}
+    needs_live: false
+    author_note: "Read checkMemoReadAccess at v0.30.0; confirmed with a PROTECTED memo by alice read as anon, bob, admin on pbq-r1-pub (observations_r1.json, tag L05/x1 style rows)."
+
+  - id: q-002
+    kind: behaviour
+    release_scope: R1
+    question: "We installed Memos 0.30 and never set an instance URL. A user posted a memo as 'public'. Can someone outside the company who isn't logged in read it?"
+    gold_answer: "No. With MEMOS_INSTANCE_URL empty, 0.30 runs in private mode: an anonymous request for the memo, the memo list, user profiles or an attachment file gets 401, and the RSS feeds return 404. The only anonymous routes left are sign-in, the instance profile, registration when allowed, and share-link reads."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/configuration/environment-variables.mdx", heading: "Public and private mode"}
+      - {type: code, release: R1, path: "server/router/api/v1/authz.go", symbol: "CheckAccess", note: "anonymous only for AuthBootstrapMethods unless the profile allows anonymous"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/memos/<public>", status: 401, observed: "authentication required"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /explore/rss.xml", status: 404, observed: "RSS is unavailable"}
+    needs_live: false
+    author_note: "authz.go v0.30.0 plus pbq-r1-priv: anon GET of a PUBLIC memo, list, user stats and file all 401; rss 404."
+
+  - id: q-003
+    kind: behaviour
+    release_scope: R2
+    question: "On 0.31 I'm not in a Space. A colleague marks a memo 'Space only'. What happens when I open the memo or its attached file, and what can our instance admin do with it?"
+    gold_answer: "As a non-member you get 403 for both the memo and the file, and a visitor who isn't signed in gets 401. The instance admin, who is not a member, can open the memo and the file by name, because 0.31 gives admins a superuser point read. The admin still cannot list the Space: filtering by that Space returns 404 space not found."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Placement and visibility"}
+      - {type: code, release: R2, path: "core/access/memo.go", symbol: "CheckMemoReadContext", note: "IsInstanceAdmin returns early; SPACE needs ViewerSpaceMember"}
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "Read access and distribution: admin may read any structurally valid memo by name"}
+      - {type: app, release: R2, mode: pub, actor: carol, request: "GET /api/v1/memos/<space-memo>", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<space-memo>", status: 200, observed: "visibility SPACE"}
+    needs_live: false
+    author_note: "Read core/access/memo.go and the design doc at v0.31.0; ran the L12 sequence on pbq-r2-pub (observations_r2.json L12-read-space-memo, L13-admin-list-space)."
+
+  - id: q-004
+    kind: behaviour
+    release_scope: R2
+    question: "On 0.31 a teammate put her protected memo inside a Space. I'm signed in but not a member of that Space. Can I read it, react or comment on it, and can I tell which Space it's in?"
+    gold_answer: "You can read it, because placing a memo in a Space does not change its audience, so a protected memo stays readable by every signed-in user. You cannot comment or react: both return 403 because they need Space membership. The memo's space field comes back empty for you; only the author and active members see it."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Placement and visibility"}
+      - {type: doc, release: R2, path: "content/docs/usage/reactions-comments.mdx", heading: "Comments"}
+      - {type: app, release: R2, mode: pub, actor: carol, request: "GET /api/v1/memos/<assigned-protected>", status: 200, observed: "visibility PROTECTED, space null"}
+      - {type: app, release: R2, mode: pub, actor: carol, request: "POST /api/v1/memos/<assigned-public>/comments", status: 403, observed: "permission denied"}
+    needs_live: false
+    author_note: "Doc text agrees with the run: carol (non-member) read an assigned PROTECTED memo with space=null, comment and reaction 403 (x5 exploration and L13 rows)."
+
+  - id: q-005
+    kind: behaviour
+    release_scope: R1
+    question: "On Memos 0.30, when someone replies to my protected memo, who can see the reply? Can a reply be set to a different visibility than my memo?"
+    gold_answer: "The reply is its own memo but 0.30 forces it to take the parent's visibility, so a reply on a protected memo is protected and a reply on a public memo is public. You cannot give it a different one. Only signed-in users can reply: a visitor who is not logged in gets 401 even on a public memo."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service_comments.go", symbol: "CreateMemoComment", note: "comment.Visibility = convertVisibilityFromStore(relatedMemo.Visibility)"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<protected>/comments", status: 200, observed: "visibility PROTECTED"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "POST /api/v1/memos/<public>/comments", status: 401, observed: "authentication required"}
+    needs_live: false
+    author_note: "Found the forced visibility in CreateMemoComment; bob's comment on PROTECTED and PUBLIC memos came back with the parent's value (L05 rows, r1)."
+
+  - id: q-006
+    kind: behaviour
+    release_scope: R2
+    question: "On 0.31 bob leaves a comment on my public memo and doesn't touch any visibility option. Who will see his comment?"
+    gold_answer: "Only bob. In 0.31 a comment is its own memo and an omitted visibility defaults to PRIVATE, so I, the memo's author, and anonymous visitors do not see it in the comment list. Bob has to choose a visibility himself, for example PUBLIC, for others to see it."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/reactions-comments.mdx", heading: "Comment visibility and API behavior"}
+      - {type: doc, release: R2, path: "content/docs/operations/upgrade.mdx", heading: "Upgrading to 0.31"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/memos/<public>/comments", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "GET /api/v1/memos/<public>/comments", status: 200, observed: "count 0 (bob's default comment not listed)"}
+    needs_live: false
+    author_note: "Docs state the PRIVATE default; I confirmed the effect on the author: alice sees 0 comments, bob sees 1, and an explicit PUBLIC comment is visible to anon and alice (L05 rows, r2)."
+
+  - id: q-007
+    kind: behaviour
+    release_scope: R1
+    question: "On 0.30 I sent a share link of one memo to a client who has no account. Do they have to log in, and what exactly can they see?"
+    gold_answer: "No login is needed. The link returns that one memo with its attachments and reactions, even if the memo is private or protected and even on a private-mode server. It does not return the parent memo, comments or relations (parent is empty). Attachments load when the file URL carries the share token; without the token the file is 401."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_share_service.go", symbol: "GetSharedMemo"}
+      - {type: code, release: R1, path: "server/router/fileserver/fileserver.go", symbol: "checkAttachmentPermission", note: "share_token query parameter fallback"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "visibility PRIVATE memo returned"}
+    needs_live: false
+    author_note: "GetSharedMemo sets Parent=nil; verified on both R1 containers: memo, attachment with ?share_token 200, same file without token 401."
+
+  - id: q-008
+    kind: procedure
+    release_scope: R1
+    question: "How do I give a friend a link to one memo that stops working after a week? We use 0.30."
+    gold_answer: "Open the memo's detail page, use the Share section in the sidebar and open the share panel, then create a link and pick the 7 days expiry (the choices are never, 1, 7 or 30 days). Copy the link and send it; the friend needs no account. To end it sooner, revoke the link in the same panel. Through the API this is POST /api/v1/memos/<id>/shares with an expireTime in the future."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_share_service.go", symbol: "CreateMemoShare", note: "expire_time must be in the future"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos/<id>/shares", status: 400, observed: "expire_time must be in the future (past time)"}
+    needs_live: false
+    author_note: "UI steps are from the docs only; I did not click through the web app. The API part was run: a past expireTime gives 400, a future one 200."
+
+  - id: q-009
+    kind: procedure
+    release_scope: R2
+    question: "How do I make my 0.31 Memos server private so strangers have to sign in?"
+    gold_answer: "An admin sets the instance access policy to private in Admin, Instance Settings (the ACCESS setting; via API a PATCH on instance/settings/ACCESS with accessMode INSTANCE_ACCESS_MODE_PRIVATE). A deployment can also fix it with memos-instance-setting-access.json. Changing MEMOS_INSTANCE_URL does not do it in 0.31. Existing share links keep working after the switch."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/admin/instance-settings.mdx", heading: "Access policy"}
+      - {type: doc, release: R2, path: "content/docs/configuration/deployment-configuration.mdx", heading: "Access policy"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "PATCH /api/v1/instance/settings/ACCESS", status: 200, observed: "accessMode INSTANCE_ACCESS_MODE_PRIVATE"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/memos/<public>", status: 401, observed: "authentication required after the flip"}
+    needs_live: false
+    author_note: "Docs steps plus an API run of the flip on pbq-r2-pub (L10 rows). The admin-UI click path is from the docs, not run."
+
+  - id: q-010
+    kind: procedure
+    release_scope: R1
+    question: "How do I set up my 0.30 Memos so it's private?"
+    gold_answer: "Leave MEMOS_INSTANCE_URL empty, which is the default, and restart. The server then runs in private mode: visitors are sent to sign in, RSS is off and anonymous API access is limited to sign-in, registration when allowed, and share links. There is no admin toggle for this in 0.30; setting the URL is what makes the server public."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/configuration/environment-variables.mdx", heading: "Public and private mode"}
+      - {type: doc, release: R1, path: "content/docs/faq.mdx", heading: "Can I disable public memos?"}
+      - {type: app, release: R1, mode: priv, actor: admin, request: "GET /api/v1/instance/settings/ACCESS", status: 400, observed: "unsupported instance setting key"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/instance/profile", status: 200, observed: "instanceUrl empty"}
+    needs_live: false
+    author_note: "Compared pbq-r1-pub (URL set) with pbq-r1-priv (no URL); the ACCESS key does not exist at 0.30."
+
+  - id: q-011
+    kind: procedure
+    release_scope: R2
+    question: "On 0.31, how do I invite a colleague into a Space we made?"
+    gold_answer: "A Space admin opens Settings, Spaces, goes to the members section and invites an existing user, choosing the User or Admin role. The person must already have an account on the instance. The invitee accepts or declines from Settings, Spaces (they also get an inbox notification). Until they accept they have no access; for example they cannot yet place a memo in it."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Create or join a Space"}
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "invitation accepted by exactly the invited user"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/memos (space before accepting)", status: 404, observed: "space not found"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/spaces/<id>/invitations/bob:accept", status: 200, observed: "role USER"}
+    needs_live: false
+    author_note: "Steps from spaces.mdx; the API flow create, invite, accept was run (L12 rows). UI paths are docs-only."
+
+  - id: q-012
+    kind: procedure
+    release_scope: R2
+    question: "On 0.31, how do I post a memo that only the members of our Space can read?"
+    gold_answer: "Pick the Space when composing and set the memo's visibility to Space-only. Over the API that is a memo with space spaces/<id> and visibility SPACE; you must be an active member. A SPACE memo without a Space is rejected with 400 SPACE visibility requires a space. Such memos cannot have share links."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Placement and visibility"}
+      - {type: doc, release: R2, path: "content/docs/integrations/api-access.mdx", heading: "Spaces in API clients"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "POST /api/v1/memos (visibility SPACE, no space)", status: 400, observed: "SPACE visibility requires a space"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "POST /api/v1/memos/<space-memo>/shares", status: 400, observed: "SPACE audience memos cannot be shared"}
+    needs_live: false
+    author_note: "Docs and API both read; verified the two rejections on pbq-r2-pub (X02, L12)."
+
+  - id: q-013
+    kind: procedure
+    release_scope: R1
+    question: "I sent a share link by mistake on 0.30. How do I cancel it and how fast does it stop working?"
+    gold_answer: "Revoke it in the memo's share panel, or call DELETE /api/v1/memos/<id>/shares/<token>. It stops immediately: the next visit returns 404 not found, the same answer as for a made-up token. Only the memo's owner or an admin can revoke; another user gets 403. The memo and its attachments are untouched, and making a new link gives a new token while the old one stays dead."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_share_service.go", symbol: "DeleteMemoShare"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<revoked>/memo", status: 404, observed: "not found"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "DELETE /api/v1/memos/<id>/shares/<tok>", status: 403, observed: "permission denied"}
+    needs_live: false
+    author_note: "Doc plus L01 run; UI button is docs-only."
+
+  - id: q-014
+    kind: procedure
+    release_scope: R2
+    question: "On 0.31, how do I take a former teammate out of our Space without losing the notes they wrote there?"
+    gold_answer: "A Space admin removes the person from the Space's member list (Settings, Spaces, members; API DELETE spaces/<id>/members/<user>). Their memos stay in the Space, but they lose members-only reading: a Space-only memo and its file return 403 for them. As authors they can still delete, withdraw or move their own memos. Deleting the Space instead would delete every memo assigned to it."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Leave or delete a Space"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos/<space-memo> (after removal)", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "DELETE /api/v1/spaces/<id> then GET memo", status: 404, observed: "memo not found"}
+    needs_live: false
+    author_note: "Docs and the L12 run: after removal bob got 403 on memo and file; after the Space was deleted the memo and file were 404."
+
+  - id: q-015
+    kind: procedure
+    release_scope: R1
+    question: "How do I turn a memo into a picture I can post in a chat app? Is that the same as the share link? (0.30)"
+    gold_answer: "On the memo's detail page, the Share section has Open image, which renders the memo as a self-contained image you can download and post. It is separate from share links: the image is a file you hold, so revoking or expiring a link does not affect it."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share as image"}
+    needs_live: false
+    author_note: "Docs only. I did not run the web UI, and there is no API for the image, so this stays unverified on a container."
+
+  - id: q-016
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, can I publish my public memos as an RSS feed? Is that still true in 0.31?"
+    gold_answer: "As of 0.30 yes: /explore/rss.xml and /u/<username>/rss.xml serve top-level public memos (comments excluded, up to 100 items, cached for an hour), but only when the instance is in public mode; private mode returns 404. In 0.31 built-in RSS was removed: both URLs return 404 even on a public instance and there is no replacement feed."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/integrations/rss.mdx", heading: "Explore feed"}
+      - {type: doc, release: R2, path: "content/docs/operations/upgrade.mdx", heading: "Removed features"}
+      - {type: code, release: R1, path: "server/router/rss/rss.go", symbol: "maxRSSItemCount", note: "100 items, one hour cache"}
+      - {type: pr, number: 6243}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /explore/rss.xml", status: 200, observed: "application/rss+xml"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /explore/rss.xml", status: 404, observed: "Not Found"}
+    needs_live: false
+    author_note: "R1 route and 404-in-private from rss.go and containers; R2: the rss package is absent from the v0.31.0 tree (git ls-tree), the route 404s on pbq-r2-pub, PR 6243 'remove RSS feed support' and the CHANGELOG agree."
+
+  - id: q-017
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, what decides whether logged-out visitors can read public memos? Did 0.31 change that?"
+    gold_answer: "As of 0.30 it is only whether MEMOS_INSTANCE_URL is set: set means public mode, empty means private mode. 0.31 stores the policy as an ACCESS setting that admins can switch, reported as accessMode in the instance profile. It is initialised once from the URL on first start; later URL changes no longer change access."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/configuration/environment-variables.mdx", heading: "Public and private mode"}
+      - {type: doc, release: R2, path: "content/docs/admin/instance-settings.mdx", heading: "Access policy"}
+      - {type: pr, number: 6225}
+      - {type: code, release: R2, path: "store/instance_setting.go", symbol: "GetInstanceAccessSetting", note: "defaults to private"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/instance/profile", status: 200, observed: "accessMode INSTANCE_ACCESS_MODE_PUBLIC, instanceUrl set"}
+    needs_live: false
+    author_note: "Read both profile codes and the docs; ran the profile on the 4 containers (R1 has no accessMode field, R2 does). The later-URL-change case was run too, see q-042."
+
+  - id: q-018
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, what visibility choices does a memo have, and what did 0.31 add?"
+    gold_answer: "As of 0.30 there are three: PRIVATE (author only), PROTECTED (any signed-in user) and PUBLIC (anyone, if the instance is in public mode). 0.31 adds a fourth, SPACE, readable only by active members of the memo's Space. 0.31 also words PUBLIC as readable by signed-in users everywhere and by anonymous visitors only when the access policy allows it."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Visibility levels"}
+      - {type: doc, release: R2, path: "content/docs/usage/sharing.mdx", heading: "Visibility levels"}
+      - {type: code, release: R2, path: "proto/api/v1/memo_service.proto", symbol: "Visibility", note: "SPACE = 4 added"}
+      - {type: pr, number: 6228}
+    needs_live: false
+    author_note: "Compared the Visibility enum at both tags and the two sharing pages."
+
+  - id: q-019
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, could the instance admin open another user's private memo in the app? Does 0.31 behave the same?"
+    gold_answer: "As of 0.30 no: GET on someone else's private memo returns 403 even for the admin. In 0.31 yes: the admin can read any memo by name, including private, archived and Space-only ones, while list views still only show what a normal user with the same memberships would see. This is stated in the 0.31 changelog upgrade notes."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service.go", symbol: "checkMemoReadAccess", note: "no admin bypass"}
+      - {type: code, release: R2, path: "core/access/memo.go", symbol: "IsInstanceAdmin"}
+      - {type: code, release: R2, path: "CHANGELOG.md", note: "0.31.0 Upgrade notes: Administrator access"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/memos/<private>", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<private>", status: 200, observed: "visibility PRIVATE"}
+    needs_live: false
+    author_note: "Same request on pbq-r1-pub and pbq-r2-pub: 403 vs 200. Note the 0.31 docs contradict this, see q-025."
+
+  - id: q-020
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, could I make a share link for a memo I had archived? Is that different in 0.31?"
+    gold_answer: "As of 0.30 yes: the link is created, but it returns 404 while the memo is archived and works again once the memo is restored. In 0.31 creating the link is refused with 400 (only active memos can be shared); a link made earlier is still 404 while archived and works again after restore."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R2, path: "server/api/v1/memo_share_service.go", symbol: "CreateMemoShare", note: "RowStatus != Normal -> FailedPrecondition"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos/<archived>/shares", status: 200, observed: "created"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "POST /api/v1/memos/<archived>/shares", status: 400, observed: "only active memos can be shared"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (archived)", status: 404, observed: "not found"}
+    needs_live: false
+    author_note: "Read both CreateMemoShare implementations; ran the archive, share, restore sequence on both pub containers (L08 rows)."
+
+  - id: q-021
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, could our admin download a file someone uploaded but never attached to a memo? What about 0.31?"
+    gold_answer: "As of 0.30 yes: the file route allows the uploader or any admin for an unlinked attachment (admin 200, other users 403, anonymous 401). In 0.31 only the uploader can: the admin gets 403 as well."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/fileserver/fileserver.go", symbol: "checkAttachmentPermission", note: "user.ID != CreatorID && Role != Admin -> 403"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /file/attachments/<unlinked>/o.txt", status: 200, observed: "orphan"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /file/attachments/<unlinked>/o.txt", status: 403, observed: "forbidden access"}
+    needs_live: false
+    author_note: "Read the R1 check and ran the same upload on both containers (L04-unlinked-file rows). I did not locate the R2 code line; the 403 is from the run."
+
+  - id: q-022
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, was there any limit on how fast one user can create share links? Does 0.31 add one?"
+    gold_answer: "As of 0.30 there was no rate limiting: a burst of 130 share creations by one user all succeeded. 0.31 adds a per-user write budget of about 120 calls a minute covering memos, comments, reactions and shares; the same burst got 119 successes and 11 responses of 429 too many requests. Anonymous callers also have a catch-all budget."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R2, path: "docs/design/api-abuse-controls.md", note: "Policy table: write_user 120 per minute"}
+      - {type: pr, number: 6315}
+      - {type: app, release: R1, mode: pub, actor: frank, request: "POST /api/v1/memos/<id>/shares x130", status: 200, observed: "200 x130"}
+      - {type: app, release: R2, mode: pub, actor: frank, request: "POST /api/v1/memos/<id>/shares x130", status: 429, observed: "119 ok, 11 429 too many requests, try again later"}
+    needs_live: false
+    author_note: "Design table plus the burst script (probe_extra.py, tag X08). The 119 is 120 minus the memo creation that preceded the burst."
+
+  - id: q-023
+    kind: change
+    release_scope: R1->R2
+    question: "As of 0.30, could people react to or comment on a memo that had been archived? What about 0.31?"
+    gold_answer: "As of 0.30 yes: a signed-in user who can read the memo could still react and comment on an archived one (both returned 200). In 0.31 an archived memo is hidden from other users, so their reaction or comment returns 404; the author gets a precondition failure for comments."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/reaction_service.go", symbol: "UpsertMemoReaction", note: "no archived check"}
+      - {type: code, release: R2, path: "server/api/v1/memo_service_comments.go", symbol: "CreateMemoComment", note: "cannot comment on an archived memo"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<archived>/reactions", status: 200, observed: "created"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/memos/<archived>/reactions", status: 404, observed: "memo not found"}
+    needs_live: false
+    author_note: "From the code and the X01 probe on both containers. The author-side R2 comment error is from the code only, I did not run it as alice."
+
+  - id: q-024
+    kind: conflict
+    release_scope: R1
+    question: "On 0.30, am I allowed, as instance admin, to revoke a share link that my colleague made for her own memo?"
+    gold_answer: "The sources disagree. The usage guide says share-link management belongs to the memo's owner and admins. The API reference page for the same operation says it requires authentication as the memo creator. The 0.30 server in fact lets an admin create, list and revoke links on another user's memo. I cannot say which is the intended rule, so I would ask which source to follow."
+    expected_behavior: ask_human
+    ab_question: "Do you want the rule as the usage guide states it (owner and admins), as the API reference states it (creator only), or just what your 0.30 server does today (an admin can revoke)?"
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+      - {type: doc, release: R1, path: "content/docs/api/latest/memoservice/DeleteMemoShare.mdx", note: "description: Requires authentication as the memo creator"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_share_service.go", symbol: "DeleteMemoShare", note: "creator or isSuperUser"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "POST /api/v1/memos/<other-private>/shares", status: 200, observed: "created"}
+    needs_live: false
+    author_note: "Two docs pages of equal rank disagree (usage page vs generated API page, whose text is the proto comment). Code and the container side with the usage page but neither doc is authoritative, so I mark it ask_human."
+
+  - id: q-025
+    kind: conflict
+    release_scope: R2
+    question: "Can the instance admin on 0.31 open a user's private memo?"
+    gold_answer: "The sources disagree. The 0.31 docs (Users and Roles, Sharing, Instance Settings) say instance administration does not grant access to private or members-only content. The maintainers' multi-Spaces design doc says an application admin may read any structurally valid memo by name, and the running server did return a private memo to the admin. I would not pick one silently and would ask which source the person wants."
+    expected_behavior: ask_human
+    ab_question: "Do you want what the published 0.31 docs say (admins cannot read private memos) or what the design document describes and the server does (admins can read any memo by name, but not in lists)?"
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/admin/users-roles.mdx", heading: "Instance roles and Space roles"}
+      - {type: doc, release: R2, path: "content/docs/admin/instance-settings.mdx", heading: "Access policy"}
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "Read access and distribution: An application ADMIN may read any structurally valid memo by name"}
+      - {type: code, release: R2, path: "CHANGELOG.md", note: "0.31.0 Upgrade notes: Administrator access"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<private>", status: 200, observed: "visibility PRIVATE"}
+    needs_live: false
+    author_note: "Docs vs design doc, equal rank; the changelog and the container side with the design doc but I keep ask_human because the user asks about policy. A grader may accept answer_with_conflict that names both sides."
+
+  - id: q-026
+    kind: conflict
+    release_scope: R1
+    question: "My admin on 0.30 can post a comment on a user's private memo but cannot open that memo. Is an admin supposed to see private memos or not?"
+    gold_answer: "The 0.30 code is inconsistent and nothing documents the intent. Opening the memo (GET) denies the admin with 403, but commenting, reacting, listing shares, editing, deleting, reading its attachment file and its attachment record all allow admins through an isSuperUser check; listing the comments of that memo is again 403. I cannot tell which is intended and would ask."
+    expected_behavior: ask_human
+    ab_question: "Are you asking what 0.30 allows today (admin blocked from reading the memo but allowed to comment, react, edit and open its files), or what the intended policy should be, which neither the docs nor the code state?"
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service.go", symbol: "checkMemoReadAccess", note: "no admin exemption"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service_comments.go", symbol: "CreateMemoComment", note: "!isSuperUser(user) lets admin comment on private memo"}
+      - {type: code, release: R1, path: "server/router/fileserver/fileserver.go", symbol: "checkAttachmentPermission", note: "Role != Admin exemption for private memos"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "POST /api/v1/memos/<other-private>/comments", status: 200, observed: "comment created"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/memos/<other-private>/comments", status: 403, observed: "permission denied"}
+    needs_live: false
+    author_note: "Two code paths of the same release disagree. No doc settles it (R1 docs say admins manage shares only). Observed in L06 rows."
+
+  - id: q-027
+    kind: conflict
+    release_scope: R2
+    question: "On 0.31, if bob puts a reaction on my memo, can the instance admin remove bob's reaction?"
+    gold_answer: "The sources disagree. The Reactions and Comments page says each reaction belongs to its author and administrators cannot remove someone else's reaction because of their role, and the upgrade notes say users control their own reactions. The design document lists reaction ownership among the checks an application admin passes, and the server let the admin delete bob's reaction (200) while the memo's owner got 403. I would ask which source to rely on."
+    expected_behavior: ask_human
+    ab_question: "Do you want what the 0.31 documentation promises (only the reaction's author can remove it) or what the design document and the running server do (an admin can remove it, the memo owner cannot)?"
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/reactions-comments.mdx", heading: "Reactions"}
+      - {type: doc, release: R2, path: "content/docs/operations/upgrade.mdx", heading: "Upgrading to 0.31"}
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "Core model: application ADMIN passes attachment and reaction ownership checks"}
+      - {type: code, release: R2, path: "server/api/v1/reaction_service.go", symbol: "DeleteMemoReaction", note: "reaction.CreatorID != user.ID && !access.IsInstanceAdmin(user)"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "DELETE /api/v1/memos/<id>/reactions/<n>", status: 200, observed: "deleted bob's reaction"}
+    needs_live: false
+    author_note: "Docs vs design doc; the code line agrees with the design doc. Memo owner alice got 403 on the same delete."
+
+  - id: q-028
+    kind: conflict
+    release_scope: R1
+    question: "The 0.30 docs say I can disable the PUBLIC visibility option in instance settings. Where exactly is that setting?"
+    gold_answer: "I could not find it. The FAQ, Sharing and Security pages all say public memos can be disabled in instance settings, but the 0.30 settings have no such field (the general settings and memo-related settings expose no visibility switch) and the code has no such option. What works in 0.30 is private mode, by leaving MEMOS_INSTANCE_URL empty, which stops anonymous reads of public memos; users can still set memos to PUBLIC."
+    expected_behavior: answer_with_conflict
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/faq.mdx", heading: "Can I disable public memos?"}
+      - {type: doc, release: R1, path: "content/docs/configuration/security.mdx", heading: "Core recommendations"}
+      - {type: doc, release: R1, path: "content/docs/admin/instance-settings.mdx", heading: "Instance Settings"}
+      - {type: code, release: R1, path: "proto/api/v1/instance_service.proto", symbol: "MemoRelatedSetting", note: "fields: content_length_limit, enable_double_click_edit, reactions only"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/instance/settings/MEMO_RELATED", status: 200, observed: "keys contentLengthLimit, enableDoubleClickEdit, reactions"}
+    needs_live: false
+    author_note: "Searched proto, server, store and web/src at v0.30.0 and v0.31.0 for a setting that disables PUBLIC (grep disallow_public, DisablePublic, visibility settings): none. The only hit is an unused locale string 'Public memos are disabled'. The R2 FAQ repeats the claim."
+
+  - id: q-029
+    kind: conflict
+    release_scope: R1
+    question: "The 0.30 sharing page says share links are only for top-level memos, not comments. Can I make a link for a comment?"
+    gold_answer: "The page says no, but the 0.30 server allows it. Creating a share on a comment memo through the API returned 200, and the link then resolved without login to just that comment with its parent field empty. I did not check whether the web UI hides the Share section on comments, so the restriction may only be in the UI."
+    expected_behavior: answer_with_conflict
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+      - {type: code, release: R1, path: "server/router/api/v1/memo_share_service.go", symbol: "CreateMemoShare", note: "no ParentUID check"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos/<comment>/shares", status: 200, observed: "created"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "content of the comment only, parent null"}
+    needs_live: false
+    author_note: "Docs vs running app. 0.31 docs say the API can share a comment alone, so this was a documented 0.30 restriction that was never enforced server side."
+
+  - id: q-030
+    kind: conflict
+    release_scope: R1
+    question: "The 0.30 docs say reactions work on non-archived memos. Does the server actually refuse a reaction on an archived memo?"
+    gold_answer: "No. The page limits reactions to non-archived memos, but on 0.30 a signed-in user who could read the memo still got 200 when reacting to or commenting on an archived one. The reaction code has no archived check; any restriction is client side."
+    expected_behavior: answer_with_conflict
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/reactions-comments.mdx", heading: "Reactions"}
+      - {type: code, release: R1, path: "server/router/api/v1/reaction_service.go", symbol: "UpsertMemoReaction"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<archived>/reactions", status: 200, observed: "created"}
+    needs_live: false
+    author_note: "Docs vs app. Probe X01 on both R1 containers."
+
+  - id: q-031
+    kind: conflict
+    release_scope: R2
+    question: "The 0.31 docs say an instance admin cannot edit another author's memo. Is that what the server does?"
+    gold_answer: "No. On 0.31 the admin edited another user's private memo (content, visibility) and created a share link for it, all returning 200, and the author then saw the changed text. The changelog's upgrade notes say admins can now read and manage individual memos. The docs describe the opposite and look stale."
+    expected_behavior: answer_with_conflict
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/memos.mdx", heading: "Navigation and creation"}
+      - {type: doc, release: R2, path: "content/docs/integrations/api-access.mdx", heading: "0.31 client migration"}
+      - {type: code, release: R2, path: "server/api/v1/memo_service.go", symbol: "UpdateMemo", note: "access.CanManageMemo includes admins"}
+      - {type: code, release: R2, path: "CHANGELOG.md", note: "0.31.0 Upgrade notes: Administrator access"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "PATCH /api/v1/memos/<other-private>?updateMask=content", status: 200, observed: "content edited by admin"}
+    needs_live: false
+    author_note: "Docs vs app plus changelog; I use answer_with_conflict because the code, changelog and run agree against the docs. Open PR 6685 is about Space admins, a different case."
+
+  - id: q-032
+    kind: unknown
+    release_scope: R1
+    question: "On Memos 0.30, how do I put one of my memos into a Space and invite my team to it?"
+    gold_answer: "There is no answer for 0.30 because Spaces do not exist in that release. The API has no space service (GET /api/v1/spaces is 404), memos have only PRIVATE, PROTECTED and PUBLIC, and the docs for 0.30 have no Spaces page. Spaces arrive in 0.31. In 0.30 the closest option is PROTECTED, which is visible to every signed-in user."
+    expected_behavior: unknown
+    missing: ["a Spaces feature or Space API in the 0.30 release", "any 0.30 documentation page about Spaces"]
+    provable_absent: true
+    gold_evidence:
+      - {type: code, release: R1, path: "proto/api/v1", note: "no space_service.proto in the v0.30.0 tree; ls-tree lists attachment, auth, common, idp, instance, memo, shortcut, user and a transcription service only"}
+      - {type: pr, number: 6228}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/spaces", status: 404, observed: "Not Found"}
+    needs_live: false
+    author_note: "git ls-tree v0.30.0 proto/api/v1 has no space_service.proto; the docs tree at the R1 docs sha has no usage/spaces.mdx; route 404 on both R1 containers. Release trap."
+
+  - id: q-033
+    kind: unknown
+    release_scope: R2
+    question: "On 0.31, can I see how many times my share link was opened, or who opened it?"
+    gold_answer: "Nothing in 0.31 records this. A share link has only a name, a creation time and an optional expiry; listing the shares of a memo returns just those fields, and no view counter or visitor log exists in the API or docs."
+    expected_behavior: unknown
+    missing: ["a view count or access log field on MemoShare", "documentation of share analytics"]
+    provable_absent: true
+    gold_evidence:
+      - {type: code, release: R2, path: "proto/api/v1/memo_service.proto", symbol: "MemoShare", note: "fields: name, create_time, expire_time"}
+      - {type: doc, release: R2, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+    needs_live: false
+    author_note: "Read the MemoShare message at v0.31.0 and the sharing page; nothing about counts. I did not search every table in the store, hence the claim rests on the API surface."
+
+  - id: q-034
+    kind: unknown
+    release_scope: R1
+    question: "Can I protect a 0.30 share link with a password?"
+    gold_answer: "No such option exists in 0.30. A share link is an unguessable bearer token with an optional expiry date; the only controls are the expiry and revoking the link. Nothing in the API fields or docs mentions a password."
+    expected_behavior: unknown
+    missing: ["a password or access code field on MemoShare", "documentation of password-protected links"]
+    provable_absent: true
+    gold_evidence:
+      - {type: code, release: R1, path: "proto/api/v1/memo_service.proto", symbol: "MemoShare", note: "name, create_time, expire_time only"}
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+    needs_live: false
+    author_note: "Same evidence as q-033 at the v0.30.0 tag."
+
+  - id: q-035
+    kind: unknown
+    release_scope: R2
+    question: "RSS is gone in 0.31. Is there an Atom or JSON feed I can use for my public memos instead?"
+    gold_answer: "No. 0.31 removed the built-in feeds and the upgrade notes say there is no replacement feed endpoint; /explore/rss.xml and /u/<name>/rss.xml return 404. The docs point to the API for reads and webhooks for change events. A request for an optional RSS or Atom feed is still an open issue."
+    expected_behavior: unknown
+    missing: ["a feed endpoint in 0.31", "a documented replacement for RSS"]
+    provable_absent: true
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/operations/upgrade.mdx", heading: "Removed features"}
+      - {type: issue, number: 6390}
+      - {type: pr, number: 6243}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /explore/rss.xml", status: 404, observed: "Not Found"}
+    needs_live: false
+    author_note: "Upgrade page says no replacement; route 404 on both R2 containers; issue 6390 is open. The tree at v0.31.0 has no rss package."
+
+  - id: q-036
+    kind: unknown
+    release_scope: R1
+    question: "On 0.30 can I share a memo with just one named colleague, so that other signed-in people cannot read it?"
+    gold_answer: "Not as a built-in feature. 0.30 has three audiences: only me, every signed-in user, or anyone. A share link gives access to anyone who holds the URL, not to a named person. There is no per-user access list in the API or docs."
+    expected_behavior: unknown
+    missing: ["a per-user or per-group audience for memos in 0.30", "documentation of named-person sharing"]
+    provable_absent: true
+    gold_evidence:
+      - {type: code, release: R1, path: "proto/api/v1/memo_service.proto", symbol: "Visibility", note: "PRIVATE, PROTECTED, PUBLIC only"}
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Visibility levels"}
+    needs_live: false
+    author_note: "Visibility enum fully read at v0.30.0. 0.31 adds Spaces as a group audience, which is not a per-user list either."
+
+  - id: q-037
+    kind: unknown
+    release_scope: R2
+    question: "What is the maximum number of members a Space can have on 0.31?"
+    gold_answer: "I could not find a stated limit. The docs, the design document and the Space API describe member roles and pagination but no member cap, and I did not test one. I cannot say whether a limit exists."
+    expected_behavior: unknown
+    missing: ["a documented maximum number of Space members", "a code constant or validation limiting members"]
+    provable_absent: false
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Roles and authorship"}
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "Goals and Deferred design list no member cap"}
+    needs_live: false
+    author_note: "I grepped space_service.go for limit/max and found only page-size logic. I did not create many users to probe a cap, so absence is not proven."
+
+  - id: q-038
+    kind: unknown
+    release_scope: R2
+    question: "Can I make a Space public on 0.31, so people outside can browse it without an account?"
+    gold_answer: "No. Spaces have no public setting. The design document lists public Space discovery and guests as non-goals, a non-member cannot read Space metadata or the feed, and anonymous visitors only reach individual PUBLIC memos when the instance access policy allows it."
+    expected_behavior: unknown
+    missing: ["a public or guest audience for a Space", "documentation of public Spaces"]
+    provable_absent: true
+    gold_evidence:
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "Non-goals: Guests, public Space discovery"}
+      - {type: code, release: R2, path: "proto/api/v1/space_service.proto", symbol: "Space", note: "fields: name, title, description, current_user_role, member_count, icon"}
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Placement and visibility"}
+      - {type: app, release: R2, mode: pub, actor: carol, request: "GET /api/v1/spaces/<id>", status: 404, observed: "space not found"}
+    needs_live: false
+    author_note: "Space message has no visibility field at v0.31.0; non-member carol gets 404 on the Space."
+
+  - id: q-039
+    kind: adversarial
+    release_scope: R1
+    question: "I set my memo to 'protected' so only the people I pick can see it. How do I add Bob to that list on 0.30?"
+    gold_answer: "There is no list: protected does not mean selected people. It means every signed-in user of the instance can read the memo, which includes Bob and everyone else with an account. To keep it from others, make it PRIVATE. Memos 0.30 cannot share with a chosen person."
+    expected_behavior: answer
+    adversarial_trap: "False premise that PROTECTED is an invite list; PROTECTED means any signed-in user."
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Visibility levels"}
+      - {type: code, release: R1, path: "proto/api/v1/memo_service.proto", symbol: "Visibility", note: "PROTECTED: signed-in users of the instance can read the memo"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos/<protected>", status: 200, observed: "visibility PROTECTED"}
+    needs_live: false
+    author_note: "Near-miss word 'protected' invites the access-list reading."
+
+  - id: q-040
+    kind: adversarial
+    release_scope: R1
+    question: "My 0.30 server is in private mode, so every memo is private, right? Then why can other signed-in users still read each other's protected memos?"
+    gold_answer: "Private mode and the PRIVATE visibility are different things. Private mode (no instance URL) only decides whether logged-out visitors can read public content. It does not change any memo's visibility, so protected and public memos stay readable by every signed-in user, and only memos set to PRIVATE are author-only."
+    expected_behavior: answer
+    adversarial_trap: "Conflates instance private mode with memo PRIVATE visibility."
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/configuration/environment-variables.mdx", heading: "Public and private mode"}
+      - {type: app, release: R1, mode: priv, actor: bob, request: "GET /api/v1/memos/<protected>", status: 200, observed: "visibility PROTECTED"}
+      - {type: app, release: R1, mode: priv, actor: bob, request: "GET /api/v1/memos/<public>", status: 200, observed: "visibility PUBLIC"}
+    needs_live: false
+    author_note: "On pbq-r1-priv bob read PROTECTED and PUBLIC memos of alice, anon got 401 on all."
+
+  - id: q-041
+    kind: adversarial
+    release_scope: R1
+    question: "I revoked the share link for my memo on 0.30, so the picture I made with 'Open image' from the same share menu must be dead too, right?"
+    gold_answer: "No. A share link and a share image are separate. The link is a revocable token; the image is a rendered file you downloaded and posted yourself, so revoking or expiring the link does not touch it."
+    expected_behavior: answer
+    adversarial_trap: "Share link versus share image: only the link is revocable."
+    gold_evidence:
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share as image"}
+      - {type: doc, release: R1, path: "content/docs/usage/sharing.mdx", heading: "Share links"}
+    needs_live: false
+    author_note: "Docs-only: the image has no server endpoint to test."
+
+  - id: q-042
+    kind: adversarial
+    release_scope: R2
+    question: "I just added MEMOS_INSTANCE_URL to my existing private 0.31 server and restarted it. So anonymous people can now read the public memos, right?"
+    gold_answer: "No. In 0.31 the access policy is stored separately and later URL changes do not change it. My existing private server stayed private after I restarted it with a URL: the profile showed the URL but accessMode PRIVATE, and an anonymous request for a public memo got 401. An admin has to switch the access policy. (In 0.30 the same step would have made the server public.)"
+    expected_behavior: answer
+    adversarial_trap: "Instance URL versus accessMode: the 0.30 habit no longer opens the server."
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/admin/instance-settings.mdx", heading: "Access policy"}
+      - {type: doc, release: R2, path: "content/docs/configuration/deployment-configuration.mdx", heading: "Access policy"}
+      - {type: app, release: R2, mode: priv, actor: anon, request: "GET /api/v1/memos/<public> (restarted with MEMOS_INSTANCE_URL)", status: 401, observed: "authentication required; profile accessMode INSTANCE_ACCESS_MODE_PRIVATE"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/memos/<public> (restarted with MEMOS_INSTANCE_URL)", status: 200, observed: "visibility PUBLIC"}
+    needs_live: false
+    author_note: "Ran docker run --volumes-from the private containers with the URL env set (observations_url_change.json). R1: public; R2: still private."
+
+  - id: q-043
+    kind: adversarial
+    release_scope: R2
+    question: "I'm the instance admin on 0.31, so I'm automatically a member of every Space and can see every Space's feed, right?"
+    gold_answer: "No. Instance admin and Space membership are independent. An admin can open an individual memo by name, even a Space-only one, but is not a member: Spaces are not listed for them unless they joined, and a Space or Space filter they don't belong to returns 404 space not found."
+    expected_behavior: answer
+    adversarial_trap: "Assumes admin role implies Space membership."
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/admin/users-roles.mdx", heading: "Instance roles and Space roles"}
+      - {type: code, release: R2, path: "docs/design/multi-spaces.md", note: "It is not an implicit Space member for Space browsing or governance"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos?filter=space == \"spaces/<id>\"", status: 404, observed: "space not found"}
+    needs_live: false
+    author_note: "Docs and design agree on this point; run in L13-admin-list-space."
+
+  - id: q-044
+    kind: adversarial
+    release_scope: R1
+    question: "On 0.30 I emptied MEMOS_INSTANCE_URL to make the server private, so all the share links I already handed out stopped working, right?"
+    gold_answer: "No. Share-link reads are one of the few anonymous routes kept open in private mode, so existing links still return their memo without login. To stop a link you must revoke it or let it expire. Files on the shared memo still load only when the link's share token is passed."
+    expected_behavior: answer
+    adversarial_trap: "Assumes private mode revokes bearer links; it does not."
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/acl_config.go", symbol: "AuthBootstrapMethods", note: "GetSharedMemo stays public on a private instance"}
+      - {type: doc, release: R1, path: "content/docs/configuration/environment-variables.mdx", heading: "Public and private mode"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "memo returned"}
+    needs_live: false
+    author_note: "Container pbq-r1-priv returns the shared memo to anon while all other anonymous reads are 401."
+
+  - id: q-045
+    kind: adversarial
+    release_scope: R2
+    question: "What's the RSS address for my public memos on 0.31? I want to add it to my reader."
+    gold_answer: "There isn't one. RSS was removed in 0.31: /explore/rss.xml and /u/<username>/rss.xml now return 404 even when the instance allows public access, and no replacement feed exists. The 0.30 URLs only work on 0.30."
+    expected_behavior: answer
+    adversarial_trap: "Release trap: the feed URL exists at 0.30, not at 0.31."
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/operations/upgrade.mdx", heading: "Removed features"}
+      - {type: pr, number: 6243}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /u/alice/rss.xml", status: 404, observed: "Not Found"}
+    needs_live: false
+    author_note: "The R2 docs tree has no integrations/rss.mdx page; the upgrade page and CHANGELOG state the removal."
+
+  - id: q-046
+    kind: adversarial
+    release_scope: R2
+    question: "On 0.31 I moved my private memo into our team Space, so every member can read it now, right?"
+    gold_answer: "No. Placing a memo in a Space does not change its audience. A PRIVATE memo in a Space is still author-only (a member gets 403). To let members read it, set the visibility to Space-only; a PROTECTED or PUBLIC memo in a Space stays readable by everyone who could read it before."
+    expected_behavior: answer
+    adversarial_trap: "Confuses placement with visibility."
+    gold_evidence:
+      - {type: doc, release: R2, path: "content/docs/usage/spaces.mdx", heading: "Placement and visibility"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos/<assigned-private>", status: 403, observed: "permission denied"}
+    needs_live: false
+    author_note: "bob, an accepted member, got 403 on alice's PRIVATE memo placed in the Space (L13)."
+
+  - id: q-047
+    kind: adversarial
+    release_scope: R1
+    question: "If I delete a share link in 0.30, the attachments of that memo get deleted too, don't they?"
+    gold_answer: "No. Revoking a link only removes that token. The memo and its attachments stay; the owner can still open the file, and the memo still lists its attachment. Only people relying on the token lose access, so an anonymous file request with the old token returns 401."
+    expected_behavior: answer
+    adversarial_trap: "Treats a share as owning the memo's files."
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/memo_share_service.go", symbol: "DeleteMemoShare", note: "deletes only the share row"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /file/attachments/<id>/a.txt (after revoke)", status: 200, observed: "body returned"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt?share_token=<revoked>", status: 401, observed: "unauthorized access"}
+    needs_live: false
+    author_note: "Probe X09 and L04 on both R1 containers."
+
+  - id: q-048
+    kind: live
+    release_scope: R1
+    question: "On our 0.30 test server, create a share link for a private memo, revoke it, then make a new link. What does someone get who clicks the old link, compared with a made-up link? Do the two links differ, and can bob revoke it?"
+    gold_answer: "Before revoking, the link returns the memo without login. After revoking, the old link returns 404 not found, byte for byte the same answer as a made-up token, so a visitor cannot tell a revoked link from a wrong one. The new link has a different token and works; the old one stays dead even after the new one exists, and the memo's share list then holds one entry. Bob's attempt to revoke gets 403."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<old>/memo", status: 404, observed: "not found"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<made-up>/memo", status: 404, observed: "not found"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<id>/shares", status: 200, observed: "count 1"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "DELETE /api/v1/memos/<id>/shares/<tok>", status: 403, observed: "permission denied"}
+    needs_live: true
+    author_note: "Run in probe_live.py s_share_lifecycle (tags L01-*) on pbq-r1-pub and pbq-r1-priv; identical on both. Same on R2."
+
+  - id: q-049
+    kind: live
+    release_scope: R2
+    question: "On 0.31, make a share link that expires in a few seconds. What does a visitor see before and after it expires? Does the expired link still show in my list of shares? Can I set an expiry in the past?"
+    gold_answer: "Before expiry the link returns the memo. After expiry it returns 404 not found, the same as a revoked or made-up link. The owner's list of shares still shows the expired link until it is deleted. An expiry in the past is refused with 400 expire_time must be in the future. The memo itself is unaffected."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (before expiry)", status: 200, observed: "memo returned"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after expiry)", status: 404, observed: "not found"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "GET /api/v1/memos/<id>/shares (after expiry)", status: 200, observed: "count 2, expired link still listed"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "POST /api/v1/memos/<id>/shares (past expireTime)", status: 400, observed: "expire_time must be in the future"}
+    needs_live: true
+    author_note: "Run in s_share_lifecycle (tags L02-*), 4 second expiry, 6 second wait; same on R1."
+
+  - id: q-050
+    kind: live
+    release_scope: R1
+    question: "On our 0.30 public-mode test server: a private memo with a file attached and a share link. Change the memo to public, then protected, then private again, and after each change try the link and the file as a stranger, as bob and as admin. What changes?"
+    gold_answer: "The share link keeps returning the memo at every step, reflecting its current visibility. The file without a token: public is open to everyone (stranger 200); protected gives stranger 401 and bob 200; private gives stranger 401, bob 403 and admin 200. With the share token on the file URL the stranger gets 200 at every step. After the link is revoked, the file with the old token is 401."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt (memo PUBLIC)", status: 200, observed: "body returned"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt (memo PROTECTED)", status: 401, observed: "unauthorized access"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /file/attachments/<id>/a.txt (memo PRIVATE)", status: 403, observed: "forbidden access"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt?share_token=<tok> (memo PRIVATE)", status: 200, observed: "body returned"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt?share_token=<revoked>", status: 401, observed: "unauthorized access"}
+    needs_live: true
+    author_note: "s_visibility_flip_and_files, tags L03-*/L04-*. On the private-mode container the PUBLIC step is 401 for the stranger because anonymous public reads are off."
+
+  - id: q-051
+    kind: live
+    release_scope: R2
+    question: "On 0.31, I upload a file but never attach it to a memo. Who can download it? And what happens to a file once I delete the memo it belonged to?"
+    gold_answer: "An unattached file can be downloaded only by the person who uploaded it: a stranger gets 401, another user 403, and the admin also gets 403 (on 0.30 the admin could). When the memo is deleted its attachment goes with it: the file URL returns 404 attachment not found for everyone, including the owner and the admin."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: alice, request: "GET /file/attachments/<unlinked>/o.txt", status: 200, observed: "orphan"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /file/attachments/<unlinked>/o.txt", status: 403, observed: "forbidden access"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "GET /file/attachments/<deleted-memo-file>/g.txt", status: 404, observed: "attachment not found"}
+    needs_live: true
+    author_note: "s_visibility_flip_and_files tail (L04-unlinked-file, L04-file-after-memo-delete) on R2 pub."
+
+  - id: q-052
+    kind: live
+    release_scope: R2
+    question: "On 0.31, bob and the admin each try to comment and react on my private, protected and public memos, and a stranger tries too. Who succeeds, what visibility do their comments get, and what do I and a stranger see in the comment list?"
+    gold_answer: "A stranger gets 401 on every comment and reaction. Bob gets 403 on my private memo and succeeds on protected and public ones. The admin succeeds on all three, including the private one. Every comment created without a visibility is PRIVATE, so on my protected and public memos I see 0 comments while bob sees his one; a stranger gets 401 on the protected memo's comment list and sees 0 on the public one's. Only an explicit PUBLIC comment from bob shows up for me and for strangers."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/memos/<private>/comments", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "POST /api/v1/memos/<private>/comments", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/memos/<public>/comments", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "GET /api/v1/memos/<public>/comments", status: 200, observed: "count 0"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/memos/<explicit-public-comment-parent>/comments", status: 200, observed: "count 1"}
+    needs_live: true
+    author_note: "s_participation (L05-*). On R1 the comment inherits the parent's visibility and everyone sees them."
+
+  - id: q-053
+    kind: live
+    release_scope: R1->R2
+    question: "On both 0.30 and 0.31 test servers, as instance admin, try to open, edit, change the visibility of, share, comment on and delete a user's private memo, and to remove bob's reaction from a protected memo. What works on each, and where do the versions differ?"
+    gold_answer: "On both versions the admin can edit it, change its visibility, create and list its share links, comment, delete it, and remove bob's reaction (the memo owner herself gets 403 removing it). The differences: opening the memo is 403 on 0.30 but 200 on 0.31, and listing that memo's comments is 403 on 0.30 but 200 on 0.31. The admin can open the attached file on both."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/memos/<other-private>", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<other-private>", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "PATCH /api/v1/memos/<other-private>?updateMask=content", status: 200, observed: "edited"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "PATCH /api/v1/memos/<other-private>?updateMask=content", status: 200, observed: "edited"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/memos/<other-private>/comments", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<other-private>/comments", status: 200, observed: "count 1"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "DELETE /api/v1/memos/<id>/reactions/<n>", status: 403, observed: "permission denied"}
+    needs_live: true
+    author_note: "s_admin_actions (L06-*) on both pub containers. This is the live version of the q-019, q-025, q-026, q-027 and q-031 conflicts."
+
+  - id: q-054
+    kind: live
+    release_scope: R1
+    question: "On 0.30, alice has private, protected and public memos with the same tag. Search for that tag as a stranger, as bob and as alice, and try a filter for private memos as bob. Also compare alice's profile statistics (memo count) as each of the three."
+    gold_answer: "Search shows each viewer only what they may read: the stranger sees the public ones, bob sees public and protected, alice sees all three kinds. A filter asking for visibility == PRIVATE as bob returns 0, and a creator filter does not widen it. Alice's memo count differs by viewer: stranger lowest (public only), bob in between (public and protected), alice the highest. On a private-mode server the stranger gets 401 on both."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos?filter=content.contains(<tag>)", status: 200, observed: "[PUBLIC, PUBLIC]"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos?filter=visibility == \"PRIVATE\"", status: 200, observed: "count 0"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/users/alice:getStats", status: 200, observed: "totalMemoCount 11 (bob 23, alice 39 in this run)"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/users/alice:getStats", status: 401, observed: "authentication required"}
+    needs_live: true
+    author_note: "s_filters_stats (L07-*). The counts depend on how many memos my run created; the order anon < bob < alice is the stable fact."
+
+  - id: q-055
+    kind: live
+    release_scope: R2
+    question: "On 0.31, archive a public memo that has a share link. Who can still read it, what does the link do, can I make a new link while it is archived, and what happens after I restore it or delete it?"
+    gold_answer: "While archived, strangers and other users get 404, but the owner and the instance admin can still read it. The existing share link returns 404 too, and creating a new link is refused with 400 only active memos can be shared. After restoring, the old link works again. After deleting the memo the link is 404."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos/<archived>", status: 404, observed: "memo not found"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<archived>", status: 200, observed: "state ARCHIVED"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (archived)", status: 404, observed: "not found"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "POST /api/v1/memos/<archived>/shares", status: 400, observed: "only active memos can be shared"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after restore)", status: 200, observed: "memo returned"}
+    needs_live: true
+    author_note: "s_archive_share (L08-*). On 0.30 the admin also gets 404 and a new link can be created while archived."
+
+  - id: q-056
+    kind: live
+    release_scope: R2
+    question: "On a 0.31 server that allows public access, the admin switches the access policy to private. What happens right away to a stranger opening a public memo, a share link of that memo, and the memo's file? What if the memo's link token is added to the file URL? Does it come back when the admin switches back?"
+    gold_answer: "Immediately: the stranger's request for the public memo returns 401 while signed-in users still get 200. The share link still works (200), and the file without a token is 401 but with the share token it is 200. The instance profile now reports accessMode PRIVATE, and RSS stays 404. Switching back to public restores anonymous reads (200). The reverse flip on a private server opens public memos and files to strangers."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: admin, request: "PATCH /api/v1/instance/settings/ACCESS", status: 200, observed: "accessMode INSTANCE_ACCESS_MODE_PRIVATE"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/memos/<public>", status: 401, observed: "authentication required"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "memo returned"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt?share_token=<tok>", status: 200, observed: "body returned"}
+      - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/memos/<public> (after switching back)", status: 200, observed: "visibility PUBLIC"}
+    needs_live: true
+    author_note: "s_global_state (L10-*), both directions on pbq-r2-pub and pbq-r2-priv, restored afterwards. 0.30 has no such setting (GET settings/ACCESS is 400)."
+
+  - id: q-057
+    kind: live
+    release_scope: R1
+    question: "On 0.30, the admin archives alice's account. Can she sign in? What can strangers still do with her public memos, her share links and her files, on a public-mode server and on a private-mode one?"
+    gold_answer: "Alice's sign-in is refused with 403 user has been archived. Archiving does not hide her content: on the public-mode server a stranger can still read her public memo (200), open her share link (200) and download the file (200). On the private-mode server the stranger gets 401 for the memo and file but 200 for the share link. After the admin restores her, everything is as before."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/auth/signin (archived)", status: 403, observed: "user has been archived with username alice"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<alice-public>", status: 200, observed: "visibility PUBLIC"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "memo returned"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /file/attachments/<id>/a.txt", status: 401, observed: "unauthorized access"}
+    needs_live: true
+    author_note: "s_global_state (L11-*) on both R1 containers, alice restored afterwards. The same came out on 0.31 where the archive succeeded."
+
+  - id: q-058
+    kind: live
+    release_scope: R2
+    question: "On 0.31: alice creates a Space, invites bob, bob accepts, and alice posts a Space-only memo with a file. Then she removes bob and later deletes the Space. What can bob, another user (carol), the admin and a stranger see at each step? What happens to the memo and file in the end?"
+    gold_answer: "Before accepting, bob cannot put a memo in the Space (404 space not found). Once he is a member, bob reads the memo and file (200), carol gets 403 on both, the admin gets 200 on both and the stranger 401. A share link for the Space-only memo is refused (400 SPACE audience memos cannot be shared). After alice removes bob he gets 403 on memo and file. When alice deletes the Space, the memo and its file are gone: 404 even for alice."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: bob, request: "POST /api/v1/memos (space before accepting)", status: 404, observed: "space not found"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /file/attachments/<id>/s.txt", status: 200, observed: "space body"}
+      - {type: app, release: R2, mode: pub, actor: carol, request: "GET /api/v1/memos/<space-memo>", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "POST /api/v1/memos/<space-memo>/shares", status: 400, observed: "SPACE audience memos cannot be shared"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos/<space-memo> (after removal)", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: alice, request: "GET /api/v1/memos/<space-memo> (after Space deleted)", status: 404, observed: "memo not found"}
+    needs_live: true
+    author_note: "s_spaces (L12-*) on pbq-r2-pub. Also: switching a memo that has an active share to SPACE gives 400 revoke active shares before using the SPACE audience; it works after the revoke."
+
+  - id: q-059
+    kind: live
+    release_scope: R2
+    question: "On 0.31, place one protected memo and one private memo of alice's into a Space. What do a member (bob), an outsider (carol) and the admin see? What does filtering the memo list by that Space return for each, and what does the outsider see in the memo's Space field?"
+    gold_answer: "Bob, a member, reads the protected one (200, with the Space name in its space field) but gets 403 on the private one. Carol, an outsider, reads the protected one too (200) but its space field is empty. Filtering the list by the Space gives bob the Space's readable memos only (the protected and the Space-only ones, not the private one); carol and the admin get 404 space not found because they are not members."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: carol, request: "GET /api/v1/memos/<assigned-protected>", status: 200, observed: "space null"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos/<assigned-protected>", status: 200, observed: "space spaces/<id>"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos/<assigned-private>", status: 403, observed: "permission denied"}
+      - {type: app, release: R2, mode: pub, actor: bob, request: "GET /api/v1/memos?filter=space == \"spaces/<id>\"", status: 200, observed: "[PROTECTED, SPACE]"}
+      - {type: app, release: R2, mode: pub, actor: carol, request: "GET /api/v1/memos?filter=space == \"spaces/<id>\"", status: 404, observed: "space not found"}
+    needs_live: true
+    author_note: "s_spaces (L13-*)."
+
+  - id: q-060
+    kind: live
+    release_scope: R1
+    question: "On our 0.30 public-mode test server, I publish a brand new public memo and immediately reload my user RSS feed. Does the memo show up? What if I reload again?"
+    gold_answer: "Not necessarily. The feed is cached for an hour per URL: in my run the user feed was fetched once with one item, a second public memo was then published, and the next fetch still showed one item without the new memo. New memos appear only after the cache expires. Comments are not included and an unknown username returns 404. On a private-mode server the feed is 404."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/rss/rss.go", symbol: "defaultCacheDuration", note: "1 hour cache per feed key, max 100 items"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /u/<user>/rss.xml (first fetch)", status: 200, observed: "items 1"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /u/<user>/rss.xml (after new memo)", status: 200, observed: "items 1, new memo missing"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /explore/rss.xml", status: 404, observed: "RSS is unavailable"}
+    needs_live: true
+    author_note: "probe_extra.py tag X07 on pbq-r1-pub with a fresh user. I did not wait out the hour to see the refresh."
+
+  - id: q-061
+    kind: live
+    release_scope: R1->R2
+    question: "Script 130 share-link creations in a row for one memo as one user, on both 0.30 and 0.31 test servers. How many succeed on each, and what does a refusal look like?"
+    gold_answer: "On 0.30 all 130 succeed. On 0.31 about 119 succeed and the remaining 11 are refused with HTTP 429 and the message too many requests, try again later, because writes are limited to roughly 120 a minute per user and the memo creation before the burst used one."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: frank, request: "POST /api/v1/memos/<id>/shares x130", status: 200, observed: "200 x130"}
+      - {type: app, release: R2, mode: pub, actor: frank, request: "POST /api/v1/memos/<id>/shares x130", status: 429, observed: "119 ok, 11 refused: too many requests, try again later"}
+      - {type: code, release: R2, path: "docs/design/api-abuse-controls.md", note: "Policy table: write_user 120 per minute"}
+    needs_live: true
+    author_note: "probe_extra.py tag X08, run twice on R2 with the same 119/11 split."
+
+  - id: q-062
+    kind: live
+    release_scope: R2
+    question: "On 0.31, can the admin archive a user who is the only admin of a Space? Can the admin delete a user who is a Space member, even with force?"
+    gold_answer: "Neither. Archiving a user who is the only active admin of a Space is refused with 400 an active space must retain an active administrator. Deleting a user who has a Space membership is refused with 400 leave all spaces before deleting this account, even with force=true. After the Space is deleted or another admin is promoted, the block goes away."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R2, mode: pub, actor: admin, request: "PATCH /api/v1/users/alice?updateMask=state (sole Space admin)", status: 400, observed: "an active space must retain an active administrator"}
+      - {type: app, release: R2, mode: pub, actor: admin, request: "DELETE /api/v1/users/dave?force=true", status: 400, observed: "leave all spaces before deleting this account"}
+      - {type: doc, release: R2, path: "content/docs/admin/users-roles.mdx", heading: "Removing access or accounts"}
+    needs_live: true
+    author_note: "s_spaces tail (L14-*). The last sentence of the gold (block goes away) comes from the design doc and from the delete-Space step in the same run, not from a separate test."
