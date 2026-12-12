@@ -134,7 +134,9 @@ def git_summary(frm_tag: str, to_tag: str, frm: str, to: str) -> dict[str, Any]:
         "summary": git("--shortstat").strip(),
         "status_counts": counts,
         "deleted": [ln.split("\t", 1)[1] for ln in status if ln.startswith("D")],
-        "renamed": [ln.split("\t", 1)[1] for ln in status if ln.startswith("R")][:TOP],
+        "renamed": [
+            ln.split("\t", 1)[1].replace("\t", " -> ") for ln in status if ln.startswith("R")
+        ][:TOP],
         "top_churn": [{"path": n, "added": a, "deleted": d} for _, a, d, n in num[:TOP]],
         "paths_in_pathspec": len(paths),
     }
@@ -154,6 +156,9 @@ def run(
             "top_added": top_added(con, r["added"], new, to),
             "removed_keys": r["removed"][:60],
         }
+        if kind in ("issue", "pr"):
+            # R1 items are not re-searched for R2, so "removed" would only mean "outside the window"
+            kinds[kind].update(outside_window=len(r["removed"]), removed=0, removed_keys=[])
     mark_nodes(con, res, old, new)
     tags = load_yaml("releases.yaml")
     git = git_summary(tags[frm]["tag"], tags[to]["tag"], frm, to)
@@ -166,7 +171,7 @@ def run(
     return kinds
 
 
-def _short(key: str, n: int = 78) -> str:
+def _short(key: str, n: int = 110) -> str:
     return key if len(key) <= n else key[: n - 3] + "..."
 
 
@@ -191,8 +196,11 @@ def render_md(doc: dict[str, Any]) -> str:
     out += [
         "",
         (
-            "Issues and PRs: added means seen in the 2026-07-26 to 2026-09-19 window and not "
-            "stored for R1; the carried ones are the ones whose state at the release changed."
+            "Issues and PRs: added means found in the 2026-07-26 to 2026-09-19 window and not "
+            "stored for R1. Removed is always 0 for them: the "
+            f"{doc['kinds']['issue'].get('outside_window', 0)} issues and "
+            f"{doc['kinds']['pr'].get('outside_window', 0)} PRs of R1 are outside the R2 "
+            "window, not gone. Changed means the same number with a different state or text."
         ),
         "",
     ]
