@@ -186,6 +186,7 @@ def clear_crawl_facts(con: sqlite3.Connection, release: str) -> int:
     for i in ids:
         con.execute("DELETE FROM fact_evidence WHERE fact_id = ?", (i,))
         con.execute("DELETE FROM conflict WHERE fact_a = ? OR fact_b = ?", (i, i))
+        con.execute("DELETE FROM fact_merge WHERE new_id = ?", (i,))
         con.execute("DELETE FROM fact WHERE id = ?", (i,))
     return len(ids)
 

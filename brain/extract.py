@@ -262,7 +262,10 @@ def clear_facts(con: sqlite3.Connection, release: str, created_by: str) -> int:
     for i in ids:
         con.execute("DELETE FROM fact_evidence WHERE fact_id = ?", (i,))
         con.execute("DELETE FROM conflict WHERE fact_a = ? OR fact_b = ?", (i, i))
+        con.execute("DELETE FROM fact_merge WHERE new_id = ?", (i,))  # ids get reused
         con.execute("DELETE FROM fact WHERE id = ?", (i,))
+    if ids:
+        con.execute("DELETE FROM canon_group WHERE release = ?", (release,))
     return len(ids)
 
 

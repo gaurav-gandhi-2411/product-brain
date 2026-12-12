@@ -36,6 +36,20 @@ CREATE TABLE IF NOT EXISTS fact_evidence (
   source_id TEXT NOT NULL,
   span TEXT
 );
+-- audit of brain/canon.py: every absorbed fact id, the fact that survived it, and the class
+CREATE TABLE IF NOT EXISTS fact_merge (
+  old_id INTEGER NOT NULL,
+  new_id INTEGER NOT NULL,
+  class_note TEXT
+);
+-- groups canon has already put through the model, so a rerun does not ask again
+CREATE TABLE IF NOT EXISTS canon_group (
+  release TEXT NOT NULL,
+  subj TEXT NOT NULL,
+  pred TEXT NOT NULL,
+  sig TEXT NOT NULL,
+  PRIMARY KEY (release, subj, pred, sig)
+);
 CREATE TABLE IF NOT EXISTS probe (
   id INTEGER PRIMARY KEY,
   question_sig TEXT,

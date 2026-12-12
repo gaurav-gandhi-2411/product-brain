@@ -23,7 +23,8 @@ def build(
         counts = STAGES[name].run(con, release)
         out[name] = {**counts, "wall_s": round(time.time() - t0, 1)}
         print(f"{name}: {out[name]}")
-    if stage == "extract":
+    # order for facts: extract (model facts, then crawl facts) -> canon -> conflicts
+    if stage in ("extract", "facts"):
         from brain import extract, livefacts
 
         # ingest clears all of the release's ingest facts, so the crawl facts go in second
@@ -31,7 +32,12 @@ def build(
         print(f"extract: {out['extract']}")
         out["extract_live"] = livefacts.run_live(con, release)
         print(f"extract_live: {out['extract_live']}")
-    if stage == "conflicts":
+    if stage in ("canon", "facts"):
+        from brain import canon
+
+        out["canon"] = canon.run(con, release)
+        print(f"canon: {out['canon']}")
+    if stage in ("conflicts", "facts"):
         from brain import conflicts
 
         out["conflicts"] = conflicts.run(con, release)
@@ -66,7 +72,10 @@ def main(argv: list[str] | None = None) -> None:
     b = sub.add_parser("build", help="deterministic ingest for one release")
     b.add_argument("--release", default="R1")
     b.add_argument(
-        "--stage", choices=[*STAGES, "live", "extract", "conflicts", "all"], default="all"
+        "--stage",
+        choices=[*STAGES, "live", "extract", "canon", "conflicts", "facts", "all"],
+        default="all",
+        help="facts runs extract, canon and conflicts in that order",
     )
     b.add_argument("--db", default=None)
     b.add_argument("--with-live", action="store_true", help="include the docker live stage in all")
