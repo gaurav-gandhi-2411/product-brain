@@ -1,0 +1,36 @@
+[
+ {
+  "tag": "login-url",
+  "url": "http://localhost:5271/"
+ },
+ {
+  "tag": "detail-buttons",
+  "items": [
+   "Inbox, 3 unread",
+   "alice",
+   "Write a comment",
+   "Pin",
+   "Copy Link",
+   "Share as image",
+   "Manage share links",
+   "Private",
+   "alice"
+  ]
+ },
+ {
+  "tag": "detail-text",
+  "text": "3 alice UI probe memo r1 #uiprobe Comments Write a comment Visibility Private Created at Dec 12, 2026 Author alice TAGS 1 # uiprobe"
+ },
+ {
+  "tag": "clicked",
+  "name": "Manage share links",
+  "dialog_count": 1,
+  "dialog_text": "Share this memo Active share links No share links yet. Create one below. Never Create new link Close",
+  "dialog_buttons": [
+   "Never",
+   "Create new link",
+   "Close"
+  ],
+  "toast": "ivate Created at Dec 12, 2026 Author alice TAGS 1 # uiprobe Share this memo Active share links No share links yet. Create one below. Never Create new link Close"
+ }
+]

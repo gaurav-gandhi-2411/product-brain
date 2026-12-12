@@ -1,0 +1,133 @@
+[
+ {
+  "tag": "share-menu",
+  "items": [
+   "Copy Link",
+   "Share as image",
+   "Manage share links"
+  ]
+ },
+ {
+  "tag": "share-dialog",
+  "text": "Share this memo Active share links No share links yet. Create one below. Never Create new link Close",
+  "buttons": [
+   "Never",
+   "Create new link",
+   "Close"
+  ]
+ },
+ {
+  "tag": "expiry-options",
+  "items": [
+   "Never",
+   "1 day",
+   "7 days",
+   "30 days"
+  ]
+ },
+ {
+  "tag": "after-create",
+  "text": "Share this memo Active share links http://localhost:5273/memos/shares/<tok> Expires 12/19/2026 7 days Create new link Close",
+  "buttons": [
+   "Copy link",
+   "Revoke",
+   "7 days",
+   "Create new link",
+   "Close"
+  ]
+ },
+ {
+  "tag": "after-revoke",
+  "text": " Write a comment Share alice alice \u00b7 UI r2 probe #uir2 Comments Write a comment Share link revoked Share this memo Active share links No share links yet. Create one below. 7 days Create new link Close"
+ },
+ {
+  "tag": "image-dialog",
+  "text": "Share as image Preview rendered at your current device width (560px). alice Dec 12, 2026, 9:58 AM UI r2 probe #uir2 Download PNG Close",
+  "buttons": [
+   "Download PNG",
+   "Close"
+  ]
+ },
+ {
+  "tag": "home-buttons",
+  "items": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "Previous month",
+   "Next month",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "3 memos in 2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31",
+   "View options",
+   "Create",
+   "Tasks",
+   "Tags: More",
+   "#uiprobe, 2 memos",
+   "#uir2, 1 memos",
+   "alice, More",
+   "Add",
+   "Private",
+   "Save Ctrl",
+   "More",
+   "More",
+   "More"
+  ]
+ },
+ {
+  "tag": "setting-alice",
+  "links": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "alice, More",
+   "Edit",
+   "Change password",
+   "Delete account"
+  ],
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import alice My Account Account Information @alice Edit Change password Statistics Attachment storage 0 B SSO Accounts Review each identity provider, see the current link state, and connect or disconnect external identities from this account. Provider Account No SSO found. Danger area Irreversible account actions live here. Review them carefully before continuing. Delete account Permanent"
+ }
+]

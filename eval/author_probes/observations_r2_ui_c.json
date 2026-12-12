@@ -1,0 +1,127 @@
+[
+ {
+  "tag": "create-dialog",
+  "text": "Create space Create a shared place for memos and members. Name Description Customize space UID You'll become the first admin. Creating it here will not change your current browsing scope. Cancel Create Close",
+  "buttons": [
+   "Change space icon",
+   "Customize space UID",
+   "Cancel",
+   "Create",
+   "Close"
+  ]
+ },
+ {
+  "tag": "create-fields",
+  "n": 2,
+  "placeholders": [
+   "e.g. Product",
+   "What is this space for?"
+  ]
+ },
+ {
+  "tag": "after-create",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import alice Spaces uispaceb Space admin Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 No description yet. General Members 1 Space details These details are visible to everyone in this space. Space UID 2097bf27-578d-4f65-a1f5-e98525917991 Name Description Explain what this space is for. Save changes Your access Role in this space Can edit this space, invite users, and manage members. Space admin Leave space Assign another Space admin before you leave. Leave space Delete space Permanently delete this space and the memos placed in it. Delete space Space created",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "alice, More",
+   "Spaces",
+   "General",
+   "Members 1",
+   "Change space icon",
+   "Save changes",
+   "Leave space",
+   "Delete space"
+  ]
+ },
+ {
+  "tag": "space-view",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import alice Spaces uispaceb Space admin Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 No description yet. General Members 1 Space details These details are visible to everyone in this space. Space UID 2097bf27-578d-4f65-a1f5-e98525917991 Name Description Explain what this space is for. Save changes Your access Role in this space Can edit this space, invite users, and manage members. Space admin Leave space Assign another Space admin before you leave. Leave space Delete space Permanently delete this space and the memos placed in it. Delete space Space created",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "alice, More",
+   "Spaces",
+   "General",
+   "Members 1",
+   "Change space icon",
+   "Save changes",
+   "Leave space",
+   "Delete space"
+  ]
+ },
+ {
+  "tag": "members-tab",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import alice Spaces uispaceb Space admin Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 No description yet. General Members 1 Members People who can view and contribute to this space. Invite member @alice You @alice Space admin Pending invitations 0 No pending invitations.",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "alice, More",
+   "Spaces",
+   "General",
+   "Members 1",
+   "Invite member"
+  ]
+ },
+ {
+  "tag": "invite-buttons",
+  "n": 1
+ },
+ {
+  "tag": "invite-dialog",
+  "text": "Invite to uispaceb Invite an existing Memos user. They must accept before joining the space. Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 Memos user Role Space user Can view and contribute to this space. Cancel Send invitation Close",
+  "buttons": [
+   "Role",
+   "Cancel",
+   "Send invitation",
+   "Close"
+  ]
+ },
+ {
+  "tag": "invite-typed",
+  "text": "Invite to uispaceb Invite an existing Memos user. They must accept before joining the space. Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 Memos user @bob @bob \u00b7 Active Memos user Role Space user Can view and contribute to this space. Cancel Send invitation Close",
+  "buttons": [
+   "@bob @bob \u00b7 Active Memos user",
+   "Role",
+   "Cancel",
+   "Send invitation",
+   "Close"
+  ]
+ }
+]

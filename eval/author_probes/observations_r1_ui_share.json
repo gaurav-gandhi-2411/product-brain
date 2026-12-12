@@ -1,0 +1,55 @@
+[
+ {
+  "tag": "login-url",
+  "url": "http://localhost:5271/"
+ },
+ {
+  "tag": "detail-buttons",
+  "items": [
+   "Inbox, 3 unread",
+   "alice",
+   "Write a comment",
+   "Pin",
+   "Copy Link",
+   "Share as image",
+   "Manage share links",
+   "Private",
+   "alice"
+  ]
+ },
+ {
+  "tag": "detail-text",
+  "text": "3 alice UI probe memo r1 #uiprobe Comments Write a comment Visibility Private Created at Dec 12, 2026 Author alice TAGS 1 # uiprobe"
+ },
+ {
+  "tag": "clicked",
+  "name": "Copy Link",
+  "dialog_count": 0,
+  "dialog_text": "",
+  "dialog_buttons": [],
+  "toast": "3 alice UI probe memo r1 #uiprobe Comments Write a comment Visibility Private Created at Dec 12, 2026 Author alice TAGS 1 # uiprobe Link copied successfully."
+ },
+ {
+  "tag": "clicked",
+  "name": "Share as image",
+  "dialog_count": 1,
+  "dialog_text": "Share as image Preview rendered at your current device width (560px). alice Dec 12, 2026, 9:54 AM UI probe memo r1 #uiprobe Download PNG Close",
+  "dialog_buttons": [
+   "Download PNG",
+   "Close"
+  ],
+  "toast": "ied successfully. Share as image Preview rendered at your current device width (560px). alice Dec 12, 2026, 9:54 AM UI probe memo r1 #uiprobe Download PNG Close"
+ },
+ {
+  "tag": "no-button",
+  "name": "Share"
+ },
+ {
+  "tag": "no-button",
+  "name": "Open share panel"
+ },
+ {
+  "tag": "no-button",
+  "name": "Open image"
+ }
+]

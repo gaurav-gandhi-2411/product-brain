@@ -1,0 +1,99 @@
+[
+ {
+  "tag": "admin-setting-nav",
+  "links": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "Member",
+   "System",
+   "Memo",
+   "Storage",
+   "Notifications",
+   "SSO",
+   "AI",
+   "Resources",
+   "admin, More",
+   "Edit",
+   "Change password",
+   "Delete account"
+  ]
+ },
+ {
+  "tag": "admin-System",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import ADMIN Member System Memo Storage Notifications SSO AI Resources admin System Basic Configure the public identity and calendar defaults for this instance. Server Name Memos Edit Week start day Controls the first day shown in calendar-style views. Sunday Access and policies Control anonymous browsing, sign-up, authentication, and profile editing for this instance. Allow public access Allow signed-out visitors to browse public memos. Shared memo links remain available when this is disabled. Disallow user registration Prevent new users from creating accounts from the sign-up page. Disallow password auth Require users to sign in through an identity provider instead of password login. Disallow changing username Prevent users from changing their login username. Disallow changing nickname Prevent users from changing their display name. Custom code Optional instance-wide CSS and JavaScript applied to the frontend. Additional style Inject CSS into the web app to adjust instance-wide presentation. Additional script Inject JavaScript into every web page. Use only trusted code. Save"
+ },
+ {
+  "tag": "admin-Memo",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import ADMIN Member System Memo Storage Notifications SSO AI Resources admin Memo Editing Control memo editing behavior and server-side content limits. Enable double click to edit Allow users to open memo editing by double-clicking a memo. Content length limit (Byte) Maximum memo body size accepted by the server. Minimum: 8192 bytes Reactions Define the reaction options users can apply to memos. Configured reactions 8 \ud83d\udc4d \ud83d\udc4e \u2764\ufe0f \ud83c\udf89 \ud83d\ude04 \ud83d\ude15 \ud83d\ude22 \ud83d\ude21 Add reaction Save"
+ },
+ {
+  "tag": "admin-Member",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import ADMIN Member System Memo Storage Notifications SSO AI Resources admin Member list Create Member Summary Empty @bob User Active Empty @alice User Active Empty Yourself @admin Admin Active "
+ },
+ {
+  "tag": "admin-spaces",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import ADMIN Member System Memo Storage Notifications SSO AI Resources admin Spaces View spaces you belong to and manage members and invitations. Create space Your spaces No spaces yet Create a shared place for memos and members. Creating it here will not change your current browsing scope. Create space",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "Member",
+   "System",
+   "Memo",
+   "Storage",
+   "Notifications",
+   "SSO",
+   "AI",
+   "Resources",
+   "admin, More",
+   "Create space",
+   "Create space"
+  ]
+ },
+ {
+  "tag": "alice-spaces",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import alice Spaces View spaces you belong to and manage members and invitations. Create space Your spaces No spaces yet Create a shared place for memos and members. Creating it here will not change your current browsing scope. Create space",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "alice, More",
+   "Create space",
+   "Create space"
+  ]
+ }
+]

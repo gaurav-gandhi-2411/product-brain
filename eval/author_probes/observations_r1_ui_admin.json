@@ -1,0 +1,44 @@
+[
+ {
+  "tag": "nav",
+  "items": [
+   "Inbox",
+   "My Account",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Member",
+   "System",
+   "Memo",
+   "Storage",
+   "Notifications",
+   "SSO",
+   "AI",
+   "Resources",
+   "Edit",
+   "Change password",
+   "Delete account"
+  ]
+ },
+ {
+  "tag": "section-System",
+  "text": "nd JavaScript applied to the frontend. Additional style Inject CSS into the web app to adjust instance-wide presentation. Additional script Inject JavaScript into every web page. Use only trusted code. Access and policies Control sign-up, authentication, profile editing, and calendar defaults for this instance. Disallow user registration Prevent new users from creating accounts from the sign-up page. Disallow password auth Require users to sign in through an identity provider instead of password login. Disallow changing username Prevent users from changing their login username. Disallow changing nickname Prevent users from changing their display name. Week start day Controls the first day shown in calendar-style views. Sunday Save"
+ },
+ {
+  "tag": "section-Memo",
+  "text": "iting by double-clicking a memo. Content length limit (Byte) Maximum memo body size accepted by the server. bytes Reactions Define the reaction options users can apply to memos. Configured reactions 8 \ud83d\udc4d \ud83d\udc4e \u2764\ufe0f \ud83c\udf89 \ud83d\ude04 \ud83d\ude15 \ud83d\ude22 \ud83d\ude21 Add reaction Save"
+ },
+ {
+  "tag": "section-Member",
+  "text": " Empty Yourself @admin Admin Active "
+ },
+ {
+  "tag": "section-Storage",
+  "text": " Local file system Default Recommended Store new attachments on the server file system. This is the default for new instances. Database Store attachment blobs directly in the application database. S3-compatible storage Store new attachments in an S3-compatible object storage service. Selected Local file system Relative paths are written under the instance profile data directory. Persist and back up the attachment directory, especially in Docker or container deployments. Maximum upload size (MiB) Filepath template Used by local and S3 storage. Supports {timestamp}, {uuid}, and {filename}. Default: assets/{timestamp}_{uuid}_{filename}. Save"
+ },
+ {
+  "tag": "section-SSO",
+  "text": ""
+ }
+]

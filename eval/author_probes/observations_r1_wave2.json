@@ -1,0 +1,2467 @@
+[
+ {
+  "tag": "W01-erin-token-before",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-admin-archive-erin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/users/erin?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W01-erin-old-token-me",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W01-erin-old-token-post",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "POST /api/v1/memos",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W01-erin-old-token-list",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "GET /api/v1/memos?pageSize=5",
+  "status": 200,
+  "observed": "{\"count\":1}"
+ },
+ {
+  "tag": "W01-admin-restore-erin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/users/erin?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W01-erin-token-after-restore",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":1}"
+ },
+ {
+  "tag": "W01-admin-change-erin-password",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/users/erin?updateMask=password",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-erin-token-after-pw",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-signin-old-password",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "POST /api/v1/auth/signin",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"unmatched username and password\",\"details\":[]}"
+ },
+ {
+  "tag": "W01-signin-new-password",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "POST /api/v1/auth/signin",
+  "status": 200,
+  "observed": "ok"
+ },
+ {
+  "tag": "W01-erin-signout",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "POST /api/v1/auth/signout",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-erin-token-after-signout",
+  "mode": "pub",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":1}"
+ },
+ {
+  "tag": "W01-note",
+  "mode": "pub",
+  "actor": "-",
+  "request": "- token held",
+  "status": 0,
+  "observed": "{\"same_token\":true}"
+ },
+ {
+  "tag": "react-gina-HEART",
+  "mode": "pub",
+  "actor": "gina",
+  "request": "POST /api/v1/memos/cq3hFS7GqtrKQaCzAWnCfx/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/cq3hFS7GqtrKQaCzAWnCfx/reactions/1\",\"type\":\"HEART\"}"
+ },
+ {
+  "tag": "W02-before-share",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<gina-tok>/memo",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W02-before-file",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/4RTSSZZdGTmvhUP7N64xRt/g.txt",
+  "status": 200,
+  "observed": "1",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W02-before-alice-memo-reactions",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/cq3hFS7GqtrKQaCzAWnCfx",
+  "status": 200,
+  "observed": "{\"reactions\":1}"
+ },
+ {
+  "tag": "W02-admin-delete-gina",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "DELETE /api/v1/users/gina",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W02-anon-gina-public",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/KHjpBtiBcPeWBrWQi4hLSj",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-bob-gina-protected",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/HafkBnsh8aysg3cmZ9QmWm",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-admin-gina-private",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos/kdSfvFNzbxBQpVcwMgmoZX",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-share-after",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<gina-tok>/memo",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-file-after",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/4RTSSZZdGTmvhUP7N64xRt/g.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W02-gina-comment-direct",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/7GYb6z2oHqWyYFTCgnGDNf",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-alice-comments",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/cq3hFS7GqtrKQaCzAWnCfx/comments",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W02-alice-memo-reactions-after",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/cq3hFS7GqtrKQaCzAWnCfx",
+  "status": 200,
+  "observed": "{\"reactions\":0}"
+ },
+ {
+  "tag": "W02-gina-token",
+  "mode": "pub",
+  "actor": "gina",
+  "request": "GET /api/v1/auth/me",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W02-gina-profile",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/users/gina",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"user not found\",\"details\":[]}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/95C74RaxJRcGkmBbLZWso4/reactions/2\",\"type\":\"HEART\"}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions",
+  "status": 500,
+  "observed": "{\"code\":13,\"message\":\"failed to upsert reaction\",\"details\":[]}"
+ },
+ {
+  "tag": "react-carol-THUMBS_UP",
+  "mode": "pub",
+  "actor": "carol",
+  "request": "POST /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/95C74RaxJRcGkmBbLZWso4/reactions/3\",\"type\":\"THUMBS_UP\"}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/hCvpHgGSPwCLmcCFC8aorP/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/hCvpHgGSPwCLmcCFC8aorP/reactions/4\",\"type\":\"HEART\"}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/GwNuFtQKnoGwSRdSaeHTzA/reactions",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "react-anon-HEART",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "POST /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-view-pub-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/95C74RaxJRcGkmBbLZWso4",
+  "status": 200,
+  "observed": "{\"n\":2,\"types\":[\"HEART\",\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "W03-view-pub-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/95C74RaxJRcGkmBbLZWso4",
+  "status": 200,
+  "observed": "{\"n\":2,\"types\":[\"HEART\",\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "W03-view-pub-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/95C74RaxJRcGkmBbLZWso4",
+  "status": 200,
+  "observed": "{\"n\":2,\"types\":[\"HEART\",\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "W03-list-reactions-pub-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-view-prot-carol",
+  "mode": "pub",
+  "actor": "carol",
+  "request": "GET /api/v1/memos/hCvpHgGSPwCLmcCFC8aorP",
+  "status": 200,
+  "observed": "{\"n\":1,\"types\":[\"HEART\"]}"
+ },
+ {
+  "tag": "W03-view-priv-via-share",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok7>/memo",
+  "status": 200,
+  "observed": "{\"n\":1,\"types\":[\"HEART\"]}"
+ },
+ {
+  "tag": "W03-bob-reaction-names",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET reactions",
+  "status": 200,
+  "observed": "{\"n\":1}"
+ },
+ {
+  "tag": "W03-carol-delete-bobs",
+  "mode": "pub",
+  "actor": "carol",
+  "request": "DELETE /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions/2",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W03-anon-delete-bobs",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "DELETE /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions/2",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-owner-delete-bobs",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions/2",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W03-bob-delete-own",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "DELETE /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions/2",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W03-bob-delete-own-again",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "DELETE /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions/2",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W03-after-own-delete",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/95C74RaxJRcGkmBbLZWso4",
+  "status": 200,
+  "observed": "{\"n\":1,\"types\":[\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "react-bob-THUMBS_UP",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/95C74RaxJRcGkmBbLZWso4/reactions/6\",\"type\":\"THUMBS_UP\"}"
+ },
+ {
+  "tag": "W03-admin-delete-bobs",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "DELETE /api/v1/memos/95C74RaxJRcGkmBbLZWso4/reactions/6",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W03-after",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/95C74RaxJRcGkmBbLZWso4",
+  "status": 200,
+  "observed": "{\"n\":1,\"types\":[\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "W04-edit-content",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/VZRQkxdEWrBVFV8yp4EzFK?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"W04 edited text\"}"
+ },
+ {
+  "tag": "W04-link-shows-edit",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok8>/memo",
+  "status": 200,
+  "observed": "{\"content\":\"W04 edited text\",\"atts\":1}"
+ },
+ {
+  "tag": "W04-admin-edit",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/VZRQkxdEWrBVFV8yp4EzFK?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"W04 admin edited\"}"
+ },
+ {
+  "tag": "W04-delete-host-with-comment",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/fM5eEWSjxJTUEDvQHD8z7c",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W04-orphan-comment-direct",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/azUE3jkqp7NGvLV4CUocHm",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-orphan-comment-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/azUE3jkqp7NGvLV4CUocHm",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-delete-memo",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/VZRQkxdEWrBVFV8yp4EzFK",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W04-link-after-delete",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok8>/memo",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-file-with-token",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/oCXhYcQmDcgpMVmPgzEL7U/a.txt?share_token=<tok8>",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W04-file-owner",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/oCXhYcQmDcgpMVmPgzEL7U/a.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W04-att-meta-owner",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/attachments/oCXhYcQmDcgpMVmPgzEL7U",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"attachment not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-share-list",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/VZRQkxdEWrBVFV8yp4EzFK/shares",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-delete-again",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/VZRQkxdEWrBVFV8yp4EzFK",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W05-view-public-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/PccbmsUyBmFe78smmu6zp4",
+  "status": 200,
+  "observed": "{\"pinned\":true,\"tags\":[\"w05tag\"]}"
+ },
+ {
+  "tag": "W05-view-public-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/PccbmsUyBmFe78smmu6zp4",
+  "status": 200,
+  "observed": "{\"pinned\":true,\"tags\":[\"w05tag\"]}"
+ },
+ {
+  "tag": "W05-view-public-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/PccbmsUyBmFe78smmu6zp4",
+  "status": 200,
+  "observed": "{\"pinned\":true,\"tags\":[\"w05tag\"]}"
+ },
+ {
+  "tag": "W05-bob-view-private",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/NptSNc2tkbRhdXhJD9s42f",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W05-list-pinned-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-list-pinned-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-list-pinned-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PRIVATE\",\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-list-pinned-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W05-tag-shared-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05tag\":1}"
+ },
+ {
+  "tag": "W05-stats-pinned-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/PccbmsUyBmFe78smmu6zp4\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W05-tag-shared-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05tag\":2}"
+ },
+ {
+  "tag": "W05-stats-pinned-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/PccbmsUyBmFe78smmu6zp4\",\"memos/fiGPPGztmT8cNv4TEpJKFv\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":1}"
+ },
+ {
+  "tag": "W05-tag-shared-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PRIVATE\",\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05secret\":1,\"w05tag\":3}"
+ },
+ {
+  "tag": "W05-stats-pinned-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/PccbmsUyBmFe78smmu6zp4\",\"memos/fiGPPGztmT8cNv4TEpJKFv\",\"memos/NptSNc2tkbRhdXhJD9s42f\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W05-tag-shared-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05tag\":2}"
+ },
+ {
+  "tag": "W05-stats-pinned-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/PccbmsUyBmFe78smmu6zp4\",\"memos/fiGPPGztmT8cNv4TEpJKFv\"]}"
+ },
+ {
+  "tag": "W06-alice-set-relations",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/VRyF36acZJzzdBawVFDV7T/relations",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W06-host-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T",
+  "status": 200,
+  "observed": "{\"relations\":[[\"3hPS\",\"W06 public other\"]]}"
+ },
+ {
+  "tag": "W06-list-relations-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T/relations",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W06-host-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T",
+  "status": 200,
+  "observed": "{\"relations\":[[\"3hPS\",\"W06 public other\"]]}"
+ },
+ {
+  "tag": "W06-list-relations-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T/relations",
+  "status": 200,
+  "observed": "[[\"3hPS\",\"W06 public other\"]]"
+ },
+ {
+  "tag": "W06-host-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T",
+  "status": 200,
+  "observed": "{\"relations\":[[\"UBHy\",\"W06 secret target text SECRETS\"],[\"3hPS\",\"W06 public other\"]]}"
+ },
+ {
+  "tag": "W06-list-relations-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T/relations",
+  "status": 200,
+  "observed": "[[\"UBHy\",\"W06 secret target text SECRETS\"],[\"3hPS\",\"W06 public other\"]]"
+ },
+ {
+  "tag": "W06-via-share",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok9>/memo",
+  "status": 200,
+  "observed": "{\"relations\":[]}"
+ },
+ {
+  "tag": "W06-bob-sets-on-alices",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/VRyF36acZJzzdBawVFDV7T/relations",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W06-bob-relates-to-alices-private",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/QvrqqBVRcGJTnzwg2XyhY6/relations",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W06-bob-reads-own-host",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/QvrqqBVRcGJTnzwg2XyhY6",
+  "status": 200,
+  "observed": "{\"relations\":[]}"
+ },
+ {
+  "tag": "W06-alice-reads-bobs-host",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/QvrqqBVRcGJTnzwg2XyhY6",
+  "status": 200,
+  "observed": "{\"relations\":[[\"UBHy\",\"W06 secret target text SECRETS\"]]}"
+ },
+ {
+  "tag": "W06-bob-list-own-relations",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/QvrqqBVRcGJTnzwg2XyhY6/relations",
+  "status": 200,
+  "observed": "[]"
+ },
+ {
+  "tag": "W06-alice-list-backlinks-of-private",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/CsU5WB49HBQKbPLjgSUBHy/relations",
+  "status": 200,
+  "observed": "[[\"yhY6\",\"W06 bob host\"],[\"DV7T\",\"W06 public host\"]]"
+ },
+ {
+  "tag": "W06-anon-reads-bobs-host",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/QvrqqBVRcGJTnzwg2XyhY6",
+  "status": 200,
+  "observed": "{\"relations\":[]}"
+ },
+ {
+  "tag": "W06-bob-relates-to-nonexistent",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/QvrqqBVRcGJTnzwg2XyhY6/relations",
+  "status": 500,
+  "observed": "{\"message\":\"Internal Server Error\"}"
+ },
+ {
+  "tag": "W06-alice-delete-priv",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/CsU5WB49HBQKbPLjgSUBHy",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W06-host-after-delete",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/VRyF36acZJzzdBawVFDV7T",
+  "status": 200,
+  "observed": "{\"relations\":[[\"3hPS\",\"W06 public other\"]]}"
+ },
+ {
+  "tag": "W07-bob-reads-alices-unlinked",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /file/attachments/3V2XcRiVBThsF4osUK7KuT/x.txt",
+  "status": 403,
+  "observed": "{\"message\":\"forbidden access\"}"
+ },
+ {
+  "tag": "W07-bob-attaches-alices-file",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/cafDvVAFJ3uN5CVbVLM3x8/attachments",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"cannot attach another user's attachment\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-anon-reads-via-bobs-memo",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/3V2XcRiVBThsF4osUK7KuT/x.txt",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "tag": "W07-alice-still-reads",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/3V2XcRiVBThsF4osUK7KuT/x.txt",
+  "status": 200,
+  "observed": "{\"body\":\"alice unlinked\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-meta-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W07-file-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /file/attachments/eMcXG4voWbzFbXF7RQvq2r/a.txt",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "tag": "W07-meta-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-file-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /file/attachments/eMcXG4voWbzFbXF7RQvq2r/a.txt",
+  "status": 403,
+  "observed": "{\"message\":\"forbidden access\"}"
+ },
+ {
+  "tag": "W07-meta-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 200,
+  "observed": "{\"filename\":\"a.txt\"}"
+ },
+ {
+  "tag": "W07-file-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /file/attachments/eMcXG4voWbzFbXF7RQvq2r/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"private file text\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-meta-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 200,
+  "observed": "{\"filename\":\"a.txt\"}"
+ },
+ {
+  "tag": "W07-file-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/eMcXG4voWbzFbXF7RQvq2r/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"private file text\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-list-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/attachments?pageSize=50",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W07-delete-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "DELETE /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"attachment not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-delete-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "DELETE /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"attachment not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-file-after-others-delete",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/eMcXG4voWbzFbXF7RQvq2r/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"private file text\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-delete-owner",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "DELETE /api/v1/attachments/eMcXG4voWbzFbXF7RQvq2r",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W07-file-after-owner-delete",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /file/attachments/eMcXG4voWbzFbXF7RQvq2r/a.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W07-memo-after",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/fe4uXgGidc5JSkafHuP6Hc",
+  "status": 200,
+  "observed": "{\"atts\":0}"
+ },
+ {
+  "tag": "W08-archive",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-direct-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W08-direct-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W08-direct-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W08-direct-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-list-default-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[]}"
+ },
+ {
+  "tag": "W08-list-default-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[]}"
+ },
+ {
+  "tag": "W08-list-default-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[]}"
+ },
+ {
+  "tag": "W08-list-default-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"ARCHIVED\"]}"
+ },
+ {
+  "tag": "W08-bob-comment",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG/comments",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W08-comments-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG/comments",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W08-edit-archived",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG?updateMask=content",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-visibility-flip-archived",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-bob-after-flip",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/9jEp9jMF9zbxXNyPT8yQLG",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-comment-visibility",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/Kv2tKXEUD7navx4BEc7HYs",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W09-parent-to-private",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/h4UWVPfU62vdvqLsNnt2Uu?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W09-comment-direct-anon",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/Kv2tKXEUD7navx4BEc7HYs",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"user not authenticated\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-comment-direct-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/Kv2tKXEUD7navx4BEc7HYs",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-comment-direct-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/Kv2tKXEUD7navx4BEc7HYs",
+  "status": 200,
+  "observed": "{\"vis\":\"PUBLIC\",\"parent\":\"memos/h4UWVPfU62vdvqLsNnt2Uu\"}"
+ },
+ {
+  "tag": "W09-comment-direct-admin",
+  "mode": "pub",
+  "actor": "admin",
+  "request": "GET /api/v1/memos/Kv2tKXEUD7navx4BEc7HYs",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-parent-comments-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/h4UWVPfU62vdvqLsNnt2Uu/comments",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-parent-comments-alice",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/h4UWVPfU62vdvqLsNnt2Uu/comments",
+  "status": 200,
+  "observed": "{\"count\":1}"
+ },
+ {
+  "tag": "W09-parent-link",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok10>/memo",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W09-comment-link",
+  "mode": "pub",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<comment-tok>/memo",
+  "status": 200,
+  "observed": "{\"parent\":null,\"vis\":\"PUBLIC\"}"
+ },
+ {
+  "tag": "W09-list-all-bob",
+  "mode": "pub",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?pageSize=200",
+  "status": 200,
+  "observed": "{\"has_comment\":false}"
+ },
+ {
+  "tag": "W01-erin-token-before",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-admin-archive-erin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/users/erin?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W01-erin-old-token-me",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W01-erin-old-token-post",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "POST /api/v1/memos",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W01-erin-old-token-list",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "GET /api/v1/memos?pageSize=5",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W01-admin-restore-erin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/users/erin?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W01-erin-token-after-restore",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":1}"
+ },
+ {
+  "tag": "W01-admin-change-erin-password",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/users/erin?updateMask=password",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-erin-token-after-pw",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-signin-old-password",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "POST /api/v1/auth/signin",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"unmatched username and password\",\"details\":[]}"
+ },
+ {
+  "tag": "W01-signin-new-password",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "POST /api/v1/auth/signin",
+  "status": 200,
+  "observed": "ok"
+ },
+ {
+  "tag": "W01-erin-signout",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "POST /api/v1/auth/signout",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W01-erin-token-after-signout",
+  "mode": "priv",
+  "actor": "erin",
+  "request": "GET /api/v1/auth/me",
+  "status": 200,
+  "observed": "{\"ok\":1}"
+ },
+ {
+  "tag": "W01-note",
+  "mode": "priv",
+  "actor": "-",
+  "request": "- token held",
+  "status": 0,
+  "observed": "{\"same_token\":true}"
+ },
+ {
+  "tag": "react-gina-HEART",
+  "mode": "priv",
+  "actor": "gina",
+  "request": "POST /api/v1/memos/giQbk7V6QwqgAikMXeaRJe/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/giQbk7V6QwqgAikMXeaRJe/reactions/1\",\"type\":\"HEART\"}"
+ },
+ {
+  "tag": "W02-before-share",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<gina-tok>/memo",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W02-before-file",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/MwNcrZGReqRcF2QvL48HsH/g.txt",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "tag": "W02-before-alice-memo-reactions",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/giQbk7V6QwqgAikMXeaRJe",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W02-admin-delete-gina",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "DELETE /api/v1/users/gina",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W02-anon-gina-public",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/iJ6ZUwnt3H2MH3fogxpPyW",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W02-bob-gina-protected",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/4yNPUgWhkJy3uTTnZgsSgN",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-admin-gina-private",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos/B8muFJYc7tjgt3aAJoq63Y",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-share-after",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<gina-tok>/memo",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W02-file-after",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/MwNcrZGReqRcF2QvL48HsH/g.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W02-gina-comment-direct",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/fKfztA8heWkAWwQvLwYNFe",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W02-alice-comments",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/giQbk7V6QwqgAikMXeaRJe/comments",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W02-alice-memo-reactions-after",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/giQbk7V6QwqgAikMXeaRJe",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W02-gina-token",
+  "mode": "priv",
+  "actor": "gina",
+  "request": "GET /api/v1/auth/me",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W02-gina-profile",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/users/gina",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"user not found\",\"details\":[]}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/k7BgTVxbewp5dqfpbEedPf/reactions/2\",\"type\":\"HEART\"}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions",
+  "status": 500,
+  "observed": "{\"code\":13,\"message\":\"failed to upsert reaction\",\"details\":[]}"
+ },
+ {
+  "tag": "react-carol-THUMBS_UP",
+  "mode": "priv",
+  "actor": "carol",
+  "request": "POST /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/k7BgTVxbewp5dqfpbEedPf/reactions/3\",\"type\":\"THUMBS_UP\"}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/a9RKoX2QaibcZGARfFPkCB/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/a9RKoX2QaibcZGARfFPkCB/reactions/4\",\"type\":\"HEART\"}"
+ },
+ {
+  "tag": "react-bob-HEART",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/TJhG3aDhKmik3cFRWjZL2n/reactions",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "react-anon-HEART",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "POST /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-view-pub-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/k7BgTVxbewp5dqfpbEedPf",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-view-pub-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/k7BgTVxbewp5dqfpbEedPf",
+  "status": 200,
+  "observed": "{\"n\":2,\"types\":[\"HEART\",\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "W03-view-pub-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/k7BgTVxbewp5dqfpbEedPf",
+  "status": 200,
+  "observed": "{\"n\":2,\"types\":[\"HEART\",\"THUMBS_UP\"]}"
+ },
+ {
+  "tag": "W03-list-reactions-pub-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-view-prot-carol",
+  "mode": "priv",
+  "actor": "carol",
+  "request": "GET /api/v1/memos/a9RKoX2QaibcZGARfFPkCB",
+  "status": 200,
+  "observed": "{\"n\":1,\"types\":[\"HEART\"]}"
+ },
+ {
+  "tag": "W03-view-priv-via-share",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok19>/memo",
+  "status": 200,
+  "observed": "{\"n\":1,\"types\":[\"HEART\"]}"
+ },
+ {
+  "tag": "W03-bob-reaction-names",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET reactions",
+  "status": 200,
+  "observed": "{\"n\":1}"
+ },
+ {
+  "tag": "W03-carol-delete-bobs",
+  "mode": "priv",
+  "actor": "carol",
+  "request": "DELETE /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions/2",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W03-anon-delete-bobs",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "DELETE /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions/2",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W03-owner-delete-bobs",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions/2",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W03-bob-delete-own",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "DELETE /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions/2",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W03-bob-delete-own-again",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "DELETE /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions/2",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W03-after-own-delete",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/k7BgTVxbewp5dqfpbEedPf",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "react-bob-THUMBS_UP",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions",
+  "status": 200,
+  "observed": "{\"name\":\"memos/k7BgTVxbewp5dqfpbEedPf/reactions/6\",\"type\":\"THUMBS_UP\"}"
+ },
+ {
+  "tag": "W03-admin-delete-bobs",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "DELETE /api/v1/memos/k7BgTVxbewp5dqfpbEedPf/reactions/6",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W03-after",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/k7BgTVxbewp5dqfpbEedPf",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W04-edit-content",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/kX6YoHss5YMJ5xzg5ZHbkj?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"W04 edited text\"}"
+ },
+ {
+  "tag": "W04-link-shows-edit",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok20>/memo",
+  "status": 200,
+  "observed": "{\"content\":\"W04 edited text\",\"atts\":1}"
+ },
+ {
+  "tag": "W04-admin-edit",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "PATCH /api/v1/memos/kX6YoHss5YMJ5xzg5ZHbkj?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"W04 admin edited\"}"
+ },
+ {
+  "tag": "W04-delete-host-with-comment",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/7gazYuby2EUYghkV4Lkgu5",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W04-orphan-comment-direct",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/kLia4Kryhrh49w5vArtzSC",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W04-orphan-comment-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/kLia4Kryhrh49w5vArtzSC",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-delete-memo",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/kX6YoHss5YMJ5xzg5ZHbkj",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W04-link-after-delete",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok20>/memo",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-file-with-token",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/2VwHVyybsiY4HjbxwAomkX/a.txt?share_token=<tok20>",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W04-file-owner",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/2VwHVyybsiY4HjbxwAomkX/a.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W04-att-meta-owner",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/attachments/2VwHVyybsiY4HjbxwAomkX",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"attachment not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-share-list",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/kX6YoHss5YMJ5xzg5ZHbkj/shares",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W04-delete-again",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/kX6YoHss5YMJ5xzg5ZHbkj",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W05-view-public-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/bsmyWxAZyycgFsop6ttDdH",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W05-view-public-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/bsmyWxAZyycgFsop6ttDdH",
+  "status": 200,
+  "observed": "{\"pinned\":true,\"tags\":[\"w05tag\"]}"
+ },
+ {
+  "tag": "W05-view-public-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/bsmyWxAZyycgFsop6ttDdH",
+  "status": 200,
+  "observed": "{\"pinned\":true,\"tags\":[\"w05tag\"]}"
+ },
+ {
+  "tag": "W05-bob-view-private",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/NtpUVBvSr3qA5UDeX69AMx",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W05-list-pinned-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W05-list-pinned-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-list-pinned-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PRIVATE\",\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-list-pinned-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?pageSize=100&filter=pinned%20%3D%3D%20true",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W05-tag-shared-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W05-stats-tags-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W05-tag-secret-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W05-tag-shared-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05tag\":2}"
+ },
+ {
+  "tag": "W05-stats-pinned-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/bsmyWxAZyycgFsop6ttDdH\",\"memos/Ay8Xg4mjDVDULFmfkz5XSg\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":1}"
+ },
+ {
+  "tag": "W05-tag-shared-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PRIVATE\",\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05secret\":1,\"w05tag\":3}"
+ },
+ {
+  "tag": "W05-stats-pinned-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/bsmyWxAZyycgFsop6ttDdH\",\"memos/Ay8Xg4mjDVDULFmfkz5XSg\",\"memos/NtpUVBvSr3qA5UDeX69AMx\"]}"
+ },
+ {
+  "tag": "W05-tag-secret-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05secret%22%5D",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W05-tag-shared-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w05tag%22%5D",
+  "status": 200,
+  "observed": "{\"vis\":[\"PROTECTED\",\"PUBLIC\"]}"
+ },
+ {
+  "tag": "W05-stats-tags-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/users/alice:getStats",
+  "status": 200,
+  "observed": "{\"w05tag\":2}"
+ },
+ {
+  "tag": "W05-stats-pinned-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET stats",
+  "status": 200,
+  "observed": "{\"pinned\":[\"memos/bsmyWxAZyycgFsop6ttDdH\",\"memos/Ay8Xg4mjDVDULFmfkz5XSg\"]}"
+ },
+ {
+  "tag": "W06-alice-set-relations",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH/relations",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W06-host-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W06-list-relations-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH/relations",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W06-host-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH",
+  "status": 200,
+  "observed": "{\"relations\":[[\"L7Lk\",\"W06 public other\"]]}"
+ },
+ {
+  "tag": "W06-list-relations-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH/relations",
+  "status": 200,
+  "observed": "[[\"L7Lk\",\"W06 public other\"]]"
+ },
+ {
+  "tag": "W06-host-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH",
+  "status": 200,
+  "observed": "{\"relations\":[[\"S66a\",\"W06 secret target text SECRETS\"],[\"L7Lk\",\"W06 public other\"]]}"
+ },
+ {
+  "tag": "W06-list-relations-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH/relations",
+  "status": 200,
+  "observed": "[[\"S66a\",\"W06 secret target text SECRETS\"],[\"L7Lk\",\"W06 public other\"]]"
+ },
+ {
+  "tag": "W06-via-share",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok21>/memo",
+  "status": 200,
+  "observed": "{\"relations\":[]}"
+ },
+ {
+  "tag": "W06-bob-sets-on-alices",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH/relations",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W06-bob-relates-to-alices-private",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/eV9w5KLiLUArAr6C79QQS8/relations",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W06-bob-reads-own-host",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/eV9w5KLiLUArAr6C79QQS8",
+  "status": 200,
+  "observed": "{\"relations\":[]}"
+ },
+ {
+  "tag": "W06-alice-reads-bobs-host",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/eV9w5KLiLUArAr6C79QQS8",
+  "status": 200,
+  "observed": "{\"relations\":[[\"S66a\",\"W06 secret target text SECRETS\"]]}"
+ },
+ {
+  "tag": "W06-bob-list-own-relations",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/eV9w5KLiLUArAr6C79QQS8/relations",
+  "status": 200,
+  "observed": "[]"
+ },
+ {
+  "tag": "W06-alice-list-backlinks-of-private",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/5tTdMnBsmdpNRNXCa4S66a/relations",
+  "status": 200,
+  "observed": "[[\"QQS8\",\"W06 bob host\"],[\"7uXH\",\"W06 public host\"]]"
+ },
+ {
+  "tag": "W06-anon-reads-bobs-host",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/eV9w5KLiLUArAr6C79QQS8",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W06-bob-relates-to-nonexistent",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/eV9w5KLiLUArAr6C79QQS8/relations",
+  "status": 500,
+  "observed": "{\"message\":\"Internal Server Error\"}"
+ },
+ {
+  "tag": "W06-alice-delete-priv",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/memos/5tTdMnBsmdpNRNXCa4S66a",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W06-host-after-delete",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/Vs2y7ebdrSrvLCDzQx7uXH",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W07-bob-reads-alices-unlinked",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /file/attachments/mv7PrcwqNagz5urmyeA59B/x.txt",
+  "status": 403,
+  "observed": "{\"message\":\"forbidden access\"}"
+ },
+ {
+  "tag": "W07-bob-attaches-alices-file",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "PATCH /api/v1/memos/Cfp8PWX86nWBXnWziXLX7t/attachments",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"cannot attach another user's attachment\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-anon-reads-via-bobs-memo",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/mv7PrcwqNagz5urmyeA59B/x.txt",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "tag": "W07-alice-still-reads",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/mv7PrcwqNagz5urmyeA59B/x.txt",
+  "status": 200,
+  "observed": "{\"body\":\"alice unlinked\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-meta-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W07-file-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /file/attachments/AzwX4B8HNuxRqYFUgWJJDV/a.txt",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "tag": "W07-meta-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-file-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /file/attachments/AzwX4B8HNuxRqYFUgWJJDV/a.txt",
+  "status": 403,
+  "observed": "{\"message\":\"forbidden access\"}"
+ },
+ {
+  "tag": "W07-meta-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 200,
+  "observed": "{\"filename\":\"a.txt\"}"
+ },
+ {
+  "tag": "W07-file-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /file/attachments/AzwX4B8HNuxRqYFUgWJJDV/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"private file text\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-meta-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 200,
+  "observed": "{\"filename\":\"a.txt\"}"
+ },
+ {
+  "tag": "W07-file-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/AzwX4B8HNuxRqYFUgWJJDV/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"private file text\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-list-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/attachments?pageSize=50",
+  "status": 200,
+  "observed": "{\"count\":0}"
+ },
+ {
+  "tag": "W07-delete-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "DELETE /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"attachment not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-delete-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "DELETE /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"attachment not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W07-file-after-others-delete",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/AzwX4B8HNuxRqYFUgWJJDV/a.txt",
+  "status": 200,
+  "observed": "{\"body\":\"private file text\"}",
+  "note": "cache-control: public, max-age=3600"
+ },
+ {
+  "tag": "W07-delete-owner",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "DELETE /api/v1/attachments/AzwX4B8HNuxRqYFUgWJJDV",
+  "status": 200,
+  "observed": "{\"ok\":true}"
+ },
+ {
+  "tag": "W07-file-after-owner-delete",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /file/attachments/AzwX4B8HNuxRqYFUgWJJDV/a.txt",
+  "status": 404,
+  "observed": "{\"message\":\"attachment not found\"}"
+ },
+ {
+  "tag": "W07-memo-after",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/dwZXbbuBqhJmaJtCqpKoNy",
+  "status": 200,
+  "observed": "{\"atts\":0}"
+ },
+ {
+  "tag": "W08-archive",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn?updateMask=state",
+  "status": 200,
+  "observed": "{\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-direct-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W08-direct-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W08-direct-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W08-direct-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-list-default-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W08-list-archived-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W08-list-default-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[]}"
+ },
+ {
+  "tag": "W08-list-default-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[]}"
+ },
+ {
+  "tag": "W08-list-default-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"NORMAL\"]}"
+ },
+ {
+  "tag": "W08-list-archived-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos?state=ARCHIVED&filter=tag%20in%20%5B%22w08tag%22%5D",
+  "status": 200,
+  "observed": "{\"states\":[\"ARCHIVED\"]}"
+ },
+ {
+  "tag": "W08-bob-comment",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "POST /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn/comments",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W08-comments-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn/comments",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W08-edit-archived",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn?updateMask=content",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-visibility-flip-archived",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"ARCHIVED\"}"
+ },
+ {
+  "tag": "W08-bob-after-flip",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/M3vaFJo7nqmjMQY9gFtfgn",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-comment-visibility",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/798eCbdnx9p3RvLtpmLdpX",
+  "status": 200,
+  "observed": "{\"visibility\":\"PUBLIC\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W09-parent-to-private",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/5HBiewatjk6BcmntBaMhVH?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W09-comment-direct-anon",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/memos/798eCbdnx9p3RvLtpmLdpX",
+  "status": 401,
+  "observed": "{\"code\":16,\"message\":\"authentication required\"}"
+ },
+ {
+  "tag": "W09-comment-direct-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/798eCbdnx9p3RvLtpmLdpX",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-comment-direct-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/798eCbdnx9p3RvLtpmLdpX",
+  "status": 200,
+  "observed": "{\"vis\":\"PUBLIC\",\"parent\":\"memos/5HBiewatjk6BcmntBaMhVH\"}"
+ },
+ {
+  "tag": "W09-comment-direct-admin",
+  "mode": "priv",
+  "actor": "admin",
+  "request": "GET /api/v1/memos/798eCbdnx9p3RvLtpmLdpX",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-parent-comments-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos/5HBiewatjk6BcmntBaMhVH/comments",
+  "status": 403,
+  "observed": "{\"code\":7,\"message\":\"permission denied\",\"details\":[]}"
+ },
+ {
+  "tag": "W09-parent-comments-alice",
+  "mode": "priv",
+  "actor": "alice",
+  "request": "GET /api/v1/memos/5HBiewatjk6BcmntBaMhVH/comments",
+  "status": 200,
+  "observed": "{\"count\":1}"
+ },
+ {
+  "tag": "W09-parent-link",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<tok22>/memo",
+  "status": 200,
+  "observed": "{\"visibility\":\"PRIVATE\",\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "W09-comment-link",
+  "mode": "priv",
+  "actor": "anon",
+  "request": "GET /api/v1/shares/<comment-tok>/memo",
+  "status": 200,
+  "observed": "{\"parent\":null,\"vis\":\"PUBLIC\"}"
+ },
+ {
+  "tag": "W09-list-all-bob",
+  "mode": "priv",
+  "actor": "bob",
+  "request": "GET /api/v1/memos?pageSize=200",
+  "status": 200,
+  "observed": "{\"has_comment\":false}"
+ }
+]

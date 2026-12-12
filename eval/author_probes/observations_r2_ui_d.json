@@ -1,0 +1,111 @@
+[
+ {
+  "tag": "api-invite",
+  "status": 200
+ },
+ {
+  "tag": "bob-spaces",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import bob Spaces View spaces you belong to and manage members and invitations. Create space Invitations 1 pending uispaceb Space user Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 You have been invited to join this space. Decline Accept Your spaces No spaces yet Create a shared place for memos and members. Creating it here will not change your current browsing scope. Create space",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "bob, More, 1 Unread",
+   "Create space",
+   "Decline uispaceb (2097bf27-578d-4f65-a1f",
+   "Accept uispaceb (2097bf27-578d-4f65-a1f5",
+   "Create space"
+  ]
+ },
+ {
+  "tag": "accept-buttons",
+  "n": 1
+ },
+ {
+  "tag": "bob-after-accept",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import bob Spaces View spaces you belong to and manage members and invitations. Create space Your spaces 1 space uispaceb Space user Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 No description yet. 2 members Invitation accepted. uispaceb (2097bf27-578d-4f65-a1f5-e98525917991) is now in Your spaces."
+ },
+ {
+  "tag": "members-after-accept",
+  "text": "Memos Home Calendar Map Attachments BASIC My Account Spaces Access Tokens Preferences Webhooks Tags Export & Import alice Spaces uispaceb Space admin Space UID: 2097bf27-578d-4f65-a1f5-e98525917991 No description yet. General Members 2 Members People who can view and contribute to this space. Invite member @alice You @alice Space admin @bob @bob Space user Remove Pending invitations 0 No pending invitations.",
+  "buttons": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "My Account",
+   "Spaces",
+   "Access Tokens",
+   "Preferences",
+   "Webhooks",
+   "Tags",
+   "Export & Import",
+   "alice, More",
+   "Spaces",
+   "General",
+   "Members 2",
+   "Invite member",
+   "Change @bob's role",
+   "Remove"
+  ]
+ },
+ {
+  "tag": "member-actions",
+  "n": 2,
+  "names": [
+   "alice, More",
+   "Remove"
+  ]
+ },
+ {
+  "tag": "composer-buttons",
+  "items": [
+   "Switch space: Memos",
+   "New memo",
+   "Home",
+   "Calendar",
+   "Map",
+   "Attachments",
+   "Search",
+   "Previous month",
+   "Next month",
+   "3 memos in 2026-12-12",
+   "View options",
+   "Create",
+   "Tasks",
+   "Tags: More",
+   "#uiprobe, 2 memos",
+   "#uir2, 1 memos",
+   "alice, More",
+   "Add",
+   "Private",
+   "Save Ctrl",
+   "More",
+   "More",
+   "More"
+  ]
+ },
+ {
+  "tag": "visibility-menu",
+  "items": [
+   "Private Only visible to you",
+   "Protected Visible to signed-in users",
+   "Public Visible to everyone"
+  ],
+  "text": " 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 VIEWS Tasks TAGS uiprobe 2 uir2 1 alice Any thoughts... Private Save Ctrl UI r2 probe #uir2 UI probe memo r2 #uiprobe UI probe memo r2 #uiprobe Private Only visible to you Protected Visible to signed-in users Public Visible to everyone"
+ }
+]
