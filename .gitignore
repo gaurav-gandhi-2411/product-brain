@@ -25,3 +25,5 @@ tmp/
 # agent traces; eval summaries under out/eval are kept
 out/traces/
 out/eval/*/answers.jsonl
+# runs against the discarded first question set
+out/eval_v1_discarded/
