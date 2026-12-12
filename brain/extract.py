@@ -326,18 +326,13 @@ def select_chunks(con: sqlite3.Connection, release: str) -> tuple[list[Chunk], d
     return chunks, cuts
 
 
-def run_ingest(
-    con: sqlite3.Connection, release: str, runner: Runner | None = None,
-    chunks: list[Chunk] | None = None,
-) -> dict[str, Any]:  # fmt: skip
-    t0 = time.time()
-    off = log_offset()
-    cuts: dict[str, Any] = {}
-    if chunks is None:
-        chunks, cuts = select_chunks(con, release)
+def draft_chunks(
+    chunks: list[Chunk], runner: Runner | None = None
+) -> tuple[list[Draft], dict[str, Any]]:  # fmt: skip
+    """Batch, ask, validate and dedupe. Shared by a full ingest and an incremental update."""
     batches = make_batches(chunks)
     reqs = [{"prompt": build_prompt(b)} for b in batches]
-    results = (runner or default_runner)(reqs)
+    results = (runner or default_runner)(reqs) if reqs else []
     drops: Counter[str] = Counter()
     valid: list[dict[str, str]] = []
     raw_n = 0
@@ -354,13 +349,24 @@ def run_ingest(
         valid += ok
         drops.update(d)
     drafts = dedupe(valid)
+    info = {"chunks": len(chunks), "batches": len(batches), "raw_facts": raw_n,
+            "valid_facts": len(valid), "facts": len(drafts), "drops": dict(drops)}  # fmt: skip
+    return drafts, info
+
+
+def run_ingest(
+    con: sqlite3.Connection, release: str, runner: Runner | None = None,
+    chunks: list[Chunk] | None = None,
+) -> dict[str, Any]:  # fmt: skip
+    t0 = time.time()
+    off = log_offset()
+    cuts: dict[str, Any] = {}
+    if chunks is None:
+        chunks, cuts = select_chunks(con, release)
+    drafts, info = draft_chunks(chunks, runner)
     n_old = clear_facts(con, release, "ingest")
     for d in drafts:
         insert_draft(con, d, release, "ingest")
     con.commit()
-    return {
-        "chunks": len(chunks), "batches": len(batches), "raw_facts": raw_n,
-        "valid_facts": len(valid), "facts": len(drafts), "replaced": n_old,
-        "drops": dict(drops), "cuts": cuts, "llm": llm_stats(off),
-        "wall_s": round(time.time() - t0, 1),
-    }  # fmt: skip
+    return {**info, "replaced": n_old, "cuts": cuts, "llm": llm_stats(off),
+            "wall_s": round(time.time() - t0, 1)}  # fmt: skip
