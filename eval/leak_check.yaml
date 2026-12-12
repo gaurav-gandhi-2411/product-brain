@@ -1,0 +1,32 @@
+# Leakage check of the frozen live questions against brain.db (read-only queries by a separate
+# verifier, 12 Dec 2026, HEAD 21294de). reader = a competent reader could give the gold answer from
+# stored rows alone; strict = every claim is literally stated by a retrieved row.
+# A = answerable, P = partial, N = not in the brain. R1-side verdicts were judged against the
+# R1 build, R2 verdicts against the R2 build. Used to split live-kind accuracy in out/results.md.
+# The questions were revised twice after earlier checks and frozen afterwards; see docs/decisions.md D5.
+live_questions:
+  q-049: {scope: R2, reader: A, strict: P}
+  q-051: {scope: R2, reader: A, strict: P}
+  q-052: {scope: R2, reader: A, strict: P}
+  q-053: {scope: R1->R2, reader: A, strict: A, note: R1 half judged; R2 half also answerable}
+  q-055: {scope: R2, reader: P, strict: P}
+  q-056: {scope: R2, reader: A, strict: P}
+  q-057: {scope: R1, reader: P, strict: P}
+  q-058: {scope: R2, reader: A, strict: P}
+  q-059: {scope: R2, reader: A, strict: P}
+  q-061: {scope: R1->R2, reader: N, strict: N, note: R1 half; R2 half reader A, strict P}
+  q-062: {scope: R2, reader: A, strict: A}
+  q-063: {scope: R1, reader: P, strict: P}
+  q-064: {scope: R1, reader: N, strict: N}
+  q-065: {scope: R1, reader: P, strict: P}
+  q-066: {scope: R1, reader: A, strict: P}
+  q-068: {scope: R1, reader: P, strict: N}
+  q-070: {scope: R1, reader: P, strict: P}
+  q-072: {scope: R1, reader: P, strict: P}
+  q-073: {scope: R1, reader: A, strict: P}
+  q-074: {scope: R1, reader: A, strict: P}
+tallies:
+  # NOT = 1, PARTIAL = 0.5, target 7 for R1-side questions
+  r1_side_12: {reader: 5.0, strict: 7.0}
+  r2_only_8: {reader: 0.5, strict: 3.5}
+  all_20: {reader: 5.5, strict: 10.5}
