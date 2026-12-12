@@ -34,7 +34,8 @@ def run(
         for m in MODES:
             containers.start(specs[m])
             started.append(specs[m])
-            seeds[m] = seed(specs[m].base)
+            # R2 has no env switch for public mode, so pub gets the ACCESS setting flip
+            seeds[m] = seed(specs[m].base, public_access=(m == "pub" and release != "R1"))
         (RAW / f"seed_{release}.json").write_text(json.dumps(seeds, indent=1), encoding="utf-8")
         for m in MODES:
             obs += probe.run_probes(release, m, specs[m].base, seeds[m])
@@ -68,9 +69,12 @@ def run(
         json.dumps([{k: v for k, v in c.items() if k != "probe"} for c in found], indent=1),
         encoding="utf-8",
     )
+    when = {o["id"]: o["at"] for o in obs} | {s["id"]: s["at"] for s in shots}
     for p in probes:
+        # R1 stamped every probe with one batch time; a probe is as old as its newest evidence
+        at = max((when[i] for i in p["sources"] if i in when), default=None)
         insert_probe(con, release=release, question=p["question"], sources=p["sources"],
-                     result=p["result"])  # fmt: skip
+                     result=p["result"], at=at)  # fmt: skip
     con.commit()
     by_result: dict[str, int] = {}
     for p in probes:

@@ -131,6 +131,12 @@ def static_probes(p: Prober) -> None:
         g("guest", "route" + route.replace("/", "_").replace(":", "_"), "GET", route)
     g("alice", "spaces_list", "GET", "/api/v1/spaces")
     g("admin", "spaces_list", "GET", "/api/v1/spaces")
+    if p.release != "R1":
+        # R2 equivalents: the access setting that replaced the instance-url switch, bob's list
+        g("guest", "instance_setting_access", "GET", "/api/v1/instance/settings/ACCESS")
+        g("bob", "spaces_list", "GET", "/api/v1/spaces")
+        g("alice", "route_api_v1_users_alice_spaceInvitations", "GET",
+          "/api/v1/users/alice/spaceInvitations")  # fmt: skip
 
 
 def timed_probes(p: Prober, wait_s: float = 6.0) -> None:
@@ -229,7 +235,11 @@ def derive_probes(obs: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if o:
                 add(f"{q} served ({mode})", [o["id"]],
                     "found" if o["status"] == 200 else "not_found")  # fmt: skip
-        o = by.get(obs_id(release, mode, "guest", "route_api_v1_instance_settings_ACCESS_MODE"))
+        # R1 probed a made-up ACCESS_MODE key; R2 has the real ACCESS key
+        lab = "instance_setting_access"
+        if release == "R1":
+            lab = "route_api_v1_instance_settings_ACCESS_MODE"
+        o = by.get(obs_id(release, mode, "guest", lab))
         if o:
             add(f"access mode instance setting ({mode})", [o["id"]],
                 "not_found" if o["status"] in (404, 400) else "found")  # fmt: skip

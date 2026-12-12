@@ -80,8 +80,11 @@ def matches(loc: Locator, sid: str) -> bool:
     if loc.type in ("pr", "issue"):
         # a number that already had an R1 node is stored again as issue:R2:#N
         m = _NUM.match(sid)
-        return bool(m) and m["type"] == loc.type and int(m["n"]) == loc.number and (
-            not loc.release or not m["rel"] or m["rel"] == loc.release
+        return (
+            bool(m)
+            and m["type"] == loc.type
+            and int(m["n"]) == loc.number
+            and (not loc.release or not m["rel"] or m["rel"] == loc.release)
         )
     return False
 

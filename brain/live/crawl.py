@@ -18,6 +18,7 @@ MAX_SMALL_BYTES = 150_000
 DOM_CHARS = 4000
 SHARE_BTN = ["[aria-label='Manage share links']", "[title='Manage share links']"]
 IMG_BTN = ["[aria-label='Share as image']", "[title='Share as image']"]
+PUBLIC_BTN = ["button:has-text('Public')", "[aria-label='Public']"]  # R2 labels the icon only
 FULL_MAX_H = 3200  # tall pages get clipped so the committed copy stays small
 
 # jpeg via canvas: no PIL in this venv and I did not want a new dependency for a resize
@@ -118,6 +119,16 @@ def _click_first(page: Page, selectors: list[str]) -> None:
     raise RuntimeError(f"none of {selectors} found")
 
 
+def _open_share(page: Page, selectors: list[str], item: str) -> None:
+    """R1 has a button per action; R2 has one Share button whose menu lists them."""
+    for s in selectors:
+        if page.locator(s).count():
+            page.locator(s).first.click()
+            return
+    page.get_by_role("button", name="Share", exact=True).first.click()
+    page.get_by_text(item, exact=True).first.click()
+
+
 def crawl_mode(
     browser: Browser, helper: Page, release: str, spec: Spec, seed: dict[str, Any],
     roles: list[str],
@@ -155,14 +166,14 @@ def crawl_mode(
                       lambda p: _click_first(p, ["button:has-text('Private')"]))  # fmt: skip
             c.capture(pg, user, "memo_private", f"/memos/{m['private']}")
             c.capture(pg, user, "memo_visibility_menu", f"/memos/{m['public']}",
-                      lambda p: _click_first(p, ["button:has-text('Public')"]))  # fmt: skip
+                      lambda p: _click_first(p, PUBLIC_BTN))  # fmt: skip
             c.capture(pg, user, "share_panel", f"/memos/{m['private']}",
-                      lambda p: _click_first(p, SHARE_BTN))  # fmt: skip
+                      lambda p: _open_share(p, SHARE_BTN, 'Manage share links'))  # fmt: skip
             c.capture(pg, user, "share_panel_created", f"/memos/{m['protected']}",
-                      lambda p: (_click_first(p, SHARE_BTN),
+                      lambda p: (_open_share(p, SHARE_BTN, 'Manage share links'),
                                  p.get_by_role("button", name="Create new link").click()))  # fmt: skip
             c.capture(pg, user, "share_image_dialog", f"/memos/{m['public']}",
-                      lambda p: _click_first(p, IMG_BTN))  # fmt: skip
+                      lambda p: _open_share(p, IMG_BTN, 'Share as image'))  # fmt: skip
             c.capture(pg, user, "memo_protected", f"/memos/{m['protected']}")
             c.capture(pg, user, "setting_account", "/setting#my-account")
             c.capture(pg, user, "setting_preference", "/setting#preference")

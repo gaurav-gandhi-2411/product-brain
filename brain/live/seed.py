@@ -31,7 +31,27 @@ def _need(r: Any, what: str, ok: tuple[int, ...] = (200,)) -> Any:
     return r.json()
 
 
-def seed(base: str) -> dict[str, Any]:
+def set_public_access(base: str, admin_token: str, log: list[dict[str, Any]]) -> None:
+    """R2 has no env switch for public mode: the admin writes the ACCESS instance setting.
+
+    The profile's accessMode is read before and after so the flip is visible in the seed log.
+    """
+
+    def mode() -> str:
+        return str((call(base, "GET", "/api/v1/instance/profile").json() or {}).get("accessMode"))
+
+    before = mode()
+    r = call(
+        base, "PATCH", "/api/v1/instance/settings/ACCESS?updateMask=accessSetting",
+        token=admin_token,
+        body={"name": "instance/settings/ACCESS",
+              "accessSetting": {"accessMode": "INSTANCE_ACCESS_MODE_PUBLIC"}},
+    )  # fmt: skip
+    _need(r, "set ACCESS public")
+    log.append({"step": "set ACCESS public", "status": r.status, "before": before, "after": mode()})
+
+
+def seed(base: str, public_access: bool = False) -> dict[str, Any]:
     log: list[dict[str, Any]] = []
 
     def step(what: str, r: Any) -> None:
@@ -45,6 +65,8 @@ def seed(base: str) -> dict[str, Any]:
         step(f"create user {u}", r)
         _need(r, f"create user {u}")
     tok = {u: sign_in(base, u, USERS[u]) for u in USERS}
+    if public_access:
+        set_public_access(base, tok["admin"], log)
 
     memos: dict[str, str] = {}
     atts: dict[str, dict[str, str]] = {}
