@@ -54,3 +54,18 @@ A note on the first issue query I ran: `gh issue list --search "a OR b OR c"` si
 - `qwen2.5:7b` via Ollama answered a one-word prompt in 5.3 s (includes load).
 - Python 3.12.12 in `.venv`, Playwright 1.66.0. Chromium headless shell v1259 downloaded (126 MB, in the shared Playwright cache).
 - Docker 29.6.1. Docker Desktop was stopped at the start; I started it.
+
+## D4. Source types: live is for query time, ui is the build-time crawl (Sat 12 Dec 2026)
+
+Everything `brain build --stage live` produces is evidence of type `ui`: the HTTP and browser observations (`ui:R<n>:<mode>:<actor>:<label>`) and the screenshots. The kind `live_observation`, the id prefix `live:` and `created_by='live'` are reserved for what an investigation does at query time (M2c, M5), and `created_by='correction'` for corrections. Crawl-derived facts are `created_by='ingest'`.
+
+| Type | Base confidence | Belief order for what the app does |
+|---|---|---|
+| live (query time) | 0.95 | 1 |
+| ui (build-time crawl) | 0.95 | 2 |
+| test | 0.90 | 3 |
+| code | 0.85 | 4 |
+| docs | 0.70 | 5 |
+| issue | 0.50 | 6 |
+
+A fresh query-time observation beats an older crawl, and a crawl beats the tests. I moved the 244 R1 observations and their 126 facts with `brain retag --release R1`, which is idempotent and backs up `brain.db` first. One id collided with a screenshot (`rss_explore`), so the HTTP observation carries a `~http` suffix.

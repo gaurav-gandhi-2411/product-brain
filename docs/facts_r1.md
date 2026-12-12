@@ -8,8 +8,8 @@ I turned the R1 sources in `brain.db` into facts with evidence, a confidence and
 |---|---|
 | Facts | 406 |
 | Evidence rows | 599 |
-| `created_by='ingest'` | 280 (274 current, 6 conflicted) |
-| `created_by='live'` | 126 (all current) |
+| `created_by='ingest'` | 406 (400 current, 6 conflicted), of which 126 come from the crawl rules |
+| `created_by='live'` | 0, that value is kept for query-time investigations |
 | Conflict rows | 6 (5 doc-vs-app imports, 1 detected) |
 
 Facts per predicate, top 10: visible_to 58, reported_issue 43, requires_auth_for 30, endpoint_allows_anonymous 27, role_can 20, grants_access_to 20, expires_after 19, token_valid_after_state_change 18, can_create_share_link 18, exposes_via 17.
@@ -30,13 +30,13 @@ First (real) run, from `.cache/llm_log.jsonl`: 62 calls, 0 cache hits, model hai
 
 Second run: 62 cache hits, 0 calls, 0.3 s, and the same 276 ingest facts. That is the idempotence check on the real data.
 
-## Live facts
+## Crawl facts
 
-126 facts, no model. They come from 55 rules in `brain/livefacts.py` over the observation status codes, plus probes. Public-mode facts carry the plain subject, private-mode facts get "in private mode" appended, so the two modes never collide as conflicts. The evidence span is the request line, such as `GET /api/v1/memos/<id> as guest (pub) -> 401`.
+126 facts, no model, type `ui` (they were `live` before the D4 retag and are now `created_by='ingest'`; the crawl facts are told apart from model facts by having only `ui:` evidence). They come from 55 rules in `brain/livefacts.py` over the observation status codes, plus probes. Public-mode facts carry the plain subject, private-mode facts get "in private mode" appended, so the two modes never collide as conflicts. The evidence span is the request line, such as `GET /api/v1/memos/<id> as guest (pub) -> 401`.
 
 ## Conflicts
 
-Doc claims versus the running app (rule: live observation beats docs, winner is the live fact, the doc fact is marked conflicted):
+Doc claims versus the running app (rule: a ui observation beats docs, the winner is the crawl fact, the doc fact is marked conflicted):
 
 1. C1 high: three pages say you can disable PUBLIC visibility in instance settings. No such control. Doc facts: `faq.mdx#can-i-disable-public-memos`, `usage/sharing.mdx#safe-sharing-habits`, `configuration/security.mdx#core-recommendations`.
 2. C2 medium: getting-started says registration "remain[s] disabled". It is open and anonymous sign-up returns 200.
@@ -44,7 +44,7 @@ Doc claims versus the running app (rule: live observation beats docs, winner is 
 4. C5 medium: "only you can read the memo" for PRIVATE, yet an admin can mint a share link and read it.
 5. C6 low: doc says "Open image", the UI says "Share as image".
 
-Detected: `private memo / visible_to / admin`. Live says no (admin gets 403 on the memo). A fileserver code chunk says yes: `if memo.Visibility == store.Private && user.ID != memo.CreatorID && user.Role != store.RoleAdmin {`. Live wins by rule. I think both are true, the code line is about attachments and the extractor gave it the memo as subject. I left it as recorded.
+Detected: `private memo / visible_to / admin`. The crawl says no (admin gets 403 on the memo). A fileserver code chunk says yes: `if memo.Visibility == store.Private && user.ID != memo.CreatorID && user.Role != store.RoleAdmin {`. The ui fact wins by rule. I think both are true, the code line is about attachments and the extractor gave it the memo as subject. I left it as recorded.
 
 My first conflict pass reported 41 rows, 35 of them free-text paraphrases of `expires_after` and `instance_mode_determined_by` (for example "expire_time if set" against "1d, 7d, 30d, or never"). I added `compare: false` to the four predicates whose object is free text. The belief order for intended behaviour is implemented but never fires, because `intended_behavior` is one of those four.
 
@@ -52,7 +52,7 @@ My first conflict pass reported 41 rows, 35 of them free-text paraphrases of `ex
 
 | Fact | Confidence | Evidence |
 |---|---|---|
-| public memo, visible_to, guest: yes | 0.95 | `live:R1:pub:guest:get_memo_public` "GET /api/v1/memos/<id> as guest (pub) -> 200" |
+| public memo, visible_to, guest: yes | 0.95 | `ui:R1:pub:guest:get_memo_public` "GET /api/v1/memos/<id> as guest (pub) -> 200" |
 | share link, share_link_hides, surrounding parent memo | 0.7 | `doc:R1:usage/sharing.mdx#share-links` "It does not expose the surrounding parent memo, comments, or relation graph." |
 | memo owner, role_can, update memo: yes | 0.85 | `code:R1:server/router/api/v1/memo_service.go@5938b80#...Update...` "Only the creator or admin can update the memo." |
 | gated api method, requires_auth_for, private mode | 0.9 | `test:R1:server/router/api/v1/acl_config_test.go#TestAuthBootstrapClass` "expected %s to be gated on a private instance" |
@@ -60,7 +60,7 @@ My first conflict pass reported 41 rows, 35 of them free-text paraphrases of `ex
 
 ## Masking
 
-Share tokens and credential-looking JSON values are masked at read time by `brain/redact.py` before any prompt, span or printed row. Stored observation rows are untouched. Over all 1,106 text rows the masker makes 97 replacements in 80 rows, 79 of them in live observations. A few doc, issue and code hits may be placeholders and not real tokens. 35 evidence spans carry the `<share-token>` placeholder, none carries a raw one.
+Share tokens and credential-looking JSON values are masked at read time by `brain/redact.py` before any prompt, span or printed row. Stored observation rows are untouched. Over all 1,106 text rows the masker makes 97 replacements in 80 rows, 79 of them in crawl observations. A few doc, issue and code hits may be placeholders and not real tokens. 35 evidence spans carry the `<share-token>` placeholder, none carries a raw one.
 
 ## Rough edges
 
