@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
@@ -11,7 +12,15 @@ from brain import asof
 from brain.db import ROOT
 from brain.extract import Draft, conf_of, ws
 from brain.livefacts import _line, _obs
-from brain.ontology import RANK_DOES, fact_key, fact_value, norm_entity, norm_obj, source_type
+from brain.ontology import (
+    RANK_DOES,
+    fact_key,
+    fact_value,
+    norm_entity,
+    norm_obj,
+    source_type,
+    split_keyed,
+)
 from brain.redact import mask
 
 RANK_INTENDED = ["docs", "issue", "test", "code", "ui", "live"]  # what the project says it wants
@@ -139,9 +148,25 @@ def import_doc_conflicts(
     return {"imported": sum(1 for o in out if "skipped" not in o), "items": out}
 
 
-def detect(con: sqlite3.Connection, release: str) -> dict[str, int]:
+_READ = re.compile(r"^read (private|protected|public) memos?: (yes|no)$")
+
+
+def bridge_key(pred: str, subj: str, obj: str) -> tuple[tuple[str, str], str] | None:
+    """The same claim said two ways: `admin role_can 'read private memos: no'` and
+    `private memo visible_to 'admin: no'`. Returns (group key, value) so the two meet."""
+    if pred == "role_can" and (m := _READ.match(obj)):
+        return (subj, f"read|{m[1]}"), m[2]
+    if pred == "visible_to" and subj in ("private memo", "protected memo", "public memo"):
+        kv = split_keyed(obj)
+        if kv:
+            return (kv[0], f"read|{subj.split()[0]}"), kv[1]
+    return None
+
+
+def detect(con: sqlite3.Connection, release: str, bridge: bool = False) -> dict[str, int]:
     """Pairs of facts valid at the release whose evidence at that release disagrees. A fact
-    retired at an earlier release is not valid here, so a change between releases is no conflict."""
+    retired at an earlier release is not valid here, so a change between releases is no conflict.
+    bridge joins role_can and visible_to phrasings of one claim; off for R1 so its rows stay."""
     facts = asof.valid_facts(con, release)
     types = asof.types_at(con, release)
     groups: dict[tuple[str, str], list[tuple[int, str, str]]] = defaultdict(list)
@@ -149,6 +174,9 @@ def detect(con: sqlite3.Connection, release: str) -> dict[str, int]:
         k = fact_key(pred, subj, obj)
         if k:
             groups[k].append((fid, pred, fact_value(pred, obj)))
+        b = bridge_key(pred, subj, obj) if bridge else None
+        if b:
+            groups[b[0]].append((fid, pred, b[1]))
     existing = {frozenset((a, b)) for a, b in con.execute(
         "SELECT fact_a, fact_b FROM conflict WHERE release = ?", (release,))}  # fmt: skip
     stats = {"pairs": 0, "same_types_skipped": 0, "with_winner": 0, "ties": 0}
@@ -167,6 +195,7 @@ def detect(con: sqlite3.Connection, release: str) -> dict[str, int]:
             rule = RULE_INTENDED if pred == "intended_behavior" else RULE_DOES
             note = f"{subj} / {key}: {va!r} from {sorted(ta)} vs {vb!r} from {sorted(tb)}"
             stats["pairs"] += 1
+            existing.add(frozenset((a, b)))  # a pair can sit in two groups
             if ra == rb:
                 conflict_row(con, a, b, RULE_TIE, None, note, release)
                 lost |= {a, b}
@@ -213,7 +242,7 @@ def doc_vs_app(con: sqlite3.Connection, release: str) -> list[dict[str, Any]]:
     return out
 
 
-def run(con: sqlite3.Connection, release: str) -> dict[str, Any]:
+def run(con: sqlite3.Connection, release: str, bridge: bool = False) -> dict[str, Any]:
     """Idempotent: drop this release's conflict rows, reset statuses, recompute."""
     con.execute("DELETE FROM conflict WHERE release = ?", (release,))
     if asof.is_latest(con, release):
@@ -224,7 +253,7 @@ def run(con: sqlite3.Connection, release: str) -> dict[str, Any]:
             con.execute(f"UPDATE fact SET status = 'current' WHERE status != 'retired' "
                         f"AND id IN ({marks})", part)  # fmt: skip
     imp = import_doc_conflicts(con, release)
-    det = detect(con, release)
+    det = detect(con, release, bridge)
     con.commit()
     n = con.execute("SELECT COUNT(*) FROM conflict WHERE release = ?", (release,)).fetchone()[0]
     return {"import": imp, "detect": det, "conflict_rows": n,

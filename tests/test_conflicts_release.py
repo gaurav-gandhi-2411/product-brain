@@ -66,6 +66,27 @@ def test_doc_vs_app_is_found_without_ids(tmp_path: Path) -> None:
     assert conflicts.run(con, "R2")["conflict_rows"] == 1
 
 
+def test_bridge_joins_two_phrasings_of_one_claim(tmp_path: Path) -> None:
+    con = make(tmp_path)
+    node(con, "doc:R2:b#y", "R2")
+    con.execute(
+        "INSERT INTO fact(id, subj, pred, obj, confidence, valid_from, status, created_by) "
+        "VALUES (9, 'admin', 'role_can', 'read private memos: no', 0.7, 'R2', 'current', 'ingest')"
+    )
+    con.execute("INSERT INTO fact_evidence VALUES (9, 'doc:R2:b#y', 'admins cannot read')")
+    con.commit()
+    plain = conflicts.run(con, "R2")
+    assert plain["conflict_rows"] == 1  # without the bridge only 1 against 3 is seen
+    bridged = conflicts.run(con, "R2", bridge=True)
+    pairs = {(a, b) for a, b in con.execute("SELECT fact_a, fact_b FROM conflict")}
+    assert bridged["conflict_rows"] == 2 and (3, 9) in pairs
+    # R1 is not retro-fitted, its rows stay what they were
+    assert conflicts.run(con, "R1")["conflict_rows"] == 0
+    assert conflicts.bridge_key("visible_to", "private memo", "admin: no") == (
+        ("admin", "read|private"), "no")  # fmt: skip
+    assert conflicts.bridge_key("visible_to", "private memo in private mode", "admin: no") is None
+
+
 @pytest.mark.skipif(not REAL.exists(), reason="no brain.db")
 def test_r1_conflicts_are_the_same_on_the_real_db(tmp_path: Path) -> None:
     q = "SELECT fact_a, fact_b, rule_applied, winner, note FROM conflict WHERE release = 'R1' "

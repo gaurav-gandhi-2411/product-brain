@@ -42,7 +42,7 @@ def full_rebuild(
         rec.update({k: c[k] for k in ("groups_sent", "batches", "classes_merged",
                                       "facts_absorbed", "guard_rejections")})  # fmt: skip
     with update.phase(stats, "conflicts") as rec:
-        rec.update(conflicts.run(con, release))
+        rec.update(conflicts.run(con, release, bridge=True))
         rec.pop("import", None)
     stats["wall_s_total"] = round(time.time() - t0, 2)
     keys = ("calls", "cache_hits", "tokens_in", "tokens_out", "cost_usd")

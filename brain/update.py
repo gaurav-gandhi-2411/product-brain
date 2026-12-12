@@ -204,7 +204,7 @@ def run(
         rec["confidence_changed"] = asof.recompute_confidence(con, to)
         con.commit()
     with phase(stats, "conflicts") as rec:
-        rec.update(conflicts.run(con, to))
+        rec.update(conflicts.run(con, to, bridge=True))
         rec["doc_vs_app_items"] = conflicts.doc_vs_app(con, to)
     stats["counts"] = counts(con, frm, to)
     stats["wall_s_total"] = round(time.time() - t_all, 2)
