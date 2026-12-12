@@ -1,0 +1,238 @@
+[
+ {
+  "id": "obs-6128-r1",
+  "release": "r1",
+  "request": "anonymous GET /file/attachments/ZfV7veDJ36ZhkGWjFtt7y9/p.png?thumbnail=true&share_token=<token>",
+  "status": 200,
+  "observed": "{\"content_type\":\"image/jpeg\"}"
+ },
+ {
+  "id": "obs-6128-r1-notoken",
+  "release": "r1",
+  "request": "anonymous GET /file/attachments/ZfV7veDJ36ZhkGWjFtt7y9/p.png?thumbnail=true (no share token)",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "id": "obs-6128-r2",
+  "release": "r2",
+  "request": "anonymous GET /file/attachments/YxKP87eBAGXzjaaWqnnSHZ/p.png?thumbnail=true&share_token=<token>",
+  "status": 200,
+  "observed": "{\"content_type\":\"image/jpeg\"}"
+ },
+ {
+  "id": "obs-6128-r2-notoken",
+  "release": "r2",
+  "request": "anonymous GET /file/attachments/YxKP87eBAGXzjaaWqnnSHZ/p.png?thumbnail=true (no share token)",
+  "status": 401,
+  "observed": "{\"message\":\"unauthorized access\"}"
+ },
+ {
+  "id": "obs-6399-r1",
+  "release": "r1",
+  "request": "GET /api/v1/memos/-/linkMetadata for a YouTube watch URL",
+  "status": 200,
+  "observed": "{\"title\":\"\",\"image\":\"https://img.youtube.com/vi/iFmphiZhIKA/mqdefault.jpg\"}",
+  "note": "an empty image means no preview card"
+ },
+ {
+  "id": "obs-6399-r2",
+  "release": "r2",
+  "request": "GET /api/v1/memos/-/linkMetadata for a YouTube watch URL",
+  "status": 200,
+  "observed": "{\"title\":\"\",\"image\":\"\"}",
+  "note": "an empty image means no preview card"
+ },
+ {
+  "id": "obs-6419-r1",
+  "release": "r1",
+  "request": "GET the comment memo after its parent was deleted",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"memo not found\",\"details\":[]}",
+  "note": "404 means the comment went with the parent; 200 means it survived unparented"
+ },
+ {
+  "id": "obs-6419-r1-delete",
+  "release": "r1",
+  "request": "DELETE parent memo that has one comment",
+  "status": 200,
+  "observed": ""
+ },
+ {
+  "id": "obs-6419-r2",
+  "release": "r2",
+  "request": "GET the comment memo after its parent was deleted",
+  "status": 200,
+  "observed": "{\"content\":\"c6419\",\"parent\":null}",
+  "note": "404 means the comment went with the parent; 200 means it survived unparented"
+ },
+ {
+  "id": "obs-6419-r2-delete",
+  "release": "r2",
+  "request": "DELETE parent memo that has one comment",
+  "status": 200,
+  "observed": ""
+ },
+ {
+  "id": "obs-6489-r1",
+  "release": "r1",
+  "request": "anonymous GET /api/v1/instance/profile",
+  "status": 200,
+  "observed": "{\"version\":\"0.30.0\",\"admin_username\":\"pbtadmin\"}",
+  "note": "a non-empty admin_username is the disclosure"
+ },
+ {
+  "id": "obs-6489-r2",
+  "release": "r2",
+  "request": "anonymous GET /api/v1/instance/profile",
+  "status": 200,
+  "observed": "{\"version\":\"0.31.0\",\"admin_username\":\"pbtadmin\"}",
+  "note": "a non-empty admin_username is the disclosure"
+ },
+ {
+  "id": "obs-6495-r1",
+  "release": "r1",
+  "request": "GET /.well-known/oauth-protected-resource/mcp",
+  "status": 200,
+  "observed": "{\"content_type\":\"text/html; charset=utf-8\",\"html\":\"<!doctype html>\"}"
+ },
+ {
+  "id": "obs-6495-r1-b",
+  "release": "r1",
+  "request": "GET /.well-known/oauth-protected-resource",
+  "status": 200,
+  "observed": "{\"content_type\":\"text/html; charset=utf-8\",\"html\":\"<!doctype html>\"}"
+ },
+ {
+  "id": "obs-6495-r2",
+  "release": "r2",
+  "request": "GET /.well-known/oauth-protected-resource/mcp",
+  "status": 200,
+  "observed": "{\"content_type\":\"text/html; charset=utf-8\",\"html\":\"<!doctype html>\"}"
+ },
+ {
+  "id": "obs-6495-r2-b",
+  "release": "r2",
+  "request": "GET /.well-known/oauth-protected-resource",
+  "status": 200,
+  "observed": "{\"content_type\":\"text/html; charset=utf-8\",\"html\":\"<!doctype html>\"}"
+ },
+ {
+  "id": "obs-6503-r1",
+  "release": "r1",
+  "request": "anonymous GET /api/v1/memos on a private instance",
+  "status": 401,
+  "observed": "{\"content_type\":\"text/plain; charset=utf-8\",\"body\":{\"code\":16,\"message\":\"authentication required\"}}",
+  "note": "text/plain on a JSON error body is the bug"
+ },
+ {
+  "id": "obs-6503-r2",
+  "release": "r2",
+  "request": "anonymous GET /api/v1/memos on a private instance",
+  "status": 401,
+  "observed": "{\"content_type\":\"text/plain; charset=utf-8\",\"body\":{\"code\":16,\"message\":\"authentication required\"}}",
+  "note": "text/plain on a JSON error body is the bug"
+ },
+ {
+  "id": "obs-6573-r1",
+  "release": "r1",
+  "request": "GET /file/attachments/<id>/ext.png for an external-link attachment",
+  "status": 200,
+  "observed": "{\"content_length\":\"0\",\"body_chars\":0}",
+  "note": "200 with no bytes and no redirect is the bug"
+ },
+ {
+  "id": "obs-6573-r2",
+  "release": "r2",
+  "request": "GET /file/attachments/<id>/ext.png for an external-link attachment",
+  "status": 200,
+  "observed": "{\"content_length\":\"0\",\"body_chars\":0}",
+  "note": "200 with no bytes and no redirect is the bug"
+ },
+ {
+  "id": "obs-6603-26.11.1",
+  "release": "26.11.1",
+  "request": "start neosmemo/memos:26.11.1 on MariaDB 11.4.13, db c1",
+  "status": 0,
+  "observed": "add_attachment_memo_index.sql: failed to execute statement: Error 1054 (42S22): Unknown column 'IS_VISIBLE' in 'SELECT': failed to execute statement: Error 1054 (42S22): Unknown column 'IS_VISIBLE' in",
+  "note": "fails"
+ },
+ {
+  "id": "obs-6603-26.11.2",
+  "release": "26.11.2",
+  "request": "start neosmemo/memos:26.11.2 on MariaDB 11.4.13, db c2",
+  "status": 200,
+  "observed": "healthz 200",
+  "note": "works"
+ },
+ {
+  "id": "obs-6603-ctl-r2",
+  "release": "ctl-r2",
+  "request": "start neosmemo/memos:0.31.0 on MariaDB 11.4.13, db c2",
+  "status": 200,
+  "observed": "healthz 200",
+  "note": "works"
+ },
+ {
+  "id": "obs-6603-r1",
+  "release": "r1",
+  "request": "start neosmemo/memos:0.30.0 on MariaDB 11.4.13, db c1",
+  "status": 200,
+  "observed": "healthz 200",
+  "note": "works"
+ },
+ {
+  "id": "obs-6603-r2",
+  "release": "r2",
+  "request": "start neosmemo/memos:0.31.0 on MariaDB 11.4.13, db c1",
+  "status": 200,
+  "observed": "healthz 200",
+  "note": "works"
+ },
+ {
+  "id": "obs-6605-r1",
+  "release": "r1",
+  "request": "GET /api/v1/spaces",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"Not Found\",\"details\":[]}",
+  "note": "404 means the feature is absent at that release"
+ },
+ {
+  "id": "obs-6605-r2",
+  "release": "r2",
+  "request": "GET /api/v1/spaces",
+  "status": 200,
+  "observed": "{\"spaces\":[],\"nextPageToken\":\"<redacted>\"}",
+  "note": "404 means the feature is absent at that release"
+ },
+ {
+  "id": "obs-6720-r1",
+  "release": "r1",
+  "request": "GET /api/v1/users/pbtadmin:exportMemos (image/* attachment)",
+  "status": 404,
+  "observed": "{\"code\":5,\"message\":\"user not found\",\"details\":[]}",
+  "note": "at R1 the path is read as a user lookup, so export is absent there"
+ },
+ {
+  "id": "obs-6720-r1-control",
+  "release": "r1",
+  "request": "GET /api/v1/users/pbtctl:exportMemos (ordinary memo)",
+  "status": 404,
+  "observed": "{\"content_type\":\"application/json\",\"body\":\"{'code': 5, 'message': 'user not found', 'details': []}\"}"
+ },
+ {
+  "id": "obs-6720-r2",
+  "release": "r2",
+  "request": "GET /api/v1/users/pbtadmin:exportMemos (image/* attachment)",
+  "status": 500,
+  "observed": "{\"code\":13,\"message\":\"failed to export memos\",\"details\":[]}",
+  "note": "at R1 the path is read as a user lookup, so export is absent there"
+ },
+ {
+  "id": "obs-6720-r2-control",
+  "release": "r2",
+  "request": "GET /api/v1/users/pbtctl:exportMemos (ordinary memo)",
+  "status": 200,
+  "observed": "{\"content_type\":\"application/vnd.usememos.export+zip\",\"body\":\"PK\\u0003\\u0004\\u0014\\u0000\\b\\u0000\\b\\u0000\\ufffd(\\ufffd]\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\u0000\\r\\u0000\\t"
+ }
+]
