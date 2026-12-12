@@ -1,0 +1,170 @@
+[
+ {
+  "tag": "M1-no-query-body-content",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 200,
+  "observed": "{\"content\":\"A\",\"visibility\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M2-no-query-empty-body",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 200,
+  "observed": "{\"content\":\"A\",\"visibility\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M3-query-content-body-content",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"B\",\"visibility\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M4-body-updateMask-field",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"could not find field \\\"updateMask\\\" in \\\"memos.api.v1.Memo\\\"\",\"details\":[]}"
+ },
+ {
+  "tag": "M5-unknown-mask-only",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH?updateMask=colour",
+  "status": 200,
+  "observed": "{\"content\":\"B\",\"visibility\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M6-query-content-empty-body",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH?updateMask=content",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"visibility\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M7-no-query-body-visibility",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 200,
+  "observed": "{\"content\":\"\",\"visibility\":\"PUBLIC\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M8-no-query-body-two-fields",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 200,
+  "observed": "{\"content\":\"E\",\"visibility\":\"PUBLIC\",\"pinned\":true,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M9-empty-mask-value",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH?updateMask=",
+  "status": 200,
+  "observed": "{\"content\":\"E\",\"visibility\":\"PUBLIC\",\"pinned\":true,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M10-camel-vs-snake",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH?updateMask=createTime",
+  "status": 200,
+  "observed": "{\"content\":\"E\",\"visibility\":\"PUBLIC\",\"pinned\":true,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "M11-no-query-no-body",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 400,
+  "observed": "{\"code\":3,\"message\":\"update mask is required\",\"details\":[]}"
+ },
+ {
+  "tag": "M12-no-query-body-name-only",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/6L2DAP2BwLKyXbmzUppsTH",
+  "status": 200,
+  "observed": "{\"content\":\"E\",\"visibility\":\"PUBLIC\",\"pinned\":true,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E1-create-unknown-SPACE",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E2-create-unknown-SECRET",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E3-create-lowercase",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E4-create-number-2",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"visibility\":\"PROTECTED\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E5-create-number-99",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E6-create-unknown-field",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "POST /api/v1/memos",
+  "status": 200,
+  "observed": "{\"content\":\"x\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E7-update-SECRET-mask",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/8PPTpMCvQKDrznQHCSdZ4x?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"content\":\"orig\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E8-update-SECRET-nomask",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/8UNxFkPrbw8GMfVWXU9FAB",
+  "status": 200,
+  "observed": "{\"content\":\"orig\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ },
+ {
+  "tag": "E9-update-SPACE-mask",
+  "mode": "pub",
+  "actor": "alice",
+  "request": "PATCH /api/v1/memos/WMP4Ero9ykLZxgVwgj9Sxd?updateMask=visibility",
+  "status": 200,
+  "observed": "{\"content\":\"orig\",\"visibility\":\"PRIVATE\",\"pinned\":false,\"state\":\"NORMAL\"}"
+ }
+]
