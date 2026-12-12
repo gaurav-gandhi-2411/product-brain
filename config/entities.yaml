@@ -1,21 +1,150 @@
 # canonical name -> aliases. Matching is on the lowercased, stripped, de-pluralised form.
+# The vocabulary is closed on purpose: a subject that maps to nothing stays as the model wrote it
+# and shows up in the unmapped report of `brain build --stage canon`.
+# "<name> in private mode" is handled in code, the suffix is kept and the base is mapped.
+
+# --- visibility levels and memos
 public:
   - PUBLIC
   - public memo visibility
   - public visibility
+  - public level
 protected:
   - PROTECTED
   - protected visibility
+  - protected level
 private:
   - PRIVATE
   - private visibility
+  - private level
+memo:
+  - note
+  - top-level memo
+  - memo object
+public memo:
+  - memo with public visibility
+  - top-level public memo
+  - public memos
+protected memo:
+  - memo with protected visibility
+  - visible to members memo
+private memo:
+  - memo with private visibility
+memo visibility:
+  - visibility
+  - memo visibility setting
+  - visibility setting
+  - visibility control
+  - visibility level
+  - visibility selector
+  - memo visibility icon
+default memo visibility:
+  - default memo visibility setting
+  - default visibility
+  - default visibility setting
+archived memo:
+  - archived memos
+memo owner:
+  - owner
+  - creator
+  - author
+  - memo creator
+  - memo author
+comment:
+  - memo comment
+  - comment memo
+comment on public memo:
+  - comments on public memo
+  - public memo comment
+  - list public memo comments
+comment on protected memo:
+  - comments on protected memo
+  - protected memo comment
+comment on private memo:
+  - comments on private memo
+  - private memo comment
+reaction:
+  - emoji reaction
+
+# --- share links and tokens
 share link:
   - share token
   - shared link
   - shared memo link
   - memo share
+  - memo share link
   - share url
   - sharing link
+  - memo share uid
+  - share link resolution
+share page:
+  - shared memo page
+  - shared page
+shared memo endpoint:
+  - get shared memo
+  - get shared memo route
+  - get shared memo endpoint
+  - shared memo
+  - share-token endpoint
+share link creation:
+  - create memo share
+  - memo share creation
+  - create share link
+  - create share
+share link deletion:
+  - delete memo share
+  - memo share deletion
+  - revoke share link
+  - delete share link
+share link expiry:
+  - share expiry
+  - share link expiration
+  - share link expires
+memo share list endpoint:
+  - list memo shares
+  - list shares
+  - list share links
+share as image:
+  - open image
+  - share image
+  - export as image
+
+# --- attachments
+attachment:
+  - file
+  - attachment file
+  - uploaded file
+  - unlinked attachment
+  - memo attachments
+  - setting memo attachments
+  - resource
+attachment thumbnail:
+  - thumbnail
+  - attachment thumbnail request
+  - thumbnail request
+attachment of public memo:
+  - public memo attachment
+  - attachments of public memo
+attachment of protected memo:
+  - protected memo attachment
+  - attachments of protected memo
+attachment of private memo:
+  - private memo attachment
+  - attachments of private memo
+  - resource of private memo
+attachment url:
+  - presigned url
+  - attachment link
+file route:
+  - file endpoint
+  - file server
+  - fileserver
+  - file handler
+  - file request
+attachment creator:
+  - uploader
+
+# --- people and roles
 guest:
   - anonymous
   - anonymous user
@@ -25,11 +154,28 @@ guest:
   - logged-out user
   - visitor
   - public visitor
+  - unauthenticated visitor
+  - anonymous api access
 admin:
   - host
   - administrator
   - instance admin
   - instance host
+  - superuser
+signed-in user:
+  - member
+  - user
+  - logged-in user
+  - authenticated user
+  - signed in user
+non-owner signed-in user:
+  - non-owner
+  - non-creator non-admin user
+  - user who is not the attachment creator
+
+# --- instance, modes and settings
+instance:
+  - memos instance
 instance url:
   - memos_instance_url
   - instance_url
@@ -38,46 +184,80 @@ public mode:
   - public instance
   - allow anonymous
   - allowanonymous
+  - open instance
 private mode:
   - private instance
-rss feed:
-  - rss
-  - rss.xml
-  - rss feeds
-attachment:
-  - file
-  - attachment file
-  - uploaded file
-memo:
-  - note
-comment:
-  - memo comment
-reaction:
-  - emoji reaction
-signed-in user:
-  - member
-  - user
-  - logged-in user
-  - authenticated user
-  - signed in user
-memo owner:
-  - owner
-  - creator
-  - author
-  - memo creator
-  - memo author
+  - private mode instance
+  - private-only instance
+  - private-only mode
+instance mode:
+  - public mode versus private mode
+  - instance access mode
+  - access mode
 instance settings:
   - admin settings
   - instance setting
   - settings page
   - admin instance settings
-public memo:
-  - public memo
-  - memo with public visibility
-protected memo:
-  - memo with protected visibility
-private memo:
-  - memo with private visibility
-share page:
-  - shared memo page
-  - shared page
+disable public memos setting:
+  - disable public memo switch
+  - disable public memos flag
+  - setting to disable public visibility
+  - public visibility disallowed
+  - disable public memos
+registration:
+  - user registration
+  - signup
+  - sign-up
+  - registration setting
+  - disallow user registration
+
+# --- auth
+access token:
+  - jwt access token
+  - bearer token
+  - session token
+refresh token:
+  - refresh cookie
+personal access token:
+  - pat
+acl allowlist:
+  - auth-bootstrap endpoints
+  - auth bootstrap method on private instance
+  - public method on open instance
+  - public methods
+  - acl config
+  - acl public methods
+gated api method:
+  - protected method
+  - non-public api endpoint
+  - gated method
+
+# --- feeds and pages
+rss feed:
+  - rss
+  - rss.xml
+  - rss feeds
+  - explore rss feed
+  - rss link
+  - rss item
+explore page:
+  - explore view
+  - explore
+  - explore route
+user profile page:
+  - profile page
+  - user profile
+  - profile view
+
+# --- endpoints the crawl rules talk about
+memo list endpoint:
+  - list memos
+  - list memos endpoint
+  - memos list
+user list endpoint:
+  - list users
+  - list all user stats
+instance profile endpoint:
+  - instance profile
+  - profile endpoint

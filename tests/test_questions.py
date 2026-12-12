@@ -127,7 +127,9 @@ def _db_ids() -> set[str]:
     finally:
         con.close()
     # code ids carry @sha in the db; gold ids leave it out
-    return {re.sub(r"@[0-9a-f]{7,40}", "", r[0]) for r in rows}
+    ids = {re.sub(r"@[0-9a-f]{7,40}", "", r[0]) for r in rows}
+    # the frozen set was written before D4 and spells crawl observations live:, so accept both
+    return ids | {"live:" + i[3:] for i in ids if i.startswith("ui:")}
 
 
 def test_r1_gold_evidence_exists_in_brain(qs: list[dict]) -> None:

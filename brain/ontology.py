@@ -11,6 +11,7 @@ TYPE_BASE = {"live": 0.95, "ui": 0.95, "test": 0.9, "code": 0.85, "docs": 0.7, "
 # live is a query-time observation, ui is anything captured at build time (crawl, screenshots),
 # so a fresh query beats an older crawl and the crawl beats the tests
 RANK_DOES = ["live", "ui", "test", "code", "docs", "issue"]
+MODE_SUFFIX = " in private mode"
 BONUS = 0.05
 CAP = 0.99
 
@@ -54,8 +55,13 @@ def _clean(s: str) -> str:
 
 
 def norm_entity(s: str) -> str:
-    """Lowercase, strip, drop a plural s, then map aliases to one canonical name."""
+    """Lowercase, strip, drop a plural s, then map aliases to one canonical name.
+
+    The private mode qualifier from the crawl rules is kept as a suffix on the mapped base.
+    """
     c = _clean(s)
+    if c.endswith(MODE_SUFFIX) and len(c) > len(MODE_SUFFIX):
+        return norm_entity(c[: -len(MODE_SUFFIX)]) + MODE_SUFFIX
     al = _aliases()
     if c in al:
         return al[c]

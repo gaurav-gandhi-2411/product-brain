@@ -10,7 +10,7 @@ from typing import Any
 from brain.db import ROOT
 from brain.extract import Draft, conf_of, ws
 from brain.livefacts import _line, _obs
-from brain.ontology import RANK_DOES, fact_key, fact_value, source_type
+from brain.ontology import RANK_DOES, fact_key, fact_value, norm_entity, norm_obj, source_type
 from brain.redact import mask
 
 RANK_INTENDED = ["docs", "issue", "test", "code", "ui", "live"]  # what the project says it wants
@@ -70,6 +70,12 @@ def get_or_create(
     return fid
 
 
+def canon_draft(triple: tuple[str, str, str], evidence: list[tuple[str, str]]) -> Draft:
+    """The import map is written in plain words, so it goes through the same entity map."""
+    s, p, o = triple
+    return Draft(norm_entity(s), p, norm_obj(p, o), evidence)
+
+
 def find_doc_section(con: sqlite3.Connection, release: str, doc: str, quote: str) -> str | None:
     q = ws(quote)
     for sid, text in con.execute(
@@ -117,8 +123,8 @@ def import_doc_conflicts(
         if not doc_ev:
             out.append({"id": cid, "skipped": "doc quote not found in any section"})
             continue
-        fd = get_or_create(con, release, Draft(*doc_t, evidence=doc_ev), "ingest")
-        fa = get_or_create(con, release, Draft(*app_t, evidence=app_ev), "ingest")
+        fd = get_or_create(con, release, canon_draft(doc_t, doc_ev), "ingest")
+        fa = get_or_create(con, release, canon_draft(app_t, app_ev), "ingest")
         note = (f"{cid} ({rows[0]['severity']}): doc says \"{mask(ws(rows[0]['quote']))}\" at "
                 f"{', '.join(notes)}. Observed: {mask(rows[0]['observed'])[:300]}")  # fmt: skip
         conflict_row(con, fd, fa, RULE_IMPORT, fa, note)
