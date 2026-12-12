@@ -68,3 +68,5 @@ Share tokens and credential-looking JSON values are masked at read time by `brai
 - Some code spans are weak support, such as `if currentUser == nil {` for "list memo comments allows anonymous".
 - No dedupe across paraphrased objects, so the same idea can sit in a few facts (11 for `instance_mode_determined_by`).
 - Conflict detection only sees `single` and `keyed` predicates. Set-shaped facts never conflict by themselves.
+
+Canonicalisation, which merged paraphrased facts after this extract, is in `canon_r1.md`. The counts above are the pre-canon numbers.
