@@ -27,6 +27,19 @@ def test_hash_strips_iso_times_for_ui_only() -> None:
     assert versions.content_hash(t1, "doc") != versions.content_hash(t2, "doc")
 
 
+def test_observation_hash_ignores_random_ids_and_json_spacing() -> None:
+    r1 = 'GET /api/v1/memos/7UJsGUuVPSUbbcnUPwrrLe as alice (pub) -> 200\n{"a":1, "b":"x"}'
+    r2 = 'GET /api/v1/memos/SNJVf6adUmwEqYFSVDxL9G as alice (pub) -> 200\n{"a":1,"b":"x"}'
+    assert versions.content_hash(r1, "ui") == versions.content_hash(r2, "ui")
+    # a status change is still a change
+    assert versions.content_hash(r1, "ui") != versions.content_hash(r2.replace("200", "403"), "ui")
+    # past the cap the tail is ignored: R2 prints fewer spaces so it fits more into 300 chars
+    pad = "x" * versions.OBS_CHARS
+    assert versions.content_hash(r1 + pad + "z", "ui") == versions.content_hash(
+        r1 + pad + "y", "ui"
+    )
+
+
 def test_issue_hash_ignores_release_label() -> None:
     a = versions.content_hash("t\n\nstate at R1: open\nbody", "issue")
     b = versions.content_hash("t\n\nstate at R2: open\nbody", "issue")

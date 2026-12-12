@@ -18,18 +18,31 @@ _WS = re.compile(r"\s+")
 UI_KINDS = ("ui", "screenshot")
 
 
+# ids are random per container, so the same label never has the same memo or share id twice
+_RES_ID = re.compile(r"(?i)\b(memos|attachments|shares|invitations)/[A-Za-z0-9_-]{8,}")
+_TOKEN_Q = re.compile(r"(?i)share_token=[A-Za-z0-9_-]+")
+# R1 printed JSON as `"a":1, "b":2`, R2 as `"a":1,"b":2`; the stored excerpts are cut at 300
+# characters, so observations compare their first OBS_CHARS characters without any whitespace
+OBS_CHARS = 240
+
+
 def normalise_ui(text: str) -> str:
-    """Strip what differs between two runs of the same page: relative and absolute times."""
+    """Strip what differs between two runs of the same page: times and random ids."""
     text = _ISO.sub("<time>", text)
-    return _REL_TIME.sub("<ago>", text)
+    text = _REL_TIME.sub("<ago>", text)
+    text = _TOKEN_Q.sub("share_token=<t>", text)
+    return _RES_ID.sub(r"\1/<id>", text)
 
 
 def content_hash(text: str, kind: str = "") -> str:
-    """sha256 of whitespace-normalised text. ui kinds also lose their time strings first."""
+    """sha256 of whitespace-normalised text. ui kinds also lose times and random ids first."""
     if kind in UI_KINDS:
         text = normalise_ui(text)
     elif kind in ("issue", "pr"):
         text = _STATE_AT.sub("state at release:", text)  # the label names the release
+    if kind == "ui":
+        flat = _WS.sub("", text)[:OBS_CHARS]
+        return hashlib.sha256(flat.encode("utf-8")).hexdigest()
     return hashlib.sha256(_WS.sub(" ", text).strip().encode("utf-8")).hexdigest()
 
 
