@@ -78,6 +78,15 @@ CREATE TABLE IF NOT EXISTS image (
   dom_hash TEXT,
   path TEXT
 );
+-- release-independent identity of a source and the hash of its text in each release (D7)
+CREATE TABLE IF NOT EXISTS source_version (
+  source_key TEXT NOT NULL,
+  release TEXT NOT NULL,
+  node_id TEXT NOT NULL,
+  content_hash TEXT NOT NULL,
+  PRIMARY KEY (source_key, release)
+);
+CREATE INDEX IF NOT EXISTS source_version_node ON source_version(node_id);
 """
 
 
@@ -103,6 +112,9 @@ def seed_releases(con: sqlite3.Connection) -> None:
 
 def clear_kind(con: sqlite3.Connection, release: str, kind: str) -> None:
     """Delete-and-reinsert keeps reruns idempotent."""
+    from brain import versions
+
+    versions.clear(con, release, (kind,))  # reads the nodes, so it goes first
     con.execute("DELETE FROM text_fts WHERE release = ? AND kind = ?", (release, kind))
     con.execute(
         "DELETE FROM node WHERE type = 'Source' AND json_extract(attrs, '$.release') = ? "
@@ -131,3 +143,6 @@ def add_source(
         "INSERT INTO text_fts(source_id, release, kind, path, title, text) VALUES (?,?,?,?,?,?)",
         (source_id, release, kind, path, title, text),
     )
+    from brain import versions
+
+    versions.record(con, sid=source_id, kind=kind, release=release, attrs=a, text=text)

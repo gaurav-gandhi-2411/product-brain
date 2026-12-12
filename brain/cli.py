@@ -84,6 +84,9 @@ def main(argv: list[str] | None = None) -> None:
     rt = sub.add_parser("retag", help="move build-time crawl observations from live to ui")
     rt.add_argument("--release", default="R1")
     rt.add_argument("--db", default=None)
+    vb = sub.add_parser("backfill-versions", help="rebuild source_version rows from the nodes")
+    vb.add_argument("--release", default="R1")
+    vb.add_argument("--db", default=None)
     f = sub.add_parser("facts", help="look up facts by subject")
     f.add_argument("--release", default="R1")
     f.add_argument("--subj", required=True)
@@ -131,6 +134,12 @@ def main(argv: list[str] | None = None) -> None:
         from brain import migrate_retag
 
         migrate_retag.run(args.release, args.db)
+    elif args.cmd == "backfill-versions":
+        from brain import versions
+
+        con = db.connect(args.db)
+        print(f"{args.release}: {versions.backfill(con, args.release)} source_version rows")
+        con.close()
     elif args.cmd == "facts":
         from brain.facts import show
 

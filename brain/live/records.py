@@ -7,6 +7,7 @@ import sqlite3
 from datetime import UTC, datetime
 from typing import Any
 
+from brain import versions
 from brain.db import add_source
 
 EXCERPT_MAX = 300
@@ -54,8 +55,14 @@ def normalise_dom_text(text: str) -> str:
 
 
 def dom_hash(text: str) -> str:
-    """Hash of whitespace- and case-normalised visible text."""
-    return hashlib.sha256(normalise_dom_text(text).encode("utf-8")).hexdigest()
+    """Hash of whitespace- and case-normalised visible text, relative times removed first.
+
+    R1 rows were hashed before the time strings were stripped, so their dom_hash moves between
+    runs; the delta compares source_version hashes instead.
+    """
+    return hashlib.sha256(
+        normalise_dom_text(versions.normalise_ui(text)).encode("utf-8")
+    ).hexdigest()
 
 
 def caption(title: str, heading: str, role: str, route: str) -> str:
@@ -66,6 +73,7 @@ def caption(title: str, heading: str, role: str, route: str) -> str:
 
 def clear_live(con: sqlite3.Connection, release: str) -> None:
     """Remove everything the live stage owns for a release so reruns do not stack."""
+    versions.clear(con, release, ("ui", "screenshot"))
     con.execute(
         "DELETE FROM text_fts WHERE release = ? AND kind = 'ui'",
         (release,),
