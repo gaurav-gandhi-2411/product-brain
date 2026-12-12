@@ -4,7 +4,8 @@ import json
 import sqlite3
 from typing import Any
 
-from brain.extract import Draft, clear_facts, insert_draft
+from brain.extract import Draft, insert_draft
+from brain.live.records import obs_id
 from brain.ontology import norm_entity, norm_obj
 from brain.redact import mask
 
@@ -89,7 +90,7 @@ def _obs(con: sqlite3.Connection, release: str) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     q = (
         "SELECT n.id, n.attrs, f.text FROM node n JOIN text_fts f ON f.source_id = n.id "
-        "WHERE f.release = ? AND f.kind = 'live_observation'"
+        "WHERE f.release = ? AND f.kind = 'ui' AND json_extract(n.attrs, '$.actor') IS NOT NULL"
     )  # fmt: skip
     for sid, attrs, text in con.execute(q, (release,)):
         a = json.loads(attrs)
@@ -126,7 +127,7 @@ def derive(con: sqlite3.Connection, release: str) -> list[Draft]:
     by: dict[tuple[str, str, str], Draft] = {}
     for actor, label, subj, pred, obj_t, expect in RULES:
         for mode in ("pub", "priv"):
-            o = obs.get(f"live:{release}:{mode}:{actor}:{label}")
+            o = obs.get(obs_id(release, mode, actor, label))
             if o is None:
                 continue
             st = o["status"]
@@ -141,14 +142,14 @@ def derive(con: sqlite3.Connection, release: str) -> list[Draft]:
                 continue
             _add(by, _qual(subj, mode), pred, norm_obj(pred, obj), [(o["id"], o["line"])])
     # rss is served in public mode and refused in private mode
-    a, b = obs.get(f"live:{release}:pub:guest:rss_explore"), obs.get(
-        f"live:{release}:priv:guest:rss_explore"
+    a, b = obs.get(obs_id(release, "pub", "guest", "rss_explore")), obs.get(
+        obs_id(release, "priv", "guest", "rss_explore")
     )  # fmt: skip
     if a and b and a["status"] == 200 and b["status"] == 404:
         _add(by, "rss feed", "rss_available_when", "instance url is set",
              [(a["id"], a["line"]), (b["id"], b["line"])])  # fmt: skip
-    pa = obs.get(f"live:{release}:pub:guest:instance_profile")
-    pb = obs.get(f"live:{release}:priv:guest:instance_profile")
+    pa = obs.get(obs_id(release, "pub", "guest", "instance_profile"))
+    pb = obs.get(obs_id(release, "priv", "guest", "instance_profile"))
     if pa and pb and '"instanceUrl":"http' in pa["text"].replace(" ", "") and (
         '"instanceUrl":"http' not in pb["text"].replace(" ", "")
     ):  # fmt: skip
@@ -174,11 +175,27 @@ def derive(con: sqlite3.Connection, release: str) -> list[Draft]:
     return list(by.values())
 
 
+def clear_crawl_facts(con: sqlite3.Connection, release: str) -> int:
+    """Crawl facts are created_by ingest like the rest, so tell them apart by evidence: every
+    row of theirs is a ui source, while the model never sees a ui chunk."""
+    ids = [r[0] for r in con.execute(
+        "SELECT f.id FROM fact f WHERE f.valid_from = ? AND f.created_by = 'ingest' "
+        "AND EXISTS (SELECT 1 FROM fact_evidence e WHERE e.fact_id = f.id) "
+        "AND NOT EXISTS (SELECT 1 FROM fact_evidence e WHERE e.fact_id = f.id "
+        "AND e.source_id NOT LIKE 'ui:%')", (release,))]  # fmt: skip
+    for i in ids:
+        con.execute("DELETE FROM fact_evidence WHERE fact_id = ?", (i,))
+        con.execute("DELETE FROM conflict WHERE fact_a = ? OR fact_b = ?", (i, i))
+        con.execute("DELETE FROM fact WHERE id = ?", (i,))
+    return len(ids)
+
+
 def run_live(con: sqlite3.Connection, release: str) -> dict[str, Any]:
+    """Run after extract.run_ingest, which clears every ingest fact of the release first."""
     drafts = derive(con, release)
-    n_old = clear_facts(con, release, "live")
+    n_old = clear_crawl_facts(con, release)
     for d in drafts:
-        insert_draft(con, d, release, "live")
+        insert_draft(con, d, release, "ingest")
     con.commit()
     return {"facts": len(drafts), "evidence_rows": sum(len(d.evidence) for d in drafts),
             "replaced": n_old}  # fmt: skip

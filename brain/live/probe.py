@@ -4,7 +4,7 @@ import time
 from typing import Any
 
 from brain.live.api import Resp, call, sign_in
-from brain.live.records import make_obs, now_iso
+from brain.live.records import make_obs, now_iso, obs_id
 from brain.live.seed import USERS, token_of
 
 ACTORS = ("admin", "alice", "bob")
@@ -209,13 +209,13 @@ def derive_probes(obs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Turn observations into probe rows: what I looked for, where, and what I found."""
     out: list[dict[str, Any]] = []
     by = {o["id"]: o for o in obs}
+    release = obs[0]["release"] if obs else "R1"
 
     def add(question: str, ids: list[str], result: str) -> None:
         out.append({"question": question, "sources": ids, "result": result})
 
     for mode in ("pub", "priv"):
-        pre = f"live:R1:{mode}:guest:"
-        prof = by.get(pre + "instance_profile")
+        prof = by.get(obs_id(release, mode, "guest", "instance_profile"))
         if prof:
             has = "accessmode" in prof["body_excerpt"].lower()
             add(f"instance profile exposes accessMode ({mode})", [prof["id"]],
@@ -225,11 +225,11 @@ def derive_probes(obs: list[dict[str, Any]]) -> list[dict[str, Any]]:
             ok = all(by[i]["status"] == 404 for i in ids)
             add(f"spaces api route exists ({mode})", ids, "not_found" if ok else "found")
         for lab, q in (("rss_explore", "explore rss feed"), ("rss_user_alice", "user rss feed")):
-            o = by.get(pre + lab)
+            o = by.get(obs_id(release, mode, "guest", lab))
             if o:
                 add(f"{q} served ({mode})", [o["id"]],
                     "found" if o["status"] == 200 else "not_found")  # fmt: skip
-        o = by.get(pre + "route_api_v1_instance_settings_ACCESS_MODE")
+        o = by.get(obs_id(release, mode, "guest", "route_api_v1_instance_settings_ACCESS_MODE"))
         if o:
             add(f"access mode instance setting ({mode})", [o["id"]],
                 "not_found" if o["status"] in (404, 400) else "found")  # fmt: skip

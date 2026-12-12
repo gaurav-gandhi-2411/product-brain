@@ -7,8 +7,10 @@ from typing import Any
 from brain.db import load_yaml
 
 # best source type decides the base, rank is for the "what the app does" belief rule
-TYPE_BASE = {"live": 0.95, "test": 0.9, "code": 0.85, "docs": 0.7, "issue": 0.5}
-RANK_DOES = ["live", "test", "code", "docs", "issue"]
+TYPE_BASE = {"live": 0.95, "ui": 0.95, "test": 0.9, "code": 0.85, "docs": 0.7, "issue": 0.5}
+# live is a query-time observation, ui is anything captured at build time (crawl, screenshots),
+# so a fresh query beats an older crawl and the crawl beats the tests
+RANK_DOES = ["live", "ui", "test", "code", "docs", "issue"]
 BONUS = 0.05
 CAP = 0.99
 
@@ -17,7 +19,7 @@ def source_type(source_id: str) -> str:
     """Map a source id prefix to a source type used for confidence and belief rules."""
     head = source_id.split(":", 1)[0]
     return {
-        "live": "live", "ui": "live", "test": "test", "code": "code", "doc": "docs",
+        "live": "live", "ui": "ui", "test": "test", "code": "code", "doc": "docs",
         "issue": "issue", "pr": "issue",
     }[head]  # fmt: skip
 

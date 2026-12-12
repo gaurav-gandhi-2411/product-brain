@@ -2,11 +2,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from brain.live.records import obs_id
+
 DOCS_SHA = "dotcom@4b5df508"
 
 
 def _find(obs: list[dict[str, Any]], mode: str, actor: str, label: str) -> dict[str, Any] | None:
-    want = f"live:R1:{mode}:{actor}:{label}"
+    want = obs_id("R1", mode, actor, label)
     return next((o for o in obs if o["id"] == want), None)
 
 

@@ -53,6 +53,9 @@ def run(
                 containers.stop_and_remove(s)
             print("containers after cleanup:", containers.list_mine())
 
+    clash = {o["id"] for o in obs} & {s["id"] for s in shots}
+    if clash:
+        raise ValueError(f"observation ids collide with screenshot ids: {sorted(clash)}")
     clear_live(con, release)
     for o in obs:
         insert_observation(con, o)

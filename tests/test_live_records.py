@@ -27,7 +27,7 @@ def _obs(label: str = "x", status: int = 200, body: str = "ok") -> dict:
 
 def test_obs_id_is_stable_and_excerpt_capped() -> None:
     o = _obs("get_memo", body="a  b\n" * 400)
-    assert o["id"] == "live:R1:pub:guest:get_memo"
+    assert o["id"] == "ui:R1:pub:guest:get_memo"
     assert len(o["body_excerpt"]) <= 300
     assert "\n" not in o["body_excerpt"]
     assert excerpt("  hi   there ") == "hi there"
@@ -62,7 +62,7 @@ def test_insert_is_idempotent_after_clear(tmp_path) -> None:
     assert con.execute("SELECT count(*) FROM image").fetchone()[0] == 1
     assert con.execute("SELECT count(*) FROM probe").fetchone()[0] == 1
     kinds = dict(con.execute("SELECT kind, count(*) FROM text_fts GROUP BY kind").fetchall())
-    assert kinds == {"live_observation": 1, "ui": 1}
+    assert kinds == {"ui": 2}
     n = con.execute("SELECT count(*) FROM node WHERE type = 'Source'").fetchone()[0]
     assert n == 2
 
@@ -86,7 +86,7 @@ def test_ui_probe_not_found_when_no_space_word() -> None:
 
 def test_conflict_c3_needs_both_observations() -> None:
     f = _obs("ui_share_private_files", status=401, body="401 /file/x")
-    f["id"] = "live:R1:pub:guest:ui_share_private_files"
+    f["id"] = "ui:R1:pub:guest:ui_share_private_files"
     ok = _obs("file_private_with_own_share", status=200)
     assert conflicts.detect("R1", [f], [], []) == []
     found = conflicts.detect("R1", [f, ok], [], [])

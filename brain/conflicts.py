@@ -13,11 +13,11 @@ from brain.livefacts import _line, _obs
 from brain.ontology import RANK_DOES, fact_key, fact_value, source_type
 from brain.redact import mask
 
-RANK_INTENDED = ["docs", "issue", "test", "code", "live"]  # what the project says it wants
-RULE_DOES = "does: live > test > code > docs > issue"
+RANK_INTENDED = ["docs", "issue", "test", "code", "ui", "live"]  # what the project says it wants
+RULE_DOES = "does: live > ui > test > code > docs > issue"
 RULE_INTENDED = "intended: docs and maintainer statements win"
 RULE_TIE = "equal rank: no winner, both conflicted"
-RULE_IMPORT = "doc-vs-app: live observation beats docs"
+RULE_IMPORT = "doc-vs-app: ui observation beats docs"
 DOC_CONFLICTS = ROOT / "data" / "raw" / "doc_conflicts_R1.json"
 
 # C-id -> (doc-side fact, app-side fact). Both are written from the capture notes in
@@ -118,7 +118,7 @@ def import_doc_conflicts(
             out.append({"id": cid, "skipped": "doc quote not found in any section"})
             continue
         fd = get_or_create(con, release, Draft(*doc_t, evidence=doc_ev), "ingest")
-        fa = get_or_create(con, release, Draft(*app_t, evidence=app_ev), "live")
+        fa = get_or_create(con, release, Draft(*app_t, evidence=app_ev), "ingest")
         note = (f"{cid} ({rows[0]['severity']}): doc says \"{mask(ws(rows[0]['quote']))}\" at "
                 f"{', '.join(notes)}. Observed: {mask(rows[0]['observed'])[:300]}")  # fmt: skip
         conflict_row(con, fd, fa, RULE_IMPORT, fa, note)

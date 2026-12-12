@@ -57,7 +57,7 @@ def test_confidence_hand_computed() -> None:
 
 def test_source_type_prefixes() -> None:
     got = [source_type(s) for s in ("ui:R1:x", "pr:#1", "doc:R1:a", "live:R1:x", "test:R1:t")]
-    assert got == ["live", "issue", "docs", "live", "test"]
+    assert got == ["ui", "issue", "docs", "live", "test"]
 
 
 def test_normaliser_aliases() -> None:
@@ -184,11 +184,11 @@ def test_live_facts_from_observations_and_idempotence(tmp_path: Path) -> None:
     r2 = livefacts.run_live(con, "R1")
     assert r1["facts"] == r2["facts"] == 2
     rows = con.execute("SELECT subj, obj, created_by FROM fact ORDER BY id").fetchall()
-    assert rows == [("public memo", "guest: yes", "live"),
-                    ("public memo in private mode", "guest: no", "live")]  # fmt: skip
+    assert rows == [("public memo", "guest: yes", "ingest"),
+                    ("public memo in private mode", "guest: no", "ingest")]  # fmt: skip
     ev = con.execute("SELECT source_id, span FROM fact_evidence ORDER BY rowid").fetchall()
     assert ev[0] == (
-        "live:R1:pub:guest:get_memo_public",
+        "ui:R1:pub:guest:get_memo_public",
         "GET /api/v1/memos/abc as guest (pub) -> 200",
     )
 

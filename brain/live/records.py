@@ -10,6 +10,18 @@ from typing import Any
 from brain.db import add_source
 
 EXCERPT_MAX = 300
+# Build-time crawl observations are source type ui. The prefix live: and kind live_observation
+# stay reserved for query-time investigations.
+OBS_PREFIX = "ui"
+# a screenshot is already named like this probe label, so the http observation gets a suffix
+COLLIDING_LABELS = frozenset({"rss_explore"})
+COLLISION_SUFFIX = "~http"
+
+
+def obs_id(release: str, mode: str, actor: str, label: str) -> str:
+    """Id of a build-time observation. Shared by the writer and every reader of these ids."""
+    suffix = COLLISION_SUFFIX if label in COLLIDING_LABELS else ""
+    return f"{OBS_PREFIX}:{release}:{mode}:{actor}:{label}{suffix}"
 
 
 def now_iso() -> str:
@@ -26,7 +38,7 @@ def make_obs(
 ) -> dict[str, Any]:  # fmt: skip
     """Structured observation. The id is stable across reruns so evidence links survive."""
     return {
-        "id": f"live:{release}:{mode}:{actor}:{label}",
+        "id": obs_id(release, mode, actor, label),
         "release": release,
         "mode": mode,
         "actor": actor,
@@ -55,12 +67,13 @@ def caption(title: str, heading: str, role: str, route: str) -> str:
 def clear_live(con: sqlite3.Connection, release: str) -> None:
     """Remove everything the live stage owns for a release so reruns do not stack."""
     con.execute(
-        "DELETE FROM text_fts WHERE release = ? AND kind IN ('live_observation', 'ui')",
+        "DELETE FROM text_fts WHERE release = ? AND kind = 'ui'",
         (release,),
     )
+    # query-time live_observation rows are not this stage's to delete
     con.execute(
         "DELETE FROM node WHERE type = 'Source' AND json_extract(attrs, '$.release') = ? "
-        "AND json_extract(attrs, '$.kind') IN ('live_observation', 'screenshot')",
+        "AND json_extract(attrs, '$.kind') IN ('ui', 'screenshot')",
         (release,),
     )
     con.execute("DELETE FROM image WHERE release = ?", (release,))
@@ -70,7 +83,7 @@ def clear_live(con: sqlite3.Connection, release: str) -> None:
 def insert_observation(con: sqlite3.Connection, o: dict[str, Any]) -> None:
     text = f"{o['request']} as {o['actor']} ({o['mode']}) -> {o['status']}\n{o['body_excerpt']}"
     add_source(
-        con, source_id=o["id"], release=o["release"], kind="live_observation",
+        con, source_id=o["id"], release=o["release"], kind="ui",
         path=o["request"], title=f"{o['mode']}/{o['actor']}: {o['request']} -> {o['status']}",
         text=text, attrs={k: o[k] for k in ("mode", "actor", "status", "at")},
     )  # fmt: skip
