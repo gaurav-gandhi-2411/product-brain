@@ -32,7 +32,9 @@ Read:
 - My own containers, and `tests/test_questions.py`, which I rewrote.
 - For the revision: `server/router/api/v1/attachment_service.go` at v0.30.0 (DeleteAttachment), the
   R2 docs `usage/spaces.mdx` and `admin/instance-settings.mdx`, the R1 `usage/sharing.mdx`, and the
-  headless-browser pages of my own containers. I did not read any brain evidence id.
+  headless-browser pages of my own containers. For the second revision also `memo_service.go` and
+  `memo_service_comments.go` at v0.30.0 (content limit, comment visibility). I did not read any
+  brain evidence id.
 
 Not read, not queried: brain.db or any .db or .bak file, `data/`, `.cache/`, `out/`, the `brain/`
 package (I only imported `brain.redact.mask` and printed its signature), the build docs under
@@ -60,24 +62,35 @@ pages, docs against the maintainers' design note, or two code paths of one relea
 are `answer_with_conflict`: the docs say one thing and the running app and code agree on another.
 One of those five (q-015) is a labelling conflict: the docs name a control the app does not have.
 
-## What changed after the leakage check
+## Revised twice after leakage checks
 
-I revised the set once after the coordinator told me which of my live questions the brain could
-already answer from its build-time capture of scripted share and visibility flows. I was not given
-any brain evidence, only the verdicts. This revision targets coverage gaps by design, so a score on
-the live questions measures something the brain was not already shown. Be careful reading it as
-an unbiased sample: I chose the new scenarios because the first set under-covered them.
+Read this before reading any live-kind score. I wrote the first draft, then the set was revised
+twice after the coordinator told me, question by question, which live items the brain could already
+answer from its build-time capture of scripted share and visibility flows. I was never given any
+brain evidence, only the verdicts. Both revisions target coverage gaps by design. A score on the
+live kind therefore measures the live route on behaviours the build did not capture. It is not an
+unbiased sample of everything a user might ask, and I do not claim it is.
 
-- Removed q-048, q-050, q-054 and q-060 (revoke and re-create, visibility flips with files, tag and
-  statistics counts, RSS cache). Their ids are not reused.
-- Added q-063 to q-071, all R1 live: sessions after archive, restore, password reset and sign out;
-  deleting a user; reactions per role; editing and deleting a shared memo; pins and tags; relations;
-  attachments across users; archived memos per role; a comment after its parent turns private.
-  Each was run by me on fresh `pbq-r1-pub` and `pbq-r1-priv` containers (`probe_live2.py`), and the
-  re-run after cleanup matched the first run on every status code.
-- Kept q-057 and q-061. Kept q-053 as an R1->R2 comparison; its R1 half may already be answerable
-  from stored evidence, so its value is the R2 half and the difference.
-- Left the R2 live questions as they were; they get checked once R2 is built.
+- First revision. Removed q-048, q-050, q-054 and q-060 (revoke and re-create, visibility flips
+  with files, tag and statistics counts, RSS cache). Added q-063 to q-071 as R1 lifecycle cases.
+- Second revision. Removed q-067, q-069 and q-071 (pins and tags, cross-user attachments, a comment
+  after its parent turns private) because the brain partly held them. Added q-072 to q-074. Rewrote
+  q-057, q-063, q-065, q-066, q-068 and q-070 so that the question asks for the outcomes a
+  scripted crawl does not record: an unhandled 500, a message built at run time, a missing
+  revocation or validation check, a limit counted in bytes, state across several steps. Marked
+  q-053 as R1->R2 with the R2 difference as its point; its R1 half may be answerable from stored
+  evidence.
+- R1 live items meant to carry non-stored claims: q-057 (exact refusal text and what keeps being
+  served), q-061 (burst count), q-063 (tokens survive restore, reset, sign out), q-064 (delete
+  cascade), q-065 (500 on a repeated reaction, 401 on the list), q-066 (a dropped file is deleted),
+  q-068 (200 versus 500 on relations), q-070 (comment and edits on an archived memo), q-072 (lenient
+  update handling), q-073 (byte count, 500 on a long comment, clamped limit), q-074 (silent
+  visibility fallbacks). That is 11.
+- Every new scenario was run by me on fresh `pbq-r1-pub` and `pbq-r1-priv` containers
+  (`probe_live2.py`, `probe_live3.py`). The first revision's script was re-run once after cleanup
+  and matched on every status code.
+- The R2 live questions are unchanged and get their own leakage check once R2 is built.
+- Final counts: 67 questions, 20 live.
 
 ## UI wording check
 
@@ -117,8 +130,8 @@ I drove the web UI in headless Chromium on 0.30 and 0.31 containers (`ui_probe*.
 - I drove the web UI only to read labels and open dialogs. I created and revoked a share link and
   created a Space and an invitation through it, but I did not click Remove, the access switch or
   the other destructive controls; those results come from the API runs.
-- A few counts depend on my own run (the 119 of q-061, the tag counts of q-067).
-- The 500 errors in q-065 (same reaction twice) and q-068 (relation to an unused id) are observed
+- A few counts depend on my own run (the 119 of q-061).
+- The 500 errors in q-065 (same reaction twice), q-068 (relation to an unused id) and q-073 (long comment) are observed
   behaviour; I did not read the code that causes them.
 - For q-063 I tested the bearer access token, not the browser refresh cookie.
 - The docs snapshot for R2 still calls 0.31 a release candidate in places. I treated the running
