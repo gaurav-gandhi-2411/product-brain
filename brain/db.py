@@ -63,7 +63,8 @@ CREATE TABLE IF NOT EXISTS conflict (
   fact_b INTEGER,
   rule_applied TEXT,
   winner INTEGER,
-  note TEXT
+  note TEXT,
+  release TEXT
 );
 CREATE VIRTUAL TABLE IF NOT EXISTS text_fts USING fts5(
   source_id UNINDEXED, release UNINDEXED, kind UNINDEXED, path UNINDEXED, title, text
@@ -97,8 +98,18 @@ def load_yaml(name: str) -> dict[str, Any]:
 def connect(path: str | Path | None = None) -> sqlite3.Connection:
     con = sqlite3.connect(str(path or DEFAULT_DB))
     con.executescript(SCHEMA)
+    _add_conflict_release(con)
     seed_releases(con)
     return con
+
+
+def _add_conflict_release(con: sqlite3.Connection) -> None:
+    """Conflicts became per release (D8). Every row from before that is an R1 row."""
+    cols = {r[1] for r in con.execute("PRAGMA table_info(conflict)")}
+    if "release" not in cols:
+        con.execute("ALTER TABLE conflict ADD COLUMN release TEXT")
+        con.execute("UPDATE conflict SET release = 'R1'")
+        con.commit()
 
 
 def seed_releases(con: sqlite3.Connection) -> None:

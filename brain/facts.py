@@ -4,6 +4,7 @@ import sqlite3
 from typing import Any
 
 from brain import db
+from brain.asof import valid_sql
 from brain.ontology import norm_entity
 from brain.redact import mask
 
@@ -11,9 +12,10 @@ from brain.redact import mask
 def query(con: sqlite3.Connection, release: str, subj: str) -> list[dict[str, Any]]:
     """Facts whose subject contains the (normalised) text, with evidence ids and spans."""
     s = norm_entity(subj)
+    cond, params = valid_sql(release)  # as of the release: R1 facts that live on count at R2
     rows = con.execute(
         "SELECT id, subj, pred, obj, confidence, status, created_by FROM fact "
-        "WHERE valid_from = ? AND instr(subj, ?) > 0 ORDER BY confidence DESC, id", (release, s),
+        f"WHERE {cond} AND instr(subj, ?) > 0 ORDER BY confidence DESC, id", (*params, s),
     ).fetchall()  # fmt: skip
     out = []
     for fid, sub, pred, obj, conf, status, by in rows:

@@ -69,7 +69,7 @@ def test_score_one_flags_stale_and_wrong_behaviour(tmp_path: Path) -> None:
                             {"fact_id": 7, "release": "R1", "valid_from": "R1", "valid_to": None}],
            "calls": 3, "wall_s": 1.0}  # fmt: skip
     s = score_det.score_one(row, _q(), con)
-    assert s["stale_free"] == 0.0 and s["stale_facts"] == [9, 8]
+    assert s["stale_free"] == 0.0 and s["stale_facts"] == [9]  # 8 ended at R1, still fine there
     assert s["behaviour_exact"] == 0.0 and s["release_ok"] == 0.0 and s["ids_exist"] == 1.0
     # two of three locators resolve to ids; the app one is counted apart, not as a miss
     assert s["recall_cited"] == 0.5 and s["recall_retrieved"] == 1.0

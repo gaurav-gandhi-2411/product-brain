@@ -45,11 +45,11 @@ def build(path: Path) -> Path:
     for sid, rel, kind, p, title, text in src:
         db.add_source(con, source_id=sid, release=rel, kind=kind, path=p, title=title, text=text,
                       attrs={"line": 1} if kind == "code" else None)  # fmt: skip
-    _fact(con, 1, "protected memo", "visible_to", "guest: no", 0.95, "R1", "R2", "current", "ingest",
+    _fact(con, 1, "protected memo", "visible_to", "guest: no", 0.95, "R1", "R1", "retired", "ingest",
           [(LIVE_PROT, "as bob -> 200")])  # fmt: skip
     _fact(con, 2, "space memo", "visible_to", "non-member: no", 0.95, "R2", None, "current",
           "live", [(LIVE_R2, "as bob -> 403")])  # fmt: skip
-    _fact(con, 3, "rss feed", "exposes_via", "public memos", 0.95, "R1", "R2", "current", "ingest",
+    _fact(con, 3, "rss feed", "exposes_via", "public memos", 0.95, "R1", "R1", "retired", "ingest",
           [(OLD_ONLY_LIVE, "rss -> 200")])  # fmt: skip
     _fact(con, 4, "private memo", "visible_to", "admin: yes", 0.85, "R1", None, "conflicted",
           "ingest", [(CODE_A, "Role admin may read")])  # fmt: skip
@@ -58,8 +58,9 @@ def build(path: Path) -> Path:
     _fact(con, 6, "private memo", "needs", "correction note", 0.9, "R1", None, "current",
           "correction", [(SHARING, "fixed by a person")])  # fmt: skip
     con.execute(
-        "INSERT INTO conflict VALUES (4, 5, 'equal rank: no winner, both conflicted', NULL, "
-        "'admin read of private memo: yes vs no')"
+        "INSERT INTO conflict(fact_a, fact_b, rule_applied, winner, note, release) VALUES "
+        "(4, 5, 'equal rank: no winner, both conflicted', NULL, "
+        "'admin read of private memo: yes vs no', 'R1')"
     )
     con.execute(
         "INSERT INTO probe(question_sig, release, sources_checked, result, at) VALUES "

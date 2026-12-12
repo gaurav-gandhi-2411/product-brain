@@ -18,7 +18,9 @@ def r(tmp_path: Path) -> rt.Retriever:
 def test_release_ok_bounds() -> None:
     assert rt.release_ok("R1", None, "R1")
     assert rt.release_ok("R1", "R2", "R1")
-    assert not rt.release_ok("R1", "R2", "R2")  # valid_to is exclusive
+    assert rt.release_ok("R1", "R1", "R1")  # valid_to is the last release it holds
+    assert not rt.release_ok("R1", "R1", "R2")
+    assert rt.release_ok("R1", "R2", "R2")
     assert not rt.release_ok("R2", None, "R1")
     assert rt.release_ok("R2", None, "R2")
 
@@ -27,7 +29,7 @@ def test_as_of_r1_never_returns_r2_facts_or_expired(r: rt.Retriever) -> None:
     hits = r.graph("space memo visible protected rss feed", ["R1"])
     ids = {h.meta["fact_id"] for h in hits if h.kind == "fact"}
     assert 2 not in ids  # valid_from R2
-    assert {1, 3} <= ids  # still valid at R1 (valid_to R2 is exclusive)
+    assert {1, 3} <= ids  # retired at R1 still answers R1
     for h in hits:
         if h.kind == "fact":
             assert rt.release_ok(h.meta["valid_from"], h.meta["valid_to"], "R1")

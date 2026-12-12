@@ -34,7 +34,8 @@ def _fixture(tmp_path: Path) -> sqlite3.Connection:
         (json.dumps(["live:R1:pub:guest:get_memo"]),),
     )
     con.execute(
-        "INSERT INTO conflict VALUES (1, 1, 'does: live > test > code > docs > issue', 1, ?)",
+        "INSERT INTO conflict(fact_a, fact_b, rule_applied, winner, note) "
+        "VALUES (1, 1, 'does: live > test > code > docs > issue', 1, ?)",
         ("saw live:R1:pub:guest:get_memo and live:R1:pub:guest:get_memo_x",),
     )
     con.commit()

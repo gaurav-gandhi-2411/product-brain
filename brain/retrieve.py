@@ -80,12 +80,13 @@ def release_order() -> list[str]:
 
 
 def release_ok(valid_from: str | None, valid_to: str | None, rel: str) -> bool:
-    """True when a fact holds at release `rel`: valid_from <= rel and (no valid_to or rel < it)."""
+    """True when a fact holds at release `rel`: valid_from <= rel <= valid_to (D8: valid_to is
+    the last release it holds, so a fact retired at R1 still answers R1 questions)."""
     order = release_order()
     i = order.index(rel)
     if valid_from and order.index(valid_from) > i:
         return False
-    return not (valid_to and order.index(valid_to) <= i)
+    return not (valid_to and order.index(valid_to) < i)
 
 
 def base_conf(source_id: str) -> float:
@@ -191,10 +192,11 @@ class Retriever:
         ).fetchall()
         return [(a, mask(b or "")) for a, b in rows]
 
-    def _conflict_for(self, fid: int) -> dict[str, Any] | None:
+    def _conflict_for(self, fid: int, rel: str) -> dict[str, Any] | None:
         r = self.con.execute(
             "SELECT fact_a, fact_b, rule_applied, winner, note FROM conflict "
-            "WHERE fact_a = ? OR fact_b = ? LIMIT 1", (fid, fid),
+            "WHERE (fact_a = ? OR fact_b = ?) AND (release IS NULL OR release = ?) LIMIT 1",
+            (fid, fid, rel),
         ).fetchone()  # fmt: skip
         if not r:
             return None
@@ -214,7 +216,7 @@ class Retriever:
             "valid_to": vt, "hop": hop, "rank": rank,
             "evidence": [{"source_id": a, "span": s[:160]} for a, s in ev[:4]],
         }  # fmt: skip
-        c = self._conflict_for(fid)
+        c = self._conflict_for(fid, rel)
         if c:
             meta["conflict"] = c
         text = _clip(f"{subj} | {pred} | {obj}")
