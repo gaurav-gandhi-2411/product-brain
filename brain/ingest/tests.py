@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import sqlite3
 
+from brain import slice as slice_
 from brain.db import add_source, clear_kind, load_yaml
 from brain.ingest.gitsrc import materialize
 
@@ -33,9 +34,8 @@ def summarize(name: str, body: str) -> str:
 
 
 def run(con: sqlite3.Connection, release: str) -> dict[str, int]:
-    sl = load_yaml("slice.yaml")
     tag = load_yaml("releases.yaml")[release]["tag"]
-    files = materialize(tag, release, sl["tests"])
+    files = materialize(tag, release, slice_.test_paths(release))
     clear_kind(con, release, "test")
     n = 0
     for path, (sha, text) in files.items():

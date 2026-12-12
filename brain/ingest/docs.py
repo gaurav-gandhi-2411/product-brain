@@ -5,7 +5,9 @@ import sqlite3
 import subprocess
 from pathlib import Path
 
+from brain import slice as slice_
 from brain.db import ROOT, add_source, clear_kind, load_yaml
+from brain.ingest.gitsrc import materialize
 
 FENCE = re.compile(r"^\s*(```|~~~)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -72,27 +74,53 @@ def split_sections(body: str, page_title: str) -> list[tuple[str, str]]:
     return res
 
 
+def _add_page(
+    con: sqlite3.Connection, release: str, page: str, title: str, body: str,
+) -> int:  # fmt: skip
+    n = 0
+    seen: dict[str, int] = {}
+    for h, t in split_sections(body, title):
+        s = slug(h)
+        seen[s] = seen.get(s, 0) + 1
+        if seen[s] > 1:
+            s = f"{s}-{seen[s]}"
+        add_source(
+            con, source_id=f"doc:{release}:{page}#{s}", release=release, kind="doc",
+            path=page, title=f"{title or page} > {h}", text=t,
+            attrs={"page_title": title, "heading": h},
+        )  # fmt: skip
+        n += 1
+    return n
+
+
+def repo_doc_body(path: str, text: str, stop: str) -> str:
+    """Markdown from the upstream repo. The changelog is cut at `stop`, link targets dropped."""
+    if path == "CHANGELOG.md":
+        keep: list[str] = []
+        for ln in text.splitlines():
+            if ln.startswith(stop):
+                break
+            keep.append(ln)
+        text = "\n".join(keep)
+        text = re.sub(r"\]\([^)\s]*\)", "]", text)  # version headings carry long compare urls
+    return text
+
+
 def run(con: sqlite3.Connection, release: str) -> dict[str, int]:
-    sl = load_yaml("slice.yaml")
+    cfg = load_yaml("slice.yaml")
     rel = load_yaml("releases.yaml")[release]
     raw = ROOT / "data" / "raw" / f"docs_{release}"
     clear_kind(con, release, "doc")
     n = pages = 0
-    for page in sl["docs"]:
-        text = fetch_page(sl["docs_repo"], rel["docs_sha"], sl["docs_prefix"] + page, raw / page)
+    for page in slice_.doc_pages(release):
+        text = fetch_page(cfg["docs_repo"], rel["docs_sha"], cfg["docs_prefix"] + page, raw / page)
         title, body = clean_mdx(text)
         pages += 1
-        seen: dict[str, int] = {}
-        for h, t in split_sections(body, title):
-            s = slug(h)
-            seen[s] = seen.get(s, 0) + 1
-            if seen[s] > 1:
-                s = f"{s}-{seen[s]}"
-            add_source(
-                con, source_id=f"doc:{release}:{page}#{s}", release=release, kind="doc",
-                path=page, title=f"{title or page} > {h}", text=t,
-                attrs={"page_title": title, "heading": h},
-            )  # fmt: skip
-            n += 1
+        n += _add_page(con, release, page, title, body)
+    repo = slice_.repo_docs(release)
+    stop = cfg.get(release, {}).get("changelog_stop", "")
+    for path, (_, text) in (materialize(rel["tag"], release, repo) if repo else {}).items():
+        pages += 1
+        n += _add_page(con, release, path, "", repo_doc_body(path, text, stop))
     con.commit()
-    return {"doc_pages": pages, "doc_sections": n}
+    return {"doc_pages": pages, "doc_sections": n, "repo_docs": len(repo)}

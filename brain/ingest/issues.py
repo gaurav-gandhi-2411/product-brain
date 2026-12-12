@@ -13,7 +13,7 @@ JQ = (
     " created_at, closed_at, comments, is_pr: (.pull_request != null),"
     ' merged_at: .pull_request.merged_at, body: ((.body // "") | .[0:2000])}'
 )
-BODY_KEYWORDS = {"visibility", "protected", "unlisted", "access mode"}
+BODY_KEYWORDS = {"visibility", "protected", "unlisted", "access mode", "invitation", "space"}
 BUGGY = re.compile(r"(?i)\bbug\b|fix|error|cannot|can't|can not|not work|broken|unable")
 
 
@@ -42,21 +42,31 @@ def score(it: dict, kws: list[str]) -> float:
     return s + min(it["comments"], 20) / 10  # comment count stands in for maintainer discussion
 
 
-def gather(cfg: dict) -> list[dict]:
+def gather(cfg: dict, counts: dict[str, int] | None = None) -> list[dict]:
+    """R1: created up to the cutoff. R2 (cfg has `window`): created or closed inside it."""
     kws = cfg["keywords"]
-    cutoff = cfg["cutoff"]
+    window = cfg.get("window")
     found: dict[int, dict] = {}
     for kw in kws:
         term = f'"{kw}"' if " " in kw else kw
-        passes = [(f"in:title {term}", 2)]
+        passes = [(f"in:title {term}", 2 if not window else 1)]
         if kw in BODY_KEYWORDS:
             passes.append((f"in:body {term}", 1))
         for scope, pages in passes:
-            for page in range(1, pages + 1):
-                q = f"repo:{cfg['repo']} {scope} created:<={cutoff}"
-                for it in search(q, page):
-                    found.setdefault(it["number"], it)
-                time.sleep(2.5)  # search API allows 30 requests a minute
+            # one query cannot OR created with closed, so the window needs both
+            when = (
+                [f"{f}:{window[0]}..{window[1]}" for f in ("created", "closed")]
+                if window else [f"created:<={cfg['cutoff']}"]
+            )  # fmt: skip
+            for w in when:
+                for page in range(1, pages + 1):
+                    q = f"repo:{cfg['repo']} {scope} {w}"
+                    got = search(q, page)
+                    if counts is not None:
+                        counts[q] = len(got)
+                    for it in got:
+                        found.setdefault(it["number"], it)
+                    time.sleep(2.5)  # search API allows 30 requests a minute
     ranked = sorted(found.values(), key=lambda i: (-score(i, kws), i["number"]))
     return ranked[: cfg["cap"]]
 
@@ -65,23 +75,39 @@ def run(con: sqlite3.Connection, release: str) -> dict[str, int]:
     cfg = load_yaml("slice.yaml")["issues"]
     cutoff = load_yaml("releases.yaml")[release]["date"]
     cfg = {**cfg, "cutoff": str(cutoff)}
+    if release in cfg:
+        cfg = {**cfg, **{k: v for k, v in cfg[release].items() if k != "extra_keywords"}}
+        cfg["keywords"] = list(dict.fromkeys([*cfg["keywords"], *cfg[release]["extra_keywords"]]))
     path = ROOT / "data" / "raw" / f"issues_{release}.jsonl"
     if path.exists():
         items = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines()]
     else:
-        items = gather(cfg)
+        qcounts: dict[str, int] = {}
+        items = gather(cfg, qcounts)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(json.dumps(i) for i in items) + "\n", encoding="utf-8")
+        qpath = path.with_name(f"issues_{release}_queries.json")
+        qpath.write_text(json.dumps(qcounts, indent=1), encoding="utf-8")
     for kind in ("issue", "pr"):
         clear_kind(con, release, kind)
+    # a number already stored for an earlier release keeps its node; this release gets its own
+    taken = {
+        r[0] for r in con.execute(
+            "SELECT id FROM node WHERE type = 'Source' AND json_extract(attrs, '$.kind') IN "
+            "('issue', 'pr') AND json_extract(attrs, '$.release') != ?", (release,)
+        )
+    }  # fmt: skip
     counts = {"issue": 0, "pr": 0}
     for it in items:
         kind = "pr" if it["is_pr"] else "issue"
         closed_by_r1 = bool(it["closed_at"]) and it["closed_at"][:10] <= str(cutoff)
         state_at_release = "closed" if closed_by_r1 else "open"
         head = f"{it['title']}\nlabels: {', '.join(it['labels'])}\nstate at {release}: {state_at_release}"
+        sid = f"{kind}:#{it['number']}"
+        if sid in taken:
+            sid = f"{kind}:{release}:#{it['number']}"
         add_source(
-            con, source_id=f"{'pr' if kind == 'pr' else 'issue'}:#{it['number']}",
+            con, source_id=sid,
             release=release, kind=kind, path=f"#{it['number']}", title=it["title"],
             text=f"{head}\n\n{it['body']}",
             attrs={k: it[k] for k in ("state", "state_reason", "labels", "created_at", "closed_at",

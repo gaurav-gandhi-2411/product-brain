@@ -96,3 +96,70 @@ issues:
   cutoff: "2026-07-26"
   cap: 250
   keywords: [visibility, private, protected, public, share, sharing, shared, guest, unlisted, access mode, rss]
+  # extra keywords and the window for the R2 pass (created or closed inside the window)
+  R2:
+    window: ["2026-07-26", "2026-09-19"]
+    cap: 200
+    extra_keywords: [space, spaces, invitation, access mode, rate limit]
+
+# R2 (v0.31.0) is derived from the R1 lists above, so R1 is untouched.
+# renames: R1 prefix -> R2 prefix (longest prefix wins). The source key always uses the R1 name.
+R2:
+  renames:
+    server/router/api/v1/: server/api/v1/
+    server/router/fileserver/: server/fileserver/
+    api/0-28/: api/latest/
+    api/0-28/memoservice/GetMemoByShare.mdx: api/latest/memoservice/GetSharedMemo.mdx
+  # rss.go is gone at R2; the delta shows it as removed
+  code_drop:
+    - server/router/rss/rss.go
+  code_add:
+    - core/access/memo.go
+    - core/access/memo_resolve.go
+    - server/api/v1/memo_access.go
+    - server/api/v1/filter_access.go
+    - server/api/v1/ratelimit.go
+    - server/api/v1/space_service.go
+    - server/api/v1/space_service_converters.go
+    - server/api/v1/space_service_notifications.go
+    - store/space.go
+    - store/db/sqlite/memo_access.go
+    - store/db/sqlite/memo_attachment.go
+    - store/db/sqlite/memo_comment.go
+    - store/db/sqlite/memo_delete_policy.go
+    - store/db/sqlite/memo_policy.go
+    - store/db/sqlite/memo_relation_policy.go
+    - store/db/sqlite/space.go
+    - store/db/sqlite/space_delete.go
+    - proto/api/v1/space_service.proto
+    - proto/store/space.proto
+  tests_drop:
+    - server/router/rss/rss_test.go
+  tests_add:
+    - core/access/memo_test.go
+    - server/api/v1/space_service_test.go
+    - server/api/v1/test/authz_test.go
+    - store/test/memo_share_test.go
+    - store/test/space_test.go
+  docs_drop:
+    - integrations/rss.mdx
+  docs_add:
+    - usage/spaces.mdx
+    - usage/inbox.mdx
+    - operations/upgrade.mdx
+    - configuration/deployment-configuration.mdx
+    - integrations/api-access.mdx
+    - api/latest/spaceservice/ListSpaces.mdx
+    - api/latest/spaceservice/GetSpace.mdx
+    - api/latest/spaceservice/ListSpaceMembers.mdx
+    - api/latest/spaceservice/CreateSpaceInvitation.mdx
+    - api/latest/spaceservice/AcceptSpaceInvitation.mdx
+  # maintainers' repo docs at v0.31.0, ingested as doc:R2:<repo path>#<slug>
+  repo_docs:
+    - docs/design/multi-spaces.md
+    - docs/design/api-abuse-controls.md
+    - docs/adr/0003-space-uid-allocation-and-format.md
+    - docs/glossary.md
+    - CHANGELOG.md
+  # CHANGELOG.md is cut at the first line starting with this, so only the 0.30 -> 0.31 window
+  changelog_stop: "## [0.30"
