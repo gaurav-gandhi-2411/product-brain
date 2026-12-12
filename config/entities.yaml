@@ -156,6 +156,9 @@ guest:
   - public visitor
   - unauthenticated visitor
   - anonymous api access
+  - anonymous viewer
+  - signed-out viewer
+  - anonymous caller
 admin:
   - host
   - administrator
@@ -168,6 +171,8 @@ signed-in user:
   - logged-in user
   - authenticated user
   - signed in user
+  - signed-in viewer
+  - authenticated viewer
 non-owner signed-in user:
   - non-owner
   - non-creator non-admin user
