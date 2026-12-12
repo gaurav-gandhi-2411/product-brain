@@ -89,8 +89,10 @@ def available_releases(db_path: str | Path | None, up_to: str) -> list[str]:
 
 
 def select_questions(
-    qs: list[dict[str, Any]], split: str, have: list[str]
+    qs: list[dict[str, Any]], split: str, have: list[str], latest: str | None = None
 ) -> tuple[list[dict[str, Any]], list[tuple[str, str]]]:
+    """latest names the run's release: only questions that touch it are run, so an R2 run does
+    not repeat the R1-scoped ones (they belong to the R1 run)."""
     ids = load_split()
     keep = set(ids["dev"] + ids["test"]) if split == "all" else set(ids[split])
     run: list[dict[str, Any]] = []
@@ -99,6 +101,8 @@ def select_questions(
         if q["id"] not in keep:
             continue
         need = ag.releases_for_scope(q["release_scope"])
+        if latest and latest not in need:
+            continue
         if set(need) <= set(have):
             run.append(q)
         else:
@@ -134,7 +138,7 @@ def run_eval(
 ) -> dict[str, Any]:
     cfg = ag.config_from_name(config_name)
     have = available_releases(db_path, release)
-    qs, skipped = select_questions(questions or load_questions(), split, have)
+    qs, skipped = select_questions(questions or load_questions(), split, have, release)
     if skipped:
         need = sorted({why for _, why in skipped})
         print(f"skipped {len(skipped)} questions, brain.db has no data for them yet: {need}")

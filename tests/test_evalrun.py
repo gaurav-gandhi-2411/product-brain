@@ -40,6 +40,8 @@ def test_select_questions_skips_scopes_without_data() -> None:
     assert len(run) + len(skipped) == len(evalrun.load_split()["dev"])
     both, _ = evalrun.select_questions(qs, "dev", ["R1", "R2"])
     assert {q["release_scope"] for q in both} == {"R1", "R2", "R1->R2"}
+    r2, _ = evalrun.select_questions(qs, "dev", ["R1", "R2"], latest="R2")
+    assert {q["release_scope"] for q in r2} == {"R2", "R1->R2"}
 
 
 GOLD = [
