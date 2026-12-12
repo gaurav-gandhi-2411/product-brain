@@ -1,0 +1,3192 @@
+{
+ "from": "R1",
+ "to": "R2",
+ "kinds": {
+  "doc": {
+   "unchanged": 52,
+   "changed": 40,
+   "added": 158,
+   "removed": 5,
+   "top_changed": [
+    {
+     "key": "doc:usage/index.mdx#usage",
+     "from": "doc:R1:usage/index.mdx#usage",
+     "to": "doc:R2:usage/index.mdx#usage",
+     "lines": 40,
+     "chars": 756
+    },
+    {
+     "key": "doc:configuration/environment-variables.mdx#public-and-private-mode",
+     "from": "doc:R1:configuration/environment-variables.mdx#public-and-private-mode",
+     "to": "doc:R2:configuration/environment-variables.mdx#public-and-private-mode",
+     "lines": 11,
+     "chars": 649
+    },
+    {
+     "key": "doc:api/0-28/memoservice/CreateMemo.mdx#create-memo",
+     "from": "doc:R1:api/0-28/memoservice/CreateMemo.mdx#create-memo",
+     "to": "doc:R2:api/latest/memoservice/CreateMemo.mdx#create-memo",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:api/0-28/memoservice/CreateMemoShare.mdx#create-memo-share",
+     "from": "doc:R1:api/0-28/memoservice/CreateMemoShare.mdx#create-memo-share",
+     "to": "doc:R2:api/latest/memoservice/CreateMemoShare.mdx#create-memo-share",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:api/0-28/memoservice/DeleteMemoShare.mdx#delete-memo-share",
+     "from": "doc:R1:api/0-28/memoservice/DeleteMemoShare.mdx#delete-memo-share",
+     "to": "doc:R2:api/latest/memoservice/DeleteMemoShare.mdx#delete-memo-share",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:api/0-28/memoservice/GetMemo.mdx#get-memo",
+     "from": "doc:R1:api/0-28/memoservice/GetMemo.mdx#get-memo",
+     "to": "doc:R2:api/latest/memoservice/GetMemo.mdx#get-memo",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:api/0-28/memoservice/ListMemoShares.mdx#list-memo-shares",
+     "from": "doc:R1:api/0-28/memoservice/ListMemoShares.mdx#list-memo-shares",
+     "to": "doc:R2:api/latest/memoservice/ListMemoShares.mdx#list-memo-shares",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:api/0-28/memoservice/ListMemos.mdx#list-memos",
+     "from": "doc:R1:api/0-28/memoservice/ListMemos.mdx#list-memos",
+     "to": "doc:R2:api/latest/memoservice/ListMemos.mdx#list-memos",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:api/0-28/memoservice/UpdateMemo.mdx#update-memo",
+     "from": "doc:R1:api/0-28/memoservice/UpdateMemo.mdx#update-memo",
+     "to": "doc:R2:api/latest/memoservice/UpdateMemo.mdx#update-memo",
+     "lines": 11,
+     "chars": 247
+    },
+    {
+     "key": "doc:usage/sharing.mdx#visibility-levels",
+     "from": "doc:R1:usage/sharing.mdx#visibility-levels",
+     "to": "doc:R2:usage/sharing.mdx#visibility-levels",
+     "lines": 7,
+     "chars": 316
+    },
+    {
+     "key": "doc:getting-started.mdx#5-understand-visibility",
+     "from": "doc:R1:getting-started.mdx#5-understand-visibility",
+     "to": "doc:R2:getting-started.mdx#5-understand-visibility",
+     "lines": 7,
+     "chars": 152
+    },
+    {
+     "key": "doc:admin/users-roles.mdx#users-roles",
+     "from": "doc:R1:admin/users-roles.mdx#users-roles",
+     "to": "doc:R2:admin/users-roles.mdx#users-roles",
+     "lines": 7,
+     "chars": 35
+    },
+    {
+     "key": "doc:usage/tags.mdx#tag-basics",
+     "from": "doc:R1:usage/tags.mdx#tag-basics",
+     "to": "doc:R2:usage/tags.mdx#tag-basics",
+     "lines": 6,
+     "chars": 663
+    },
+    {
+     "key": "doc:usage/sharing.mdx#share-links",
+     "from": "doc:R1:usage/sharing.mdx#share-links",
+     "to": "doc:R2:usage/sharing.mdx#share-links",
+     "lines": 6,
+     "chars": 330
+    },
+    {
+     "key": "doc:usage/reactions-comments.mdx#comments",
+     "from": "doc:R1:usage/reactions-comments.mdx#comments",
+     "to": "doc:R2:usage/reactions-comments.mdx#comments",
+     "lines": 6,
+     "chars": 256
+    }
+   ],
+   "top_added": [
+    {
+     "key": "doc:docs/design/api-abuse-controls.md#policy-table",
+     "to": "doc:R2:docs/design/api-abuse-controls.md#policy-table",
+     "chars": 3140
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#participation-and-governance",
+     "to": "doc:R2:docs/design/multi-spaces.md#participation-and-governance",
+     "chars": 2946
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#security-invariants",
+     "to": "doc:R2:docs/design/multi-spaces.md#security-invariants",
+     "chars": 2940
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#persistence-and-migration",
+     "to": "doc:R2:docs/design/multi-spaces.md#persistence-and-migration",
+     "chars": 2722
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#read-access-and-distribution",
+     "to": "doc:R2:docs/design/multi-spaces.md#read-access-and-distribution",
+     "chars": 2612
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#alternatives-considered",
+     "to": "doc:R2:docs/design/multi-spaces.md#alternatives-considered",
+     "chars": 2509
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#api-shape",
+     "to": "doc:R2:docs/design/multi-spaces.md#api-shape",
+     "chars": 2508
+    },
+    {
+     "key": "doc:docs/design/api-abuse-controls.md#alternatives-considered",
+     "to": "doc:R2:docs/design/api-abuse-controls.md#alternatives-considered",
+     "chars": 2348
+    },
+    {
+     "key": "doc:docs/design/api-abuse-controls.md#client-identity",
+     "to": "doc:R2:docs/design/api-abuse-controls.md#client-identity",
+     "chars": 2106
+    },
+    {
+     "key": "doc:CHANGELOG.md#bug-fixes",
+     "to": "doc:R2:CHANGELOG.md#bug-fixes",
+     "chars": 2024
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#research",
+     "to": "doc:R2:docs/design/multi-spaces.md#research",
+     "chars": 1964
+    },
+    {
+     "key": "doc:docs/design/api-abuse-controls.md#research",
+     "to": "doc:R2:docs/design/api-abuse-controls.md#research",
+     "chars": 1909
+    },
+    {
+     "key": "doc:docs/design/api-abuse-controls.md#limiter",
+     "to": "doc:R2:docs/design/api-abuse-controls.md#limiter",
+     "chars": 1819
+    },
+    {
+     "key": "doc:docs/design/multi-spaces.md#lifecycle",
+     "to": "doc:R2:docs/design/multi-spaces.md#lifecycle",
+     "chars": 1631
+    },
+    {
+     "key": "doc:integrations/api-access.mdx#0-31-client-migration",
+     "to": "doc:R2:integrations/api-access.mdx#0-31-client-migration",
+     "chars": 1612
+    }
+   ],
+   "removed_keys": [
+    "doc:api/0-28/memoservice/GetMemoByShare.mdx#get-memo-by-share",
+    "doc:integrations/rss.mdx#explore-feed",
+    "doc:integrations/rss.mdx#rss",
+    "doc:integrations/rss.mdx#user-feed",
+    "doc:usage/tags.mdx#related-workflows"
+   ]
+  },
+  "code": {
+   "unchanged": 212,
+   "changed": 128,
+   "added": 313,
+   "removed": 51,
+   "top_changed": [
+    {
+     "key": "code:server/router/api/v1/memo_service.go#APIV1Service.UpdateMemo",
+     "from": "code:R1:server/router/api/v1/memo_service.go@5938b80#APIV1Service.UpdateMemo",
+     "to": "code:R2:server/api/v1/memo_service.go@2334ac7#APIV1Service.UpdateMemo",
+     "lines": 191,
+     "chars": 3177
+    },
+    {
+     "key": "code:web/src/pages/MemoDetail.tsx#MemoDetail",
+     "from": "code:R1:web/src/pages/MemoDetail.tsx@b79fb22#MemoDetail",
+     "to": "code:R2:web/src/pages/MemoDetail.tsx@b2c83cf#MemoDetail",
+     "lines": 136,
+     "chars": 3314
+    },
+    {
+     "key": "code:server/router/api/v1/attachment_service.go#APIV1Service.CreateAttachment",
+     "from": "code:R1:server/router/api/v1/attachment_service.go@8038821#APIV1Service.CreateAttachment",
+     "to": "code:R2:server/api/v1/attachment_service.go@2e317f5#APIV1Service.CreateAttachment",
+     "lines": 127,
+     "chars": 3921
+    },
+    {
+     "key": "code:server/router/api/v1/memo_service.go#APIV1Service.CreateMemo",
+     "from": "code:R1:server/router/api/v1/memo_service.go@5938b80#APIV1Service.CreateMemo",
+     "to": "code:R2:server/api/v1/memo_service.go@2334ac7#APIV1Service.CreateMemo",
+     "lines": 87,
+     "chars": 1782
+    },
+    {
+     "key": "code:server/router/api/v1/memo_service_comments.go#APIV1Service.CreateMemoComment",
+     "from": "code:R1:server/router/api/v1/memo_service_comments.go@8f62b43#APIV1Service.CreateMemoComment",
+     "to": "code:R2:server/api/v1/memo_service_comments.go@05b7223#APIV1Service.CreateMemoComment",
+     "lines": 84,
+     "chars": 713
+    },
+    {
+     "key": "code:server/router/fileserver/fileserver.go#FileServerService.checkAttachmentPermission",
+     "from": "code:R1:server/router/fileserver/fileserver.go@63c4dc1#FileServerService.checkAttachmentPermission",
+     "to": "code:R2:server/fileserver/fileserver.go@e7a945b#FileServerService.checkAttachmentPermission",
+     "lines": 77,
+     "chars": 1282
+    },
+    {
+     "key": "code:cmd/memos/main.go#init",
+     "from": "code:R1:cmd/memos/main.go@b3f55f0#init",
+     "to": "code:R2:cmd/memos/main.go@4e5c418#init",
+     "lines": 77,
+     "chars": 258
+    },
+    {
+     "key": "code:server/router/api/v1/memo_service.go#APIV1Service.DeleteMemo",
+     "from": "code:R1:server/router/api/v1/memo_service.go@5938b80#APIV1Service.DeleteMemo",
+     "to": "code:R2:server/api/v1/memo_service.go@2334ac7#APIV1Service.DeleteMemo",
+     "lines": 76,
+     "chars": 208
+    },
+    {
+     "key": "code:server/router/api/v1/memo_service_comments.go#APIV1Service.ListMemoComments",
+     "from": "code:R1:server/router/api/v1/memo_service_comments.go@8f62b43#APIV1Service.ListMemoComments",
+     "to": "code:R2:server/api/v1/memo_service_comments.go@05b7223#APIV1Service.ListMemoComments",
+     "lines": 65,
+     "chars": 925
+    },
+    {
+     "key": "code:server/router/api/v1/memo_relation_service.go#APIV1Service.ListMemoRelations",
+     "from": "code:R1:server/router/api/v1/memo_relation_service.go@382d721#APIV1Service.ListMemoRelations",
+     "to": "code:R2:server/api/v1/memo_relation_service.go@5509b7b#APIV1Service.ListMemoRelations",
+     "lines": 62,
+     "chars": 180
+    },
+    {
+     "key": "code:web/src/contexts/InstanceContext.tsx#InstanceProvider",
+     "from": "code:R1:web/src/contexts/InstanceContext.tsx@5c784e5#InstanceProvider",
+     "to": "code:R2:web/src/contexts/InstanceContext.tsx@bb8b13f#InstanceProvider",
+     "lines": 52,
+     "chars": 1422
+    },
+    {
+     "key": "code:server/router/api/v1/user_service.go#APIV1Service.CreateUser",
+     "from": "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.CreateUser",
+     "to": "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.CreateUser",
+     "lines": 51,
+     "chars": 1303
+    },
+    {
+     "key": "code:store/db/sqlite/memo.go#DB.UpdateMemo",
+     "from": "code:R1:store/db/sqlite/memo.go@1d1ac68#DB.UpdateMemo",
+     "to": "code:R2:store/db/sqlite/memo.go@411bfe9#DB.UpdateMemo",
+     "lines": 48,
+     "chars": 790
+    },
+    {
+     "key": "code:store/db/sqlite/memo.go#DB.CreateMemo",
+     "from": "code:R1:store/db/sqlite/memo.go@1d1ac68#DB.CreateMemo",
+     "to": "code:R2:store/db/sqlite/memo.go@411bfe9#DB.CreateMemo",
+     "lines": 44,
+     "chars": 763
+    },
+    {
+     "key": "code:server/router/api/v1/reaction_service.go#APIV1Service.UpsertMemoReaction",
+     "from": "code:R1:server/router/api/v1/reaction_service.go@49d82bc#APIV1Service.UpsertMemoReaction",
+     "to": "code:R2:server/api/v1/reaction_service.go@6298e02#APIV1Service.UpsertMemoReaction",
+     "lines": 41,
+     "chars": 117
+    }
+   ],
+   "top_added": [
+    {
+     "key": "code:store/db/sqlite/memo_attachment.go#DB.ApplyMemoMutation",
+     "to": "code:R2:store/db/sqlite/memo_attachment.go@20c049d#DB.ApplyMemoMutation",
+     "chars": 5771
+    },
+    {
+     "key": "code:server/router/api/v1/attachment_service.go#APIV1Service.prepareAttachment",
+     "to": "code:R2:server/api/v1/attachment_service.go@2e317f5#APIV1Service.prepareAttachment",
+     "chars": 3003
+    },
+    {
+     "key": "code:store/memo.go#ValidateMemoWriteSnapshot",
+     "to": "code:R2:store/memo.go@59311f3#ValidateMemoWriteSnapshot",
+     "chars": 2979
+    },
+    {
+     "key": "code:server/router/api/v1/attachment_service.go#APIV1Service.processAndSaveAttachment",
+     "to": "code:R2:server/api/v1/attachment_service.go@2e317f5#APIV1Service.processAndSaveAttachment",
+     "chars": 2786
+    },
+    {
+     "key": "code:core/access/memo.go#CheckMemoReadContext",
+     "to": "code:R2:core/access/memo.go@a2a9a91#CheckMemoReadContext",
+     "chars": 2707
+    },
+    {
+     "key": "code:cmd/memos/main.go#runServer",
+     "to": "code:R2:cmd/memos/main.go@4e5c418#runServer",
+     "chars": 2611
+    },
+    {
+     "key": "code:store/db/sqlite/space.go#DB.ListSpaces",
+     "to": "code:R2:store/db/sqlite/space.go@b59d22b#DB.ListSpaces",
+     "chars": 2507
+    },
+    {
+     "key": "code:server/router/api/v1/memo_attachment_service.go#APIV1Service.extractManagedAttachmentReferences",
+     "to": "code:R2:server/api/v1/memo_attachment_service.go@43821f1#APIV1Service.extractManagedAttachmentReferences",
+     "chars": 2506
+    },
+    {
+     "key": "code:server/router/api/v1/space_service.go#APIV1Service.ListUserSpaceInvitations",
+     "to": "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.ListUserSpaceInvitations",
+     "chars": 2468
+    },
+    {
+     "key": "code:server/router/api/v1/space_service.go#APIV1Service.UpdateSpaceMember",
+     "to": "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.UpdateSpaceMember",
+     "chars": 2415
+    },
+    {
+     "key": "code:server/router/api/v1/filter_access.go#collectSpaceFilterNames",
+     "to": "code:R2:server/api/v1/filter_access.go@4778409#collectSpaceFilterNames",
+     "chars": 2305
+    },
+    {
+     "key": "code:server/router/api/v1/space_service.go#APIV1Service.ListSpaceInvitations",
+     "to": "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.ListSpaceInvitations",
+     "chars": 2285
+    },
+    {
+     "key": "code:server/router/api/v1/memo_attachment_service.go#APIV1Service.applyMemoMutation",
+     "to": "code:R2:server/api/v1/memo_attachment_service.go@43821f1#APIV1Service.applyMemoMutation",
+     "chars": 2271
+    },
+    {
+     "key": "code:store/db/sqlite/memo_access.go#sqliteMemoAccessPredicate",
+     "to": "code:R2:store/db/sqlite/memo_access.go@d51c4d1#sqliteMemoAccessPredicate",
+     "chars": 2257
+    },
+    {
+     "key": "code:server/router/api/v1/space_service.go#APIV1Service.resolveSpaceInvitationResource",
+     "to": "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.resolveSpaceInvitationResource",
+     "chars": 2250
+    }
+   ],
+   "removed_keys": [
+    "code:cmd/memos/main.go#printGreetings",
+    "code:cmd/memos/main.go#var_block_L32",
+    "code:internal/profile/profile.go#Profile.AllowAnonymous",
+    "code:server/router/api/v1/attachment_service.go#APIV1Service.validateAttachmentFilter",
+    "code:server/router/api/v1/attachment_service.go#SupportedThumbnailMimeTypes",
+    "code:server/router/api/v1/attachment_service.go#const_block_L23",
+    "code:server/router/api/v1/authz.go#Authorizer.allowedOnPrivateInstance",
+    "code:server/router/api/v1/instance_service.go#const_block_L18",
+    "code:server/router/api/v1/memo_attachment_service.go#APIV1Service.setMemoAttachmentsInternal",
+    "code:server/router/api/v1/memo_relation_service.go#APIV1Service.convertMemoRelationFromStore",
+    "code:server/router/api/v1/memo_relation_service.go#APIV1Service.setMemoRelationsInternal",
+    "code:server/router/api/v1/memo_service.go#APIV1Service.checkMemoReadAccess",
+    "code:server/router/api/v1/memo_service.go#fetchHTMLMeta",
+    "code:server/router/api/v1/memo_service.go#isSSESuppressed",
+    "code:server/router/api/v1/memo_service.go#suppressSSEKey",
+    "code:server/router/api/v1/memo_service.go#withSuppressSSE",
+    "code:server/router/api/v1/memo_service_converter.go#convertVisibilityToStore",
+    "code:server/router/api/v1/memo_service_converter.go#var_block_L18",
+    "code:server/router/api/v1/memo_share_service.go#stringPointer",
+    "code:server/router/api/v1/memo_update_helpers.go#APIV1Service.touchMemoUpdatedTimestamp",
+    "code:server/router/api/v1/user_service.go#getDeleteUserAttachmentStorageSetting",
+    "code:server/router/api/v1/user_service.go#normalizeBatchUsernames",
+    "code:server/router/fileserver/fileserver.go#FileServerService.createS3Client",
+    "code:server/router/fileserver/fileserver.go#FileServerService.downloadFromS3",
+    "code:server/router/fileserver/fileserver.go#FileServerService.getS3PresignedURL",
+    "code:server/router/fileserver/fileserver.go#FileServerService.getUserByUsername",
+    "code:server/router/fileserver/fileserver.go#FileServerService.parseDataURI",
+    "code:server/router/fileserver/fileserver.go#FileServerService.readCachedThumbnail",
+    "code:server/router/fileserver/fileserver.go#FileServerService.readLocalFile",
+    "code:server/router/fileserver/fileserver.go#FileServerService.sanitizeContentType",
+    "code:server/router/fileserver/fileserver.go#SupportedThumbnailMimeTypes",
+    "code:server/router/fileserver/fileserver.go#const_block_L31",
+    "code:server/router/rss/rss.go#NewRSSService",
+    "code:server/router/rss/rss.go#RSSHeading",
+    "code:server/router/rss/rss.go#RSSService",
+    "code:server/router/rss/rss.go#RSSService.GetExploreRSS",
+    "code:server/router/rss/rss.go#RSSService.GetUserRSS",
+    "code:server/router/rss/rss.go#RSSService.RegisterRoutes",
+    "code:server/router/rss/rss.go#RSSService.generateItemTitle",
+    "code:server/router/rss/rss.go#RSSService.generateRSSFromMemoList",
+    "code:server/router/rss/rss.go#RSSService.getFromCache",
+    "code:server/router/rss/rss.go#RSSService.getRSSItemDescription",
+    "code:server/router/rss/rss.go#RSSService.putInCache",
+    "code:server/router/rss/rss.go#RSSService.setRSSHeaders",
+    "code:server/router/rss/rss.go#cacheEntry",
+    "code:server/router/rss/rss.go#const_block_L23",
+    "code:server/router/rss/rss.go#getRSSHeading",
+    "code:server/router/rss/rss.go#var_block_L29",
+    "code:store/instance_setting.go#const_block_L306",
+    "code:store/memo.go#const_block_L15",
+    "code:store/memo_relation.go#const_block_L9"
+   ]
+  },
+  "test": {
+   "unchanged": 35,
+   "changed": 7,
+   "added": 53,
+   "removed": 5,
+   "top_changed": [
+    {
+     "key": "test:server/router/fileserver/fileserver_test.go#TestHasThumbnailSensitiveMetadata",
+     "from": "test:R1:server/router/fileserver/fileserver_test.go#TestHasThumbnailSensitiveMetadata",
+     "to": "test:R2:server/fileserver/fileserver_test.go#TestHasThumbnailSensitiveMetadata",
+     "lines": 12,
+     "chars": 21
+    },
+    {
+     "key": "test:server/router/fileserver/fileserver_test.go#TestServeUserAvatar_PrivateInstanceRequiresAuth",
+     "from": "test:R1:server/router/fileserver/fileserver_test.go#TestServeUserAvatar_PrivateInstanceRequiresAuth",
+     "to": "test:R2:server/fileserver/fileserver_test.go#TestServeUserAvatar_PrivateInstanceRequiresAuth",
+     "lines": 11,
+     "chars": 478
+    },
+    {
+     "key": "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_RefreshCookieAuthenticatesOwner",
+     "from": "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_RefreshCookieAuthenticatesOwner",
+     "to": "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_RefreshCookieAuthenticatesOwner",
+     "lines": 5,
+     "chars": 203
+    },
+    {
+     "key": "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_PrivateInstanceDeniesAnonymous",
+     "from": "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_PrivateInstanceDeniesAnonymous",
+     "to": "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_PrivateInstanceDeniesAnonymous",
+     "lines": 2,
+     "chars": 96
+    },
+    {
+     "key": "test:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForArchivedMemo",
+     "from": "test:R1:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForArchivedMemo",
+     "to": "test:R2:server/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForArchivedMemo",
+     "lines": 2,
+     "chars": 49
+    },
+    {
+     "key": "test:server/router/api/v1/authz_test.go#TestAuthorizerCheckAccess",
+     "from": "test:R1:server/router/api/v1/authz_test.go#TestAuthorizerCheckAccess",
+     "to": "test:R2:server/api/v1/authz_test.go#TestAuthorizerCheckAccess",
+     "lines": 2,
+     "chars": 9
+    },
+    {
+     "key": "test:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_IncludesReactions",
+     "from": "test:R1:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_IncludesReactions",
+     "to": "test:R2:server/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_IncludesReactions",
+     "lines": 2,
+     "chars": 1
+    }
+   ],
+   "top_added": [
+    {
+     "key": "test:server/router/api/v1/space_service_test.go#TestSpaceServiceMembershipVisibilityAndGovernance",
+     "to": "test:R2:server/api/v1/space_service_test.go#TestSpaceServiceMembershipVisibilityAndGovernance",
+     "chars": 2676
+    },
+    {
+     "key": "test:server/router/api/v1/space_service_test.go#TestSpaceInvitationNotificationLifecycle",
+     "to": "test:R2:server/api/v1/space_service_test.go#TestSpaceInvitationNotificationLifecycle",
+     "chars": 2609
+    },
+    {
+     "key": "test:store/test/space_test.go#TestSpaceStoreInvitationLifecycle",
+     "to": "test:R2:store/test/space_test.go#TestSpaceStoreInvitationLifecycle",
+     "chars": 2226
+    },
+    {
+     "key": "test:server/router/api/v1/test/memo_service_test.go#TestUpdateMemoPlacementAndAudienceContract",
+     "to": "test:R2:server/api/v1/test/memo_service_test.go#TestUpdateMemoPlacementAndAudienceContract",
+     "chars": 1998
+    },
+    {
+     "key": "test:server/router/api/v1/test/memo_service_test.go#TestInstanceAdminIsSuperuserForNamedMemoOperations",
+     "to": "test:R2:server/api/v1/test/memo_service_test.go#TestInstanceAdminIsSuperuserForNamedMemoOperations",
+     "chars": 1477
+    },
+    {
+     "key": "test:server/router/api/v1/space_service_test.go#TestSpaceInvitationDeclineRevokeAndSelectedRole",
+     "to": "test:R2:server/api/v1/space_service_test.go#TestSpaceInvitationDeclineRevokeAndSelectedRole",
+     "chars": 1432
+    },
+    {
+     "key": "test:store/test/memo_share_test.go#TestMemoShareAuthorizedDeletion",
+     "to": "test:R2:store/test/memo_share_test.go#TestMemoShareAuthorizedDeletion",
+     "chars": 1369
+    },
+    {
+     "key": "test:store/test/space_test.go#TestSpaceStoreMembershipGuards",
+     "to": "test:R2:store/test/space_test.go#TestSpaceStoreMembershipGuards",
+     "chars": 1309
+    },
+    {
+     "key": "test:server/router/api/v1/test/authz_test.go#TestAuthorizerPrivateInstanceRegistration",
+     "to": "test:R2:server/api/v1/test/authz_test.go#TestAuthorizerPrivateInstanceRegistration",
+     "chars": 1232
+    },
+    {
+     "key": "test:core/access/memo_test.go#TestCheckMemoReadInvalidStateFailsClosed",
+     "to": "test:R2:core/access/memo_test.go#TestCheckMemoReadInvalidStateFailsClosed",
+     "chars": 1062
+    },
+    {
+     "key": "test:server/router/api/v1/test/memo_service_test.go#TestAssignedMemoCommentListingUsesMemoLocalReadAccess",
+     "to": "test:R2:server/api/v1/test/memo_service_test.go#TestAssignedMemoCommentListingUsesMemoLocalReadAccess",
+     "chars": 1028
+    },
+    {
+     "key": "test:store/test/space_test.go#TestSpaceMemoAccessDoesNotFlowAcrossCommentRelation",
+     "to": "test:R2:store/test/space_test.go#TestSpaceMemoAccessDoesNotFlowAcrossCommentRelation",
+     "chars": 949
+    },
+    {
+     "key": "test:core/access/memo_test.go#TestCheckMemoReadMemoLocalAudiences",
+     "to": "test:R2:core/access/memo_test.go#TestCheckMemoReadMemoLocalAudiences",
+     "chars": 924
+    },
+    {
+     "key": "test:core/access/memo_test.go#TestInstanceAdminIsMemoSuperuser",
+     "to": "test:R2:core/access/memo_test.go#TestInstanceAdminIsMemoSuperuser",
+     "chars": 776
+    },
+    {
+     "key": "test:server/router/api/v1/test/memo_service_test.go#TestGetMemoCommentUsesMemoLocalReadAccessAndConcealsContext",
+     "to": "test:R2:server/api/v1/test/memo_service_test.go#TestGetMemoCommentUsesMemoLocalReadAccessAndConcealsContext",
+     "chars": 737
+    }
+   ],
+   "removed_keys": [
+    "test:server/router/api/v1/test/memo_service_test.go#TestCreateMemoCommentInheritsParentVisibility",
+    "test:server/router/api/v1/test/memo_service_test.go#TestGetMemoCommentRequiresParentReadAccess",
+    "test:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ExcludesParentAndRelations",
+    "test:server/router/rss/rss_test.go#TestPrivateInstanceDisablesRSS",
+    "test:server/router/rss/rss_test.go#TestPublicRSSExcludesComments"
+   ]
+  },
+  "ui": {
+   "unchanged": 195,
+   "changed": 49,
+   "added": 10,
+   "removed": 0,
+   "top_changed": [
+    {
+     "key": "ui:pub:bob:rss_explore_signed_in",
+     "from": "ui:R1:pub:bob:rss_explore_signed_in",
+     "to": "ui:R2:pub:bob:rss_explore_signed_in",
+     "lines": 4,
+     "chars": 277
+    },
+    {
+     "key": "ui:pub:guest:rss_explore~http",
+     "from": "ui:R1:pub:guest:rss_explore~http",
+     "to": "ui:R2:pub:guest:rss_explore~http",
+     "lines": 4,
+     "chars": 277
+    },
+    {
+     "key": "ui:pub:guest:rss_user_alice",
+     "from": "ui:R1:pub:guest:rss_user_alice",
+     "to": "ui:R2:pub:guest:rss_user_alice",
+     "lines": 4,
+     "chars": 277
+    },
+    {
+     "key": "ui:pub:guest:rss_user_bob",
+     "from": "ui:R1:pub:guest:rss_user_bob",
+     "to": "ui:R2:pub:guest:rss_user_bob",
+     "lines": 4,
+     "chars": 277
+    },
+    {
+     "key": "ui:priv:admin:get_memo_private",
+     "from": "ui:R1:priv:admin:get_memo_private",
+     "to": "ui:R2:priv:admin:get_memo_private",
+     "lines": 4,
+     "chars": 245
+    },
+    {
+     "key": "ui:pub:admin:get_memo_private",
+     "from": "ui:R1:pub:admin:get_memo_private",
+     "to": "ui:R2:pub:admin:get_memo_private",
+     "lines": 4,
+     "chars": 245
+    },
+    {
+     "key": "ui:priv:guest:ui_share_private_files",
+     "from": "ui:R1:priv:guest:ui_share_private_files",
+     "to": "ui:R2:priv:guest:ui_share_private_files",
+     "lines": 4,
+     "chars": 35
+    },
+    {
+     "key": "ui:priv:guest:ui_share_protected_files",
+     "from": "ui:R1:priv:guest:ui_share_protected_files",
+     "to": "ui:R2:priv:guest:ui_share_protected_files",
+     "lines": 4,
+     "chars": 35
+    },
+    {
+     "key": "ui:pub:guest:ui_share_private_files",
+     "from": "ui:R1:pub:guest:ui_share_private_files",
+     "to": "ui:R2:pub:guest:ui_share_private_files",
+     "lines": 4,
+     "chars": 35
+    },
+    {
+     "key": "ui:pub:guest:ui_share_protected_files",
+     "from": "ui:R1:pub:guest:ui_share_protected_files",
+     "to": "ui:R2:pub:guest:ui_share_protected_files",
+     "lines": 4,
+     "chars": 35
+    },
+    {
+     "key": "ui:priv:admin:spaces_list",
+     "from": "ui:R1:priv:admin:spaces_list",
+     "to": "ui:R2:priv:admin:spaces_list",
+     "lines": 4,
+     "chars": 15
+    },
+    {
+     "key": "ui:priv:alice:spaces_list",
+     "from": "ui:R1:priv:alice:spaces_list",
+     "to": "ui:R2:priv:alice:spaces_list",
+     "lines": 4,
+     "chars": 15
+    },
+    {
+     "key": "ui:pub:admin:spaces_list",
+     "from": "ui:R1:pub:admin:spaces_list",
+     "to": "ui:R2:pub:admin:spaces_list",
+     "lines": 4,
+     "chars": 15
+    },
+    {
+     "key": "ui:pub:alice:spaces_list",
+     "from": "ui:R1:pub:alice:spaces_list",
+     "to": "ui:R2:pub:alice:spaces_list",
+     "lines": 4,
+     "chars": 15
+    },
+    {
+     "key": "ui:pub:guest:list_attachments_private_memo",
+     "from": "ui:R1:pub:guest:list_attachments_private_memo",
+     "to": "ui:R2:pub:guest:list_attachments_private_memo",
+     "lines": 4,
+     "chars": 9
+    }
+   ],
+   "top_added": [
+    {
+     "key": "ui:priv:guest:instance_setting_access",
+     "to": "ui:R2:priv:guest:instance_setting_access",
+     "chars": 157
+    },
+    {
+     "key": "ui:pub:guest:instance_setting_access",
+     "to": "ui:R2:pub:guest:instance_setting_access",
+     "chars": 155
+    },
+    {
+     "key": "ui:priv:admin:ui_memo_alice_private_files",
+     "to": "ui:R2:priv:admin:ui_memo_alice_private_files",
+     "chars": 146
+    },
+    {
+     "key": "ui:pub:admin:ui_memo_alice_private_files",
+     "to": "ui:R2:pub:admin:ui_memo_alice_private_files",
+     "chars": 145
+    },
+    {
+     "key": "ui:priv:guest:instance_profile_access_mode",
+     "to": "ui:R2:priv:guest:instance_profile_access_mode",
+     "chars": 117
+    },
+    {
+     "key": "ui:pub:guest:instance_profile_access_mode",
+     "to": "ui:R2:pub:guest:instance_profile_access_mode",
+     "chars": 115
+    },
+    {
+     "key": "ui:priv:alice:route_api_v1_users_alice_spaceInvitations",
+     "to": "ui:R2:priv:alice:route_api_v1_users_alice_spaceInvitations",
+     "chars": 106
+    },
+    {
+     "key": "ui:pub:alice:route_api_v1_users_alice_spaceInvitations",
+     "to": "ui:R2:pub:alice:route_api_v1_users_alice_spaceInvitations",
+     "chars": 105
+    },
+    {
+     "key": "ui:priv:bob:spaces_list",
+     "to": "ui:R2:priv:bob:spaces_list",
+     "chars": 72
+    },
+    {
+     "key": "ui:pub:bob:spaces_list",
+     "to": "ui:R2:pub:bob:spaces_list",
+     "chars": 71
+    }
+   ],
+   "removed_keys": []
+  },
+  "shot": {
+   "unchanged": 11,
+   "changed": 66,
+   "added": 0,
+   "removed": 0,
+   "top_changed": [
+    {
+     "key": "shot:priv:alice:user_alice",
+     "from": "ui:R1:priv:alice:user_alice",
+     "to": "ui:R2:priv:alice:user_alice",
+     "lines": 53,
+     "chars": 38
+    },
+    {
+     "key": "shot:pub:alice:user_alice",
+     "from": "ui:R1:pub:alice:user_alice",
+     "to": "ui:R2:pub:alice:user_alice",
+     "lines": 53,
+     "chars": 38
+    },
+    {
+     "key": "shot:priv:alice:editor_visibility",
+     "from": "ui:R1:priv:alice:editor_visibility",
+     "to": "ui:R2:priv:alice:editor_visibility",
+     "lines": 50,
+     "chars": 41
+    },
+    {
+     "key": "shot:priv:alice:home",
+     "from": "ui:R1:priv:alice:home",
+     "to": "ui:R2:priv:alice:home",
+     "lines": 50,
+     "chars": 41
+    },
+    {
+     "key": "shot:pub:alice:editor_visibility",
+     "from": "ui:R1:pub:alice:editor_visibility",
+     "to": "ui:R2:pub:alice:editor_visibility",
+     "lines": 50,
+     "chars": 41
+    },
+    {
+     "key": "shot:pub:alice:home",
+     "from": "ui:R1:pub:alice:home",
+     "to": "ui:R2:pub:alice:home",
+     "lines": 50,
+     "chars": 41
+    },
+    {
+     "key": "shot:priv:admin:setting_system",
+     "from": "ui:R1:priv:admin:setting_system",
+     "to": "ui:R2:priv:admin:setting_system",
+     "lines": 47,
+     "chars": 198
+    },
+    {
+     "key": "shot:pub:admin:setting_system",
+     "from": "ui:R1:pub:admin:setting_system",
+     "to": "ui:R2:pub:admin:setting_system",
+     "lines": 47,
+     "chars": 198
+    },
+    {
+     "key": "shot:priv:alice:share_panel",
+     "from": "ui:R1:priv:alice:share_panel",
+     "to": "ui:R2:priv:alice:share_panel",
+     "lines": 46,
+     "chars": 15
+    },
+    {
+     "key": "shot:pub:alice:share_panel",
+     "from": "ui:R1:pub:alice:share_panel",
+     "to": "ui:R2:pub:alice:share_panel",
+     "lines": 46,
+     "chars": 15
+    },
+    {
+     "key": "shot:priv:alice:memo_visibility_menu",
+     "from": "ui:R1:priv:alice:memo_visibility_menu",
+     "to": "ui:R2:priv:alice:memo_visibility_menu",
+     "lines": 45,
+     "chars": 104
+    },
+    {
+     "key": "shot:pub:alice:memo_visibility_menu",
+     "from": "ui:R1:pub:alice:memo_visibility_menu",
+     "to": "ui:R2:pub:alice:memo_visibility_menu",
+     "lines": 45,
+     "chars": 104
+    },
+    {
+     "key": "shot:priv:alice:explore",
+     "from": "ui:R1:priv:alice:explore",
+     "to": "ui:R2:priv:alice:explore",
+     "lines": 45,
+     "chars": 11
+    },
+    {
+     "key": "shot:pub:alice:explore",
+     "from": "ui:R1:pub:alice:explore",
+     "to": "ui:R2:pub:alice:explore",
+     "lines": 45,
+     "chars": 11
+    },
+    {
+     "key": "shot:pub:bob:explore",
+     "from": "ui:R1:pub:bob:explore",
+     "to": "ui:R2:pub:bob:explore",
+     "lines": 44,
+     "chars": 11
+    }
+   ],
+   "top_added": [],
+   "removed_keys": []
+  },
+  "issue": {
+   "unchanged": 0,
+   "changed": 0,
+   "added": 16,
+   "removed": 0,
+   "top_changed": [],
+   "top_added": [
+    {
+     "key": "issue:#6128",
+     "to": "issue:#6128",
+     "chars": 2162
+    },
+    {
+     "key": "issue:#6099",
+     "to": "issue:#6099",
+     "chars": 2129
+    },
+    {
+     "key": "issue:#6130",
+     "to": "issue:#6130",
+     "chars": 2112
+    },
+    {
+     "key": "issue:#6116",
+     "to": "issue:#6116",
+     "chars": 2085
+    },
+    {
+     "key": "issue:#6164",
+     "to": "issue:#6164",
+     "chars": 2069
+    },
+    {
+     "key": "issue:#6042",
+     "to": "issue:#6042",
+     "chars": 1872
+    },
+    {
+     "key": "issue:#6123",
+     "to": "issue:#6123",
+     "chars": 1713
+    },
+    {
+     "key": "issue:#6308",
+     "to": "issue:#6308",
+     "chars": 1691
+    },
+    {
+     "key": "issue:#6140",
+     "to": "issue:#6140",
+     "chars": 1227
+    },
+    {
+     "key": "issue:#6131",
+     "to": "issue:#6131",
+     "chars": 1092
+    },
+    {
+     "key": "issue:#6087",
+     "to": "issue:#6087",
+     "chars": 1091
+    },
+    {
+     "key": "issue:#6290",
+     "to": "issue:#6290",
+     "chars": 850
+    },
+    {
+     "key": "issue:#6183",
+     "to": "issue:#6183",
+     "chars": 846
+    },
+    {
+     "key": "issue:#6303",
+     "to": "issue:#6303",
+     "chars": 500
+    },
+    {
+     "key": "issue:#6302",
+     "to": "issue:#6302",
+     "chars": 412
+    }
+   ],
+   "removed_keys": [],
+   "outside_window": 145
+  },
+  "pr": {
+   "unchanged": 0,
+   "changed": 2,
+   "added": 38,
+   "removed": 0,
+   "top_changed": [
+    {
+     "key": "pr:#6068",
+     "from": "pr:#6068",
+     "to": "pr:R2:#6068",
+     "lines": 2,
+     "chars": 2
+    },
+    {
+     "key": "pr:#6101",
+     "from": "pr:#6101",
+     "to": "pr:R2:#6101",
+     "lines": 2,
+     "chars": 2
+    }
+   ],
+   "top_added": [
+    {
+     "key": "pr:#6315",
+     "to": "pr:#6315",
+     "chars": 2101
+    },
+    {
+     "key": "pr:#6155",
+     "to": "pr:#6155",
+     "chars": 2094
+    },
+    {
+     "key": "pr:#6313",
+     "to": "pr:#6313",
+     "chars": 2091
+    },
+    {
+     "key": "pr:#6225",
+     "to": "pr:#6225",
+     "chars": 2087
+    },
+    {
+     "key": "pr:#6312",
+     "to": "pr:#6312",
+     "chars": 2085
+    },
+    {
+     "key": "pr:#6334",
+     "to": "pr:#6334",
+     "chars": 2078
+    },
+    {
+     "key": "pr:#6266",
+     "to": "pr:#6266",
+     "chars": 2077
+    },
+    {
+     "key": "pr:#6330",
+     "to": "pr:#6330",
+     "chars": 2077
+    },
+    {
+     "key": "pr:#6260",
+     "to": "pr:#6260",
+     "chars": 2064
+    },
+    {
+     "key": "pr:#6121",
+     "to": "pr:#6121",
+     "chars": 2063
+    },
+    {
+     "key": "pr:#6249",
+     "to": "pr:#6249",
+     "chars": 2063
+    },
+    {
+     "key": "pr:#6333",
+     "to": "pr:#6333",
+     "chars": 2063
+    },
+    {
+     "key": "pr:#6331",
+     "to": "pr:#6331",
+     "chars": 2058
+    },
+    {
+     "key": "pr:#6103",
+     "to": "pr:#6103",
+     "chars": 1814
+    },
+    {
+     "key": "pr:#6243",
+     "to": "pr:#6243",
+     "chars": 1748
+    }
+   ],
+   "removed_keys": [],
+   "outside_window": 103
+  }
+ },
+ "git": {
+  "summary": "79 files changed, 11502 insertions(+), 4096 deletions(-)",
+  "status_counts": {
+   "M": 21,
+   "A": 31,
+   "R": 18,
+   "D": 9
+  },
+  "deleted": [
+   "server/router/api/v1/attachment_service.go",
+   "server/router/api/v1/authz.go",
+   "server/router/api/v1/authz_test.go",
+   "server/router/api/v1/memo_attachment_service.go",
+   "server/router/api/v1/memo_relation_service.go",
+   "server/router/api/v1/test/memo_service_test.go",
+   "server/router/fileserver/fileserver_test.go",
+   "server/router/rss/rss.go",
+   "server/router/rss/rss_test.go"
+  ],
+  "renamed": [
+   "server/router/api/v1/acl_config.go -> server/api/v1/acl_config.go",
+   "server/router/api/v1/acl_config_test.go -> server/api/v1/acl_config_test.go",
+   "server/router/api/v1/instance_service.go -> server/api/v1/instance_service.go",
+   "server/router/api/v1/memo_service.go -> server/api/v1/memo_service.go",
+   "server/router/api/v1/memo_service_comments.go -> server/api/v1/memo_service_comments.go",
+   "server/router/api/v1/memo_service_converter.go -> server/api/v1/memo_service_converter.go",
+   "server/router/api/v1/memo_service_filter.go -> server/api/v1/memo_service_filter.go",
+   "server/router/api/v1/memo_service_query.go -> server/api/v1/memo_service_query.go",
+   "server/router/api/v1/memo_share_service.go -> server/api/v1/memo_share_service.go",
+   "server/router/api/v1/memo_update_helpers.go -> server/api/v1/memo_update_helpers.go",
+   "server/router/api/v1/reaction_service.go -> server/api/v1/reaction_service.go",
+   "server/router/api/v1/test/memo_share_service_test.go -> server/api/v1/test/memo_share_service_test.go",
+   "server/router/api/v1/test/user_email_visibility_test.go -> server/api/v1/test/user_email_visibility_test.go",
+   "server/router/api/v1/user_service.go -> server/api/v1/user_service.go",
+   "server/router/api/v1/user_service_converters.go -> server/api/v1/user_service_converters.go"
+  ],
+  "top_churn": [
+   {
+    "path": "server/api/v1/test/memo_service_test.go",
+    "added": 1392,
+    "deleted": 0
+   },
+   {
+    "path": "server/fileserver/fileserver_test.go",
+    "added": 1027,
+    "deleted": 0
+   },
+   {
+    "path": "server/api/v1/space_service.go",
+    "added": 764,
+    "deleted": 0
+   },
+   {
+    "path": "server/router/api/v1/test/memo_service_test.go",
+    "added": 0,
+    "deleted": 753
+   },
+   {
+    "path": "server/api/v1/attachment_service.go",
+    "added": 656,
+    "deleted": 0
+   },
+   {
+    "path": "server/router/fileserver/fileserver_test.go",
+    "added": 0,
+    "deleted": 601
+   },
+   {
+    "path": "server/api/v1/memo_attachment_service.go",
+    "added": 520,
+    "deleted": 0
+   },
+   {
+    "path": "server/api/v1/space_service_test.go",
+    "added": 501,
+    "deleted": 0
+   },
+   {
+    "path": "store/db/sqlite/space.go",
+    "added": 501,
+    "deleted": 0
+   },
+   {
+    "path": "server/router/api/v1/attachment_service.go",
+    "added": 0,
+    "deleted": 455
+   },
+   {
+    "path": "server/{router => }/api/v1/memo_service.go",
+    "added": 204,
+    "deleted": 236
+   },
+   {
+    "path": "server/router/rss/rss.go",
+    "added": 0,
+    "deleted": 439
+   },
+   {
+    "path": "server/{router => }/fileserver/fileserver.go",
+    "added": 218,
+    "deleted": 193
+   },
+   {
+    "path": "proto/api/v1/space_service.proto",
+    "added": 400,
+    "deleted": 0
+   },
+   {
+    "path": "store/test/space_test.go",
+    "added": 381,
+    "deleted": 0
+   }
+  ],
+  "paths_in_pathspec": 106
+ },
+ "unchanged_pairs": {
+  "doc:admin/instance-settings.mdx#related-api": [
+   "doc:R1:admin/instance-settings.mdx#related-api",
+   "doc:R2:admin/instance-settings.mdx#related-api"
+  ],
+  "doc:admin/instance-settings.mdx#sensitive-settings": [
+   "doc:R1:admin/instance-settings.mdx#sensitive-settings",
+   "doc:R2:admin/instance-settings.mdx#sensitive-settings"
+  ],
+  "doc:configuration/authentication.mdx#api-references": [
+   "doc:R1:configuration/authentication.mdx#api-references",
+   "doc:R2:configuration/authentication.mdx#api-references"
+  ],
+  "doc:configuration/authentication.mdx#authentication": [
+   "doc:R1:configuration/authentication.mdx#authentication",
+   "doc:R2:configuration/authentication.mdx#authentication"
+  ],
+  "doc:configuration/authentication.mdx#disable-password-authentication": [
+   "doc:R1:configuration/authentication.mdx#disable-password-authentication",
+   "doc:R2:configuration/authentication.mdx#disable-password-authentication"
+  ],
+  "doc:configuration/authentication.mdx#github": [
+   "doc:R1:configuration/authentication.mdx#github",
+   "doc:R2:configuration/authentication.mdx#github"
+  ],
+  "doc:configuration/authentication.mdx#google": [
+   "doc:R1:configuration/authentication.mdx#google",
+   "doc:R2:configuration/authentication.mdx#google"
+  ],
+  "doc:configuration/authentication.mdx#how-sso-users-are-matched": [
+   "doc:R1:configuration/authentication.mdx#how-sso-users-are-matched",
+   "doc:R2:configuration/authentication.mdx#how-sso-users-are-matched"
+  ],
+  "doc:configuration/authentication.mdx#linked-identities": [
+   "doc:R1:configuration/authentication.mdx#linked-identities",
+   "doc:R2:configuration/authentication.mdx#linked-identities"
+  ],
+  "doc:configuration/authentication.mdx#oauth2-and-sso": [
+   "doc:R1:configuration/authentication.mdx#oauth2-and-sso",
+   "doc:R2:configuration/authentication.mdx#oauth2-and-sso"
+  ],
+  "doc:configuration/authentication.mdx#oauth2-provider-fields": [
+   "doc:R1:configuration/authentication.mdx#oauth2-provider-fields",
+   "doc:R2:configuration/authentication.mdx#oauth2-provider-fields"
+  ],
+  "doc:configuration/authentication.mdx#password-authentication": [
+   "doc:R1:configuration/authentication.mdx#password-authentication",
+   "doc:R2:configuration/authentication.mdx#password-authentication"
+  ],
+  "doc:configuration/authentication.mdx#personal-access-tokens": [
+   "doc:R1:configuration/authentication.mdx#personal-access-tokens",
+   "doc:R2:configuration/authentication.mdx#personal-access-tokens"
+  ],
+  "doc:configuration/authentication.mdx#safe-sso-rollout": [
+   "doc:R1:configuration/authentication.mdx#safe-sso-rollout",
+   "doc:R2:configuration/authentication.mdx#safe-sso-rollout"
+  ],
+  "doc:configuration/authentication.mdx#session-model": [
+   "doc:R1:configuration/authentication.mdx#session-model",
+   "doc:R2:configuration/authentication.mdx#session-model"
+  ],
+  "doc:configuration/environment-variables.mdx#common-patterns": [
+   "doc:R1:configuration/environment-variables.mdx#common-patterns",
+   "doc:R2:configuration/environment-variables.mdx#common-patterns"
+  ],
+  "doc:configuration/environment-variables.mdx#data-directory-defaults": [
+   "doc:R1:configuration/environment-variables.mdx#data-directory-defaults",
+   "doc:R2:configuration/environment-variables.mdx#data-directory-defaults"
+  ],
+  "doc:configuration/environment-variables.mdx#dsn-defaults": [
+   "doc:R1:configuration/environment-variables.mdx#dsn-defaults",
+   "doc:R2:configuration/environment-variables.mdx#dsn-defaults"
+  ],
+  "doc:configuration/environment-variables.mdx#environment-variables": [
+   "doc:R1:configuration/environment-variables.mdx#environment-variables",
+   "doc:R2:configuration/environment-variables.mdx#environment-variables"
+  ],
+  "doc:configuration/environment-variables.mdx#priority-order": [
+   "doc:R1:configuration/environment-variables.mdx#priority-order",
+   "doc:R2:configuration/environment-variables.mdx#priority-order"
+  ],
+  "doc:configuration/security.mdx#attachment-and-sharing-considerations": [
+   "doc:R1:configuration/security.mdx#attachment-and-sharing-considerations",
+   "doc:R2:configuration/security.mdx#attachment-and-sharing-considerations"
+  ],
+  "doc:configuration/security.mdx#backup-and-recovery": [
+   "doc:R1:configuration/security.mdx#backup-and-recovery",
+   "doc:R2:configuration/security.mdx#backup-and-recovery"
+  ],
+  "doc:configuration/security.mdx#reverse-proxy-requirements": [
+   "doc:R1:configuration/security.mdx#reverse-proxy-requirements",
+   "doc:R2:configuration/security.mdx#reverse-proxy-requirements"
+  ],
+  "doc:configuration/security.mdx#security": [
+   "doc:R1:configuration/security.mdx#security",
+   "doc:R2:configuration/security.mdx#security"
+  ],
+  "doc:configuration/security.mdx#session-and-auth-hygiene": [
+   "doc:R1:configuration/security.mdx#session-and-auth-hygiene",
+   "doc:R2:configuration/security.mdx#session-and-auth-hygiene"
+  ],
+  "doc:configuration/security.mdx#token-security-model": [
+   "doc:R1:configuration/security.mdx#token-security-model",
+   "doc:R2:configuration/security.mdx#token-security-model"
+  ],
+  "doc:faq.mdx#does-memos-have-an-api": [
+   "doc:R1:faq.mdx#does-memos-have-an-api",
+   "doc:R2:faq.mdx#does-memos-have-an-api"
+  ],
+  "doc:faq.mdx#is-memos-open-source": [
+   "doc:R1:faq.mdx#is-memos-open-source",
+   "doc:R2:faq.mdx#is-memos-open-source"
+  ],
+  "doc:faq.mdx#is-there-a-demo": [
+   "doc:R1:faq.mdx#is-there-a-demo",
+   "doc:R2:faq.mdx#is-there-a-demo"
+  ],
+  "doc:faq.mdx#should-i-use-sqlite-or-mysql-postgresql": [
+   "doc:R1:faq.mdx#should-i-use-sqlite-or-mysql-postgresql",
+   "doc:R2:faq.mdx#should-i-use-sqlite-or-mysql-postgresql"
+  ],
+  "doc:faq.mdx#what-is-the-easiest-way-to-run-it": [
+   "doc:R1:faq.mdx#what-is-the-easiest-way-to-run-it",
+   "doc:R2:faq.mdx#what-is-the-easiest-way-to-run-it"
+  ],
+  "doc:faq.mdx#where-is-my-data-stored": [
+   "doc:R1:faq.mdx#where-is-my-data-stored",
+   "doc:R2:faq.mdx#where-is-my-data-stored"
+  ],
+  "doc:getting-started.mdx#2-verify-the-instance": [
+   "doc:R1:getting-started.mdx#2-verify-the-instance",
+   "doc:R2:getting-started.mdx#2-verify-the-instance"
+  ],
+  "doc:getting-started.mdx#getting-started": [
+   "doc:R1:getting-started.mdx#getting-started",
+   "doc:R2:getting-started.mdx#getting-started"
+  ],
+  "doc:getting-started.mdx#prerequisite": [
+   "doc:R1:getting-started.mdx#prerequisite",
+   "doc:R2:getting-started.mdx#prerequisite"
+  ],
+  "doc:usage/attachments.mdx#attachments": [
+   "doc:R1:usage/attachments.mdx#attachments",
+   "doc:R2:usage/attachments.mdx#attachments"
+  ],
+  "doc:usage/attachments.mdx#common-attachment-types": [
+   "doc:R1:usage/attachments.mdx#common-attachment-types",
+   "doc:R2:usage/attachments.mdx#common-attachment-types"
+  ],
+  "doc:usage/attachments.mdx#operational-guidance": [
+   "doc:R1:usage/attachments.mdx#operational-guidance",
+   "doc:R2:usage/attachments.mdx#operational-guidance"
+  ],
+  "doc:usage/attachments.mdx#storage-implications": [
+   "doc:R1:usage/attachments.mdx#storage-implications",
+   "doc:R2:usage/attachments.mdx#storage-implications"
+  ],
+  "doc:usage/attachments.mdx#transcribing-audio": [
+   "doc:R1:usage/attachments.mdx#transcribing-audio",
+   "doc:R2:usage/attachments.mdx#transcribing-audio"
+  ],
+  "doc:usage/attachments.mdx#typical-attachment-flow": [
+   "doc:R1:usage/attachments.mdx#typical-attachment-flow",
+   "doc:R2:usage/attachments.mdx#typical-attachment-flow"
+  ],
+  "doc:usage/memos.mdx#good-habits": [
+   "doc:R1:usage/memos.mdx#good-habits",
+   "doc:R2:usage/memos.mdx#good-habits"
+  ],
+  "doc:usage/memos.mdx#memo-detail": [
+   "doc:R1:usage/memos.mdx#memo-detail",
+   "doc:R2:usage/memos.mdx#memo-detail"
+  ],
+  "doc:usage/memos.mdx#what-the-editor-supports": [
+   "doc:R1:usage/memos.mdx#what-the-editor-supports",
+   "doc:R2:usage/memos.mdx#what-the-editor-supports"
+  ],
+  "doc:usage/reactions-comments.mdx#good-habits": [
+   "doc:R1:usage/reactions-comments.mdx#good-habits",
+   "doc:R2:usage/reactions-comments.mdx#good-habits"
+  ],
+  "doc:usage/sharing.mdx#safe-sharing-habits": [
+   "doc:R1:usage/sharing.mdx#safe-sharing-habits",
+   "doc:R2:usage/sharing.mdx#safe-sharing-habits"
+  ],
+  "doc:usage/sharing.mdx#share-as-image": [
+   "doc:R1:usage/sharing.mdx#share-as-image",
+   "doc:R2:usage/sharing.mdx#share-as-image"
+  ],
+  "doc:usage/sharing.mdx#sharing": [
+   "doc:R1:usage/sharing.mdx#sharing",
+   "doc:R2:usage/sharing.mdx#sharing"
+  ],
+  "doc:usage/sharing.mdx#what-viewers-can-and-can-t-do": [
+   "doc:R1:usage/sharing.mdx#what-viewers-can-and-can-t-do",
+   "doc:R2:usage/sharing.mdx#what-viewers-can-and-can-t-do"
+  ],
+  "doc:usage/tags.mdx#good-tag-habits": [
+   "doc:R1:usage/tags.mdx#good-tag-habits",
+   "doc:R2:usage/tags.mdx#good-tag-habits"
+  ],
+  "doc:usage/tags.mdx#personal-tag-appearance": [
+   "doc:R1:usage/tags.mdx#personal-tag-appearance",
+   "doc:R2:usage/tags.mdx#personal-tag-appearance"
+  ],
+  "doc:usage/tags.mdx#when-tags-help-most": [
+   "doc:R1:usage/tags.mdx#when-tags-help-most",
+   "doc:R2:usage/tags.mdx#when-tags-help-most"
+  ],
+  "code:cmd/memos/main.go#initSlogDefault": [
+   "code:R1:cmd/memos/main.go@b3f55f0#initSlogDefault",
+   "code:R2:cmd/memos/main.go@4e5c418#initSlogDefault"
+  ],
+  "code:internal/profile/profile.go#checkDataDir": [
+   "code:R1:internal/profile/profile.go@3015843#checkDataDir",
+   "code:R2:internal/profile/profile.go@3ff0d9e#checkDataDir"
+  ],
+  "code:proto/api/v1/memo_service.proto#BatchGetLinkMetadataRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#BatchGetLinkMetadataRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#BatchGetLinkMetadataRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#BatchGetLinkMetadataResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#BatchGetLinkMetadataResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#BatchGetLinkMetadataResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#CreateMemoCommentRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#CreateMemoCommentRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#CreateMemoCommentRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#CreateMemoRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#CreateMemoRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#CreateMemoRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#CreateMemoShareRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#CreateMemoShareRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#CreateMemoShareRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#DeleteMemoReactionRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#DeleteMemoReactionRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#DeleteMemoReactionRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#DeleteMemoRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#DeleteMemoRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#DeleteMemoRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#DeleteMemoShareRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#DeleteMemoShareRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#DeleteMemoShareRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#GetLinkMetadataRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#GetLinkMetadataRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#GetLinkMetadataRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#GetMemoRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#GetMemoRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#GetMemoRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#GetSharedMemoRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#GetSharedMemoRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#GetSharedMemoRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#LinkMetadata": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#LinkMetadata",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#LinkMetadata"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoAttachmentsRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoAttachmentsRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoAttachmentsRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoAttachmentsResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoAttachmentsResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoAttachmentsResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoCommentsRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoCommentsRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoCommentsRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoCommentsResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoCommentsResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoCommentsResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoReactionsRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoReactionsRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoReactionsRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoReactionsResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoReactionsResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoReactionsResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoRelationsRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoRelationsRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoRelationsRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoRelationsResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoRelationsResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoRelationsResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoSharesRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoSharesRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoSharesRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemoSharesResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemoSharesResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemoSharesResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#ListMemosResponse": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#ListMemosResponse",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#ListMemosResponse"
+  ],
+  "code:proto/api/v1/memo_service.proto#Location": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#Location",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#Location"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoRelation": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoRelation",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoRelation"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.BatchGetLinkMetadata": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.BatchGetLinkMetadata",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.BatchGetLinkMetadata"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.DeleteMemoReaction": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.DeleteMemoReaction",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.DeleteMemoReaction"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.GetLinkMetadata": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.GetLinkMetadata",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.GetLinkMetadata"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.GetMemo": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.GetMemo",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.GetMemo"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.GetSharedMemo": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.GetSharedMemo",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.GetSharedMemo"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.ListMemoAttachments": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.ListMemoAttachments",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.ListMemoAttachments"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.ListMemoComments": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.ListMemoComments",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.ListMemoComments"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.ListMemoReactions": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.ListMemoReactions",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.ListMemoReactions"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.ListMemoRelations": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.ListMemoRelations",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.ListMemoRelations"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.SetMemoAttachments": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.SetMemoAttachments",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.SetMemoAttachments"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoService.UpdateMemo": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.UpdateMemo",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.UpdateMemo"
+  ],
+  "code:proto/api/v1/memo_service.proto#MemoShare": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoShare",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoShare"
+  ],
+  "code:proto/api/v1/memo_service.proto#SetMemoAttachmentsRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#SetMemoAttachmentsRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#SetMemoAttachmentsRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#UpdateMemoRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#UpdateMemoRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#UpdateMemoRequest"
+  ],
+  "code:proto/api/v1/memo_service.proto#UpsertMemoReactionRequest": [
+   "code:R1:proto/api/v1/memo_service.proto@81c54b0#UpsertMemoReactionRequest",
+   "code:R2:proto/api/v1/memo_service.proto@abe9f7f#UpsertMemoReactionRequest"
+  ],
+  "code:proto/store/instance_setting.proto#AIProviderConfig": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#AIProviderConfig",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#AIProviderConfig"
+  ],
+  "code:proto/store/instance_setting.proto#AIProviderType": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#AIProviderType",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#AIProviderType"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceAISetting": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceAISetting",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceAISetting"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceBasicSetting": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceBasicSetting",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceBasicSetting"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceCustomProfile": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceCustomProfile",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceCustomProfile"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceGeneralSetting": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceGeneralSetting",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceGeneralSetting"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceMemoRelatedSetting": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceMemoRelatedSetting",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceMemoRelatedSetting"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceNotificationSetting": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceNotificationSetting",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceNotificationSetting"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceTagMetadata": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceTagMetadata",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceTagMetadata"
+  ],
+  "code:proto/store/instance_setting.proto#InstanceTagsSetting": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#InstanceTagsSetting",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#InstanceTagsSetting"
+  ],
+  "code:proto/store/instance_setting.proto#StorageS3Config": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#StorageS3Config",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#StorageS3Config"
+  ],
+  "code:proto/store/instance_setting.proto#TranscriptionConfig": [
+   "code:R1:proto/store/instance_setting.proto@be08b99#TranscriptionConfig",
+   "code:R2:proto/store/instance_setting.proto@d7d9874#TranscriptionConfig"
+  ],
+  "code:proto/store/memo.proto#MemoPayload": [
+   "code:R1:proto/store/memo.proto@6e0eb7c#MemoPayload",
+   "code:R2:proto/store/memo.proto@6e0eb7c#MemoPayload"
+  ],
+  "code:server/auth/authenticator.go#AuthResult": [
+   "code:R1:server/auth/authenticator.go@c3208b1#AuthResult",
+   "code:R2:server/auth/authenticator.go@f8a4afd#AuthResult"
+  ],
+  "code:server/auth/authenticator.go#Authenticator": [
+   "code:R1:server/auth/authenticator.go@c3208b1#Authenticator",
+   "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator"
+  ],
+  "code:server/auth/authenticator.go#Authenticator.Authenticate": [
+   "code:R1:server/auth/authenticator.go@c3208b1#Authenticator.Authenticate",
+   "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator.Authenticate"
+  ],
+  "code:server/auth/authenticator.go#Authenticator.AuthenticateByPAT": [
+   "code:R1:server/auth/authenticator.go@c3208b1#Authenticator.AuthenticateByPAT",
+   "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator.AuthenticateByPAT"
+  ],
+  "code:server/auth/authenticator.go#Authenticator.AuthenticateToUser": [
+   "code:R1:server/auth/authenticator.go@c3208b1#Authenticator.AuthenticateToUser",
+   "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator.AuthenticateToUser"
+  ],
+  "code:server/auth/authenticator.go#Authenticator.recordPATUsage": [
+   "code:R1:server/auth/authenticator.go@c3208b1#Authenticator.recordPATUsage",
+   "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator.recordPATUsage"
+  ],
+  "code:server/auth/authenticator.go#Authenticator.resolveBearer": [
+   "code:R1:server/auth/authenticator.go@c3208b1#Authenticator.resolveBearer",
+   "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator.resolveBearer"
+  ],
+  "code:server/auth/authenticator.go#NewAuthenticator": [
+   "code:R1:server/auth/authenticator.go@c3208b1#NewAuthenticator",
+   "code:R2:server/auth/authenticator.go@f8a4afd#NewAuthenticator"
+  ],
+  "code:server/auth/authenticator.go#bearerAuth": [
+   "code:R1:server/auth/authenticator.go@c3208b1#bearerAuth",
+   "code:R2:server/auth/authenticator.go@f8a4afd#bearerAuth"
+  ],
+  "code:server/auth/context.go#ApplyToContext": [
+   "code:R1:server/auth/context.go@a4010bc#ApplyToContext",
+   "code:R2:server/auth/context.go@a4010bc#ApplyToContext"
+  ],
+  "code:server/auth/context.go#ContextKey": [
+   "code:R1:server/auth/context.go@a4010bc#ContextKey",
+   "code:R2:server/auth/context.go@a4010bc#ContextKey"
+  ],
+  "code:server/auth/context.go#GetAccessToken": [
+   "code:R1:server/auth/context.go@a4010bc#GetAccessToken",
+   "code:R2:server/auth/context.go@a4010bc#GetAccessToken"
+  ],
+  "code:server/auth/context.go#GetUserClaims": [
+   "code:R1:server/auth/context.go@a4010bc#GetUserClaims",
+   "code:R2:server/auth/context.go@a4010bc#GetUserClaims"
+  ],
+  "code:server/auth/context.go#GetUserID": [
+   "code:R1:server/auth/context.go@a4010bc#GetUserID",
+   "code:R2:server/auth/context.go@a4010bc#GetUserID"
+  ],
+  "code:server/auth/context.go#SetUserClaimsInContext": [
+   "code:R1:server/auth/context.go@a4010bc#SetUserClaimsInContext",
+   "code:R2:server/auth/context.go@a4010bc#SetUserClaimsInContext"
+  ],
+  "code:server/auth/context.go#SetUserInContext": [
+   "code:R1:server/auth/context.go@a4010bc#SetUserInContext",
+   "code:R2:server/auth/context.go@a4010bc#SetUserInContext"
+  ],
+  "code:server/auth/context.go#UserClaims": [
+   "code:R1:server/auth/context.go@a4010bc#UserClaims",
+   "code:R2:server/auth/context.go@a4010bc#UserClaims"
+  ],
+  "code:server/auth/context.go#const_block_L13": [
+   "code:R1:server/auth/context.go@a4010bc#const_block_L13",
+   "code:R2:server/auth/context.go@a4010bc#const_block_L13"
+  ],
+  "code:server/auth/extract.go#ExtractBearerToken": [
+   "code:R1:server/auth/extract.go@4899a50#ExtractBearerToken",
+   "code:R2:server/auth/extract.go@4899a50#ExtractBearerToken"
+  ],
+  "code:server/auth/extract.go#ExtractRefreshTokenFromCookie": [
+   "code:R1:server/auth/extract.go@4899a50#ExtractRefreshTokenFromCookie",
+   "code:R2:server/auth/extract.go@4899a50#ExtractRefreshTokenFromCookie"
+  ],
+  "code:server/auth/token.go#AccessTokenClaims": [
+   "code:R1:server/auth/token.go@917064f#AccessTokenClaims",
+   "code:R2:server/auth/token.go@4a4cb83#AccessTokenClaims"
+  ],
+  "code:server/auth/token.go#ClaimsMessage": [
+   "code:R1:server/auth/token.go@917064f#ClaimsMessage",
+   "code:R2:server/auth/token.go@4a4cb83#ClaimsMessage"
+  ],
+  "code:server/auth/token.go#GenerateAccessToken": [
+   "code:R1:server/auth/token.go@917064f#GenerateAccessToken",
+   "code:R2:server/auth/token.go@4a4cb83#GenerateAccessToken"
+  ],
+  "code:server/auth/token.go#HashPersonalAccessToken": [
+   "code:R1:server/auth/token.go@917064f#HashPersonalAccessToken",
+   "code:R2:server/auth/token.go@4a4cb83#HashPersonalAccessToken"
+  ],
+  "code:server/auth/token.go#ParseAccessTokenV2": [
+   "code:R1:server/auth/token.go@917064f#ParseAccessTokenV2",
+   "code:R2:server/auth/token.go@4a4cb83#ParseAccessTokenV2"
+  ],
+  "code:server/auth/token.go#ParseRefreshToken": [
+   "code:R1:server/auth/token.go@917064f#ParseRefreshToken",
+   "code:R2:server/auth/token.go@4a4cb83#ParseRefreshToken"
+  ],
+  "code:server/auth/token.go#RefreshTokenClaims": [
+   "code:R1:server/auth/token.go@917064f#RefreshTokenClaims",
+   "code:R2:server/auth/token.go@4a4cb83#RefreshTokenClaims"
+  ],
+  "code:server/auth/token.go#const_block_L25": [
+   "code:R1:server/auth/token.go@917064f#const_block_L25",
+   "code:R2:server/auth/token.go@4a4cb83#const_block_L25"
+  ],
+  "code:server/auth/token.go#generateToken": [
+   "code:R1:server/auth/token.go@917064f#generateToken",
+   "code:R2:server/auth/token.go@4a4cb83#generateToken"
+  ],
+  "code:server/auth/token.go#verifyJWTKeyFunc": [
+   "code:R1:server/auth/token.go@917064f#verifyJWTKeyFunc",
+   "code:R2:server/auth/token.go@4a4cb83#verifyJWTKeyFunc"
+  ],
+  "code:server/router/api/v1/acl_config.go#IsAuthBootstrapMethod": [
+   "code:R1:server/router/api/v1/acl_config.go@a9233cb#IsAuthBootstrapMethod",
+   "code:R2:server/api/v1/acl_config.go@f0e69ab#IsAuthBootstrapMethod"
+  ],
+  "code:server/router/api/v1/acl_config.go#IsPublicMethod": [
+   "code:R1:server/router/api/v1/acl_config.go@a9233cb#IsPublicMethod",
+   "code:R2:server/api/v1/acl_config.go@f0e69ab#IsPublicMethod"
+  ],
+  "code:server/router/api/v1/attachment_service.go#APIV1Service.GetAttachment": [
+   "code:R1:server/router/api/v1/attachment_service.go@8038821#APIV1Service.GetAttachment",
+   "code:R2:server/api/v1/attachment_service.go@2e317f5#APIV1Service.GetAttachment"
+  ],
+  "code:server/router/api/v1/attachment_service.go#exifCapableImageTypes": [
+   "code:R1:server/router/api/v1/attachment_service.go@8038821#exifCapableImageTypes",
+   "code:R2:server/api/v1/attachment_service.go@2e317f5#exifCapableImageTypes"
+  ],
+  "code:server/router/api/v1/authz.go#Authorizer.Authenticate": [
+   "code:R1:server/router/api/v1/authz.go@2e517b4#Authorizer.Authenticate",
+   "code:R2:server/api/v1/authz.go@a4ed1a0#Authorizer.Authenticate"
+  ],
+  "code:server/router/api/v1/authz.go#ErrUnauthenticated": [
+   "code:R1:server/router/api/v1/authz.go@2e517b4#ErrUnauthenticated",
+   "code:R2:server/api/v1/authz.go@a4ed1a0#ErrUnauthenticated"
+  ],
+  "code:server/router/api/v1/instance_service.go#APIV1Service.BatchGetInstanceSettings": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#APIV1Service.BatchGetInstanceSettings",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#APIV1Service.BatchGetInstanceSettings"
+  ],
+  "code:server/router/api/v1/instance_service.go#APIV1Service.GetInstanceAdmin": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#APIV1Service.GetInstanceAdmin",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#APIV1Service.GetInstanceAdmin"
+  ],
+  "code:server/router/api/v1/instance_service.go#APIV1Service.GetInstanceSetting": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#APIV1Service.GetInstanceSetting",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#APIV1Service.GetInstanceSetting"
+  ],
+  "code:server/router/api/v1/instance_service.go#APIV1Service.TestInstanceEmailSetting": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#APIV1Service.TestInstanceEmailSetting",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#APIV1Service.TestInstanceEmailSetting"
+  ],
+  "code:server/router/api/v1/instance_service.go#APIV1Service.resolveTestEmailSetting": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#APIV1Service.resolveTestEmailSetting",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#APIV1Service.resolveTestEmailSetting"
+  ],
+  "code:server/router/api/v1/instance_service.go#instanceSettingCaller": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#instanceSettingCaller",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#instanceSettingCaller"
+  ],
+  "code:server/router/api/v1/instance_service.go#instanceSettingCaller.currentUser": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#instanceSettingCaller.currentUser",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#instanceSettingCaller.currentUser"
+  ],
+  "code:server/router/api/v1/instance_service.go#sameSMTPConnectionIdentity": [
+   "code:R1:server/router/api/v1/instance_service.go@e9f23c4#sameSMTPConnectionIdentity",
+   "code:R2:server/api/v1/instance_service.go@dc0a3ea#sameSMTPConnectionIdentity"
+  ],
+  "code:server/router/api/v1/memo_attachment_service.go#allGroupMembersRequested": [
+   "code:R1:server/router/api/v1/memo_attachment_service.go@0734476#allGroupMembersRequested",
+   "code:R2:server/api/v1/memo_attachment_service.go@43821f1#allGroupMembersRequested"
+  ],
+  "code:server/router/api/v1/memo_relation_service.go#convertMemoRelationTypeFromStore": [
+   "code:R1:server/router/api/v1/memo_relation_service.go@382d721#convertMemoRelationTypeFromStore",
+   "code:R2:server/api/v1/memo_relation_service.go@5509b7b#convertMemoRelationTypeFromStore"
+  ],
+  "code:server/router/api/v1/memo_relation_service.go#convertMemoRelationTypeToStore": [
+   "code:R1:server/router/api/v1/memo_relation_service.go@382d721#convertMemoRelationTypeToStore",
+   "code:R2:server/api/v1/memo_relation_service.go@5509b7b#convertMemoRelationTypeToStore"
+  ],
+  "code:server/router/api/v1/memo_service.go#APIV1Service.getContentLengthLimit": [
+   "code:R1:server/router/api/v1/memo_service.go@5938b80#APIV1Service.getContentLengthLimit",
+   "code:R2:server/api/v1/memo_service.go@2334ac7#APIV1Service.getContentLengthLimit"
+  ],
+  "code:server/router/api/v1/memo_service.go#maxBatchGetLinkMetadata": [
+   "code:R1:server/router/api/v1/memo_service.go@5938b80#maxBatchGetLinkMetadata",
+   "code:R2:server/api/v1/memo_service.go@2334ac7#maxBatchGetLinkMetadata"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#APIV1Service.convertMemoFromStore": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#APIV1Service.convertMemoFromStore",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#APIV1Service.convertMemoFromStore"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#APIV1Service.listUsersByIDWithExisting": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#APIV1Service.listUsersByIDWithExisting",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#APIV1Service.listUsersByIDWithExisting"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#APIV1Service.loadMemoRelations": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#APIV1Service.loadMemoRelations",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#APIV1Service.loadMemoRelations"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#convertLocationFromStore": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#convertLocationFromStore",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#convertLocationFromStore"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#convertLocationToStore": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#convertLocationToStore",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#convertLocationToStore"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#convertMemoPropertyFromStore": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#convertMemoPropertyFromStore",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#convertMemoPropertyFromStore"
+  ],
+  "code:server/router/api/v1/memo_service_converter.go#mergeMemoRelations": [
+   "code:R1:server/router/api/v1/memo_service_converter.go@b949570#mergeMemoRelations",
+   "code:R2:server/api/v1/memo_service_converter.go@0a4da46#mergeMemoRelations"
+  ],
+  "code:server/router/api/v1/memo_service_query.go#APIV1Service.parseMemoOrderBy": [
+   "code:R1:server/router/api/v1/memo_service_query.go@d9c8e93#APIV1Service.parseMemoOrderBy",
+   "code:R2:server/api/v1/memo_service_query.go@d9c8e93#APIV1Service.parseMemoOrderBy"
+  ],
+  "code:server/router/api/v1/memo_share_service.go#APIV1Service.getActiveMemoShare": [
+   "code:R1:server/router/api/v1/memo_share_service.go@80181fe#APIV1Service.getActiveMemoShare",
+   "code:R2:server/api/v1/memo_share_service.go@bf3c5ea#APIV1Service.getActiveMemoShare"
+  ],
+  "code:server/router/api/v1/memo_share_service.go#convertMemoShareFromStore": [
+   "code:R1:server/router/api/v1/memo_share_service.go@80181fe#convertMemoShareFromStore",
+   "code:R2:server/api/v1/memo_share_service.go@bf3c5ea#convertMemoShareFromStore"
+  ],
+  "code:server/router/api/v1/memo_share_service.go#isMemoShareExpired": [
+   "code:R1:server/router/api/v1/memo_share_service.go@80181fe#isMemoShareExpired",
+   "code:R2:server/api/v1/memo_share_service.go@bf3c5ea#isMemoShareExpired"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.GetUser": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.GetUser",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.GetUser"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.ListUsers": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.ListUsers",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.ListUsers"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.resolveUserAndLinkedIdentityProviderFromName": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.resolveUserAndLinkedIdentityProviderFromName",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.resolveUserAndLinkedIdentityProviderFromName"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.resolveUserAndNotificationIDFromName": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.resolveUserAndNotificationIDFromName",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.resolveUserAndNotificationIDFromName"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.resolveUserAndSettingKeyFromName": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.resolveUserAndSettingKeyFromName",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.resolveUserAndSettingKeyFromName"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.resolveUserAndWebhookIDFromName": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.resolveUserAndWebhookIDFromName",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.resolveUserAndWebhookIDFromName"
+  ],
+  "code:server/router/api/v1/user_service.go#APIV1Service.resolveUserFromName": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#APIV1Service.resolveUserFromName",
+   "code:R2:server/api/v1/user_service.go@2f19958#APIV1Service.resolveUserFromName"
+  ],
+  "code:server/router/api/v1/user_service.go#convertLinkedIdentityFromStore": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#convertLinkedIdentityFromStore",
+   "code:R2:server/api/v1/user_service.go@2f19958#convertLinkedIdentityFromStore"
+  ],
+  "code:server/router/api/v1/user_service.go#getDefaultUserGeneralSetting": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#getDefaultUserGeneralSetting",
+   "code:R2:server/api/v1/user_service.go@2f19958#getDefaultUserGeneralSetting"
+  ],
+  "code:server/router/api/v1/user_service.go#maxBatchGetUsers": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#maxBatchGetUsers",
+   "code:R2:server/api/v1/user_service.go@2f19958#maxBatchGetUsers"
+  ],
+  "code:server/router/api/v1/user_service.go#validatePassword": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#validatePassword",
+   "code:R2:server/api/v1/user_service.go@2f19958#validatePassword"
+  ],
+  "code:server/router/api/v1/user_service.go#validateUserTagsSetting": [
+   "code:R1:server/router/api/v1/user_service.go@004f152#validateUserTagsSetting",
+   "code:R2:server/api/v1/user_service.go@2f19958#validateUserTagsSetting"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#canViewerAccessUserEmail": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#canViewerAccessUserEmail",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#canViewerAccessUserEmail"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#convertSettingKeyToStore": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#convertSettingKeyToStore",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#convertSettingKeyToStore"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#convertUserFromStore": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#convertUserFromStore",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#convertUserFromStore"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#convertUserRoleFromStore": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#convertUserRoleFromStore",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#convertUserRoleFromStore"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#convertUserRoleToStore": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#convertUserRoleToStore",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#convertUserRoleToStore"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#convertUserTagsSettingFromStore": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#convertUserTagsSettingFromStore",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#convertUserTagsSettingFromStore"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#convertUserTagsSettingToStore": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#convertUserTagsSettingToStore",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#convertUserTagsSettingToStore"
+  ],
+  "code:server/router/api/v1/user_service_converters.go#extractImageInfo": [
+   "code:R1:server/router/api/v1/user_service_converters.go@b77fcd9#extractImageInfo",
+   "code:R2:server/api/v1/user_service_converters.go@f1470ec#extractImageInfo"
+  ],
+  "code:server/router/api/v1/user_service_settings.go#APIV1Service.GetUserSetting": [
+   "code:R1:server/router/api/v1/user_service_settings.go@ec6bf2f#APIV1Service.GetUserSetting",
+   "code:R2:server/api/v1/user_service_settings.go@fe300e3#APIV1Service.GetUserSetting"
+  ],
+  "code:server/router/api/v1/user_service_settings.go#APIV1Service.ListUserSettings": [
+   "code:R1:server/router/api/v1/user_service_settings.go@ec6bf2f#APIV1Service.ListUserSettings",
+   "code:R2:server/api/v1/user_service_settings.go@fe300e3#APIV1Service.ListUserSettings"
+  ],
+  "code:server/router/api/v1/user_service_settings.go#APIV1Service.authorizeUserResourceAccess": [
+   "code:R1:server/router/api/v1/user_service_settings.go@ec6bf2f#APIV1Service.authorizeUserResourceAccess",
+   "code:R2:server/api/v1/user_service_settings.go@fe300e3#APIV1Service.authorizeUserResourceAccess"
+  ],
+  "code:server/router/api/v1/user_service_stats.go#APIV1Service.listUsernamesByID": [
+   "code:R1:server/router/api/v1/user_service_stats.go@6468706#APIV1Service.listUsernamesByID",
+   "code:R2:server/api/v1/user_service_stats.go@35bfc70#APIV1Service.listUsernamesByID"
+  ],
+  "code:server/router/api/v1/user_service_stats.go#APIV1Service.listUsersByID": [
+   "code:R1:server/router/api/v1/user_service_stats.go@6468706#APIV1Service.listUsersByID",
+   "code:R2:server/api/v1/user_service_stats.go@35bfc70#APIV1Service.listUsersByID"
+  ],
+  "code:server/router/fileserver/fileserver.go#FileServerService": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#FileServerService",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#FileServerService"
+  ],
+  "code:server/router/fileserver/fileserver.go#FileServerService.serveMotionClip": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#FileServerService.serveMotionClip",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#FileServerService.serveMotionClip"
+  ],
+  "code:server/router/fileserver/fileserver.go#NewFileServerService": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#NewFileServerService",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#NewFileServerService"
+  ],
+  "code:server/router/fileserver/fileserver.go#avatarAllowedTypes": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#avatarAllowedTypes",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#avatarAllowedTypes"
+  ],
+  "code:server/router/fileserver/fileserver.go#calculateThumbnailDimensions": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#calculateThumbnailDimensions",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#calculateThumbnailDimensions"
+  ],
+  "code:server/router/fileserver/fileserver.go#dataURIRegex": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#dataURIRegex",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#dataURIRegex"
+  ],
+  "code:server/router/fileserver/fileserver.go#errUseOriginalForThumbnail": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#errUseOriginalForThumbnail",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#errUseOriginalForThumbnail"
+  ],
+  "code:server/router/fileserver/fileserver.go#isMediaType": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#isMediaType",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#isMediaType"
+  ],
+  "code:server/router/fileserver/fileserver.go#isMemoShareExpired": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#isMemoShareExpired",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#isMemoShareExpired"
+  ],
+  "code:server/router/fileserver/fileserver.go#setSecurityHeaders": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#setSecurityHeaders",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#setSecurityHeaders"
+  ],
+  "code:server/router/fileserver/fileserver.go#thumbnailSupportedTypes": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#thumbnailSupportedTypes",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#thumbnailSupportedTypes"
+  ],
+  "code:server/router/fileserver/fileserver.go#xssUnsafeTypes": [
+   "code:R1:server/router/fileserver/fileserver.go@63c4dc1#xssUnsafeTypes",
+   "code:R2:server/fileserver/fileserver.go@e7a945b#xssUnsafeTypes"
+  ],
+  "code:store/db/sqlite/instance_setting.go#DB.DeleteInstanceSetting": [
+   "code:R1:store/db/sqlite/instance_setting.go@658501f#DB.DeleteInstanceSetting",
+   "code:R2:store/db/sqlite/instance_setting.go@b4a7118#DB.DeleteInstanceSetting"
+  ],
+  "code:store/db/sqlite/instance_setting.go#DB.ListInstanceSettings": [
+   "code:R1:store/db/sqlite/instance_setting.go@658501f#DB.ListInstanceSettings",
+   "code:R2:store/db/sqlite/instance_setting.go@b4a7118#DB.ListInstanceSettings"
+  ],
+  "code:store/db/sqlite/instance_setting.go#DB.UpsertInstanceSetting": [
+   "code:R1:store/db/sqlite/instance_setting.go@658501f#DB.UpsertInstanceSetting",
+   "code:R2:store/db/sqlite/instance_setting.go@b4a7118#DB.UpsertInstanceSetting"
+  ],
+  "code:store/db/sqlite/memo_relation.go#DB.UpsertMemoRelation": [
+   "code:R1:store/db/sqlite/memo_relation.go@9a691c1#DB.UpsertMemoRelation",
+   "code:R2:store/db/sqlite/memo_relation.go@56287c3#DB.UpsertMemoRelation"
+  ],
+  "code:store/db/sqlite/memo_share.go#DB.GetMemoShare": [
+   "code:R1:store/db/sqlite/memo_share.go@ab46679#DB.GetMemoShare",
+   "code:R2:store/db/sqlite/memo_share.go@f0f25c9#DB.GetMemoShare"
+  ],
+  "code:store/db/sqlite/memo_share.go#DB.ListMemoShares": [
+   "code:R1:store/db/sqlite/memo_share.go@ab46679#DB.ListMemoShares",
+   "code:R2:store/db/sqlite/memo_share.go@f0f25c9#DB.ListMemoShares"
+  ],
+  "code:store/instance_setting.go#DefaultContentLengthLimit": [
+   "code:R1:store/instance_setting.go@826003d#DefaultContentLengthLimit",
+   "code:R2:store/instance_setting.go@b97dbd4#DefaultContentLengthLimit"
+  ],
+  "code:store/instance_setting.go#DefaultReactions": [
+   "code:R1:store/instance_setting.go@826003d#DefaultReactions",
+   "code:R2:store/instance_setting.go@b97dbd4#DefaultReactions"
+  ],
+  "code:store/instance_setting.go#DeleteInstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#DeleteInstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#DeleteInstanceSetting"
+  ],
+  "code:store/instance_setting.go#FindInstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#FindInstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#FindInstanceSetting"
+  ],
+  "code:store/instance_setting.go#InstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#InstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#InstanceSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceAISetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceAISetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceAISetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceBasicSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceBasicSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceBasicSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceGeneralSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceGeneralSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceGeneralSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceMemoRelatedSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceMemoRelatedSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceMemoRelatedSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceNotificationSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceNotificationSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceNotificationSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetInstanceTagsSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetInstanceTagsSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetInstanceTagsSetting"
+  ],
+  "code:store/instance_setting.go#Store.GetStoredInstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.GetStoredInstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.GetStoredInstanceSetting"
+  ],
+  "code:store/instance_setting.go#Store.ListInstanceSettings": [
+   "code:R1:store/instance_setting.go@826003d#Store.ListInstanceSettings",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.ListInstanceSettings"
+  ],
+  "code:store/instance_setting.go#Store.cacheInstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.cacheInstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.cacheInstanceSetting"
+  ],
+  "code:store/instance_setting.go#Store.getRawInstanceSetting": [
+   "code:R1:store/instance_setting.go@826003d#Store.getRawInstanceSetting",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.getRawInstanceSetting"
+  ],
+  "code:store/instance_setting.go#Store.listStoredInstanceSettings": [
+   "code:R1:store/instance_setting.go@826003d#Store.listStoredInstanceSettings",
+   "code:R2:store/instance_setting.go@b97dbd4#Store.listStoredInstanceSettings"
+  ],
+  "code:store/memo.go#DeleteMemo": [
+   "code:R1:store/memo.go@ce6cde2#DeleteMemo",
+   "code:R2:store/memo.go@59311f3#DeleteMemo"
+  ],
+  "code:store/memo.go#FindMemoPayload": [
+   "code:R1:store/memo.go@ce6cde2#FindMemoPayload",
+   "code:R2:store/memo.go@59311f3#FindMemoPayload"
+  ],
+  "code:store/memo.go#Store.GetMemo": [
+   "code:R1:store/memo.go@ce6cde2#Store.GetMemo",
+   "code:R2:store/memo.go@59311f3#Store.GetMemo"
+  ],
+  "code:store/memo.go#Store.ListMemos": [
+   "code:R1:store/memo.go@ce6cde2#Store.ListMemos",
+   "code:R2:store/memo.go@59311f3#Store.ListMemos"
+  ],
+  "code:store/memo.go#Visibility": [
+   "code:R1:store/memo.go@ce6cde2#Visibility",
+   "code:R2:store/memo.go@59311f3#Visibility"
+  ],
+  "code:store/memo_relation.go#DeleteMemoRelation": [
+   "code:R1:store/memo_relation.go@12a4486#DeleteMemoRelation",
+   "code:R2:store/memo_relation.go@c031127#DeleteMemoRelation"
+  ],
+  "code:store/memo_relation.go#MemoRelation": [
+   "code:R1:store/memo_relation.go@12a4486#MemoRelation",
+   "code:R2:store/memo_relation.go@c031127#MemoRelation"
+  ],
+  "code:store/memo_relation.go#MemoRelationType": [
+   "code:R1:store/memo_relation.go@12a4486#MemoRelationType",
+   "code:R2:store/memo_relation.go@c031127#MemoRelationType"
+  ],
+  "code:store/memo_relation.go#Store.ListMemoRelations": [
+   "code:R1:store/memo_relation.go@12a4486#Store.ListMemoRelations",
+   "code:R2:store/memo_relation.go@c031127#Store.ListMemoRelations"
+  ],
+  "code:store/memo_share.go#FindMemoShare": [
+   "code:R1:store/memo_share.go@709da93#FindMemoShare",
+   "code:R2:store/memo_share.go@3633b09#FindMemoShare"
+  ],
+  "code:store/memo_share.go#Store.GetMemoShare": [
+   "code:R1:store/memo_share.go@709da93#Store.GetMemoShare",
+   "code:R2:store/memo_share.go@3633b09#Store.GetMemoShare"
+  ],
+  "code:store/memo_share.go#Store.ListMemoShares": [
+   "code:R1:store/memo_share.go@709da93#Store.ListMemoShares",
+   "code:R2:store/memo_share.go@3633b09#Store.ListMemoShares"
+  ],
+  "code:web/src/components/MemoActionMenu/MemoShareImageDialog.tsx#MemoShareImageDialogProps": [
+   "code:R1:web/src/components/MemoActionMenu/MemoShareImageDialog.tsx@6308e50#MemoShareImageDialogProps",
+   "code:R2:web/src/components/MemoActionMenu/MemoShareImageDialog.tsx@287400f#MemoShareImageDialogProps"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#ExpiryOption": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#ExpiryOption",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#ExpiryOption"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#MemoSharePanel": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#MemoSharePanel",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#MemoSharePanel"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#MemoSharePanelProps": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#MemoSharePanelProps",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#MemoSharePanelProps"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#ShareLinkRow": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#ShareLinkRow",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#ShareLinkRow"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#ShareLinkRowProps": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#ShareLinkRowProps",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#ShareLinkRowProps"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#formatExpiry": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#formatExpiry",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#formatExpiry"
+  ],
+  "code:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx#getExpireDate": [
+   "code:R1:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#getExpireDate",
+   "code:R2:web/src/components/MemoDetailSidebar/MemoSharePanel.tsx@b276ad6#getExpireDate"
+  ],
+  "code:web/src/components/VisibilityIcon.tsx#Props": [
+   "code:R1:web/src/components/VisibilityIcon.tsx@84f8762#Props",
+   "code:R2:web/src/components/VisibilityIcon.tsx@aa387ef#Props"
+  ],
+  "code:web/src/contexts/InstanceContext.tsx#InstanceContext": [
+   "code:R1:web/src/contexts/InstanceContext.tsx@5c784e5#InstanceContext",
+   "code:R2:web/src/contexts/InstanceContext.tsx@bb8b13f#InstanceContext"
+  ],
+  "code:web/src/contexts/InstanceContext.tsx#InstanceState": [
+   "code:R1:web/src/contexts/InstanceContext.tsx@5c784e5#InstanceState",
+   "code:R2:web/src/contexts/InstanceContext.tsx@bb8b13f#InstanceState"
+  ],
+  "code:web/src/contexts/InstanceContext.tsx#buildInstanceSettingName": [
+   "code:R1:web/src/contexts/InstanceContext.tsx@5c784e5#buildInstanceSettingName",
+   "code:R2:web/src/contexts/InstanceContext.tsx@bb8b13f#buildInstanceSettingName"
+  ],
+  "code:web/src/contexts/InstanceContext.tsx#instanceSettingNamePrefix": [
+   "code:R1:web/src/contexts/InstanceContext.tsx@5c784e5#instanceSettingNamePrefix",
+   "code:R2:web/src/contexts/InstanceContext.tsx@bb8b13f#instanceSettingNamePrefix"
+  ],
+  "code:web/src/contexts/InstanceContext.tsx#useInstance": [
+   "code:R1:web/src/contexts/InstanceContext.tsx@5c784e5#useInstance",
+   "code:R2:web/src/contexts/InstanceContext.tsx@bb8b13f#useInstance"
+  ],
+  "code:web/src/hooks/useMemoDetailError.ts#UseMemoDetailErrorOptions": [
+   "code:R1:web/src/hooks/useMemoDetailError.ts@15a4ef2#UseMemoDetailErrorOptions",
+   "code:R2:web/src/hooks/useMemoDetailError.ts@15a4ef2#UseMemoDetailErrorOptions"
+  ],
+  "code:web/src/hooks/useMemoDetailError.ts#useMemoDetailError": [
+   "code:R1:web/src/hooks/useMemoDetailError.ts@15a4ef2#useMemoDetailError",
+   "code:R2:web/src/hooks/useMemoDetailError.ts@15a4ef2#useMemoDetailError"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#getShareToken": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#getShareToken",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#getShareToken"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#getShareUrl": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#getShareUrl",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#getShareUrl"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#memoShareKeys": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#memoShareKeys",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#memoShareKeys"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#useCreateMemoShare": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#useCreateMemoShare",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#useCreateMemoShare"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#useDeleteMemoShare": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#useDeleteMemoShare",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#useDeleteMemoShare"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#useMemoShares": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#useMemoShares",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#useMemoShares"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#useSharedMemo": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#useSharedMemo",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#useSharedMemo"
+  ],
+  "code:web/src/hooks/useMemoShareQueries.ts#withShareAttachmentLinks": [
+   "code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#withShareAttachmentLinks",
+   "code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#withShareAttachmentLinks"
+  ],
+  "code:web/src/utils/auth-redirect.ts#redirectOnAuthFailure": [
+   "code:R1:web/src/utils/auth-redirect.ts@4c70e37#redirectOnAuthFailure",
+   "code:R2:web/src/utils/auth-redirect.ts@4c70e37#redirectOnAuthFailure"
+  ],
+  "test:server/auth/authenticator_test.go#TestAuthenticateNoCredentials": [
+   "test:R1:server/auth/authenticator_test.go#TestAuthenticateNoCredentials",
+   "test:R2:server/auth/authenticator_test.go#TestAuthenticateNoCredentials"
+  ],
+  "test:server/auth/token_test.go#TestAccessTokenV2Integration": [
+   "test:R1:server/auth/token_test.go#TestAccessTokenV2Integration",
+   "test:R2:server/auth/token_test.go#TestAccessTokenV2Integration"
+  ],
+  "test:server/auth/token_test.go#TestGenerateAccessTokenV2": [
+   "test:R1:server/auth/token_test.go#TestGenerateAccessTokenV2",
+   "test:R2:server/auth/token_test.go#TestGenerateAccessTokenV2"
+  ],
+  "test:server/auth/token_test.go#TestGeneratePersonalAccessToken": [
+   "test:R1:server/auth/token_test.go#TestGeneratePersonalAccessToken",
+   "test:R2:server/auth/token_test.go#TestGeneratePersonalAccessToken"
+  ],
+  "test:server/auth/token_test.go#TestGenerateRefreshToken": [
+   "test:R1:server/auth/token_test.go#TestGenerateRefreshToken",
+   "test:R2:server/auth/token_test.go#TestGenerateRefreshToken"
+  ],
+  "test:server/auth/token_test.go#TestHashPersonalAccessToken": [
+   "test:R1:server/auth/token_test.go#TestHashPersonalAccessToken",
+   "test:R2:server/auth/token_test.go#TestHashPersonalAccessToken"
+  ],
+  "test:server/auth/token_test.go#TestParseAccessTokenV2": [
+   "test:R1:server/auth/token_test.go#TestParseAccessTokenV2",
+   "test:R2:server/auth/token_test.go#TestParseAccessTokenV2"
+  ],
+  "test:server/auth/token_test.go#TestParseRefreshToken": [
+   "test:R1:server/auth/token_test.go#TestParseRefreshToken",
+   "test:R2:server/auth/token_test.go#TestParseRefreshToken"
+  ],
+  "test:server/auth/token_test.go#TestPersonalAccessTokenIntegration": [
+   "test:R1:server/auth/token_test.go#TestPersonalAccessTokenIntegration",
+   "test:R2:server/auth/token_test.go#TestPersonalAccessTokenIntegration"
+  ],
+  "test:server/auth/token_test.go#TestRefreshTokenIntegration": [
+   "test:R1:server/auth/token_test.go#TestRefreshTokenIntegration",
+   "test:R2:server/auth/token_test.go#TestRefreshTokenIntegration"
+  ],
+  "test:server/auth/token_test.go#TestTokenExpiration": [
+   "test:R1:server/auth/token_test.go#TestTokenExpiration",
+   "test:R2:server/auth/token_test.go#TestTokenExpiration"
+  ],
+  "test:server/router/api/v1/acl_config_test.go#TestAuthBootstrapClassification": [
+   "test:R1:server/router/api/v1/acl_config_test.go#TestAuthBootstrapClassification",
+   "test:R2:server/api/v1/acl_config_test.go#TestAuthBootstrapClassification"
+  ],
+  "test:server/router/api/v1/acl_config_test.go#TestAuthBootstrapMethodsAreSubsetOfPublic": [
+   "test:R1:server/router/api/v1/acl_config_test.go#TestAuthBootstrapMethodsAreSubsetOfPublic",
+   "test:R2:server/api/v1/acl_config_test.go#TestAuthBootstrapMethodsAreSubsetOfPublic"
+  ],
+  "test:server/router/api/v1/acl_config_test.go#TestProtectedMethodsRequireAuth": [
+   "test:R1:server/router/api/v1/acl_config_test.go#TestProtectedMethodsRequireAuth",
+   "test:R2:server/api/v1/acl_config_test.go#TestProtectedMethodsRequireAuth"
+  ],
+  "test:server/router/api/v1/acl_config_test.go#TestPublicMethodsArePublic": [
+   "test:R1:server/router/api/v1/acl_config_test.go#TestPublicMethodsArePublic",
+   "test:R2:server/api/v1/acl_config_test.go#TestPublicMethodsArePublic"
+  ],
+  "test:server/router/api/v1/acl_config_test.go#TestUnknownMethodsRequireAuth": [
+   "test:R1:server/router/api/v1/acl_config_test.go#TestUnknownMethodsRequireAuth",
+   "test:R2:server/api/v1/acl_config_test.go#TestUnknownMethodsRequireAuth"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestCreateMemoAcceptsUUID": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestCreateMemoAcceptsUUID",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestCreateMemoAcceptsUUID"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestCreateMemoWithCustomTimestamps": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestCreateMemoWithCustomTimestamps",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestCreateMemoWithCustomTimestamps"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestListMemoCommentsPaginates": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestListMemoCommentsPaginates",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestListMemoCommentsPaginates"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestListMemoCommentsSkipsCommentsWithMissingCreators": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestListMemoCommentsSkipsCommentsWithMissingCreators",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestListMemoCommentsSkipsCommentsWithMissingCreators"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestListMemos": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestListMemos",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestListMemos"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestListMemosSkipsMemosWithMissingCreators": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestListMemosSkipsMemosWithMissingCreators",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestListMemosSkipsMemosWithMissingCreators"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestListMemosSkipsReactionsWithMissingCreators": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestListMemosSkipsReactionsWithMissingCreators",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestListMemosSkipsReactionsWithMissingCreators"
+  ],
+  "test:server/router/api/v1/test/memo_service_test.go#TestListMemosTimeOrderBy": [
+   "test:R1:server/router/api/v1/test/memo_service_test.go#TestListMemosTimeOrderBy",
+   "test:R2:server/api/v1/test/memo_service_test.go#TestListMemosTimeOrderBy"
+  ],
+  "test:server/router/api/v1/test/memo_share_service_test.go#TestDeleteMemoShare_VerifiesShareBelongsToMemo": [
+   "test:R1:server/router/api/v1/test/memo_share_service_test.go#TestDeleteMemoShare_VerifiesShareBelongsToMemo",
+   "test:R2:server/api/v1/test/memo_share_service_test.go#TestDeleteMemoShare_VerifiesShareBelongsToMemo"
+  ],
+  "test:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForExpiredShare": [
+   "test:R1:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForExpiredShare",
+   "test:R2:server/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForExpiredShare"
+  ],
+  "test:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForUnknownShare": [
+   "test:R1:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForUnknownShare",
+   "test:R2:server/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForUnknownShare"
+  ],
+  "test:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_SkipsReactionsWithMissingCreators": [
+   "test:R1:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_SkipsReactionsWithMissingCreators",
+   "test:R2:server/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_SkipsReactionsWithMissingCreators"
+  ],
+  "test:server/router/api/v1/test/user_email_visibility_test.go#TestUserEmailVisibility": [
+   "test:R1:server/router/api/v1/test/user_email_visibility_test.go#TestUserEmailVisibility",
+   "test:R2:server/api/v1/test/user_email_visibility_test.go#TestUserEmailVisibility"
+  ],
+  "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_LocalStaticFileSupportsRangeRequests": [
+   "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_LocalStaticFileSupportsRangeRequests",
+   "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_LocalStaticFileSupportsRangeRequests"
+  ],
+  "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_MotionClip": [
+   "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_MotionClip",
+   "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_MotionClip"
+  ],
+  "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_SVGThumbnailServedAsImageWithSecurityHeaders": [
+   "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_SVGThumbnailServedAsImageWithSecurityHeaders",
+   "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_SVGThumbnailServedAsImageWithSecurityHeaders"
+  ],
+  "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenAllowsDirectMemoAttachment": [
+   "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenAllowsDirectMemoAttachment",
+   "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenAllowsDirectMemoAttachment"
+  ],
+  "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenRejectsCommentAttachment": [
+   "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenRejectsCommentAttachment",
+   "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenRejectsCommentAttachment"
+  ],
+  "test:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ThumbnailWithSensitiveMetadataServesOriginal": [
+   "test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ThumbnailWithSensitiveMetadataServesOriginal",
+   "test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_ThumbnailWithSensitiveMetadataServesOriginal"
+  ],
+  "ui:priv:admin:get_memo_protected": [
+   "ui:R1:priv:admin:get_memo_protected",
+   "ui:R2:priv:admin:get_memo_protected"
+  ],
+  "ui:priv:admin:get_memo_public": [
+   "ui:R1:priv:admin:get_memo_public",
+   "ui:R2:priv:admin:get_memo_public"
+  ],
+  "ui:priv:admin:list_memos": [
+   "ui:R1:priv:admin:list_memos",
+   "ui:R2:priv:admin:list_memos"
+  ],
+  "ui:priv:admin:list_shares_private": [
+   "ui:R1:priv:admin:list_shares_private",
+   "ui:R2:priv:admin:list_shares_private"
+  ],
+  "ui:priv:admin:read_own_minted_share": [
+   "ui:R1:priv:admin:read_own_minted_share",
+   "ui:R2:priv:admin:read_own_minted_share"
+  ],
+  "ui:priv:admin:share_on_alice_private": [
+   "ui:R1:priv:admin:share_on_alice_private",
+   "ui:R2:priv:admin:share_on_alice_private"
+  ],
+  "ui:priv:admin:ui_memo_alice_public_files": [
+   "ui:R1:priv:admin:ui_memo_alice_public_files",
+   "ui:R2:priv:admin:ui_memo_alice_public_files"
+  ],
+  "ui:priv:admin:ui_user_alice_files": [
+   "ui:R1:priv:admin:ui_user_alice_files",
+   "ui:R2:priv:admin:ui_user_alice_files"
+  ],
+  "ui:priv:alice:create_share_expiring": [
+   "ui:R1:priv:alice:create_share_expiring",
+   "ui:R2:priv:alice:create_share_expiring"
+  ],
+  "ui:priv:alice:create_share_past_expiry": [
+   "ui:R1:priv:alice:create_share_past_expiry",
+   "ui:R2:priv:alice:create_share_past_expiry"
+  ],
+  "ui:priv:alice:file_private": [
+   "ui:R1:priv:alice:file_private",
+   "ui:R2:priv:alice:file_private"
+  ],
+  "ui:priv:alice:flip_back_to_private": [
+   "ui:R1:priv:alice:flip_back_to_private",
+   "ui:R2:priv:alice:flip_back_to_private"
+  ],
+  "ui:priv:alice:flip_to_protected": [
+   "ui:R1:priv:alice:flip_to_protected",
+   "ui:R2:priv:alice:flip_to_protected"
+  ],
+  "ui:priv:alice:flip_to_public": [
+   "ui:R1:priv:alice:flip_to_public",
+   "ui:R2:priv:alice:flip_to_public"
+  ],
+  "ui:priv:alice:get_memo_private": [
+   "ui:R1:priv:alice:get_memo_private",
+   "ui:R2:priv:alice:get_memo_private"
+  ],
+  "ui:priv:alice:gone_delete_memo": [
+   "ui:R1:priv:alice:gone_delete_memo",
+   "ui:R2:priv:alice:gone_delete_memo"
+  ],
+  "ui:priv:alice:gone_get_memo_after": [
+   "ui:R1:priv:alice:gone_get_memo_after",
+   "ui:R2:priv:alice:gone_get_memo_after"
+  ],
+  "ui:priv:alice:list_memos": [
+   "ui:R1:priv:alice:list_memos",
+   "ui:R2:priv:alice:list_memos"
+  ],
+  "ui:priv:alice:list_shares_private": [
+   "ui:R1:priv:alice:list_shares_private",
+   "ui:R2:priv:alice:list_shares_private"
+  ],
+  "ui:priv:alice:revoke_delete_share": [
+   "ui:R1:priv:alice:revoke_delete_share",
+   "ui:R2:priv:alice:revoke_delete_share"
+  ],
+  "ui:priv:alice:share_on_public_memo": [
+   "ui:R1:priv:alice:share_on_public_memo",
+   "ui:R2:priv:alice:share_on_public_memo"
+  ],
+  "ui:priv:alice:ui_explore_files": [
+   "ui:R1:priv:alice:ui_explore_files",
+   "ui:R2:priv:alice:ui_explore_files"
+  ],
+  "ui:priv:alice:ui_memo_private_files": [
+   "ui:R1:priv:alice:ui_memo_private_files",
+   "ui:R2:priv:alice:ui_memo_private_files"
+  ],
+  "ui:priv:alice:ui_memo_protected_files": [
+   "ui:R1:priv:alice:ui_memo_protected_files",
+   "ui:R2:priv:alice:ui_memo_protected_files"
+  ],
+  "ui:priv:alice:ui_memo_visibility_menu_files": [
+   "ui:R1:priv:alice:ui_memo_visibility_menu_files",
+   "ui:R2:priv:alice:ui_memo_visibility_menu_files"
+  ],
+  "ui:priv:alice:ui_share_image_dialog_files": [
+   "ui:R1:priv:alice:ui_share_image_dialog_files",
+   "ui:R2:priv:alice:ui_share_image_dialog_files"
+  ],
+  "ui:priv:alice:ui_share_panel_created_files": [
+   "ui:R1:priv:alice:ui_share_panel_created_files",
+   "ui:R2:priv:alice:ui_share_panel_created_files"
+  ],
+  "ui:priv:alice:ui_share_panel_files": [
+   "ui:R1:priv:alice:ui_share_panel_files",
+   "ui:R2:priv:alice:ui_share_panel_files"
+  ],
+  "ui:priv:bob:comment_on_private": [
+   "ui:R1:priv:bob:comment_on_private",
+   "ui:R2:priv:bob:comment_on_private"
+  ],
+  "ui:priv:bob:create_share_on_alice_memo": [
+   "ui:R1:priv:bob:create_share_on_alice_memo",
+   "ui:R2:priv:bob:create_share_on_alice_memo"
+  ],
+  "ui:priv:bob:file_private": [
+   "ui:R1:priv:bob:file_private",
+   "ui:R2:priv:bob:file_private"
+  ],
+  "ui:priv:bob:file_protected": [
+   "ui:R1:priv:bob:file_protected",
+   "ui:R2:priv:bob:file_protected"
+  ],
+  "ui:priv:bob:get_memo_private": [
+   "ui:R1:priv:bob:get_memo_private",
+   "ui:R2:priv:bob:get_memo_private"
+  ],
+  "ui:priv:bob:get_memo_protected": [
+   "ui:R1:priv:bob:get_memo_protected",
+   "ui:R2:priv:bob:get_memo_protected"
+  ],
+  "ui:priv:bob:get_memo_public": [
+   "ui:R1:priv:bob:get_memo_public",
+   "ui:R2:priv:bob:get_memo_public"
+  ],
+  "ui:priv:bob:list_memos": [
+   "ui:R1:priv:bob:list_memos",
+   "ui:R2:priv:bob:list_memos"
+  ],
+  "ui:priv:bob:list_shares_private": [
+   "ui:R1:priv:bob:list_shares_private",
+   "ui:R2:priv:bob:list_shares_private"
+  ],
+  "ui:priv:bob:other_user_setting_general": [
+   "ui:R1:priv:bob:other_user_setting_general",
+   "ui:R2:priv:bob:other_user_setting_general"
+  ],
+  "ui:priv:bob:shared_memo_private_valid": [
+   "ui:R1:priv:bob:shared_memo_private_valid",
+   "ui:R2:priv:bob:shared_memo_private_valid"
+  ],
+  "ui:priv:guest:all_user_stats": [
+   "ui:R1:priv:guest:all_user_stats",
+   "ui:R2:priv:guest:all_user_stats"
+  ],
+  "ui:priv:guest:avatar_alice": [
+   "ui:R1:priv:guest:avatar_alice",
+   "ui:R2:priv:guest:avatar_alice"
+  ],
+  "ui:priv:guest:comment_on_public": [
+   "ui:R1:priv:guest:comment_on_public",
+   "ui:R2:priv:guest:comment_on_public"
+  ],
+  "ui:priv:guest:create_share": [
+   "ui:R1:priv:guest:create_share",
+   "ui:R2:priv:guest:create_share"
+  ],
+  "ui:priv:guest:expiring_file_after": [
+   "ui:R1:priv:guest:expiring_file_after",
+   "ui:R2:priv:guest:expiring_file_after"
+  ],
+  "ui:priv:guest:expiring_file_before": [
+   "ui:R1:priv:guest:expiring_file_before",
+   "ui:R2:priv:guest:expiring_file_before"
+  ],
+  "ui:priv:guest:expiring_share_after": [
+   "ui:R1:priv:guest:expiring_share_after",
+   "ui:R2:priv:guest:expiring_share_after"
+  ],
+  "ui:priv:guest:expiring_share_before": [
+   "ui:R1:priv:guest:expiring_share_before",
+   "ui:R2:priv:guest:expiring_share_before"
+  ],
+  "ui:priv:guest:file_private": [
+   "ui:R1:priv:guest:file_private",
+   "ui:R2:priv:guest:file_private"
+  ],
+  "ui:priv:guest:file_private_thumb_with_own_share": [
+   "ui:R1:priv:guest:file_private_thumb_with_own_share",
+   "ui:R2:priv:guest:file_private_thumb_with_own_share"
+  ],
+  "ui:priv:guest:file_private_thumbnail": [
+   "ui:R1:priv:guest:file_private_thumbnail",
+   "ui:R2:priv:guest:file_private_thumbnail"
+  ],
+  "ui:priv:guest:file_private_with_bad_share": [
+   "ui:R1:priv:guest:file_private_with_bad_share",
+   "ui:R2:priv:guest:file_private_with_bad_share"
+  ],
+  "ui:priv:guest:file_private_with_own_share": [
+   "ui:R1:priv:guest:file_private_with_own_share",
+   "ui:R2:priv:guest:file_private_with_own_share"
+  ],
+  "ui:priv:guest:file_protected": [
+   "ui:R1:priv:guest:file_protected",
+   "ui:R2:priv:guest:file_protected"
+  ],
+  "ui:priv:guest:file_protected_with_private_memo_share": [
+   "ui:R1:priv:guest:file_protected_with_private_memo_share",
+   "ui:R2:priv:guest:file_protected_with_private_memo_share"
+  ],
+  "ui:priv:guest:file_public": [
+   "ui:R1:priv:guest:file_public",
+   "ui:R2:priv:guest:file_public"
+  ],
+  "ui:priv:guest:flip_direct_after_back_private": [
+   "ui:R1:priv:guest:flip_direct_after_back_private",
+   "ui:R2:priv:guest:flip_direct_after_back_private"
+  ],
+  "ui:priv:guest:flip_direct_while_private": [
+   "ui:R1:priv:guest:flip_direct_while_private",
+   "ui:R2:priv:guest:flip_direct_while_private"
+  ],
+  "ui:priv:guest:flip_direct_while_protected": [
+   "ui:R1:priv:guest:flip_direct_while_protected",
+   "ui:R2:priv:guest:flip_direct_while_protected"
+  ],
+  "ui:priv:guest:flip_direct_while_public": [
+   "ui:R1:priv:guest:flip_direct_while_public",
+   "ui:R2:priv:guest:flip_direct_while_public"
+  ],
+  "ui:priv:guest:flip_file_after_back_private": [
+   "ui:R1:priv:guest:flip_file_after_back_private",
+   "ui:R2:priv:guest:flip_file_after_back_private"
+  ],
+  "ui:priv:guest:flip_file_while_public": [
+   "ui:R1:priv:guest:flip_file_while_public",
+   "ui:R2:priv:guest:flip_file_while_public"
+  ],
+  "ui:priv:guest:flip_file_with_share_after_back_private": [
+   "ui:R1:priv:guest:flip_file_with_share_after_back_private",
+   "ui:R2:priv:guest:flip_file_with_share_after_back_private"
+  ],
+  "ui:priv:guest:flip_share_after_back_private": [
+   "ui:R1:priv:guest:flip_share_after_back_private",
+   "ui:R2:priv:guest:flip_share_after_back_private"
+  ],
+  "ui:priv:guest:flip_share_while_private": [
+   "ui:R1:priv:guest:flip_share_while_private",
+   "ui:R2:priv:guest:flip_share_while_private"
+  ],
+  "ui:priv:guest:flip_share_while_protected": [
+   "ui:R1:priv:guest:flip_share_while_protected",
+   "ui:R2:priv:guest:flip_share_while_protected"
+  ],
+  "ui:priv:guest:flip_share_while_public": [
+   "ui:R1:priv:guest:flip_share_while_public",
+   "ui:R2:priv:guest:flip_share_while_public"
+  ],
+  "ui:priv:guest:get_memo_private": [
+   "ui:R1:priv:guest:get_memo_private",
+   "ui:R2:priv:guest:get_memo_private"
+  ],
+  "ui:priv:guest:get_memo_protected": [
+   "ui:R1:priv:guest:get_memo_protected",
+   "ui:R2:priv:guest:get_memo_protected"
+  ],
+  "ui:priv:guest:get_memo_public": [
+   "ui:R1:priv:guest:get_memo_public",
+   "ui:R2:priv:guest:get_memo_public"
+  ],
+  "ui:priv:guest:get_user_alice": [
+   "ui:R1:priv:guest:get_user_alice",
+   "ui:R2:priv:guest:get_user_alice"
+  ],
+  "ui:priv:guest:gone_file_with_share_after": [
+   "ui:R1:priv:guest:gone_file_with_share_after",
+   "ui:R2:priv:guest:gone_file_with_share_after"
+  ],
+  "ui:priv:guest:gone_share_after": [
+   "ui:R1:priv:guest:gone_share_after",
+   "ui:R2:priv:guest:gone_share_after"
+  ],
+  "ui:priv:guest:gone_share_before": [
+   "ui:R1:priv:guest:gone_share_before",
+   "ui:R2:priv:guest:gone_share_before"
+  ],
+  "ui:priv:guest:instance_setting_memo_related": [
+   "ui:R1:priv:guest:instance_setting_memo_related",
+   "ui:R2:priv:guest:instance_setting_memo_related"
+  ],
+  "ui:priv:guest:instance_setting_storage": [
+   "ui:R1:priv:guest:instance_setting_storage",
+   "ui:R2:priv:guest:instance_setting_storage"
+  ],
+  "ui:priv:guest:instance_stats": [
+   "ui:R1:priv:guest:instance_stats",
+   "ui:R2:priv:guest:instance_stats"
+  ],
+  "ui:priv:guest:list_attachments_private_memo": [
+   "ui:R1:priv:guest:list_attachments_private_memo",
+   "ui:R2:priv:guest:list_attachments_private_memo"
+  ],
+  "ui:priv:guest:list_comments_private": [
+   "ui:R1:priv:guest:list_comments_private",
+   "ui:R2:priv:guest:list_comments_private"
+  ],
+  "ui:priv:guest:list_comments_protected": [
+   "ui:R1:priv:guest:list_comments_protected",
+   "ui:R2:priv:guest:list_comments_protected"
+  ],
+  "ui:priv:guest:list_comments_public": [
+   "ui:R1:priv:guest:list_comments_public",
+   "ui:R2:priv:guest:list_comments_public"
+  ],
+  "ui:priv:guest:list_memos": [
+   "ui:R1:priv:guest:list_memos",
+   "ui:R2:priv:guest:list_memos"
+  ],
+  "ui:priv:guest:list_memos_filter_alice": [
+   "ui:R1:priv:guest:list_memos_filter_alice",
+   "ui:R2:priv:guest:list_memos_filter_alice"
+  ],
+  "ui:priv:guest:list_memos_filter_public": [
+   "ui:R1:priv:guest:list_memos_filter_public",
+   "ui:R2:priv:guest:list_memos_filter_public"
+  ],
+  "ui:priv:guest:list_shares_private": [
+   "ui:R1:priv:guest:list_shares_private",
+   "ui:R2:priv:guest:list_shares_private"
+  ],
+  "ui:priv:guest:list_users": [
+   "ui:R1:priv:guest:list_users",
+   "ui:R2:priv:guest:list_users"
+  ],
+  "ui:priv:guest:react_on_public": [
+   "ui:R1:priv:guest:react_on_public",
+   "ui:R2:priv:guest:react_on_public"
+  ],
+  "ui:priv:guest:revoke_after": [
+   "ui:R1:priv:guest:revoke_after",
+   "ui:R2:priv:guest:revoke_after"
+  ],
+  "ui:priv:guest:revoke_before": [
+   "ui:R1:priv:guest:revoke_before",
+   "ui:R2:priv:guest:revoke_before"
+  ],
+  "ui:priv:guest:revoke_other_share_still_works": [
+   "ui:R1:priv:guest:revoke_other_share_still_works",
+   "ui:R2:priv:guest:revoke_other_share_still_works"
+  ],
+  "ui:priv:guest:route_api_v1_instance_settings_ACCESS_MODE": [
+   "ui:R1:priv:guest:route_api_v1_instance_settings_ACCESS_MODE",
+   "ui:R2:priv:guest:route_api_v1_instance_settings_ACCESS_MODE"
+  ],
+  "ui:priv:guest:route_api_v1_users_alice_spaces": [
+   "ui:R1:priv:guest:route_api_v1_users_alice_spaces",
+   "ui:R2:priv:guest:route_api_v1_users_alice_spaces"
+  ],
+  "ui:priv:guest:shared_memo_bad_token": [
+   "ui:R1:priv:guest:shared_memo_bad_token",
+   "ui:R2:priv:guest:shared_memo_bad_token"
+  ],
+  "ui:priv:guest:shared_memo_private_valid": [
+   "ui:R1:priv:guest:shared_memo_private_valid",
+   "ui:R2:priv:guest:shared_memo_private_valid"
+  ],
+  "ui:priv:guest:shared_memo_protected_valid": [
+   "ui:R1:priv:guest:shared_memo_protected_valid",
+   "ui:R2:priv:guest:shared_memo_protected_valid"
+  ],
+  "ui:priv:guest:signup_anonymous": [
+   "ui:R1:priv:guest:signup_anonymous",
+   "ui:R2:priv:guest:signup_anonymous"
+  ],
+  "ui:priv:guest:user_stats_alice": [
+   "ui:R1:priv:guest:user_stats_alice",
+   "ui:R2:priv:guest:user_stats_alice"
+  ],
+  "ui:pub:admin:get_memo_protected": [
+   "ui:R1:pub:admin:get_memo_protected",
+   "ui:R2:pub:admin:get_memo_protected"
+  ],
+  "ui:pub:admin:get_memo_public": [
+   "ui:R1:pub:admin:get_memo_public",
+   "ui:R2:pub:admin:get_memo_public"
+  ],
+  "ui:pub:admin:list_memos": [
+   "ui:R1:pub:admin:list_memos",
+   "ui:R2:pub:admin:list_memos"
+  ],
+  "ui:pub:admin:list_shares_private": [
+   "ui:R1:pub:admin:list_shares_private",
+   "ui:R2:pub:admin:list_shares_private"
+  ],
+  "ui:pub:admin:read_own_minted_share": [
+   "ui:R1:pub:admin:read_own_minted_share",
+   "ui:R2:pub:admin:read_own_minted_share"
+  ],
+  "ui:pub:admin:share_on_alice_private": [
+   "ui:R1:pub:admin:share_on_alice_private",
+   "ui:R2:pub:admin:share_on_alice_private"
+  ],
+  "ui:pub:admin:ui_explore_files": [
+   "ui:R1:pub:admin:ui_explore_files",
+   "ui:R2:pub:admin:ui_explore_files"
+  ],
+  "ui:pub:admin:ui_memo_alice_public_files": [
+   "ui:R1:pub:admin:ui_memo_alice_public_files",
+   "ui:R2:pub:admin:ui_memo_alice_public_files"
+  ],
+  "ui:pub:alice:create_share_expiring": [
+   "ui:R1:pub:alice:create_share_expiring",
+   "ui:R2:pub:alice:create_share_expiring"
+  ],
+  "ui:pub:alice:create_share_past_expiry": [
+   "ui:R1:pub:alice:create_share_past_expiry",
+   "ui:R2:pub:alice:create_share_past_expiry"
+  ],
+  "ui:pub:alice:file_private": [
+   "ui:R1:pub:alice:file_private",
+   "ui:R2:pub:alice:file_private"
+  ],
+  "ui:pub:alice:flip_back_to_private": [
+   "ui:R1:pub:alice:flip_back_to_private",
+   "ui:R2:pub:alice:flip_back_to_private"
+  ],
+  "ui:pub:alice:flip_to_protected": [
+   "ui:R1:pub:alice:flip_to_protected",
+   "ui:R2:pub:alice:flip_to_protected"
+  ],
+  "ui:pub:alice:flip_to_public": [
+   "ui:R1:pub:alice:flip_to_public",
+   "ui:R2:pub:alice:flip_to_public"
+  ],
+  "ui:pub:alice:get_memo_private": [
+   "ui:R1:pub:alice:get_memo_private",
+   "ui:R2:pub:alice:get_memo_private"
+  ],
+  "ui:pub:alice:gone_delete_memo": [
+   "ui:R1:pub:alice:gone_delete_memo",
+   "ui:R2:pub:alice:gone_delete_memo"
+  ],
+  "ui:pub:alice:gone_get_memo_after": [
+   "ui:R1:pub:alice:gone_get_memo_after",
+   "ui:R2:pub:alice:gone_get_memo_after"
+  ],
+  "ui:pub:alice:list_memos": [
+   "ui:R1:pub:alice:list_memos",
+   "ui:R2:pub:alice:list_memos"
+  ],
+  "ui:pub:alice:list_shares_private": [
+   "ui:R1:pub:alice:list_shares_private",
+   "ui:R2:pub:alice:list_shares_private"
+  ],
+  "ui:pub:alice:revoke_delete_share": [
+   "ui:R1:pub:alice:revoke_delete_share",
+   "ui:R2:pub:alice:revoke_delete_share"
+  ],
+  "ui:pub:alice:share_on_public_memo": [
+   "ui:R1:pub:alice:share_on_public_memo",
+   "ui:R2:pub:alice:share_on_public_memo"
+  ],
+  "ui:pub:alice:ui_memo_private_files": [
+   "ui:R1:pub:alice:ui_memo_private_files",
+   "ui:R2:pub:alice:ui_memo_private_files"
+  ],
+  "ui:pub:alice:ui_memo_protected_files": [
+   "ui:R1:pub:alice:ui_memo_protected_files",
+   "ui:R2:pub:alice:ui_memo_protected_files"
+  ],
+  "ui:pub:alice:ui_memo_visibility_menu_files": [
+   "ui:R1:pub:alice:ui_memo_visibility_menu_files",
+   "ui:R2:pub:alice:ui_memo_visibility_menu_files"
+  ],
+  "ui:pub:alice:ui_share_image_dialog_files": [
+   "ui:R1:pub:alice:ui_share_image_dialog_files",
+   "ui:R2:pub:alice:ui_share_image_dialog_files"
+  ],
+  "ui:pub:alice:ui_share_panel_created_files": [
+   "ui:R1:pub:alice:ui_share_panel_created_files",
+   "ui:R2:pub:alice:ui_share_panel_created_files"
+  ],
+  "ui:pub:alice:ui_share_panel_files": [
+   "ui:R1:pub:alice:ui_share_panel_files",
+   "ui:R2:pub:alice:ui_share_panel_files"
+  ],
+  "ui:pub:bob:comment_on_private": [
+   "ui:R1:pub:bob:comment_on_private",
+   "ui:R2:pub:bob:comment_on_private"
+  ],
+  "ui:pub:bob:create_share_on_alice_memo": [
+   "ui:R1:pub:bob:create_share_on_alice_memo",
+   "ui:R2:pub:bob:create_share_on_alice_memo"
+  ],
+  "ui:pub:bob:file_private": [
+   "ui:R1:pub:bob:file_private",
+   "ui:R2:pub:bob:file_private"
+  ],
+  "ui:pub:bob:file_protected": [
+   "ui:R1:pub:bob:file_protected",
+   "ui:R2:pub:bob:file_protected"
+  ],
+  "ui:pub:bob:get_memo_private": [
+   "ui:R1:pub:bob:get_memo_private",
+   "ui:R2:pub:bob:get_memo_private"
+  ],
+  "ui:pub:bob:get_memo_protected": [
+   "ui:R1:pub:bob:get_memo_protected",
+   "ui:R2:pub:bob:get_memo_protected"
+  ],
+  "ui:pub:bob:get_memo_public": [
+   "ui:R1:pub:bob:get_memo_public",
+   "ui:R2:pub:bob:get_memo_public"
+  ],
+  "ui:pub:bob:list_memos": [
+   "ui:R1:pub:bob:list_memos",
+   "ui:R2:pub:bob:list_memos"
+  ],
+  "ui:pub:bob:list_shares_private": [
+   "ui:R1:pub:bob:list_shares_private",
+   "ui:R2:pub:bob:list_shares_private"
+  ],
+  "ui:pub:bob:other_user_setting_general": [
+   "ui:R1:pub:bob:other_user_setting_general",
+   "ui:R2:pub:bob:other_user_setting_general"
+  ],
+  "ui:pub:bob:shared_memo_private_valid": [
+   "ui:R1:pub:bob:shared_memo_private_valid",
+   "ui:R2:pub:bob:shared_memo_private_valid"
+  ],
+  "ui:pub:bob:ui_home_files": [
+   "ui:R1:pub:bob:ui_home_files",
+   "ui:R2:pub:bob:ui_home_files"
+  ],
+  "ui:pub:bob:ui_memo_alice_protected_files": [
+   "ui:R1:pub:bob:ui_memo_alice_protected_files",
+   "ui:R2:pub:bob:ui_memo_alice_protected_files"
+  ],
+  "ui:pub:guest:all_user_stats": [
+   "ui:R1:pub:guest:all_user_stats",
+   "ui:R2:pub:guest:all_user_stats"
+  ],
+  "ui:pub:guest:avatar_alice": [
+   "ui:R1:pub:guest:avatar_alice",
+   "ui:R2:pub:guest:avatar_alice"
+  ],
+  "ui:pub:guest:comment_on_public": [
+   "ui:R1:pub:guest:comment_on_public",
+   "ui:R2:pub:guest:comment_on_public"
+  ],
+  "ui:pub:guest:create_share": [
+   "ui:R1:pub:guest:create_share",
+   "ui:R2:pub:guest:create_share"
+  ],
+  "ui:pub:guest:expiring_file_after": [
+   "ui:R1:pub:guest:expiring_file_after",
+   "ui:R2:pub:guest:expiring_file_after"
+  ],
+  "ui:pub:guest:expiring_file_before": [
+   "ui:R1:pub:guest:expiring_file_before",
+   "ui:R2:pub:guest:expiring_file_before"
+  ],
+  "ui:pub:guest:expiring_share_after": [
+   "ui:R1:pub:guest:expiring_share_after",
+   "ui:R2:pub:guest:expiring_share_after"
+  ],
+  "ui:pub:guest:expiring_share_before": [
+   "ui:R1:pub:guest:expiring_share_before",
+   "ui:R2:pub:guest:expiring_share_before"
+  ],
+  "ui:pub:guest:file_private": [
+   "ui:R1:pub:guest:file_private",
+   "ui:R2:pub:guest:file_private"
+  ],
+  "ui:pub:guest:file_private_thumb_with_own_share": [
+   "ui:R1:pub:guest:file_private_thumb_with_own_share",
+   "ui:R2:pub:guest:file_private_thumb_with_own_share"
+  ],
+  "ui:pub:guest:file_private_thumbnail": [
+   "ui:R1:pub:guest:file_private_thumbnail",
+   "ui:R2:pub:guest:file_private_thumbnail"
+  ],
+  "ui:pub:guest:file_private_with_bad_share": [
+   "ui:R1:pub:guest:file_private_with_bad_share",
+   "ui:R2:pub:guest:file_private_with_bad_share"
+  ],
+  "ui:pub:guest:file_private_with_own_share": [
+   "ui:R1:pub:guest:file_private_with_own_share",
+   "ui:R2:pub:guest:file_private_with_own_share"
+  ],
+  "ui:pub:guest:file_protected": [
+   "ui:R1:pub:guest:file_protected",
+   "ui:R2:pub:guest:file_protected"
+  ],
+  "ui:pub:guest:file_protected_with_private_memo_share": [
+   "ui:R1:pub:guest:file_protected_with_private_memo_share",
+   "ui:R2:pub:guest:file_protected_with_private_memo_share"
+  ],
+  "ui:pub:guest:file_public": [
+   "ui:R1:pub:guest:file_public",
+   "ui:R2:pub:guest:file_public"
+  ],
+  "ui:pub:guest:flip_direct_after_back_private": [
+   "ui:R1:pub:guest:flip_direct_after_back_private",
+   "ui:R2:pub:guest:flip_direct_after_back_private"
+  ],
+  "ui:pub:guest:flip_direct_while_private": [
+   "ui:R1:pub:guest:flip_direct_while_private",
+   "ui:R2:pub:guest:flip_direct_while_private"
+  ],
+  "ui:pub:guest:flip_direct_while_protected": [
+   "ui:R1:pub:guest:flip_direct_while_protected",
+   "ui:R2:pub:guest:flip_direct_while_protected"
+  ],
+  "ui:pub:guest:flip_direct_while_public": [
+   "ui:R1:pub:guest:flip_direct_while_public",
+   "ui:R2:pub:guest:flip_direct_while_public"
+  ],
+  "ui:pub:guest:flip_file_after_back_private": [
+   "ui:R1:pub:guest:flip_file_after_back_private",
+   "ui:R2:pub:guest:flip_file_after_back_private"
+  ],
+  "ui:pub:guest:flip_file_while_public": [
+   "ui:R1:pub:guest:flip_file_while_public",
+   "ui:R2:pub:guest:flip_file_while_public"
+  ],
+  "ui:pub:guest:flip_file_with_share_after_back_private": [
+   "ui:R1:pub:guest:flip_file_with_share_after_back_private",
+   "ui:R2:pub:guest:flip_file_with_share_after_back_private"
+  ],
+  "ui:pub:guest:flip_share_after_back_private": [
+   "ui:R1:pub:guest:flip_share_after_back_private",
+   "ui:R2:pub:guest:flip_share_after_back_private"
+  ],
+  "ui:pub:guest:flip_share_while_private": [
+   "ui:R1:pub:guest:flip_share_while_private",
+   "ui:R2:pub:guest:flip_share_while_private"
+  ],
+  "ui:pub:guest:flip_share_while_protected": [
+   "ui:R1:pub:guest:flip_share_while_protected",
+   "ui:R2:pub:guest:flip_share_while_protected"
+  ],
+  "ui:pub:guest:flip_share_while_public": [
+   "ui:R1:pub:guest:flip_share_while_public",
+   "ui:R2:pub:guest:flip_share_while_public"
+  ],
+  "ui:pub:guest:get_memo_private": [
+   "ui:R1:pub:guest:get_memo_private",
+   "ui:R2:pub:guest:get_memo_private"
+  ],
+  "ui:pub:guest:get_memo_protected": [
+   "ui:R1:pub:guest:get_memo_protected",
+   "ui:R2:pub:guest:get_memo_protected"
+  ],
+  "ui:pub:guest:get_memo_public": [
+   "ui:R1:pub:guest:get_memo_public",
+   "ui:R2:pub:guest:get_memo_public"
+  ],
+  "ui:pub:guest:get_user_alice": [
+   "ui:R1:pub:guest:get_user_alice",
+   "ui:R2:pub:guest:get_user_alice"
+  ],
+  "ui:pub:guest:gone_file_with_share_after": [
+   "ui:R1:pub:guest:gone_file_with_share_after",
+   "ui:R2:pub:guest:gone_file_with_share_after"
+  ],
+  "ui:pub:guest:gone_share_after": [
+   "ui:R1:pub:guest:gone_share_after",
+   "ui:R2:pub:guest:gone_share_after"
+  ],
+  "ui:pub:guest:gone_share_before": [
+   "ui:R1:pub:guest:gone_share_before",
+   "ui:R2:pub:guest:gone_share_before"
+  ],
+  "ui:pub:guest:instance_setting_memo_related": [
+   "ui:R1:pub:guest:instance_setting_memo_related",
+   "ui:R2:pub:guest:instance_setting_memo_related"
+  ],
+  "ui:pub:guest:instance_setting_storage": [
+   "ui:R1:pub:guest:instance_setting_storage",
+   "ui:R2:pub:guest:instance_setting_storage"
+  ],
+  "ui:pub:guest:instance_stats": [
+   "ui:R1:pub:guest:instance_stats",
+   "ui:R2:pub:guest:instance_stats"
+  ],
+  "ui:pub:guest:list_comments_private": [
+   "ui:R1:pub:guest:list_comments_private",
+   "ui:R2:pub:guest:list_comments_private"
+  ],
+  "ui:pub:guest:list_comments_protected": [
+   "ui:R1:pub:guest:list_comments_protected",
+   "ui:R2:pub:guest:list_comments_protected"
+  ],
+  "ui:pub:guest:list_comments_public": [
+   "ui:R1:pub:guest:list_comments_public",
+   "ui:R2:pub:guest:list_comments_public"
+  ],
+  "ui:pub:guest:list_memos": [
+   "ui:R1:pub:guest:list_memos",
+   "ui:R2:pub:guest:list_memos"
+  ],
+  "ui:pub:guest:list_memos_filter_alice": [
+   "ui:R1:pub:guest:list_memos_filter_alice",
+   "ui:R2:pub:guest:list_memos_filter_alice"
+  ],
+  "ui:pub:guest:list_memos_filter_public": [
+   "ui:R1:pub:guest:list_memos_filter_public",
+   "ui:R2:pub:guest:list_memos_filter_public"
+  ],
+  "ui:pub:guest:list_shares_private": [
+   "ui:R1:pub:guest:list_shares_private",
+   "ui:R2:pub:guest:list_shares_private"
+  ],
+  "ui:pub:guest:list_users": [
+   "ui:R1:pub:guest:list_users",
+   "ui:R2:pub:guest:list_users"
+  ],
+  "ui:pub:guest:react_on_public": [
+   "ui:R1:pub:guest:react_on_public",
+   "ui:R2:pub:guest:react_on_public"
+  ],
+  "ui:pub:guest:revoke_after": [
+   "ui:R1:pub:guest:revoke_after",
+   "ui:R2:pub:guest:revoke_after"
+  ],
+  "ui:pub:guest:revoke_before": [
+   "ui:R1:pub:guest:revoke_before",
+   "ui:R2:pub:guest:revoke_before"
+  ],
+  "ui:pub:guest:revoke_other_share_still_works": [
+   "ui:R1:pub:guest:revoke_other_share_still_works",
+   "ui:R2:pub:guest:revoke_other_share_still_works"
+  ],
+  "ui:pub:guest:route_api_v1_instance_settings_ACCESS_MODE": [
+   "ui:R1:pub:guest:route_api_v1_instance_settings_ACCESS_MODE",
+   "ui:R2:pub:guest:route_api_v1_instance_settings_ACCESS_MODE"
+  ],
+  "ui:pub:guest:route_api_v1_users_alice_spaces": [
+   "ui:R1:pub:guest:route_api_v1_users_alice_spaces",
+   "ui:R2:pub:guest:route_api_v1_users_alice_spaces"
+  ],
+  "ui:pub:guest:shared_memo_bad_token": [
+   "ui:R1:pub:guest:shared_memo_bad_token",
+   "ui:R2:pub:guest:shared_memo_bad_token"
+  ],
+  "ui:pub:guest:shared_memo_private_valid": [
+   "ui:R1:pub:guest:shared_memo_private_valid",
+   "ui:R2:pub:guest:shared_memo_private_valid"
+  ],
+  "ui:pub:guest:shared_memo_protected_valid": [
+   "ui:R1:pub:guest:shared_memo_protected_valid",
+   "ui:R2:pub:guest:shared_memo_protected_valid"
+  ],
+  "ui:pub:guest:signup_anonymous": [
+   "ui:R1:pub:guest:signup_anonymous",
+   "ui:R2:pub:guest:signup_anonymous"
+  ],
+  "ui:pub:guest:ui_home_files": [
+   "ui:R1:pub:guest:ui_home_files",
+   "ui:R2:pub:guest:ui_home_files"
+  ],
+  "ui:pub:guest:ui_memo_public_files": [
+   "ui:R1:pub:guest:ui_memo_public_files",
+   "ui:R2:pub:guest:ui_memo_public_files"
+  ],
+  "ui:pub:guest:ui_user_alice_files": [
+   "ui:R1:pub:guest:ui_user_alice_files",
+   "ui:R2:pub:guest:ui_user_alice_files"
+  ],
+  "ui:pub:guest:user_stats_alice": [
+   "ui:R1:pub:guest:user_stats_alice",
+   "ui:R2:pub:guest:user_stats_alice"
+  ],
+  "shot:priv:guest:explore": [
+   "ui:R1:priv:guest:explore",
+   "ui:R2:priv:guest:explore"
+  ],
+  "shot:priv:guest:home": [
+   "ui:R1:priv:guest:home",
+   "ui:R2:priv:guest:home"
+  ],
+  "shot:priv:guest:memo_private": [
+   "ui:R1:priv:guest:memo_private",
+   "ui:R2:priv:guest:memo_private"
+  ],
+  "shot:priv:guest:memo_protected": [
+   "ui:R1:priv:guest:memo_protected",
+   "ui:R2:priv:guest:memo_protected"
+  ],
+  "shot:priv:guest:memo_public": [
+   "ui:R1:priv:guest:memo_public",
+   "ui:R2:priv:guest:memo_public"
+  ],
+  "shot:priv:guest:setting": [
+   "ui:R1:priv:guest:setting",
+   "ui:R2:priv:guest:setting"
+  ],
+  "shot:priv:guest:share_bad": [
+   "ui:R1:priv:guest:share_bad",
+   "ui:R2:priv:guest:share_bad"
+  ],
+  "shot:priv:guest:signin": [
+   "ui:R1:priv:guest:signin",
+   "ui:R2:priv:guest:signin"
+  ],
+  "shot:priv:guest:user_alice": [
+   "ui:R1:priv:guest:user_alice",
+   "ui:R2:priv:guest:user_alice"
+  ],
+  "shot:pub:guest:setting": [
+   "ui:R1:pub:guest:setting",
+   "ui:R2:pub:guest:setting"
+  ],
+  "shot:pub:guest:signin": [
+   "ui:R1:pub:guest:signin",
+   "ui:R2:pub:guest:signin"
+  ]
+ }
+}
