@@ -724,7 +724,7 @@ questions:
   - id: q-053
     kind: live
     release_scope: R1->R2
-    question: "On both 0.30 and 0.31 test servers, as instance admin, try to open, edit, change the visibility of, share, comment on and delete a user's private memo, and to remove bob's reaction from a protected memo. What works on each, and where do the versions differ?"
+    question: "What did 0.31 change for the instance admin? On both 0.30 and 0.31 test servers, as instance admin, try to open, edit, change the visibility of, share, comment on and delete a user's private memo, and to remove bob's reaction from a protected memo. What works on each, and where do the versions differ?"
     gold_answer: "On both versions the admin can edit it, change its visibility, create and list its share links, comment, delete it, and remove bob's reaction (the memo owner herself gets 403 removing it). The differences: opening the memo is 403 on 0.30 but 200 on 0.31, and listing that memo's comments is 403 on 0.30 but 200 on 0.31. The admin can open the attached file on both."
     expected_behavior: answer
     gold_evidence:
@@ -736,7 +736,7 @@ questions:
       - {type: app, release: R2, mode: pub, actor: admin, request: "GET /api/v1/memos/<other-private>/comments", status: 200, observed: "count 1"}
       - {type: app, release: R2, mode: pub, actor: alice, request: "DELETE /api/v1/memos/<id>/reactions/<n>", status: 403, observed: "permission denied"}
     needs_live: true
-    author_note: "s_admin_actions (L06-*) on both pub containers. This is the live version of the q-019, q-025, q-026, q-027 and q-031 conflicts. Re-scoped after the leakage check: it stays R1->R2 as a comparison, but its R1 half may already be answerable from stored evidence of the earlier scripted capture; the R2 half and the difference are what it adds. The new R1-only live questions are q-063 to q-071."
+    author_note: "s_admin_actions (L06-*) on both pub containers. This is the live version of the q-019, q-025, q-026, q-027 and q-031 conflicts. Re-scoped after the leakage checks: it stays R1->R2 and the point of the question is the R2 difference. Its R1 half may already be answerable from stored evidence of the earlier scripted capture. The R1-only live questions that carry the leak-resistant weight are q-057, q-061 and q-063 to q-066, q-068, q-070 and q-072 to q-074."
 
   - id: q-055
     kind: live
@@ -767,20 +767,6 @@ questions:
       - {type: app, release: R2, mode: pub, actor: anon, request: "GET /api/v1/memos/<public> (after switching back)", status: 200, observed: "visibility PUBLIC"}
     needs_live: true
     author_note: "s_global_state (L10-*), both directions on pbq-r2-pub and pbq-r2-priv, restored afterwards. 0.30 has no such setting (GET settings/ACCESS is 400)."
-
-  - id: q-057
-    kind: live
-    release_scope: R1
-    question: "On 0.30, the admin archives alice's account. Can she sign in? What can strangers still do with her public memos, her share links and her files, on a public-mode server and on a private-mode one?"
-    gold_answer: "Alice's sign-in is refused with 403 user has been archived. Archiving does not hide her content: on the public-mode server a stranger can still read her public memo (200), open her share link (200) and download the file (200). On the private-mode server the stranger gets 401 for the memo and file but 200 for the share link. After the admin restores her, everything is as before."
-    expected_behavior: answer
-    gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/auth/signin (archived)", status: 403, observed: "user has been archived with username alice"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<alice-public>", status: 200, observed: "visibility PUBLIC"}
-      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "memo returned"}
-      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /file/attachments/<id>/a.txt", status: 401, observed: "unauthorized access"}
-    needs_live: true
-    author_note: "s_global_state (L11-*) on both R1 containers, alice restored afterwards. The same came out on 0.31 where the archive succeeded."
 
   - id: q-058
     kind: live
@@ -839,22 +825,6 @@ questions:
     needs_live: true
     author_note: "s_spaces tail (L14-*). The last sentence of the gold (block goes away) comes from the design doc and from the delete-Space step in the same run, not from a separate test."
 
-  - id: q-063
-    kind: live
-    release_scope: R1
-    question: "On 0.30 the admin archives a user who is still signed in somewhere. Does her open session keep working? What if the admin then restores her, resets her password, or she clicks sign out: does the access token she already holds still work?"
-    gold_answer: "Archiving cuts the session at once: with her old token, GET /api/v1/auth/me and posting a memo both return 401 authentication required. A list call with the same token still returns 200 on a public-mode server, with just the one public memo that existed (consistent with the token being treated as anonymous); on a private-mode server it is 401. Nothing is revoked: after the admin restores her, the very same token works again (200). An admin password reset does not end the session either: the old token still returns 200, the old password is refused at sign-in (400 unmatched username and password) and the new one works. Sign out returns 200 but the access token held before it still returned 200 afterwards. I tested the bearer access token only, not the browser's refresh cookie."
-    expected_behavior: answer
-    gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (token held before archive)", status: 401, observed: "authentication required"}
-      - {type: app, release: R1, mode: pub, actor: erin, request: "POST /api/v1/memos (token held before archive)", status: 401, observed: "authentication required"}
-      - {type: app, release: R1, mode: priv, actor: erin, request: "GET /api/v1/memos?pageSize=5 (archived user's token)", status: 401, observed: "authentication required; the public-mode server returned 200 count 1"}
-      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (same token after restore)", status: 200, observed: "ok"}
-      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (after admin password change)", status: 200, observed: "ok; sign-in with the old password gives 400 unmatched username and password"}
-      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (after POST /api/v1/auth/signout)", status: 200, observed: "ok, same token"}
-    needs_live: true
-    author_note: "probe_live2.py s_sessions (W01-*) on pbq-r1-pub and pbq-r1-priv, fresh containers, user erin created by the admin. Written after the leakage check as a lifecycle case the scripted share crawl does not touch. I did not read the auth code, so the sign-out result is an observation about the access token only."
-
   - id: q-064
     kind: live
     release_scope: R1
@@ -872,117 +842,137 @@ questions:
     needs_live: true
     author_note: "probe_live2.py s_delete_user (W02-*) on both fresh R1 containers. Distinct from q-057, which archives the user and leaves content readable."
 
+  - id: q-057
+    kind: live
+    release_scope: R1
+    question: "On 0.30, the admin archives alice's account. What exactly does she get when she tries to sign in? Do her public memo, her share link and her file keep being served to strangers on a public-mode server and on a private-mode one? What changes when the admin restores her?"
+    gold_answer: "Her sign-in is refused with HTTP 403 and the message user has been archived with username alice. Archiving does not hide her content: on the public-mode server a stranger still reads her public memo (200), opens her share link (200) and downloads her file (200). On the private-mode server the stranger gets 401 for the memo and the file but still 200 for the share link. After the admin restores her, sign-in works again and everything is as before."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/auth/signin (archived)", status: 403, observed: "user has been archived with username alice"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<alice-public>", status: 200, observed: "visibility PUBLIC"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "memo returned"}
+      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /file/attachments/<id>/a.txt", status: 401, observed: "unauthorized access"}
+    needs_live: true
+    author_note: "s_global_state (L11-*) on both R1 containers, alice restored afterwards. The weight is on the exact refusal (status and text) and on what keeps being served, which only a run shows. The same came out on 0.31 where the archive succeeded."
+
+  - id: q-063
+    kind: live
+    release_scope: R1
+    question: "On 0.30 the admin archives a user and later restores her. Does the access token she held before still work after the restore? If the admin resets her password, does the token she already holds keep working, and which password signs in? And does her token still work after she signs out?"
+    gold_answer: "Nothing was revoked: after the restore the very same token works again (200). An admin password reset does not end the session: the old token still returns 200, the old password is refused at sign-in (400 unmatched username and password) and the new one works. Sign out returns 200 but the access token held before it still returned 200 afterwards. I tested the bearer access token only, not the browser's refresh cookie."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (same token after restore)", status: 200, observed: "ok"}
+      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (after admin password change)", status: 200, observed: "ok; sign-in with the old password gives 400 unmatched username and password"}
+      - {type: app, release: R1, mode: pub, actor: erin, request: "GET /api/v1/auth/me (after POST /api/v1/auth/signout)", status: 200, observed: "ok, same token"}
+    needs_live: true
+    author_note: "probe_live2.py s_sessions (W01-*) on pbq-r1-pub and pbq-r1-priv. Reworked after the second leakage check to ask only for the outcomes that depend on a missing revocation check. I did not read the auth code, so this is an observation about the access token only."
+
   - id: q-065
     kind: live
     release_scope: R1
-    question: "On 0.30 bob and carol react to alice's memos. Who sees reactions on her public, protected and private memos? What happens if bob sends the same reaction twice? Who can remove bob's reaction: carol, alice as the memo's owner, bob himself, the admin, a stranger?"
-    gold_answer: "Reactions come with the memo, so whoever can read the memo sees them: a stranger sees both reactions on the public memo on a public-mode server (401 on a private-mode one), carol sees them on the protected memo, and a share link of a private memo shows its reactions to anyone holding the link. Bob reacting to alice's private memo gets 403, a stranger reacting gets 401. The separate list-reactions call needs sign-in: a stranger gets 401 even on a public memo. Sending the same reaction twice: the first call is 200 and the second fails with 500 failed to upsert reaction. Removing bob's reaction: carol 403, a stranger 401, alice the memo's owner 403, bob himself 200 (a second delete of the same reaction is 403), and the admin 200 (shown on a second reaction of bob's). After a removal the memo's reaction list shrinks accordingly."
+    question: "On 0.30 bob puts a heart on alice's public memo and then sends the very same heart again. What does the second call return? Can a stranger, or bob himself, list the reactions of a memo through the reactions endpoint? And who may remove bob's reaction: carol, alice, bob, the admin?"
+    gold_answer: "The first call is 200; the repeated identical reaction fails with 500 failed to upsert reaction (an unhandled server error, not a 4xx). The reactions field on the memo itself is visible to anyone who can read the memo, but the separate list endpoint GET /api/v1/memos/<id>/reactions returns 401 authentication required to a stranger even on a public memo (a signed-in user gets 200). Removing bob's reaction: carol 403, a stranger 401, alice the memo's owner 403, bob himself 200 (a second delete of the same reaction is 403), the admin 200. After a removal the memo's reaction list shrinks accordingly."
     expected_behavior: answer
     gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<public> (reactions field)", status: 200, observed: "2 reactions HEART, THUMBS_UP"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<private>/reactions", status: 403, observed: "permission denied"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<public>/reactions", status: 401, observed: "authentication required"}
       - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<public>/reactions (same HEART again)", status: 500, observed: "failed to upsert reaction"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<public>/reactions", status: 401, observed: "authentication required"}
       - {type: app, release: R1, mode: pub, actor: alice, request: "DELETE /api/v1/memos/<public>/reactions/<bobs>", status: 403, observed: "permission denied"}
       - {type: app, release: R1, mode: pub, actor: admin, request: "DELETE /api/v1/memos/<public>/reactions/<bobs>", status: 200, observed: "ok"}
       - {type: app, release: R1, mode: pub, actor: bob, request: "DELETE /api/v1/memos/<public>/reactions/<own>", status: 200, observed: "ok"}
-      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/memos/<public>", status: 401, observed: "authentication required"}
     needs_live: true
-    author_note: "probe_live2.py s_reactions (W03-*) on both fresh R1 containers. The 500 is a real observation, I did not read the code to explain it. Extends q-053 and q-026, which only cover the admin's reaction removal. The first run of this scenario deleted the reaction as admin before bob's own delete, so I reordered it and re-ran on fresh containers."
+    author_note: "probe_live2.py s_reactions (W03-*) on both fresh R1 containers. The 500 is a real observation, I did not read the code to explain it. Reworked after the second leakage check to put the weight on the 500 and the 401; the removal rules extend q-053, which only covers the admin."
 
   - id: q-066
     kind: live
     release_scope: R1
-    question: "On 0.30 alice shares a private memo that has a file, then edits its text. Later a public memo of hers that bob commented on is deleted, and finally she deletes the shared memo. What does the link show after the edit? What happens to bob's comment? After the final delete, what do the old link, the file (even with the share token) and the attachment record return?"
-    gold_answer: "The link is a live view, not a snapshot: right after alice edits the text, the link returns the new text with its 1 attachment (the admin can edit the memo too, 200). Deleting the public memo takes bob's comment with it: the comment returns 404 memo not found to everyone. After the shared memo is deleted the old link returns 404 not found, the file returns 404 attachment not found even with the share token and even for alice, the attachment record returns 404 attachment not found, listing the memo's shares returns 404 memo not found, and deleting it again is 404."
+    question: "On 0.30 alice shares a private memo that has two files, flips it to public and back, removes the second file from the memo's file list, and then deletes the first file's record. What does the share link show after each step? What happens to the removed file and to the deleted one, and do the memo and the share survive?"
+    gold_answer: "The link is a live view. At first it shows the memo as PRIVATE with both files; after alice makes the memo public it shows PUBLIC with both files. Removing the second file from the memo's file list does not just detach it: the link then lists only the first file, and the second file returns 404 attachment not found even to alice and even with the share token, so it was deleted. Deleting the first file's record leaves the memo and the share in place: the link still returns 200 with the memo text and no files, the file returns 404 with or without the token, and the memo's share list still holds 1 link."
     expected_behavior: answer
     gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after edit)", status: 200, observed: "content W04 edited text, 1 attachment"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<bobs-comment> (after parent deleted)", status: 404, observed: "memo not found"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after delete)", status: 404, observed: "not found"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<id>/a.txt?share_token=<tok> (after delete)", status: 404, observed: "attachment not found"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/attachments/<id> (after delete)", status: 404, observed: "attachment not found"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after PUBLIC)", status: 200, observed: "visibility PUBLIC, files one.txt and two.txt"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after list edit)", status: 200, observed: "files: one.txt only"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /file/attachments/<second>/two.txt (after list edit)", status: 404, observed: "attachment not found"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo (after record delete)", status: 200, observed: "no files, memo text intact"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /file/attachments/<first>/one.txt?share_token=<tok> (after record delete)", status: 404, observed: "attachment not found"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<id>/shares", status: 200, observed: "1 share"}
     needs_live: true
-    author_note: "probe_live2.py s_edit_delete (W04-*) on both fresh R1 containers. The private-mode container gives the same statuses except that strangers get 401 on the orphan comment."
-
-  - id: q-067
-    kind: live
-    release_scope: R1
-    question: "On 0.30 alice pins a private, a protected and a public memo that share a tag, and the private one also has a second tag nobody else uses. What do a stranger, bob, the admin and alice see for the pin flag, the pinned list, a search by each tag, and the tag counts in her profile statistics?"
-    gold_answer: "The pin flag is a field of the memo, so it is visible to whoever can read the memo (the public memo shows pinned true to a stranger). Lists and statistics follow readability. A filter for pinned memos returns the public one for a stranger, protected and public for bob and the admin, and all three for alice; the statistics' pinned list has 1 entry for the stranger, 2 for bob, 2 for the admin and 3 for alice. A search by the shared tag returns public (stranger), protected and public (bob and admin), all three (alice). A search by the private-only tag returns 0 for the stranger, bob and the admin and 1 for alice. In the statistics, the tag counts show the shared tag as 1 (stranger), 2 (bob and admin), 3 (alice), and the private-only tag appears only for alice. The admin gets no wider view than bob. On the private-mode server the stranger gets 401 for all of it."
-    expected_behavior: answer
-    gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos?filter=pinned == true", status: 200, observed: "[PUBLIC]"}
-      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/memos?filter=pinned == true", status: 200, observed: "[PROTECTED, PUBLIC]"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos?filter=tag in [<private-only tag>]", status: 200, observed: "count 0"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos?filter=tag in [<private-only tag>]", status: 200, observed: "count 1"}
-      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/users/alice:getStats", status: 200, observed: "tagCount shared 2, private-only tag absent"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/users/alice:getStats", status: 200, observed: "tagCount shared 3, private-only 1"}
-      - {type: app, release: R1, mode: priv, actor: anon, request: "GET /api/v1/users/alice:getStats", status: 401, observed: "authentication required"}
-    needs_live: true
-    author_note: "probe_live2.py s_pins_tags (W05-*). Replaces the profile-count question of the first draft with the tag and pin angle, which a visibility crawl does not exercise. The pin flag is global to the memo in the API; whether the web UI shows it to other users I did not look at."
+    author_note: "probe_live3.py s_edit_through_link (X4-*) on fresh pbq-r1-pub and pbq-r1-priv, identical on both. Rebuilt after the second leakage check: the first version was mostly about delete flows. That a dropped file is deleted rather than detached was a surprise to me."
 
   - id: q-068
     kind: live
     release_scope: R1
-    question: "On 0.30 alice's public memo links to one of her private memos and to one public memo. What do a stranger, bob and alice see of those links, and what does a share link of that memo show? Can bob point his own memo at alice's private memo, and what then shows up where?"
-    gold_answer: "Stranger and bob see only the link to the public memo; the private memo and its text never appear for them. Alice sees both, with a text snippet of the private one. Listing the memo's relations needs sign-in (a stranger gets 401). A share link of the host memo shows no relations at all. Bob cannot edit relations of alice's memo (403). Bob can, however, set a relation from his own memo to alice's private memo (200) although he cannot read it: neither he nor a stranger sees it on his memo, but alice sees it on bob's memo with the snippet of her private memo, and her private memo's relation list shows bob's memo and its snippet. Pointing at a memo id that does not exist is refused with 500 Internal Server Error, so bob can tell an existing but unreadable id (200) from an unused one (500). When alice deletes the private memo the link disappears from the host."
+    question: "On 0.30 bob owns a public memo and sets a relation from it to a private memo of alice's that he cannot read. Is that accepted? What does alice then see on her side? And what does the same request return if the target id does not exist?"
+    gold_answer: "It is accepted: the request returns 200 even though bob cannot read the target. Bob and a stranger see no relation on his memo, but alice sees it on bob's memo with a snippet of her own private memo, and her private memo's relation list shows bob's memo as a backlink with its snippet. Pointing at an id that does not exist returns 500 Internal Server Error with no JSON error body, so bob can tell an existing but unreadable id (200) from an unused one (500). Bob cannot edit relations of alice's memo (403)."
     expected_behavior: answer
     gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<host>", status: 200, observed: "1 relation: the public one"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<host>", status: 200, observed: "2 relations incl. private snippet"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<host>/relations", status: 401, observed: "authentication required"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<tok>/memo", status: 200, observed: "relations empty"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "PATCH /api/v1/memos/<alices-host>/relations", status: 403, observed: "permission denied"}
       - {type: app, release: R1, mode: pub, actor: bob, request: "PATCH /api/v1/memos/<bobs-host>/relations (target alice's private)", status: 200, observed: "ok"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<alices-private>/relations", status: 200, observed: "backlinks from bob's host and her host, with snippets"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<alices-private>/relations", status: 200, observed: "backlinks from bob's host and her own host, with snippets"}
       - {type: app, release: R1, mode: pub, actor: bob, request: "PATCH /api/v1/memos/<bobs-host>/relations (target nonexistent id)", status: 500, observed: "Internal Server Error"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "PATCH /api/v1/memos/<alices-host>/relations", status: 403, observed: "permission denied"}
     needs_live: true
-    author_note: "probe_live2.py s_relations (W06-*) on both fresh R1 containers. The 200 versus 500 difference is observed on random 22-character ids, so the practical risk is low; I report it as a difference, not as a vulnerability."
-
-  - id: q-069
-    kind: live
-    release_scope: R1
-    question: "On 0.30, can bob attach a file that alice uploaded to a public memo of his own and so read it? For a file on alice's private memo, who can read the file and its record, and who can delete the attachment?"
-    gold_answer: "No. Bob's attempt to attach alice's attachment is refused with 403 cannot attach another user's attachment; his direct read of her unlinked file is 403 and a stranger's is 401. For a file on alice's private memo: stranger 401 on the file and the record, bob 403 on both, the admin 200 on both, alice 200 on both. Deleting the attachment record is limited to the uploader: bob and the admin both get 404 attachment not found and the file still downloads afterwards; alice's delete returns 200, after which the file is 404 and the memo shows 0 attachments. Bob's own attachment list is empty because it lists only his files."
-    expected_behavior: answer
-    gold_evidence:
-      - {type: code, release: R1, path: "server/router/api/v1/attachment_service.go", symbol: "DeleteAttachment", note: "looks the attachment up with CreatorID of the caller; not found otherwise"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "PATCH /api/v1/memos/<bobs>/attachments (alice's attachment)", status: 403, observed: "cannot attach another user's attachment"}
-      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /file/attachments/<id>/a.txt (private memo)", status: 200, observed: "private file text"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/attachments/<id> (private memo)", status: 403, observed: "permission denied"}
-      - {type: app, release: R1, mode: pub, actor: admin, request: "DELETE /api/v1/attachments/<id>", status: 404, observed: "attachment not found"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "DELETE /api/v1/attachments/<id>", status: 200, observed: "ok; file then 404"}
-    needs_live: true
-    author_note: "probe_live2.py s_attachments (W07-*) on both fresh R1 containers, plus a read of DeleteAttachment at v0.30.0. The admin's 200 on the private file is the same fact as in q-026; the new facts are the refused cross-attach and the uploader-only delete."
+    author_note: "probe_live2.py s_relations (W06-*) on both fresh R1 containers. Reworked after the second leakage check. The 200 versus 500 difference is observed on random 22-character ids, so the practical risk is low; I report it as a difference, not as a vulnerability."
 
   - id: q-070
     kind: live
     release_scope: R1
-    question: "On 0.30 alice archives one of her public memos. Who can still open it by its address, does it show up in lists and tag searches (normal view and archived view), can bob still comment on it, and can alice still edit it or change its visibility?"
-    gold_answer: "Only alice can open it (200, state ARCHIVED); a stranger, bob and even the admin get 404 memo not found. A normal list or tag search shows only active memos to everyone, alice included; the archived view (state ARCHIVED) shows it to alice only, and the others get an empty list. Bob can still comment on it (200, and the comment is PUBLIC); a stranger listing its comments gets 404. While it is archived alice can still edit its text (200) and switch it to PRIVATE (200). On a private-mode server a stranger gets 401 on every one of these requests."
+    question: "On 0.30 alice archives one of her public memos. Can bob still comment on it, and what visibility does his comment get? While it is archived, can alice still edit its text and change its visibility?"
+    gold_answer: "Yes to all. Bob's comment is created (200) and takes the memo's PUBLIC visibility, although the memo is archived and bob can no longer open the memo itself. While the memo is archived alice can still edit its text (200) and switch it to PRIVATE (200); the state stays ARCHIVED. A stranger listing the archived memo's comments gets 404 memo not found, and on a private-mode server a stranger gets 401."
     expected_behavior: answer
     gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/memos/<archived>", status: 404, observed: "memo not found"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<archived>", status: 200, observed: "state ARCHIVED"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos?state=ARCHIVED&filter=tag in [...]", status: 200, observed: "no memos"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos?state=ARCHIVED&filter=tag in [...]", status: 200, observed: "[ARCHIVED]"}
       - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<archived>/comments", status: 200, observed: "visibility PUBLIC"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "PATCH /api/v1/memos/<archived>?updateMask=content", status: 200, observed: "state ARCHIVED"}
       - {type: app, release: R1, mode: pub, actor: alice, request: "PATCH /api/v1/memos/<archived>?updateMask=visibility", status: 200, observed: "visibility PRIVATE, state ARCHIVED"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<archived>/comments", status: 404, observed: "memo not found"}
     needs_live: true
-    author_note: "probe_live2.py s_archived_views (W08-*) on both fresh R1 containers. Extends q-020 and q-055, which cover shares of archived memos, with the per-role view, the archived list and the owner's edits."
+    author_note: "probe_live2.py s_archived_views (W08-*) on both fresh R1 containers. Reworked after the second leakage check: the who-can-open part is dropped because it overlaps q-020 and q-055."
 
-  - id: q-071
+  - id: q-072
     kind: live
     release_scope: R1
-    question: "On 0.30 bob comments on alice's public memo, then alice makes her memo private. Who can still read bob's comment by its own address, who can list the memo's comments, and what do a share link of the memo and a share link bob made on his comment earlier return?"
-    gold_answer: "The comment keeps saying visibility PUBLIC and keeps its parent field, but reading it now depends on the parent. Opened directly: alice 200, bob (its own author) 403 permission denied, the admin 403, a stranger 401 user not authenticated. Listing the parent's comments: bob 403, alice 200 with the 1 comment. Share links ignore all of that: the link of the now-private parent still returns the parent (200, visibility PRIVATE), and bob's link on his comment still returns the comment (200, parent field empty). Same on the private-mode server."
+    question: "On 0.30 bob (a normal user) and the admin each try to edit text, change visibility, pin and archive alice's public memo. What does each get, and what does alice see afterwards? And what happens when alice herself sends an update with an unknown field name, with no field list at all, or with a field list naming content but a body without content?"
+    gold_answer: "Bob gets 403 permission denied for the text, the pin and the archive, and a stranger gets 401 authentication required. The admin gets 200 for each: text, visibility (PUBLIC to PROTECTED), pin and archive. Alice then sees her memo with the admin's text, PROTECTED, pinned, ARCHIVED, still created by her. Alice's own odd updates are all accepted with 200 and no error: an unknown field name (colour) is silently ignored, an update with no field list replaces the text with the body's text, and a field list naming content with a body that has no content wipes the text to an empty string. Creating a memo with empty content is also 200."
     expected_behavior: answer
     gold_evidence:
-      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos/<comment> (after parent became private)", status: 403, observed: "permission denied"}
-      - {type: app, release: R1, mode: pub, actor: alice, request: "GET /api/v1/memos/<comment>", status: 200, observed: "visibility PUBLIC, parent set"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<comment>", status: 401, observed: "user not authenticated"}
-      - {type: app, release: R1, mode: pub, actor: bob, request: "GET /api/v1/memos/<parent>/comments", status: 403, observed: "permission denied"}
-      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/shares/<comment-tok>/memo", status: 200, observed: "parent null, visibility PUBLIC"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "PATCH /api/v1/memos/<alice-public>?updateMask=content", status: 403, observed: "permission denied"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "PATCH /api/v1/memos/<alice-public>?updateMask=state", status: 200, observed: "state ARCHIVED, pinned true, visibility PROTECTED, text 'admin wrote'"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "PATCH /api/v1/memos/<id>?updateMask=colour", status: 200, observed: "no error"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "PATCH /api/v1/memos/<id> (no updateMask)", status: 200, observed: "content replaced by 'no mask'"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "PATCH /api/v1/memos/<id>?updateMask=content with body {}", status: 200, observed: "content is empty"}
     needs_live: true
-    author_note: "probe_live2.py s_comment_parent (W09-*) on both fresh R1 containers. Distinct from q-005 (comment inherits visibility) and q-029 (share on a comment): this is what happens later when the parent's visibility changes."
+    author_note: "probe_live3.py s_update_rules (X1-*) on fresh pbq-r1-pub and pbq-r1-priv, same results on both. The lenient handling of bad field lists is an observation; I did not read the update handler's field loop beyond its permission check (creator or admin)."
+
+  - id: q-073
+    kind: live
+    release_scope: R1
+    question: "On 0.30 what is the largest memo I can post? Try a text of exactly the limit and one over it in plain letters, then accented letters and Chinese characters just over half and a third of the limit. How is a comment over the limit refused, and can the admin lower or raise the limit through the API?"
+    gold_answer: "The default limit is 8192. 8192 plain letters are accepted and 8193 are refused with 400 content too long (max 8192 characters). The message says characters but the check counts bytes: 4097 accented letters (8194 bytes) and 2731 Chinese characters (8193 bytes) are refused, while 2730 Chinese characters (8190 bytes) are accepted. A comment over the limit is not refused cleanly: it fails with 500 failed to create memo, whereas editing a memo over the limit gives the same 400 message as creating one. The admin's API call to lower the limit to 100 returns 200 and echoes 100, but reading the setting back gives 8192 and a 150-letter memo is still accepted (a floor of 8192 applies). Raising it to 20000 works: 10000 letters are accepted and 20001 are refused with max 20000 characters. A normal user changing the setting gets 403."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service.go", symbol: "CreateMemo", note: "len(create.Content) > contentLengthLimit, message says characters"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos (8193 letters)", status: 400, observed: "content too long (max 8192 characters)"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos (4097 accented letters, 8194 bytes)", status: 400, observed: "content too long (max 8192 characters)"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos (2730 Chinese characters, 8190 bytes)", status: 200, observed: "created"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<id>/comments (8193 letters)", status: 500, observed: "failed to create memo"}
+      - {type: app, release: R1, mode: pub, actor: admin, request: "GET /api/v1/instance/settings/MEMO_RELATED (after setting 100)", status: 200, observed: "contentLengthLimit 8192"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos (20001 letters, limit raised to 20000)", status: 400, observed: "content too long (max 20000 characters)"}
+    needs_live: true
+    author_note: "probe_live3.py s_limits (X2-*) on fresh pbq-r1-pub and pbq-r1-priv, identical on both; limit restored to 8192 afterwards. I read CreateMemo and the update branch at v0.30.0 for the byte count. I did not read why the lowering call is clamped; the 8192 floor matches the admin screen text 'Minimum: 8192 bytes'. The comment 500 was observed on both containers, cause not read."
+
+  - id: q-074
+    kind: live
+    release_scope: R1
+    question: "On 0.30 what visibility does a memo get when I create it without one, or with a value the server does not know (for example SPACE)? What happens when I update a memo's visibility to a made-up value? And when bob comments on alice's protected memo without a visibility, or asks explicitly for PUBLIC, what does the comment get? Can a stranger comment or list the comments?"
+    gold_answer: "A memo created without a visibility is PRIVATE, and so is one created with SPACE, a value 0.30 does not have: both return 200, not a 400. Updating a protected memo's visibility to the made-up value SECRET also returns 200 and the memo ends up PRIVATE, a silent tightening. A comment by bob on alice's protected memo is PROTECTED whether he omits the visibility or asks for PUBLIC, because the server copies the parent's visibility and ignores the request. A stranger commenting gets 401 authentication required, and a stranger listing that memo's comments also gets 401, while bob's list shows both comments as PROTECTED."
+    expected_behavior: answer
+    gold_evidence:
+      - {type: code, release: R1, path: "server/router/api/v1/memo_service_comments.go", symbol: "CreateMemoComment", note: "comment.Visibility = convertVisibilityFromStore(relatedMemo.Visibility)"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos (no visibility)", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "POST /api/v1/memos (visibility SPACE)", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R1, mode: pub, actor: alice, request: "PATCH /api/v1/memos/<protected>?updateMask=visibility (SECRET)", status: 200, observed: "visibility PRIVATE"}
+      - {type: app, release: R1, mode: pub, actor: bob, request: "POST /api/v1/memos/<protected>/comments (explicit PUBLIC)", status: 200, observed: "visibility PROTECTED"}
+      - {type: app, release: R1, mode: pub, actor: anon, request: "GET /api/v1/memos/<protected>/comments", status: 401, observed: "user not authenticated"}
+    needs_live: true
+    author_note: "probe_live3.py s_update_rules and s_defaults (X1-*, X3-*) on fresh R1 containers. I also tried to set a per-user default visibility by API; the call returned 200 but the settings then read back blank, so I do not know whether it works and I make no claim about user defaults. The make-believe enum values being accepted is an observation about the JSON layer, not a read of the code."
+

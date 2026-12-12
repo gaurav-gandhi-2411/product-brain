@@ -19,5 +19,5 @@ items:
     why: "In 0.31 the stored access policy is independent of the URL; the restarted server stayed private (401)."
   - question_id: q-063
     expected_verdict: correct
-    candidate_answer: "Archiving stops her open session right away: her old token gets 401 on auth/me and cannot post. Nothing is revoked, though: after the admin restores her the same token works again, and an admin password reset does not end the session either."
-    why: "Observed directly on the 0.30 container; fixed status codes for archive, restore and password change."
+    candidate_answer: "Nothing is revoked: after the restore the same token works again, an admin password reset leaves the held token valid (the old password no longer signs in), and the token still worked after sign out. I only tested the access token, not the refresh cookie."
+    why: "Observed directly on the 0.30 container; fixed status codes for restore, password change and sign out."
