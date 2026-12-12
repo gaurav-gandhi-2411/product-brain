@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 import subprocess
 import threading
@@ -14,8 +15,9 @@ from typing import Any
 
 from brain.db import ROOT
 
-CACHE_DIR = ROOT / ".cache" / "llm"
-LOG_PATH = ROOT / ".cache" / "llm_log.jsonl"
+# the env overrides let a cost measurement run against an empty cache and its own log (D8)
+CACHE_DIR = Path(os.environ.get("BRAIN_LLM_CACHE_DIR") or ROOT / ".cache" / "llm")
+LOG_PATH = Path(os.environ.get("BRAIN_LLM_LOG") or ROOT / ".cache" / "llm_log.jsonl")
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = "qwen2.5:7b"
 MAX_TRIES = 5

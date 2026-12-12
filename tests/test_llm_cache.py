@@ -13,6 +13,21 @@ def tmp_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(llm, "LOG_PATH", tmp_path / "log.jsonl")
 
 
+def test_env_moves_cache_and_log(tmp_path, monkeypatch):
+    import importlib
+
+    monkeypatch.setenv("BRAIN_LLM_CACHE_DIR", str(tmp_path / "other_cache"))
+    monkeypatch.setenv("BRAIN_LLM_LOG", str(tmp_path / "other.jsonl"))
+    try:
+        importlib.reload(llm)
+        assert llm.cache_path() == tmp_path / "other_cache"
+        assert llm.LOG_PATH == tmp_path / "other.jsonl"
+    finally:
+        monkeypatch.undo()
+        importlib.reload(llm)
+    assert llm.CACHE_DIR.name == "llm" and llm.LOG_PATH.name == "llm_log.jsonl"
+
+
 def ok(text: str) -> str:
     return json.dumps({"result": text, "usage": {"input_tokens": 3, "output_tokens": 1}})
 
