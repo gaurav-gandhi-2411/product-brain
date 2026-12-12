@@ -78,6 +78,8 @@ I then leak-checked the 20 `live` questions against `brain.db`. The first draft 
 
 Frozen: `eval/FROZEN` = `ab3529b89b13840b26add7b7dae17af28247ef4af7430668be7c294394452781` (sha256 over LF-normalised `eval/questions.yaml`).
 
+Split: `eval/split.yaml` (committed before any tuning, `random.Random(42)`, stratified by kind, 39 dev / 28 test). Prompts and heuristics are tuned on dev outputs only; I do not read test outputs until the final M6 run.
+
 ## D6. Triage set v2 (Sat 12 Dec 2026)
 
 I rebuilt the frozen triage set. The first one (sha256 `7367b712f9f3470701fde7c1296700c4ac06b38db4c9e7c28962d7c445db1561`, archived as `eval/archive/bugs_v1.json`) had 13 bugs and one regression, which was off the visibility slice, so it could not test regression detection: never answering "regression" scored 12 of 13. The second set has 21 bugs with 3 regressions, 3 duplicates, 4 expected and 11 bugs that were already broken at R1. The label `fix_not_regression` became `bug_not_regression` and each such item has a one-line reason. The three regressions are each reproduced on running containers (`eval/bug_repro/`): #6419 and #6399 differ between R1 and R2, and #6603 (MariaDB migration) appears only in 26.11.1, so R1 and R2 both work. None is in the visibility slice; I found no user-reported, maintainer-fixed regression there. The README says so.

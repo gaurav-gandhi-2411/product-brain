@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-TEST_SHARE = 0.35  # gives 22 of 62 with the per-kind floor below
+TEST_SHARE = 0.4  # gives 28 of 67 with the per-kind floor below
 MIN_TEST_PER_KIND = 2
 
 

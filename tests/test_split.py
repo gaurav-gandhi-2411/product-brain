@@ -28,7 +28,7 @@ def test_split_covers_every_question_once() -> None:
 def test_split_sizes_and_stratification() -> None:
     qs = {q["id"]: q["kind"] for q in _load_questions()}
     s = _split()
-    assert 20 <= len(s["test"]) <= 24
+    assert 26 <= len(s["test"]) <= 29
     per_kind = Counter(qs[i] for i in s["test"])
     assert all(per_kind[k] >= 2 for k in set(qs.values()))
 
