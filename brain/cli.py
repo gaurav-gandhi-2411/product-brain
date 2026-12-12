@@ -26,10 +26,11 @@ def build(
     if stage == "extract":
         from brain import extract, livefacts
 
-        out["extract_live"] = livefacts.run_live(con, release)
-        print(f"extract_live: {out['extract_live']}")
+        # ingest clears all of the release's ingest facts, so the crawl facts go in second
         out["extract"] = extract.run_ingest(con, release)
         print(f"extract: {out['extract']}")
+        out["extract_live"] = livefacts.run_live(con, release)
+        print(f"extract_live: {out['extract_live']}")
     if stage == "conflicts":
         from brain import conflicts
 
@@ -70,6 +71,9 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--db", default=None)
     b.add_argument("--with-live", action="store_true", help="include the docker live stage in all")
     b.add_argument("--keep", action="store_true", help="leave pbl- containers running")
+    rt = sub.add_parser("retag", help="move build-time crawl observations from live to ui")
+    rt.add_argument("--release", default="R1")
+    rt.add_argument("--db", default=None)
     f = sub.add_parser("facts", help="look up facts by subject")
     f.add_argument("--release", default="R1")
     f.add_argument("--subj", required=True)
@@ -108,6 +112,10 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(runstats.summarise(OUT_EVAL / args.run_name), indent=1))
     elif args.cmd == "build":
         build(args.release, args.stage, args.db, args.with_live, args.keep)
+    elif args.cmd == "retag":
+        from brain import migrate_retag
+
+        migrate_retag.run(args.release, args.db)
     elif args.cmd == "facts":
         from brain.facts import show
 
