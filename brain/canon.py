@@ -156,9 +156,13 @@ def _evidence(con: sqlite3.Connection, fid: int) -> list[tuple[str, str]]:
 
 
 def merge_facts(
-    con: sqlite3.Connection, ids: list[int], canon_obj: str, note: str
+    con: sqlite3.Connection, ids: list[int], canon_obj: str, note: str,
+    update_release: str | None = None,
 ) -> int:  # fmt: skip
-    """Fold ids into the lowest one: unioned evidence, recomputed confidence, audit rows."""
+    """Fold ids into the lowest one: unioned evidence, recomputed confidence, audit rows.
+
+    During an update only that release's conflict rows are dropped (conflicts rebuilds them).
+    Rows of earlier releases are history: they follow the survivor instead of being lost."""
     ids = sorted(ids)
     keep = ids[0]
     ev: list[tuple[str, str]] = []
@@ -182,7 +186,15 @@ def merge_facts(
                     (i, keep, note))  # fmt: skip
     # conflict rows point at ids, so anything touching a merged id is rebuilt by the next stage
     for i in ids:
-        con.execute("DELETE FROM conflict WHERE fact_a = ? OR fact_b = ?", (i, i))
+        if update_release is None:
+            con.execute("DELETE FROM conflict WHERE fact_a = ? OR fact_b = ?", (i, i))
+            continue
+        con.execute("DELETE FROM conflict WHERE (fact_a = ? OR fact_b = ?) AND release = ?",
+                    (i, i, update_release))  # fmt: skip
+        con.execute("UPDATE conflict SET fact_a = ? WHERE fact_a = ?", (keep, i))
+        con.execute("UPDATE conflict SET fact_b = ? WHERE fact_b = ?", (keep, i))
+    if update_release is not None:
+        con.execute("DELETE FROM conflict WHERE fact_a = fact_b")
     return keep
 
 
@@ -221,7 +233,7 @@ def normalise_and_dedupe(
         if len(ids) > 1:
             note = json.dumps({"canonical": o, "why": "same triple after normalisation",
                                "members": [{"id": i, "obj": o} for i in ids]})  # fmt: skip
-            merge_facts(con, ids, o, note)
+            merge_facts(con, ids, o, note, release if scope[0] else None)
             merged += len(ids) - 1
     return {"renormalised": changed, "exact_merged": merged}
 
@@ -323,7 +335,7 @@ def run(
             for ids, canon in ok:
                 note = json.dumps({"subj": subj, "pred": pred, "canonical": canon,
                                    "members": [{"id": i, "obj": facts[i]} for i in ids]})  # fmt: skip
-                merge_facts(con, ids, canon, note)
+                merge_facts(con, ids, canon, note, release if scope[0] else None)
                 classes_merged += 1
                 absorbed += len(ids) - 1
     post = normalise_and_dedupe(con, release, scope)  # two classes can end on one phrase

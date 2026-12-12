@@ -127,6 +127,20 @@ def test_scope_spans_releases_and_skips_retired_and_other_groups(tmp_path: Path)
                     (3, "other thing", "R1"), (5, "other stuff", "R2")]  # fmt: skip
 
 
+def test_update_merge_keeps_earlier_release_conflict_rows(tmp_path: Path) -> None:
+    con = db.connect(tmp_path / "t.db")
+    add(con, 1, "memo body", ["doc:R1:a#x"])
+    add(con, 2, "the memo content", ["doc:R2:a#x"])
+    add(con, 3, "other", ["doc:R1:a#y"], subj="x")
+    con.execute("UPDATE fact SET valid_from = 'R2' WHERE id = 2")
+    for a, b, rel in ((2, 3, "R1"), (1, 3, "R2")):
+        con.execute("INSERT INTO conflict(fact_a, fact_b, rule_applied, release) VALUES (?,?,'r',?)",
+                    (a, b, rel))  # fmt: skip
+    canon.merge_facts(con, [1, 2], "memo", "{}", update_release="R2")
+    rows = con.execute("SELECT fact_a, fact_b, release FROM conflict").fetchall()
+    assert rows == [(1, 3, "R1")]  # R1 row follows the survivor, the R2 row is rebuilt later
+
+
 def test_keyed_keys_must_overlap() -> None:
     mem = [(1, "guest: yes"), (2, "admin: yes")]
     assert canon.check_class("visible_to", mem, "guest: yes")[1] == "keyed_key_mismatch"
