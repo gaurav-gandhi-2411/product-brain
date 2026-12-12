@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import time
 from typing import Any
 
@@ -50,6 +51,14 @@ class Prober:
 def static_probes(p: Prober) -> None:
     g = p.go
     g("guest", "instance_profile", "GET", "/api/v1/instance/profile")
+    if p.release != "R1" and p.last is not None:
+        # the profile excerpt is cut at 300 characters, before accessMode; keep the field itself
+        mode = (p.last.json() or {}).get("accessMode")
+        p.obs.append(make_obs(
+            release=p.release, mode=p.mode, actor="guest", label="instance_profile_access_mode",
+            request="GET /api/v1/instance/profile (accessMode field)", status=p.last.status,
+            body=json.dumps({"accessMode": mode}),
+        ))  # fmt: skip
     for s in ("GENERAL", "MEMO_RELATED", "STORAGE"):
         g("guest", f"instance_setting_{s.lower()}", "GET", f"/api/v1/instance/settings/{s}")
     g("alice", "user_setting_general", "GET", "/api/v1/users/alice/settings/GENERAL")
@@ -223,8 +232,10 @@ def derive_probes(obs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for mode in ("pub", "priv"):
         prof = by.get(obs_id(release, mode, "guest", "instance_profile"))
         if prof:
-            has = "accessmode" in prof["body_excerpt"].lower()
-            add(f"instance profile exposes accessMode ({mode})", [prof["id"]],
+            # R2 keeps the field in its own observation because the excerpt cuts the profile short
+            field = by.get(obs_id(release, mode, "guest", "instance_profile_access_mode"), prof)
+            has = '"accessmode":"' in field["body_excerpt"].lower().replace(" ", "")
+            add(f"instance profile exposes accessMode ({mode})", [field["id"]],
                 "found" if has else "not_found")  # fmt: skip
         ids = [o["id"] for o in obs if o["mode"] == mode and "spaces" in o["id"]]
         if ids:

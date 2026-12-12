@@ -30,8 +30,10 @@ class Spec:
 def spec_for(release: str, mode: str) -> Spec:
     port = PORTS[release][mode]
     env: dict[str, str] = {}
-    if mode == "pub":
-        # AllowAnonymous() at R1 is just "instance url is set"
+    if mode == "pub" and release == "R1":
+        # AllowAnonymous() at R1 is just "instance url is set". R2 has its own ACCESS setting,
+        # which the seed flips; a fresh R2 data dir with the url set already starts PUBLIC, so the
+        # url is left off to make the flip do the work
         env["MEMOS_INSTANCE_URL"] = f"http://localhost:{port}"
     return Spec(
         release, mode, f"{PREFIX}{release.lower()}-{mode}", port,
