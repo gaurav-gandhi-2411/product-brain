@@ -79,6 +79,13 @@ CREATE TABLE IF NOT EXISTS image (
   dom_hash TEXT,
   path TEXT
 );
+-- what an incremental update did that the rows alone cannot show (D8), summed over reruns
+CREATE TABLE IF NOT EXISTS update_log (
+  release TEXT NOT NULL,
+  key TEXT NOT NULL,
+  n INTEGER NOT NULL,
+  PRIMARY KEY (release, key)
+);
 -- release-independent identity of a source and the hash of its text in each release (D7)
 CREATE TABLE IF NOT EXISTS source_version (
   source_key TEXT NOT NULL,

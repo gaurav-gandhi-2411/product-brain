@@ -91,6 +91,10 @@ def main(argv: list[str] | None = None) -> None:
     dl.add_argument("--from", dest="frm", default="R1")
     dl.add_argument("--to", default="R2")
     dl.add_argument("--db", default=None)
+    up = sub.add_parser("update", help="incremental knowledge update from one release to the next")
+    up.add_argument("--from", dest="frm", default="R1")
+    up.add_argument("--to", default="R2")
+    up.add_argument("--db", default=None)
     f = sub.add_parser("facts", help="look up facts by subject")
     f.add_argument("--release", default="R1")
     f.add_argument("--subj", required=True)
@@ -151,6 +155,19 @@ def main(argv: list[str] | None = None) -> None:
         for kind, r in delta.run(con, args.frm, args.to).items():
             print(kind, {c: r[c] for c in ("unchanged", "changed", "added", "removed")})
         con.close()
+    elif args.cmd == "update":
+        import json
+
+        from brain import update
+        from brain.redact import mask
+
+        con = db.connect(args.db)
+        s = update.run(con, args.frm, args.to)
+        con.close()
+        for name, p in s["phases"].items():
+            print(mask(f"{name}: {p['wall_s']} s, llm {p['llm']['calls']} calls "
+                       f"({p['llm']['cache_hits']} cached)"))  # fmt: skip
+        print(mask(json.dumps({"counts": s["counts"], "llm_total": s["llm_total"]}, indent=1)))
     elif args.cmd == "facts":
         from brain.facts import show
 
