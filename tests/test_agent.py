@@ -97,7 +97,7 @@ def test_happy_path_renders_evidence_and_traces(dbp: Path, tmp_path: Path) -> No
     assert a.status == "answer" and a.calls == 3 and a.rounds == 1
     assert a.confidence == 0.95 and a.evidence_ids == [LIVE_PROT, SHARING]
     assert "Evidence:" in a.rendered and "Confidence: 0.95 | Release: R1" in a.rendered
-    assert "live |" in a.rendered and "docs |" in a.rendered
+    assert "ui |" in a.rendered and "docs |" in a.rendered
     steps = [json.loads(x) for x in (tmp_path / "tr" / "q-t.jsonl").read_text().splitlines()]
     kinds = [s["step"] for s in steps]
     assert kinds[0] == "pre" and kinds[-1] == "end" and kinds.count("llm") == 3
@@ -111,6 +111,34 @@ def test_planner_prompt_hides_disabled_routes(dbp: Path) -> None:
     assert "- graph:" not in first and "graph (disabled in this run)" in first
     assert "live (not available" in first
     assert a.config == "no-graph" and not any(i.startswith("fact") for i in a.retrieved_ids)
+
+
+def test_round_one_always_searches_crawl_rows_once(dbp: Path, tmp_path: Path) -> None:
+    plan = {"routes": [{"route": "graph", "query": "protected memo guest"}]}
+    run(dbp, Fake([plan, ENOUGH], good_answer()), trace=tmp_path / "tr")
+    steps = [json.loads(x) for x in (tmp_path / "tr" / "q-t.jsonl").read_text().splitlines()]
+    auto = [s for s in steps if s["step"] == "retrieve" and s.get("spec", {}).get("why") == "auto"]
+    assert auto and auto[0]["spec"]["kinds"] == ["ui"] and auto[0]["n_hits"] > 0
+
+
+def test_no_live_disables_only_the_live_route(dbp: Path) -> None:
+    fake = Fake([ROUND1, ENOUGH], good_answer())
+    run(dbp, fake, cfg=ag.config_from_name("no-live"))
+    assert "live (disabled in this run)" in fake.prompts[0] and "- text:" in fake.prompts[0]
+
+
+def test_query_time_observation_is_citable_without_being_stored(dbp: Path) -> None:
+    def investigator(goal: str, role: str, release: str, mode: str) -> dict[str, Any]:
+        return {"observations": [{"source_id": f"live:{release}:r1:1",
+                                  "text": "GET /api/v1/memos/<id> as bob -> 200"}],
+                "error": None}  # fmt: skip
+
+    plan = {"routes": [{"route": "live", "query": "bob reads protected memo", "role": "bob"}]}
+    claims = [{"text": "Bob got 200 on a protected memo.", "evidence_ids": ["live:R1:r1:1"]}]
+    agent = ag.Agent(Retriever(dbp, investigator=investigator),
+                     Fake([plan, ENOUGH], good_answer(claims=claims)))  # fmt: skip
+    a = agent.run("Can bob read it?", ["R1"], qid="q-t")
+    assert a.evidence_ids == ["live:R1:r1:1"] and a.status == "answer"
 
 
 def test_as_of_r1_serves_no_future_or_expired_fact(dbp: Path) -> None:
@@ -272,9 +300,9 @@ def test_rendered_output_never_contains_a_raw_token(dbp: Path) -> None:
     con = db.connect(dbp)
     db.add_source(
         con,
-        source_id="live:R1:pub:guest:tok",
+        source_id="ui:R1:pub:guest:tok",
         release="R1",
-        kind="live_observation",
+        kind="ui",
         path="x",
         title="tok memo",
         text="GET /file?share_token=SECRETabc999 memo -> 200",
@@ -283,7 +311,7 @@ def test_rendered_output_never_contains_a_raw_token(dbp: Path) -> None:
     con.close()
     plan = {"routes": [{"route": "text", "query": "tok memo file"}]}
     claims = [
-        {"text": "In R1 the file link answered 200.", "evidence_ids": ["live:R1:pub:guest:tok"]}
+        {"text": "In R1 the file link answered 200.", "evidence_ids": ["ui:R1:pub:guest:tok"]}
     ]
     a = run(dbp, Fake([plan, ENOUGH], good_answer(claims=claims)))
     assert "SECRETabc999" not in a.rendered and "SECRETabc999" not in json.dumps(a.to_json())

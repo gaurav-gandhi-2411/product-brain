@@ -6,12 +6,12 @@ from pathlib import Path
 from brain import db, retrieve
 
 SHARING = "doc:R1:usage/sharing.mdx#visibility-levels"
-LIVE_PROT = "live:R1:pub:bob:get_memo_protected"
+LIVE_PROT = "ui:R1:pub:bob:get_memo_protected"
 CODE_A = "code:R1:server/a.go@aaaaaaa#CheckA"
 CODE_B = "code:R1:server/b.go@bbbbbbb#CheckB"
 DOC_R2 = "doc:R2:usage/spaces.mdx#spaces"
-LIVE_R2 = "live:R2:pub:bob:get_space_memo"
-OLD_ONLY_LIVE = "live:R1:pub:guest:rss_explore"
+LIVE_R2 = "ui:R2:pub:bob:get_space_memo"
+OLD_ONLY_LIVE = "ui:R1:pub:guest:rss_explore"
 
 
 def _fact(
@@ -32,12 +32,12 @@ def build(path: Path) -> Path:
     src = [
         (SHARING, "R1", "doc", "usage/sharing.mdx", "Sharing > Visibility levels",
          "PROTECTED: any signed-in user on the instance can read it"),
-        (LIVE_PROT, "R1", "live_observation", "GET /api/v1/memos/<id>", "pub/bob: get protected",
+        (LIVE_PROT, "R1", "ui", "GET /api/v1/memos/<id>", "pub/bob: get protected",
          "GET /api/v1/memos/<id> as bob (pub) -> 200"),
-        (OLD_ONLY_LIVE, "R1", "live_observation", "GET /explore/rss.xml", "pub/guest: rss",
+        (OLD_ONLY_LIVE, "R1", "ui", "GET /explore/rss.xml", "pub/guest: rss",
          "GET /explore/rss.xml as guest (pub) -> 200 RSS feed served"),
         (DOC_R2, "R2", "doc", "usage/spaces.mdx", "Spaces", "A SPACE memo is readable by members"),
-        (LIVE_R2, "R2", "live_observation", "GET /api/v1/memos/<id>", "pub/bob: get space memo",
+        (LIVE_R2, "R2", "ui", "GET /api/v1/memos/<id>", "pub/bob: get space memo",
          "GET /api/v1/memos/<id> as bob (pub) -> 403"),
         (CODE_A, "R1", "code", "server/a.go", "server/a.go CheckA", "func CheckA() { Visibility }"),
         (CODE_B, "R1", "code", "server/b.go", "server/b.go CheckB", "func CheckB() { Visibility }"),
@@ -45,11 +45,11 @@ def build(path: Path) -> Path:
     for sid, rel, kind, p, title, text in src:
         db.add_source(con, source_id=sid, release=rel, kind=kind, path=p, title=title, text=text,
                       attrs={"line": 1} if kind == "code" else None)  # fmt: skip
-    _fact(con, 1, "protected memo", "visible_to", "guest: no", 0.95, "R1", "R2", "current", "live",
+    _fact(con, 1, "protected memo", "visible_to", "guest: no", 0.95, "R1", "R2", "current", "ingest",
           [(LIVE_PROT, "as bob -> 200")])  # fmt: skip
     _fact(con, 2, "space memo", "visible_to", "non-member: no", 0.95, "R2", None, "current",
           "live", [(LIVE_R2, "as bob -> 403")])  # fmt: skip
-    _fact(con, 3, "rss feed", "exposes_via", "public memos", 0.95, "R1", "R2", "current", "live",
+    _fact(con, 3, "rss feed", "exposes_via", "public memos", 0.95, "R1", "R2", "current", "ingest",
           [(OLD_ONLY_LIVE, "rss -> 200")])  # fmt: skip
     _fact(con, 4, "private memo", "visible_to", "admin: yes", 0.85, "R1", None, "conflicted",
           "ingest", [(CODE_A, "Role admin may read")])  # fmt: skip

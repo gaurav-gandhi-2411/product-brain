@@ -169,12 +169,12 @@ ROUTE_HELP = {
     "graph": 'known facts "subject | predicate | object" with confidence, evidence ids and any '
     "recorded conflict between sources; also procedures and probe rows ('looked for X, not "
     "found'). query = a few plain keywords.",
-    "text": "full-text search over docs, tests, issues, PRs, code chunks and raw live request "
+    "text": "full-text search over docs, tests, issues, PRs, code chunks and raw crawl request "
     "observations (GET ... as guest -> 401). query = keywords. optional "
-    '"kinds": subset of [doc,test,issue,pr,live_observation,code]. Raw live observations show '
-    "what the running app really answered and are the strongest evidence; their ids end in a "
-    "scenario label such as expiring_share_after or list_comments_public, so a query with "
-    'scenario words and kinds ["live_observation"] works well.',
+    '"kinds": subset of [doc,test,issue,pr,ui,live_observation,code]. ui rows show what the '
+    "running app really answered during the crawl and are the strongest stored evidence; their "
+    "ids end in a scenario label such as expiring_share_after or list_comments_public, so a "
+    'query with scenario words and kinds ["ui"] works well.',
     "image": "search the captions and page text of UI screenshots. query = keywords, optional "
     '"role": guest|alice|bob|admin.',
     "code_rg": "literal search in the source code. query = identifiers or strings separated by "
@@ -534,6 +534,7 @@ class Agent:
         self._steps: list[dict[str, Any]] = []
         self._qid = "adhoc"
         self._t0 = 0.0
+        self._pool_rel: dict[str, str] = {}
 
     # trace -------------------------------------------------------------------------------
     def _trace(self, step: str, **kw: Any) -> None:
@@ -574,7 +575,10 @@ class Agent:
             "SELECT json_extract(attrs, '$.release') FROM node WHERE id = ? AND type = 'Source'",
             (i,),
         ).fetchone()
-        return row[0] if row else None
+        if row:
+            return str(row[0])
+        # a query-time observation lives only in this run's pool until M5 stores it
+        return self._pool_rel.get(i)
 
     def _cards(self, ids: list[str], hits: list[Hit]) -> dict[str, dict[str, str]]:
         spans: dict[str, str] = {}
@@ -601,7 +605,7 @@ class Agent:
             loc = attrs.get("path") or name
             if attrs.get("kind") == "code":
                 loc = f"{attrs.get('path')}:{attrs.get('line')} {attrs.get('symbol', '')}".strip()
-            elif attrs.get("kind") == "live_observation":
+            elif attrs.get("kind") in ("ui", "live_observation"):
                 loc = name
             quote = spans.get(i) or texts.get(i) or ""
             cards[i] = {"type": source_type(i), "location": str(loc),
@@ -653,8 +657,8 @@ class Agent:
                 todo = self._clean_specs(self._default_routes(question, allowed), allowed, ran)
             if rnd == 1 and "text" in allowed:
                 # dev runs showed the planner favouring code and docs queries and skipping the
-                # live request observations, which are the best evidence; always look there once
-                auto = {"route": "text", "kinds": ["live_observation"], "why": "auto",
+                # crawl request observations, which are the best stored evidence; look there once
+                auto = {"route": "text", "kinds": ["ui"], "why": "auto",
                         "query": " ".join(terms(question, 10))}  # fmt: skip
                 todo += self._clean_specs([auto], allowed, ran)
             if not todo:
@@ -689,6 +693,7 @@ class Agent:
             if h.kind == "fact":
                 for i in _fact_ids(h):
                     conf[i] = max(conf.get(i, 0.0), h.confidence)
+        self._pool_rel = {h.source_id: h.release for h in all_hits if h.kind == "live_observation"}
         ctx = Ctx(releases, shown, self._id_release, conf, all_hits, question)
         final = validate(raw, ctx)
         ids = list(dict.fromkeys(i for c in final["claims"] for i in c["evidence_ids"]))

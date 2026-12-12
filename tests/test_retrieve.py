@@ -65,6 +65,23 @@ def test_no_memory_hides_corrections(tmp_path: Path) -> None:
         "share memo friend", ["R1"]))  # fmt: skip
 
 
+def test_no_memory_also_hides_query_time_facts(tmp_path: Path) -> None:
+    p = build(tmp_path / "q.db")  # fact 2 is created_by live; crawl facts are ingest
+    q = "space memo visible protected"
+    on = {h.meta.get("fact_id") for h in rt.Retriever(p, memory=True).graph(q, ["R2"])}
+    off = {h.meta.get("fact_id") for h in rt.Retriever(p, memory=False).graph(q, ["R2"])}
+    assert 2 in on and 2 not in off
+    kept = {h.meta.get("fact_id") for h in rt.Retriever(p, memory=False).graph(q, ["R1"])}
+    assert 1 in kept
+
+
+def test_text_route_serves_crawl_rows_as_ui_and_ignores_live_prefix(r: rt.Retriever) -> None:
+    hits = r.text("protected memo bob", ["R1"], ["ui"])
+    assert hits and {h.kind for h in hits} == {"ui"}
+    assert all(h.source_id.startswith("ui:R1:") for h in hits)
+    assert r.text("protected memo bob", ["R1"], ["live_observation"]) == []
+
+
 def test_probe_is_returned_as_absence_evidence(r: rt.Retriever) -> None:
     hits = r.graph("how do I create a space ui", ["R1"])
     probes = [h for h in hits if h.kind == "probe"]
@@ -77,7 +94,7 @@ def test_text_route_masks_tokens(tmp_path: Path) -> None:
 
     p = build(tmp_path / "k.db")
     con = db.connect(p)
-    db.add_source(con, source_id="live:R1:pub:guest:tok", release="R1", kind="live_observation",
+    db.add_source(con, source_id="ui:R1:pub:guest:tok", release="R1", kind="ui",
                   path="x", title="tok", text="GET /file?share_token=SECRETabc123 -> 200")  # fmt: skip
     con.commit()
     con.close()
@@ -110,7 +127,7 @@ def test_image_route_and_live_fake(tmp_path: Path) -> None:
 
     def fake(goal: str, role: str, release: str, mode: str) -> dict[str, Any]:
         return {
-            "observations": [{"source_id": f"live:{release}:fake", "text": goal}],
+            "observations": [{"source_id": f"live:{release}:r1:1", "text": goal}],
             "error": None,
         }
 
@@ -119,7 +136,7 @@ def test_image_route_and_live_fake(tmp_path: Path) -> None:
     assert img.hits[0].meta["route"] == "/explore"
     assert r.run({"route": "image", "query": "explore", "role": "admin"}, ["R1"]).hits == []
     lv = r.run({"route": "live", "query": "open it", "role": "guest"}, ["R1", "R2"])
-    assert [h.release for h in lv.hits] == ["R1", "R2"] and lv.hits[0].kind == "live"
+    assert [h.release for h in lv.hits] == ["R1", "R2"] and lv.hits[0].kind == "live_observation"
     stub = rt.Retriever(p).run({"route": "live", "query": "x"}, ["R1"])
     assert stub.hits == [] and "not built" in (stub.error or "")
     assert rt.Retriever(p).run({"route": "nope"}, ["R1"]).error

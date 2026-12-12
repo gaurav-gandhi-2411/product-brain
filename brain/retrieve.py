@@ -17,11 +17,12 @@ from brain.redact import mask
 
 MAX_TEXT = 400
 ROUTES = ("graph", "text", "image", "code_rg", "live")
-TEXT_KINDS = ("doc", "test", "issue", "pr", "live_observation", "code")
-KIND_GROUPS = (("live_observation",), ("doc",), ("test",), ("code",), ("issue", "pr"))
+TEXT_KINDS = ("doc", "test", "issue", "pr", "ui", "live_observation", "code")
+# crawl rows (ui) lead; live_observation rows only exist once a query-time run has stored some
+KIND_GROUPS = (("ui", "live_observation"), ("doc",), ("test",), ("code",), ("issue", "pr"))
 PER_GROUP = 3
-# `correction` is what M5 writes; `learned` is what the live investigator will write in M2c.
-MEMORY_CREATORS = ("correction", "learned")
+# facts a query-time run or a person wrote; --no-memory hides them, and procedures too
+MEMORY_CREATORS = ("live", "correction")
 PROBE_BASE = 0.95  # a probe is a live look at the running app
 CODE_GLOBS = ("*.go", "*.ts", "*.tsx", "*.proto", "*.sql", "*.yaml", "*.yml")
 _STOP_WORDS = (
@@ -124,16 +125,15 @@ def ensure_fact_fts(path: str | Path | None = None) -> None:
                 (fid, f"{s} {p.replace('_', ' ')} {o} {blob}"),
             )
         con.commit()
-    # The labels in live ids (expiring_share_after, gone_file_with_share_after) name the scenario
+    # The labels in ui ids (expiring_share_after, gone_file_with_share_after) name the scenario
     # and appear nowhere in the observation text, so they get their own small index.
     con.execute(
         "CREATE VIRTUAL TABLE IF NOT EXISTS source_fts USING fts5("
         "source_id UNINDEXED, name, tokenize='porter unicode61')"
     )
-    ids = [
-        r[0] for r in con.execute("SELECT source_id FROM text_fts WHERE kind = 'live_observation'")
-    ]
-    if con.execute("SELECT count(*) FROM source_fts").fetchone()[0] != len(ids):
+    ids = [r[0] for r in con.execute("SELECT source_id FROM text_fts WHERE kind = 'ui'")]
+    have_ids = {r[0] for r in con.execute("SELECT source_id FROM source_fts")}
+    if have_ids != set(ids):
         con.execute("DELETE FROM source_fts")
         con.executemany(
             "INSERT INTO source_fts(source_id, name) VALUES (?, ?)",
@@ -312,7 +312,7 @@ class Retriever:
         out: list[Hit] = []
         for rel in releases:
             for g in groups:
-                if g[0] == "live_observation":
+                if g[0] == "ui":
                     out += self._by_label(fq, rel, per)
                 kq = ",".join("?" * len(g))
                 rows = self.con.execute(
@@ -331,7 +331,7 @@ class Retriever:
         try:
             ids = self.con.execute(
                 "SELECT source_id FROM source_fts WHERE source_fts MATCH ? AND source_id LIKE ? "
-                "ORDER BY bm25(source_fts) LIMIT ?", (fq, f"live:{rel}:%", per),
+                "ORDER BY bm25(source_fts) LIMIT ?", (fq, f"ui:{rel}:%", per),
             ).fetchall()  # fmt: skip
         except sqlite3.OperationalError:
             return []  # index not built, the plain text search still runs
@@ -341,7 +341,7 @@ class Retriever:
                 "SELECT title, substr(text, 1, 600), path FROM text_fts WHERE source_id = ?", (sid,)
             ).fetchone()
             if r:
-                out.append(Hit(sid, rel, "live_observation", base_conf(sid),
+                out.append(Hit(sid, rel, "ui", base_conf(sid),
                                _clip(f"{r[0]}: {r[1]}"), {"path": r[2], "rank": 0.0, "by": "label"}))  # fmt: skip
         return out
 
@@ -439,7 +439,7 @@ class Retriever:
                     Hit(
                         sid,
                         o.get("release", rel),
-                        "live",
+                        "live_observation",
                         float(o.get("confidence", 0.95)),
                         _clip(str(o.get("text", ""))),
                         {"mode": mode, "role": role},
