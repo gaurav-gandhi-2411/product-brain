@@ -180,7 +180,7 @@ The saving is modest. I expected more. About 70% of the R2 sources are new or ch
 
 The staleness guard has three checks (`tests/test_staleness.py`), run on a fixture and on a copy of the real db: no current fact lacks evidence at its latest release, as-of queries filter correctly in both directions, and every retired fact has `valid_to=R1` and at least one R1 evidence row. Violations on the real db: 0, 0 and 0.
 
-How close is the incremental db to the full rebuild? By exact normalised triple, 212 of 617 incremental facts are in the full db (0.344) and 212 of 544 full facts are in the incremental db (0.390) (`out/compare_R2.json`). That is low. I think it says more about the extractor than about the update, because two haiku runs over the same text with different batches phrase most facts differently. **I did not measure semantic agreement.** That needs a judge or hand labels, and I did not do either. So "the incremental db matches the full rebuild" is not something I can claim. What I can claim is the staleness guard result and the retire, extend and new counts. A known cost: confidence is recomputed from the evidence at the newest release, so R1 queries see the R2 value for facts that live on. I do not keep per-release confidence. There is a TODO in D8.
+How close is the incremental db to the full rebuild? By exact normalised triple, 212 of 617 incremental facts are in the full db (0.344) and 212 of 544 full facts are in the incremental db (0.390) (`out/compare_R2.json`). That is low. I think it says more about the extractor than the update, since two haiku runs with different batches phrase most facts differently. **I did not measure semantic agreement**, so I cannot claim the incremental db matches the full rebuild. I can claim the staleness guard result and the retire, extend and new counts. A known cost: confidence is recomputed from evidence at the newest release, so R1 queries see the R2 value for facts that live on (TODO in D8).
 
 ## 7. The agent
 
@@ -243,7 +243,7 @@ PLAN r2  enough=True
 END      status=answer behaviour=answer_with_conflict calls=3 wall_s=39.2
 ```
 
-The guessed code identifier found nothing, 0 hits. That empty result is information: no such field exists. The graph route returned the three doc claims and the recorded conflict, and the image route returned the admin settings screenshots, which show no such control. Round 2 judged the evidence enough, and the answer was "no such setting in 0.30, three docs pages say there is one", which is the gold behaviour. The first route was wrong in the sense that it guessed a name and missed. The loop still worked because the other routes in the same round did not depend on the guess. What the loop did not do is write a `not_found` probe for the empty code search (the dev score `absent_probe` is 0.0 in the baseline).
+The guessed identifier found nothing, which is information: no such field exists. The graph route returned the doc claims and the recorded conflict, and the image route returned admin settings screenshots with no such control. Round 2 judged the evidence enough, and the answer ("no such setting in 0.30, three docs pages say there is one") is the gold behaviour. The loop worked because the other routes did not depend on the guess. It did not write a `not_found` probe for the empty search (`absent_probe` is 0.0 in the baseline).
 
 **q-034, "Can I protect a 0.30 share link with a password?"** Gold behaviour is unknown, with "no password field on MemoShare" as the missing item. Round 1 ran four routes and got 23, 9, 10 and 16 hits. The code route searched `MemoShare share password` and returned `MemoService` rows from the proto, not the `MemoShare` message.
 
@@ -258,7 +258,7 @@ RETR r3 code_rg n=10 ids: ...#MemoShare, ...#CreateMemoSh...
 END      status=unknown behaviour=unknown calls=4 wall_s=50.09
 ```
 
-The code route returned ten hits every time, so a hit count says nothing about whether the hits help. It took until round 3 to get the `MemoShare` message into the pack. The answer was "I found no sign that a 0.30 share link can be password-protected" with the options that do exist, and the status matches the gold. So the fix worked, late, and it spent the whole three-round budget to do it. The cheaper fix is a deterministic one: when a question names a message or symbol the slice map knows, the code route should look up the symbol first and run `rg` second. I did not build that.
+The code route returned ten hits every time, so a hit count says nothing about whether the hits help. The `MemoShare` message reached the pack only in round 3. The answer matched the gold status, late, after spending the whole three-round budget. A cheaper fix is deterministic: when a question names a symbol the slice map knows, look the symbol up first and run `rg` second. I did not build that.
 
 ## 8. Consumers: test author and triager
 
@@ -285,15 +285,15 @@ The final check on the 12 R1-side live questions has two readings. A "reader" re
 | reader | 2 | 6 | 4 | 5.0 | missed |
 | strict | 3 | 8 | 1 | 7.0 | met |
 
-The 8 R2-only live questions score 0.5 (reader) and 3.5 (strict) against the R2 build. So by the reader reading I missed my own target, and that is the harsher of the two readings. I count strict as meeting the target and reader as missing it, and I report both. I stopped revising there. Another round of rewrites would be me shaping the questions to the brain I had, and the set was already frozen twice over. The consequence is that live-kind accuracy in `out/results.md` is split by this file: a live question that a reader could answer from stored rows is not a clean test of the live route.
+The 8 R2-only live questions score 0.5 (reader) and 3.5 (strict) against the R2 build. So by the reader reading I missed my own target, and that is the harsher of the two readings. I report both. I stopped revising there, because another round would be shaping the questions to the brain I had. Live-kind accuracy in section 10 is split by this file: a live question a reader could answer from stored rows is not a clean test of the live route.
 
 ### The triage set
 
 I rebuilt this set once as well. The first version had 13 bugs and exactly one regression, off the visibility slice, so a triager could score 12 of 13 by never saying "regression". The second set (`eval/bugs.json`, sha256 `c1ac51e8e170a728dfbf04191a74a1673cb4ff99a47d8958fc0615e58d598de6`) has 21 real reports: 11 `bug_not_regression`, 4 `expected`, 3 `duplicate`, 3 `regression`. The majority class is 11 of 21, 52%. I report per-label recall for that reason.
 
-The three regressions I reproduced on running containers (`eval/bug_repro/`): #6419 (deleting a memo leaves its comments, worked at R1, broken at R2), #6399 (a YouTube link preview, same shape), and #6603 (the 26.11 migration aborts on MariaDB, which exists only from 26.11.1). #6603 is not an R1 versus R2 diff. R1 and R2 both work. I kept it because R1 works and the bug is after R1, as the brief allows. **None of the three is in the visibility slice.** I searched the 2026-09-19 to 2026-12-11 window for in-slice ones: 237 commits by title, the bodies of 135 merged PRs, about 30 issue keywords and the release notes of 26.10.0 to 26.11.3. The in-slice fixes I found were already broken at R1. Because there are no 0.31.x releases, "regression" means regression against R1 facts, not against the version a reporter ran.
+The three regressions I reproduced on running containers (`eval/bug_repro/`): #6419 (deleting a memo leaves its comments, worked at R1, broken at R2), #6399 (a YouTube link preview, same shape), and #6603 (the 26.11 migration aborts on MariaDB, which exists only from 26.11.1). #6603 is not an R1 versus R2 diff: R1 and R2 both work and the bug appears later. **None of the three is in the visibility slice.** I searched for in-slice ones: 237 commits by title, the bodies of 135 merged PRs, about 30 issue keywords and the release notes of 26.10.0 to 26.11.3. The in-slice fixes I found were already broken at R1. With no 0.31.x releases, "regression" means against R1 facts, not the version a reporter ran.
 
-The `bug_not_regression` label has a defence. Each such item has a one-line reason in the file, and where I could run the bug, R1 shows it (`repro.r1 = fails`) or the feature is absent (404). A triager that says "regression" for a bug that was already there is wrong in a way a QA lead would notice, because the fix then lands in the wrong place. The weaknesses are in `eval/bugs.README.md`, including that two duplicates are off-slice and two `expected` labels rest on soft evidence.
+Each `bug_not_regression` item has a one-line reason in the file, and where I could run the bug, R1 shows it or the feature is absent. Calling an old bug a regression sends the fix to the wrong place. The weaknesses are in `eval/bugs.README.md`: two duplicates are off-slice and two `expected` labels rest on soft evidence.
 
 ### Scoring
 
@@ -335,35 +335,24 @@ Live questions split by the leak class from section 9. "Reader A" means a compet
 | reader A | 0.56 (n=8) | 0.50 | 0.44 | 0.44 | 0.50 (n=3) | 0.55 (n=11) |
 | reader P or N | 0.25 (n=2) | 0.25 | 0.25 | 0.25 | 0.36 (n=7) | 0.33 (n=9) |
 
-Deterministic checks on all configurations: `ids_exist`, `release_ok` and `stale_free` are 1.00 everywhere, so no answer cited a missing id, a wrong release or a stale fact. `recall_cited` is 0.32 for full R1+R2. The agent still retrieves gold sources it does not cite.
+Deterministic checks: `ids_exist`, `release_ok` and `stale_free` are 1.00 in every configuration. `recall_cited` is 0.32 for full R1+R2.
 
-The judges agree weakly. Cohen's kappa is 0.314 and raw agreement 0.549 over 175 answers that both judged. 35 of the 67 combined answers are disputed and take half credit. Both judges agree with my stored label on 5 of 5 calibration items. The calibration set is too small to say more than that they are not random.
+The judges agree weakly: kappa 0.314, raw agreement 0.549 over 175 answers. 35 of the 67 combined answers are disputed and take half credit. Both judges match my stored label on 5 of 5 calibration items, which is too few to say more than that they are not random.
 
 What this shows, plainly:
 
-- **The ablations show no meaningful effect at this n and judge noise.** The R2 accuracies span 0.50 to 0.53 across four configurations on 36 questions, with kappa near 0.3 and half credit on the disputed answers. That gap is inside noise.
-- **no-graph scored slightly higher than full** (0.53 against 0.51). I do not read that as the graph hurting. I read it as no measured benefit from the graph in this run.
-- **no-live against full:** no correct-to-wrong flip. One wrong-to-correct flip, q-006, with the same routes and the same behaviour in both runs, so it is a grading difference and not a result of dropping the live route. no-graph and no-memory have no correct-to-wrong or wrong-to-correct flips.
-- **no-memory could not matter.** The db used for these runs has no facts created by `live` or `correction`: a read-only query on `brain.db` gives 0 such facts (all 722 rows are `ingest`). Memory had nothing to read, so the ablation was a no-op by construction. Its differences from full are rerun noise.
-- **The live questions are partly answerable from stored rows.** Eight of the ten live questions at R2 are reader class A, which scored 0.56 with the live route and 0.44 without. Those are not a clean test of the live route, so the live route may not be needed for them. The two reader P or N questions at R2 scored 0.25 in every configuration.
-- **The full@R2 run's rows were carried over from an earlier pass.** Its run wall is 0.0 s and its tokens per question are about ten times the others. Its calls, wall time and tokens are not comparable with the other configurations. This is an inference, as `out/results.md` says, not something I verified.
-- **Test split.** The test split was launched once, errored mid-run on the usage limit, and was rerun with no agent code changes in between (`git diff --stat 653024b..HEAD` over the agent, retrieve, pack, render, evalrun, score_det and llm modules is empty at scoring time; `llm.py` changed in 99ffc73 before the rerun to cut token use, which does not change prompts or cache keys). The first M6 pass used the old `llm.py`. Test-split accuracy for the combined run is 0.52 over 28 questions.
-
-The leak-class and judge numbers carry the same caveat as the rest: one run per configuration, no variance estimate.
+- **The ablations show no meaningful effect at this n and judge noise (kappa 0.31).** R2 accuracy spans 0.50 to 0.53 across four configurations on 36 questions. no-graph scored slightly higher than full. I read that as no measured benefit from the graph, not as harm.
+- **Flips.** No ablation has a correct-to-wrong flip. One wrong-to-correct flip, q-006 under no-live, where the traces show the same routes and 8 retrievals in both runs.
+- **no-memory could not matter.** A read-only query on `brain.db` returns 0 facts with `created_by` in (`live`, `correction`). All 722 are `ingest`. Memory had nothing to read.
+- **Live questions are partly answerable from stored rows.** Eight of the ten R2 live questions are reader class A, so the live route may not be needed for them. They are not a clean test of it.
+- **The full@R2 rows were carried over from an earlier pass** (run wall 0.0 s, about ten times the tokens of the other configs, an inference as `out/results.md` says). Its calls, wall and tokens are not comparable.
+- **Test split.** The test split was launched once, errored mid-run on the usage limit, and was rerun with no agent code changes in between (`git diff --stat 653024b..HEAD` over the agent, retrieve, pack, render, evalrun, score_det and llm modules is empty at scoring time; `llm.py` changed in 99ffc73, before 653024b, to cut token use, which does not change prompts or cache keys). The first M6 pass used the old `llm.py`.
 
 ### Dev-split runs before the final pass
 
 These are from the dev split only, measured, deterministic scorer, `brain eval --split dev`.
 
-| Run | Questions | behaviour_exact | calls per question | Artifact |
-|---|---|---|---|---|
-| R1 dev baseline | 19 | 0.368 | 3.684 | `out/eval/dev_base_r1/det_scores.json` |
-| R1 dev after one tuning round (commit 997776f) | 19 | 0.421 | 3.737 | `out/eval/dev_t1_r1/det_scores.json` |
-| R2 dev baseline | 20 | 0.50 | 3.9 | `out/eval/dev_base_r2/det_scores.json` |
-
-The one tuning round moved R1 dev `behaviour_exact` from 0.368 to 0.421. That is 7 of 19 questions to 8 of 19, so one question. Calls per question rose slightly, from 3.68 to 3.74. I do not claim this is more than noise, and I did not repeat the run. `behaviour_loose` stayed at 0.632 in both. Mean wall time per question in the R1 dev baseline was 67.8 s (`wall_s` in the same artifact), which includes live questions that open a container. The cited-evidence recall is the weak number. `recall_cited` is 0.302 in the baseline and `recall_retrieved` is 0.917, so the agent often retrieves the gold source and fails to cite it.
-
-The R2 tuning rerun hit the usage limit and finished with 8 errors of 20 (`out/eval/dev_t1_r2/det_scores.json`). It is not comparable to the R2 baseline and I do not use it.
+The R1 dev baseline (19 questions, `out/eval/dev_base_r1/det_scores.json`) had `behaviour_exact` 0.368. After one tuning round (commit 997776f, `out/eval/dev_t1_r1/det_scores.json`) it was 0.421, one question out of 19. That is noise and I did not repeat it. Mean wall per question in the R1 dev baseline was 67.8 s, with live questions opening a container. `recall_cited` is 0.302 and `recall_retrieved` 0.917, so the agent often retrieves the gold source and does not cite it. The R2 tuning rerun hit the usage limit with 8 errors of 20 (`out/eval/dev_t1_r2/det_scores.json`) and I do not use it.
 
 ### Triage on the 21 bugs
 
@@ -381,19 +370,19 @@ Source: `out/triage_report.md`, `out/triage2_report.md`, diagnosis in `docs/tria
 | expected | 4 | n/a | 0.00 | 0.00 | 0.00 |
 | bug_not_regression | 11 | 0.62 | 0.91 | 0.69 | 0.82 |
 
-Why v1 missed (`docs/triage_diagnosis.md`, 7 bugs rebuilt without a model call): issue and PR rows took 38 to 88 percent of the 1,500-token budget and docs were cut last. The rubric never told it to weigh design intent. For the three regressions the brain holds no R1 behaviour fact at all. Two `expected` bugs, bug-10 (pinned memos) and bug-18 (PDFs), have no intent text anywhere in the brain, so no context change can reach them.
+Diagnosis (`docs/triage_diagnosis.md`, 7 bugs, no model call): issue and PR rows took 38 to 88 percent of the 1,500-token budget and docs were cut last. The rubric never told v1 to weigh design intent. For the three regressions the brain holds no R1 behaviour fact.
 
-v2 run: 10 of the 21 bugs reached the gate (brain insufficient) and 8 were reproducible, giving 16 live investigations. 117 model calls (10 cached), 266,774 tokens in, 29,452 out, 598 s wall, sonnet. v1: 21 calls (18 cached), 82,596 tokens in, 9 s wall, mostly cached.
+v2 run: 10 of 21 bugs reached the gate, 8 were reproducible, 16 live investigations. 117 model calls (10 cached), 266,774 tokens in, 29,452 out, 598 s wall, sonnet. v1: 21 calls (18 cached), 82,596 tokens in, 9 s wall.
 
-Three caveats. v2 was designed after I saw v1 on the same 21 bugs, and there is no held-out set, so the v2 number is optimistic. One bug moves accuracy by 4.8 points. The sufficiency test had three measurement defects, which I fixed after running it read-only over all 21 bugs, with no threshold tuned. bug-10 and bug-18 have no intent text anywhere in the brain.
+Three caveats. v2 was designed after I saw v1 on the same 21 bugs, with no held-out set, so its number is optimistic, and one bug moves accuracy by 4.8 points. I fixed three defects in the sufficiency test after inspecting all 21 bugs, with no threshold tuned. bug-10 (pinned memos) and bug-18 (PDFs) have no intent text anywhere in the brain, so no context change can reach them.
 
-Conclusion: neither version beats the majority baseline. Both miss all three regressions. None of the three regressions is in the visibility and sharing slice. The value of the triager as built is not demonstrated. What the run does show is that the evidence-packing path and the live reproduction loop work end to end.
+Neither version beats the majority baseline. Both miss all three regressions, and none of the three is in the visibility and sharing slice. The value of the triager as built is not demonstrated. The run shows that evidence packing and the live reproduction loop work end to end.
 
 ### Live findings kept, a rerun, and one correction
 
 Source: `out/m5_demo.md`, `out/m5_retriage.json`. All of it ran on copies of the db. `brain.db` was only read.
 
-- **Live findings as facts.** The v2 triage run wrote 106 facts with `created_by='live'` from 69 observation ids: 39 retired at R1 (seen at R1 only), 24 open from R1 (seen at both), 43 from R2. I demonstrated persistence through the triager's live pair. `brain ask` does not persist: only `triage2.py` calls `persist`, and the agent keeps a query-time observation in the run's own pool. There is no `brain ask --learn`.
+- **Live findings as facts.** The v2 triage run wrote 106 facts with `created_by='live'`: 39 retired at R1, 24 open from R1, 43 from R2. I demonstrated persistence through the triager's live pair. `brain ask` does not persist: only `triage2.py` calls `persist`, and the agent keeps query-time observations in its own pool.
 - **A rerun skips the live look.** Same two bugs triaged twice:
 
 | bug | run | model calls | investigations | tokens in / out | wall s | label |
@@ -403,10 +392,10 @@ Source: `out/m5_demo.md`, `out/m5_retriage.json`. All of it ran on copies of the
 | bug-20 | first | 11 | 2 | 23,041 / 3,605 | 62.9 | bug_not_regression |
 | bug-20 | second | 1 | 0 | 4,543 / 410 | 0.2 | bug_not_regression |
 
-Labels are unchanged. bug-20's 0.2 s is a cache hit and not a real latency. The second run runs with memory on and finds matches in the stored facts, so the sufficiency test passes and the gate is not reached. Part of bug-19's R1 matches may come from other bugs' runs, since the test is not restricted to one report. Two bugs is a demonstration, not a rate.
+Labels are unchanged. bug-20's 0.2 s is a cache hit, not a real latency. The second run reads stored facts with memory on, so the sufficiency test passes and the gate is skipped. Some of bug-19's matches may come from other bugs' runs. Two bugs is a demonstration, not a rate.
 
-- **`brain correct`.** On q-006 (`m6_r2_full`, both judges `wrong`) the agent said a comment on a public memo is public. Gold: it defaults to private. I corrected fact 140 with text I wrote from the gold answer and the R2 docs. No maintainer checked it. The new answer moved toward gold: saved as private, only bob visible, but it adds "plus an instance admin", the model's own reading of a live observation, so it is still not right. Negative case: a false correction on a share-link fact (`fact:304`) was rejected. The answer stayed "No", because ui, code and doc evidence all agree with the old fact. A correction beats weak evidence and not strong evidence.
-- **Procedure replay is cut and not built.** The parameterised Playwright script on the third run does not exist.
+- **`brain correct`.** On q-006 (both judges `wrong`) the agent said a comment on a public memo is public. Gold: it defaults to private. I corrected fact 140 with text I wrote from the gold answer and the R2 docs. No maintainer checked it. The answer moved toward gold (private, only bob) but adds "plus an instance admin", the model's own reading, so it is still not right. Negative case: a false correction to `fact:304` was rejected and the answer stayed "No", because ui, code and doc evidence agree with the old fact. A correction beats weak evidence, not strong evidence.
+Procedure replay (a parameterised Playwright script on the third run) is cut and not built, see section 11.
 
 ### Test generation
 
@@ -416,9 +405,9 @@ Source: `out/tests/RUN.md`. One feature only: a share link on a memo, against R2
 
 Deep on the visibility slice, live investigation and change tracking. Cut, with reasons:
 
-- **Procedure replay.** The investigator emits a replay trace with parameterised steps, and a signature to detect repeats. The replayer that runs a saved procedure with no planning call is not built, so the third-run script never ran. There are seven `procedure` questions in the set, and without replay they test what the agent knows, not what it saved. The time went to the live route and the update.
-- **Three repeats cut to one.** The spec called for three repeats of the full R2 run to show variance. I run each config once. Every difference in the results is a single-run difference and I say so wherever I report one.
-- **Usage-limit pauses and token burn.** The build hit four five-hour usage-limit pauses and then a weekly limit. The pauses forced several of the cuts, and the R2 dev tuning rerun above is one visible casualty. I count the pauses from my own session, not from a logged file. A probable cause is that every `claude -p` call carried the harness context. A scratch probe of three identical tiny haiku prompts measured 84,954, 84,951 and 98,399 input tokens. After adding `--strict-mcp-config --setting-sources "" --disable-slash-commands` and running from a clean working directory (commit 99ffc73), all three measured 650. One sonnet call after the fix measured 617, and I have no before measurement for sonnet. The same overhead shows in the R1 extraction: 6,274,518 input tokens over 62 calls, about 100k per call (`docs/facts_r1.md`). The probe was a scratch script and is not committed, so those probe figures can be checked only by rerunning the idea. Two consequences. The notional costs earlier in this document (2.758 USD for R1 extraction, 4.005 USD incremental and 4.543 USD full at R2) and the token counts in `docs/update_r2.md` include that overhead. The incremental against full saving ratios are unaffected, because both runs paid it per call, but the absolute token counts are inflated. Token columns in the results above mix runs from before and after the fix, so I do not compare them across configurations.
+- **Procedure replay.** The investigator emits a replay trace with parameterised steps, and a signature to detect repeats. The replayer that runs a saved procedure with no planning call is not built. The seven `procedure` questions test what the agent knows, not what it saved. The time went to the live route and the update.
+- **Three repeats cut to one.** The spec called for three repeats of the full R2 run. I run each config once, so every difference is a single-run difference.
+- **Usage-limit pauses and token burn.** The build hit four five-hour usage-limit pauses and then a weekly limit. The pauses forced several of the cuts, and the R2 dev tuning rerun above is one visible casualty. I count the pauses from my own session, not from a logged file. Probable cause: every `claude -p` call carried the harness context. A scratch probe of three identical tiny haiku prompts measured 84,954, 84,951 and 98,399 input tokens. After adding `--strict-mcp-config --setting-sources "" --disable-slash-commands` and a clean working directory (commit 99ffc73), all three measured 650. One sonnet call after the fix measured 617, with no before figure. R1 extraction shows the same overhead: 6,274,518 input tokens over 62 calls, about 100k per call (`docs/facts_r1.md`). The probe was a scratch script and is not committed. The notional costs earlier in this document (2.758 USD, 4.005 USD incremental, 4.543 USD full) and the token counts in `docs/update_r2.md` include that overhead. The incremental against full saving ratios are unaffected, since both paid it per call, but absolute token counts are inflated. Token columns in the results mix runs from before and after the fix.
 - **Semantic agreement** between the incremental and full rebuild was not measured, see section 6.
 - **Per-release confidence** is not implemented. A TODO in D8.
 - **`brain.db` share tokens are masked.** The committed copy is `data/brain_public.db`, produced by `scripts/export_public_db.py`, which runs `brain.redact.mask` over every text column and refuses to write if any value still matches. The root `brain.db` is not committed. The masking means a reader cannot replay a stored share URL, which is the point.
@@ -429,11 +418,12 @@ Deep on the visibility slice, live investigation and change tracking. Cut, with 
 
 In order.
 
-1. **A per-question measure of semantic agreement and an answer-level check on updates.** Right now I can say the update is cheaper by 16.5% of wall time and I cannot say it is as good. Exact-triple agreement of 0.34 and 0.39 is a number I cannot interpret. A hand-labelled sample of 100 facts, or a judge calibrated on 20 of them, would turn it into a real number. This comes first because every other claim about the update rests on it.
-2. **Make the code route symbol-aware and write `not_found` probes.** The q-034 trace shows three rounds spent on a lookup that a symbol table answers in one step. The q-028 trace shows an empty search that never became a probe, and `absent_probe` is 0.0 on dev. The brain has the schema for absence and the agent does not write to it. Fixing both should help the unknown and adversarial kinds. On R1 dev the adversarial kind scores 0.2 on 5 questions and unknown 0.5 on 2 (`out/eval/dev_base_r1/det_scores.json`), too few to be sure of anything.
-3. **A real procedure replayer, then the investigator that can click.** Replay is the cheapest route to a repeatable live answer, and it is what the spec asked for. After that, a click-and-wait tool, because the R2 smoke b failed on a flow only the UI performs.
+1. **A measure of semantic agreement between the update and a rebuild.** I can say the update is cheaper by 16.5% of wall time and not that it is as good. Exact-triple agreement of 0.34 and 0.39 is a number I cannot interpret. A hand-labelled sample of 100 facts, or a judge calibrated on 20 of them, would fix that. It comes first because every other claim about the update rests on it.
+2. **Make the code route symbol-aware and write `not_found` probes.** The q-034 trace shows three rounds spent on a lookup a symbol table answers in one step. The q-028 trace shows an empty search that never became a probe. The agent does not write to the absence schema.
+3. **Fix the triager's evidence, then the judges.** Give the brain intent text for the bugs that have none, and build a held-out bug set. Then a third judge or hand labels on the 35 disputed answers, since kappa 0.31 limits every accuracy figure above.
+4. **A procedure replayer, then an investigator that can click.** The R2 smoke b failed on a flow only the UI performs.
 
-I put the measurement first because I would rather know what I have than add capability on top of a number I cannot read.
+I put measurement first because I would rather know what I have than add capability on top of a number I cannot read.
 
 ## 13. What I do not defend
 
@@ -441,8 +431,7 @@ I put the measurement first because I would rather know what I have than add cap
 - The question set is 67 questions, 28 of them in test. Per-kind test accuracy is computed over about 4 questions per kind on average. Differences of one question will look like effects.
 - The leak check missed the reader target on the R1 live questions.
 - The triage set has three regressions, none in the slice. Neither triager beats the majority baseline and both miss all three. I do not claim the triager works.
-- The ablations (graph, live, memory) show no effect I can separate from noise, and no-memory could not matter because the db had no live or correction facts.
-- The judges agree at kappa 0.314. Accuracy is consensus with half credit for 35 of 67 answers.
+- The ablations show no effect I can separate from noise. Judge kappa is 0.314 and 35 of 67 answers take half credit.
 - One run per config. No variance estimate.
 - A tuning round that moved dev by one question.
 - Only 34 of 617 R2 facts have evidence from two or more source types, and the target of 15 facts with three types was missed. Cross-source agreement claims apply to that small minority.
