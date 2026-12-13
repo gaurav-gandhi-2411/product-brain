@@ -119,6 +119,8 @@ Flips use consensus labels on questions both runs answered and both judges grade
 | no-memory@R2 | 36 | 3.75 | 22.1 | 272110 | 268.8 |
 | full@R1 | 31 | 3.71 | 29.7 | 167460 | 335.5 |
 
+Note: run wall 0.0 s and the token count for full@R2 reflect rows carried over from a pass made before the llm.py token fix, so calls, wall and tokens for that row are not comparable with the other configs; accuracy columns are unaffected.
+
 Source: measured; out/eval/<run>/answers.jsonl and run.json. The answering runs share a machine with other jobs, so wall times are indicative.
 
 ## Judges

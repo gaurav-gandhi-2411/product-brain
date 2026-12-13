@@ -543,6 +543,12 @@ def render_results(
         cost_table(runs),
         "",
         (
+            "Note: run wall 0.0 s and the token count for full@R2 reflect rows carried over "
+            "from a pass made before the llm.py token fix, so calls, wall and tokens for that "
+            "row are not comparable with the other configs; accuracy columns are unaffected."
+        ),
+        "",
+        (
             "Source: measured; out/eval/<run>/answers.jsonl and run.json. The answering runs share "
             "a machine with other jobs, so wall times are indicative."
         ),
