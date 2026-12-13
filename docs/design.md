@@ -123,6 +123,8 @@ The reason to canonicalise is that a graph hit can say "docs, code and the runni
 | R2, incremental update | 617 | 34 | 10 |
 | R2, full rebuild | 544 | 32 | 11 |
 
+The count is exact in this sense. A fact counts if it is valid at the release (`valid_from` at or before it, `valid_to` empty or at or after it; a retired fact has an earlier `valid_to`, so it drops out). Its source types are the distinct types of the evidence whose source exists at that release: the source carries that release, or it is an issue or PR from an earlier release that the release did not fetch again. Types are doc, code, test, ui and issue, with PRs counted as issues, and live observations or corrections count as one live type. This is `asof.types_at` in `brain/asof.py`, and the figures sit in `out/update_R2_stats.json` and `docs/update_r2.md`. A looser count over all evidence regardless of release gives a larger number, which is why I do not use it.
+
 My target was 15 facts with three or more source types. I missed it: 10 at both releases, 11 in the full rebuild. I did not force merges to get to 15. Cross-source joining is thin. Facts that exist in a doc and in the code are usually phrased differently, and the closed vocabulary does not cover the keyed audience objects (`guest: yes`, `admin: yes`) that carry most of the visibility claims. `docs/canon_r1.md` lists what I would try next. I report no single-type share, because I have no release-filtered figure for it in a file.
 
 ## 5. Conflicts: where the docs disagree with the app
