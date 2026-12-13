@@ -133,6 +133,8 @@ def make_batches(chunks: list[Chunk]) -> list[list[Chunk]]:
 def vocab_block() -> str:
     lines = []
     for name, d in predicates().items():
+        if d.get("live_only"):
+            continue  # written by the live investigator, keeps the extraction prompt unchanged
         lines.append(f"- {name} [{d['shape']}]: {d['meaning']}")
     return "\n".join(lines)
 

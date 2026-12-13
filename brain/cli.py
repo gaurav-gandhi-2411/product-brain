@@ -127,6 +127,9 @@ def main(argv: list[str] | None = None) -> None:
     tr = sub.add_parser("triage", help="label the 21 frozen bug reports from the R2 brain")
     tr.add_argument("--db", default=None)
     tr.add_argument("--model", default="sonnet")
+    tr.add_argument("--v2", action="store_true",
+                    help="doc reserve plus live reproduction, on a temp copy of the db")  # fmt: skip
+    tr.add_argument("--only", nargs="*", default=None, help="bug ids, for a partial v2 run")
     tg = sub.add_parser("testgen", help="write and run a Playwright test for one feature")
     tg.add_argument("--feature", required=True)
     tg.add_argument("--release", default="R2")
@@ -147,6 +150,13 @@ def main(argv: list[str] | None = None) -> None:
         from brain import triage
         from brain.redact import mask
 
+        if args.v2:
+            from brain import triage2
+
+            res = triage2.run_triage2(src_db=args.db, model=args.model, only=args.only)
+            print(mask(f"v2 accuracy {res['metrics']['accuracy']} n={res['metrics']['n']} "
+                       f"run {res['run']}"))  # fmt: skip
+            return
         res = triage.run_triage(db_path=args.db, model=args.model)
         print(mask(f"accuracy {res['metrics']['accuracy']} n={res['metrics']['n']} "
                    f"run {res['run']}"))  # fmt: skip

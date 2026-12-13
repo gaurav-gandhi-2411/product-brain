@@ -95,3 +95,12 @@ intended_behavior:
   shape: single
   compare: false
   meaning: 'a maintainer or design note says this is how it should work. docs win over code here.'
+# written from live investigations (brain/triage2.py), never offered to the extractor
+observed_response:
+  shape: set
+  live_only: true
+  meaning: 'a live request or page open got this status at a release. subj is the request.'
+observed_finding:
+  shape: set
+  live_only: true
+  meaning: 'a live investigation reported this finding about the goal it was given.'
