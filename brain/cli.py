@@ -131,6 +131,8 @@ def main(argv: list[str] | None = None) -> None:
     tg.add_argument("--feature", required=True)
     tg.add_argument("--release", default="R2")
     tg.add_argument("--db", default=None)
+    sc = sub.add_parser("score", help="judge the m6 runs blind and write out/results.md")
+    sc.add_argument("--force", action="store_true", help="score even if out/m6.log is not done")
     s = sub.add_parser("stats", help="latency and cost numbers for one finished eval run")
     s.add_argument("run_name")
     args = ap.parse_args(argv)
@@ -152,6 +154,14 @@ def main(argv: list[str] | None = None) -> None:
         from brain import testgen
 
         testgen.run_testgen(args.feature, args.release, args.db)
+    elif args.cmd == "score":
+        from brain import score
+
+        log = score.OUT / "m6.log"
+        tail = log.read_text(encoding="utf-8").strip().splitlines()[-1:] if log.exists() else []
+        if tail != ["done"] and not args.force:
+            raise SystemExit("out/m6.log does not end in 'done'; the runs are still going")
+        print(score.score_all(writers=score.default_writers()))
     elif args.cmd == "stats":
         import json
 
