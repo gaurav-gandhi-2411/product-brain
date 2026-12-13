@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
+import sqlite3
+import tempfile
 import time
+from collections.abc import Iterator
 from pathlib import Path
 
 from brain import db
@@ -52,16 +56,33 @@ def build(
     return out
 
 
+@contextlib.contextmanager
+def scratch_copy(path: str | Path) -> Iterator[Path]:
+    """Yield a temp copy of a sqlite file; the original is only read, never rewritten."""
+    with tempfile.TemporaryDirectory(prefix="brain_ask_", ignore_cleanup_errors=True) as d:
+        dst = Path(d) / Path(path).name
+        src = sqlite3.connect(f"file:{Path(path).resolve().as_posix()}?mode=ro", uri=True)
+        con = sqlite3.connect(dst)
+        src.backup(con)
+        src.close()
+        con.close()
+        yield dst
+
+
 def _ask(args: argparse.Namespace) -> None:
     from brain import agent, retrieve
     from brain.evalrun import OUT_TRACES
 
     cfg = agent.Config(no_graph=args.no_graph, no_live=args.no_live, no_memory=args.no_memory)
-    retrieve.ensure_fact_fts(args.db)
-    ag = agent.build_agent(cfg, db_path=args.db, trace_dir=OUT_TRACES / "ask")
-    qid = "ask-" + hashlib.sha256(args.question.encode("utf-8")).hexdigest()[:8]
-    ans = ag.run(args.question, agent.releases_for_scope(args.release), qid=qid)
-    ag.r.close()
+    # a db given with --db (the committed public one) is never written: connect() and the
+    # search-table build both write, so they run on a temp copy
+    use_copy = args.db is not None and Path(args.db).resolve() != db.DEFAULT_DB.resolve()
+    with scratch_copy(args.db) if use_copy else contextlib.nullcontext(args.db) as path:
+        retrieve.ensure_fact_fts(path)
+        ag = agent.build_agent(cfg, db_path=path, trace_dir=OUT_TRACES / "ask")
+        qid = "ask-" + hashlib.sha256(args.question.encode("utf-8")).hexdigest()[:8]
+        ans = ag.run(args.question, agent.releases_for_scope(args.release), qid=qid)
+        ag.r.close()
     print(ans.rendered)
     print(f"-- {ans.status}, {ans.rounds} retrieval rounds, {ans.calls} model calls, "
           f"{ans.wall_s:.1f} s, trace out/traces/ask/{qid}.jsonl")  # fmt: skip
