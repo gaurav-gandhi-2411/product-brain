@@ -115,16 +115,15 @@ The 406 facts had the same claim written several ways. "never, when no expire ti
 
 The result: 406 facts became 357 at R1 (352 after canon, plus 5 doc-versus-app pairs imported from the conflict step). The model merged 15 classes and absorbed 20 facts, with 11 exact duplicates merged before it. I spot-checked 15 of the 26 merged facts by reading the original objects, with `random.Random(42)`. All 15 were correct. That is a small sample, and an earlier sample from a first run had one wrong merge, where a canonical phrase dropped the condition "when share_token is sent". The guards check polarity and numbers, not qualifiers, so they would not have caught it. I wrote that down in `docs/canon_r1.md` and did not tighten the prompt.
 
-The reason to canonicalise is that a graph hit can say "docs, code and the running app agree". How well did that work? I counted facts with evidence from at least two source types, over all evidence a fact has, with issues and PRs counted as one type, from the committed `data/brain_public.db`:
+The reason to canonicalise is that a graph hit can say "docs, code and the running app agree". How well did that work? I count facts with evidence from at least two source types, using only evidence that exists at that release, with issues and PRs counted as one type (`docs/update_r2.md`, `out/update_R2_stats.json`, `out/rebuild_R2_stats.json`):
 
-| Release | Facts valid | >= 2 source types | >= 3 source types | Single-type |
-|---|---|---|---|---|
-| R1 | 357 | 45 | 14 | 87.4% |
-| R2 | 617 | 47 | 15 | 92.4% |
+| Build | Facts valid | >= 2 source types | >= 3 source types |
+|---|---|---|---|
+| R1 | 357 | 35 | 10 |
+| R2, incremental update | 617 | 34 | 10 |
+| R2, full rebuild | 544 | 32 | 11 |
 
-(Measured by a read-only query over `data/brain_public.db`, same data as the root `brain.db`. `docs/canon_r1.md` and `docs/update_r2.md` report 35 and 10 at R1 and 34 and 10 at R2, because they count only evidence that exists at that release. The all-evidence counts above include evidence on facts that carry over from R1.)
-
-So 92% of R2 facts rest on one source type. That is the honest state of cross-source joining. Facts that exist in a doc and in the code are usually phrased differently, and the closed vocabulary does not cover the keyed audience objects (`guest: yes`, `admin: yes`) that carry most of the visibility claims. `docs/canon_r1.md` lists what I would try next. My original target was 15 facts with three or more types at R1. I reached 10 by the release-filtered count and I did not force merges to get to 15.
+My target was 15 facts with three or more source types. I missed it: 10 at both releases, 11 in the full rebuild. I did not force merges to get to 15. Cross-source joining is thin. Facts that exist in a doc and in the code are usually phrased differently, and the closed vocabulary does not cover the keyed audience objects (`guest: yes`, `admin: yes`) that carry most of the visibility claims. `docs/canon_r1.md` lists what I would try next. I report no single-type share, because I have no release-filtered figure for it in a file.
 
 ## 5. Conflicts: where the docs disagree with the app
 
@@ -349,6 +348,6 @@ I put the measurement first because I would rather know what I have than add cap
 - The triage set has three regressions, none in the slice.
 - One run per config. No variance estimate.
 - A tuning round that moved dev by one question.
-- The R2 build has 92% single-type facts. Cross-source agreement claims apply to the small minority that join.
+- Only 34 of 617 R2 facts have evidence from two or more source types, and the target of 15 facts with three types was missed. Cross-source agreement claims apply to that small minority.
 - The extractor and the answer model are the same family. Any shared bias would not show up as a disagreement.
 - The time cost of the usage limit: some paths I would have taken are not taken.
