@@ -1,0 +1,189 @@
+[doc:R1:usage/sharing.mdx#share-links,code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.DeleteMemoShare] FACT share link | share_link_revocable | yes
+[doc:R1:configuration/environment-variables.mdx#public-and-private-mode,doc:R1:getting-started.mdx#5-understand-visibility] FACT public memo | visible_to | guest: yes
+[doc:R1:usage/sharing.mdx#visibility-levels,code:R1:server/router/api/v1/user_service_stats.go@6468706#APIV1Service.ListAllUserStats] FACT public memo | visible_to | signed-in user: yes
+[doc:R1:getting-started.mdx#5-understand-visibility,doc:R1:usage/sharing.mdx#visibility-levels] FACT private memo | visible_to | memo owner: yes
+[ui:R1:pub:guest:get_memo_private,ui:R2:pub:guest:get_memo_private] FACT private memo | visible_to | guest: no
+[ui:R1:pub:bob:get_memo_private,doc:R1:usage/sharing.mdx#visibility-levels] FACT private memo | visible_to | non-owner signed-in user: no
+[test:R1:server/router/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_ReturnsNotFoundForExpiredShare,code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.GetSharedMemo] FACT share link | expires_after | share link has expired
+[code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.GetSharedMemo,code:R1:server/router/api/v1/acl_config.go@a9233cb#AuthBootstrapMethods] FACT shared memo endpoint | endpoint_allows_anonymous | yes
+[ui:R1:pub:guest:shared_memo_private_valid,ui:R2:pub:guest:shared_memo_private_valid] FACT share link | share_link_exposes | private memo to guest
+[ui:R1:pub:guest:shared_memo_protected_valid,ui:R2:pub:guest:shared_memo_protected_valid] FACT share link | share_link_exposes | protected memo to guest
+[ui:R1:pub:guest:shared_memo_bad_token,ui:R2:pub:guest:shared_memo_bad_token] FACT share link | grants_access_to | nothing for an unknown token
+[ui:R1:pub:guest:flip_share_after_back_private,ui:R2:pub:guest:flip_share_after_back_private] FACT share link | token_valid_after_state_change | memo set back to private: yes
+[ui:R1:pub:guest:flip_share_while_protected,ui:R2:pub:guest:flip_share_while_protected] FACT share link | token_valid_after_state_change | memo set to protected: yes
+[ui:R1:pub:guest:revoke_after,ui:R2:pub:guest:revoke_after] FACT share link | token_valid_after_state_change | link revoked: no
+[ui:R1:priv:guest:revoke_after,ui:R2:priv:guest:revoke_after] FACT share link in private mode | token_valid_after_state_change | link revoked: no
+[ui:R1:pub:guest:create_share,ui:R2:pub:guest:create_share] FACT public memo | can_create_share_link | guest: no
+[ui:R1:priv:guest:create_share,ui:R2:priv:guest:create_share] FACT public memo in private mode | can_create_share_link | guest: no
+[ui:R1:priv:guest:shared_memo_private_valid,ui:R2:priv:guest:shared_memo_private_valid] FACT share link in private mode | share_link_exposes | private memo to guest
+[ui:R1:priv:guest:shared_memo_protected_valid,ui:R2:priv:guest:shared_memo_protected_valid] FACT share link in private mode | share_link_exposes | protected memo to guest
+[ui:R1:priv:guest:shared_memo_bad_token,ui:R2:priv:guest:shared_memo_bad_token] FACT share link in private mode | grants_access_to | nothing for an unknown token
+[ui:R1:priv:guest:flip_share_after_back_private,ui:R2:priv:guest:flip_share_after_back_private] FACT share link in private mode | token_valid_after_state_change | memo set back to private: yes
+[ui:R1:pub:admin:share_on_alice_private,ui:R2:pub:admin:share_on_alice_private] FACT private memo | can_create_share_link | admin: yes
+[ui:R1:pub:alice:share_on_public_memo,ui:R2:pub:alice:share_on_public_memo] FACT public memo | can_create_share_link | memo owner: yes
+[ui:R1:pub:alice:create_share_expiring,ui:R2:pub:alice:create_share_expiring] FACT private memo | can_create_share_link | memo owner: yes
+[ui:R1:priv:admin:share_on_alice_private,ui:R2:priv:admin:share_on_alice_private] FACT private memo in private mode | can_create_share_link | admin: yes
+[ui:R1:priv:alice:share_on_public_memo,ui:R2:priv:alice:share_on_public_memo] FACT public memo in private mode | can_create_share_link | memo owner: yes
+[ui:R1:priv:alice:create_share_expiring,ui:R2:priv:alice:create_share_expiring] FACT private memo in private mode | can_create_share_link | memo owner: yes
+[ui:R1:pub:guest:comment_on_public,ui:R2:pub:guest:comment_on_public] FACT public memo | can_comment | guest: no
+[ui:R1:pub:guest:react_on_public,ui:R2:pub:guest:react_on_public] FACT public memo | can_react | guest: no
+[ui:R1:pub:bob:create_share_on_alice_memo,ui:R2:pub:bob:create_share_on_alice_memo] FACT public memo | can_create_share_link | non-owner signed-in user: no
+[code:R1:server/router/api/v1/memo_attachment_service.go@0734476#APIV1Service.ListMemoAttachments,code:R1:server/router/fileserver/fileserver.go@63c4dc1#FileServerService.checkAttachmentPermission] FACT private memo | visible_to | admin: yes
+[ui:R1:pub:bob:comment_on_private,ui:R2:pub:bob:comment_on_private] FACT private memo | can_comment | non-owner signed-in user: no
+[test:R1:server/router/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenRejectsCommentAttachment,test:R2:server/fileserver/fileserver_test.go#TestServeAttachmentFile_ShareTokenRejectsCommentAttachment] FACT share link | share_link_hides | comment attachment
+[test:R2:server/api/v1/test/memo_share_service_test.go#TestGetSharedMemo_IncludesReactions] FACT shared memo endpoint | share_link_exposes | reaction
+[doc:R2:docs/design/multi-spaces.md#read-access-and-distribution,doc:R2:docs/design/multi-spaces.md#security-invariants] FACT space memo | visible_to | active space member: yes
+[test:R2:server/api/v1/test/memo_service_test.go#TestAssignedMemoCommentListingUsesMemoLocalReadAccess] FACT space memo | visible_to | signed-in non-member: yes
+[test:R2:server/api/v1/test/memo_service_test.go#TestInstanceAdminIsSuperuserForNamedMemoOperations] FACT space memo | visible_to | non-member: yes
+[code:R2:core/access/memo.go@a2a9a91#CheckMemoReadContext] FACT share link | share_link_exposes | shared memo endpoint
+[code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.CreateMemoShare,code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoService.GetSharedMemo] FACT share link | grants_access_to | memo
+[code:R1:web/src/hooks/useMemoShareQueries.ts@9d7f924#memoShareKeys,code:R2:web/src/hooks/useMemoShareQueries.ts@9d7f924#memoShareKeys] FACT share link | visible_to | memo owner: yes
+[code:R2:server/api/v1/memo_share_service.go@bf3c5ea#APIV1Service.GetSharedMemo] FACT share link | share_link_hides | surrounding conversation
+[code:R1:store/db/sqlite/memo_share.go@ab46679#DB.ListMemoShares,code:R2:store/db/sqlite/memo_share.go@f0f25c9#DB.ListMemoShares] FACT share link | expires_after | expires_ts recorded per share
+[code:R1:proto/api/v1/memo_service.proto@81c54b0#MemoShare,code:R1:store/memo_share.go@709da93#MemoShare] FACT share link | expires_after | never expires when no expire time is set
+[code:R1:store/db/sqlite/memo_share.go@ab46679#DB.CreateMemoShare,code:R2:store/db/sqlite/memo_share.go@f0f25c9#createSQLiteMemoShare] FACT share link | expires_after | expires_ts when set
+[doc:R2:usage/sharing.mdx#share-links,doc:R2:usage/spaces.mdx#placement-and-visibility] FACT space memo | can_create_share_link | anyone: no
+[doc:R2:faq.mdx#can-i-disable-public-memos] FACT share link | expires_after | revoked or expired
+[doc:R2:usage/spaces.mdx#placement-and-visibility] FACT changing memo to space | visibility_change_effect | active share links must be revoked first
+[doc:R2:usage/sharing.mdx#share-links] FACT memo | visibility_change_effect | active share links revoked before change to space visibility
+[code:R1:server/router/fileserver/fileserver.go@63c4dc1#FileServerService.checkAttachmentPermission,doc:R2:usage/attachments.mdx#access-to-managed-files] FACT share link | grants_access_to | attachments of the shared memo
+[issue:#5196] FACT public/private button | reported_issue | does not show after public sharing was turned off in settings
+[pr:#1824] FACT visibility button | ui_control_exists_at | telegram: yes
+[ui:R2:pub:guest:shared_memo_private_valid] UI pub/guest: GET /api/v1/shares/<share-token>/memo -> 200: GET /api/v1/shares/<share-token>/memo as guest (pub) -> 200
+{"name":"memos/eKNV2in6WWaQZcTh4UzEFD","state":"NORMAL","creator":"users/alice","createTime":"2026-12-12T08:48:20Z","updateTime":"2026-12-12T08:48:20Z","content":"alice private note about the roadmap #pbl #secret","visibility":"PRIVATE","tags":["pbl","secret"],"pinned":false,"att...
+[ui:R2:pub:bob:shared_memo_private_valid] UI pub/bob: GET /api/v1/shares/<share-token>/memo -> 200: GET /api/v1/shares/<share-token>/memo as bob (pub) -> 200
+{"name":"memos/eKNV2in6WWaQZcTh4UzEFD","state":"NORMAL","creator":"users/alice","createTime":"2026-12-12T08:48:20Z","updateTime":"2026-12-12T08:48:20Z","content":"alice private note about the roadmap #pbl #secret","visibility":"PRIVATE","tags":["pbl","secret"],"pinned":false,"attachm...
+[ui:R2:pub:guest:shared_memo_protected_valid] UI pub/guest: GET /api/v1/shares/<share-token>/memo -> 200: GET /api/v1/shares/<share-token>/memo as guest (pub) -> 200
+{"name":"memos/Bo4bJxdTVPAU2MMddx8vJ7","state":"NORMAL","creator":"users/alice","createTime":"2026-12-12T08:48:20Z","updateTime":"2026-12-12T08:48:20Z","content":"alice protected note for signed-in members #pbl #members","visibility":"PROTECTED","tags":["pbl","members"],"pinned":...
+[ui:R2:pub:alice:share_panel] UI alice at /memos/eKNV2in6WWaQZcTh4UzEFD; title: Memos; heading: ON THIS MEMO: Memos
+Home
+Calendar
+Map
+Attachments
+Go to Home
+ON THIS MEMO
+Comments
+1
+ACTIONS
+Edit
+Write a comment
+Share
+alice
+alice
+·
+
+alice private note about the roadmap #pbl #secret
+
+Comments
+Comments
+(1)
+Write a comment
+alice
+·
+
+alice comment on private
+
+Share this memo
+
+Active share links
+
+http://localhost:5261/memos/shares/<sh...
+[ui:R2:priv:alice:share_panel] UI alice at /memos/ERsWhsgDsHoKtY5u4vko36; title: Memos; heading: ON THIS MEMO: Memos
+Home
+Calendar
+Map
+Attachments
+Go to Home
+ON THIS MEMO
+Comments
+1
+ACTIONS
+Edit
+Write a comment
+Share
+alice
+alice
+·
+
+alice private note about the roadmap #pbl #secret
+
+Comments
+Comments
+(1)
+Write a comment
+alice
+·
+
+alice comment on private
+
+Share this memo
+
+Active share links
+
+http://localhost:5262/memos/shares/<sh...
+[ui:R2:pub:alice:share_panel_created] UI alice at /memos/Bo4bJxdTVPAU2MMddx8vJ7; title: Memos; heading: ON THIS MEMO: Memos
+Home
+Calendar
+Map
+Attachments
+Go to Home
+ON THIS MEMO
+Comments
+1
+ACTIONS
+Edit
+Write a comment
+Share
+alice
+alice
+·
+
+alice protected note for signed-in members #pbl #members
+
+Comments
+Comments
+(1)
+Write a comment
+bob
+·
+
+bob comment on protected
+
+Share this memo
+
+Active share links
+
+http://localhost:5261/memos/share...
+[ui:R2:pub:bob:create_share_on_alice_memo] UI pub/bob: POST /api/v1/memos/WRyxM3D6JnhpsHgeNtacBE/shares -> 403: POST /api/v1/memos/WRyxM3D6JnhpsHgeNtacBE/shares as bob (pub) -> 403
+{"code":7,"message":"permission denied","details":[]}
+[ui:R2:priv:bob:create_share_on_alice_memo] UI priv/bob: POST /api/v1/memos/5q889WnDhSu7zxK9H2aYxR/shares -> 403: POST /api/v1/memos/5q889WnDhSu7zxK9H2aYxR/shares as bob (priv) -> 403
+{"code":7,"message":"permission denied","details":[]}
+[ui:R2:pub:alice:revoke_delete_share] UI pub/alice: DELETE /api/v1/memos/eKNV2in6WWaQZcTh4UzEFD/shares/<share-token> -> 200: DELETE /api/v1/memos/eKNV2in6WWaQZcTh4UzEFD/shares/<share-token> as alice (pub) -> 200
+{}
+[ui:R2:priv:alice:share_panel_created] UI alice at /memos/U2i8mmk6AqCkfzqZ2HPUmU; title: Memos; heading: ON THIS MEMO: Memos
+Home
+Calendar
+Map
+Attachments
+Go to Home
+ON THIS MEMO
+Comments
+1
+ACTIONS
+Edit
+Write a comment
+Share
+alice
+alice
+·
+
+alice protected note for signed-in members #pbl #members
+
+Comments
+Comments
+(1)
+Write a comment
+bob
+·
+
+bob c ...
