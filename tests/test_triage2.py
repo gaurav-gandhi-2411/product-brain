@@ -151,6 +151,15 @@ def test_sufficiency_counts_only_matching_behaviour_facts() -> None:
     assert not s["insufficient"] and s["r2"] == 1
 
 
+def test_short_report_needs_all_of_its_few_words() -> None:
+    bug = {**BUG, "title": "Unable to open PDFs", "body": ""}
+    assert triage2.report_stems(bug) == {"pdf"}
+    hit = fact_hit(5, "pdf | served_as | attachment download", "doc:R1:x")
+    assert triage2.matching_facts(bug, [hit]) == [hit]
+    other = fact_hit(6, "memo | visible_to | guest: no", "doc:R1:y")
+    assert triage2.matching_facts(bug, [other]) == []
+
+
 def test_parse_gate_needs_a_true_boolean_and_a_goal() -> None:
     g = triage2.parse_gate('{"reproducible": true, "goal": "open /x", "role": "Bob"}')
     assert g == {"reproducible": True, "goal": "open /x", "role": "bob"}

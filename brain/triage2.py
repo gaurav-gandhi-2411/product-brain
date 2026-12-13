@@ -17,7 +17,7 @@ from brain.live import investigator as inv_mod
 from brain.live.investigator import Investigation, persist
 from brain.pack import BUDGET_TRIAGE_PER_REPORT, Item, Packed, pack
 from brain.redact import mask
-from brain.retrieve import HINT_KINDS, Hit, Retriever, endpoint_hints, terms
+from brain.retrieve import _STOP, HINT_KINDS, Hit, Retriever, endpoint_hints
 
 RELEASES = ("R1", "R2")
 DOC_SHARE = 0.4  # of the context budget, kept for doc and design-doc evidence about the entity
@@ -31,7 +31,7 @@ PRED_FINDING = "observed_finding"
 DEFAULT_ROLE = "alice"
 # words every report has, they say nothing about which behaviour is meant
 _GENERIC_WORDS = (
-    "memo issue error work working does doesn doesn't when after before still using version "
+    "regression memo issue error work working does doesn doesn't when after before still using version "
     "release expected behavior behaviour steps reproduce unable cannot fail broken wrong bug new "
     "open user instance page click button show shows shown which there their other should would "
     "could have been being only just also same each like need want make makes made get gets"
@@ -117,15 +117,16 @@ class Counters:
 # ---- sufficiency: does the brain already say how R1 and R2 behave ---------------------------
 def _stem(w: str) -> str:
     w = w.lower()
-    return w[:-1] if len(w) > 3 and w.endswith("s") else w
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
 
 
 def report_stems(bug: dict[str, Any]) -> set[str]:
-    """Distinct content words of the report's title and current behaviour."""
+    """Distinct content words of the report's title and current behaviour. Taken from the raw
+    words, since retrieve.terms adds a second number form of each and would count a word twice."""
     out: set[str] = set()
-    for t in terms(triage._query(bug)):
-        s = _stem(t)
-        if len(s) >= 4 and s not in GENERIC and not s.isdigit():
+    for w in re.findall(r"[A-Za-z0-9]+", triage._query(bug).lower()):
+        s = _stem(w)
+        if len(s) >= 3 and w not in _STOP and s not in GENERIC and not s.isdigit():
             out.add(s)
     return out
 
@@ -133,6 +134,11 @@ def report_stems(bug: dict[str, Any]) -> set[str]:
 def _overlap(text: str, stems: set[str]) -> int:
     have = {_stem(w) for w in re.findall(r"[A-Za-z0-9]+", text)}
     return len(have & stems)
+
+
+def _enough(text: str, stems: set[str]) -> bool:
+    """A short report may have fewer than MIN_OVERLAP content words, then all of them must match."""
+    return bool(stems) and _overlap(text, stems) >= min(MIN_OVERLAP, len(stems))
 
 
 def matching_facts(bug: dict[str, Any], hits: list[Hit]) -> list[Hit]:
@@ -149,7 +155,7 @@ def matching_facts(bug: dict[str, Any], hits: list[Hit]) -> list[Hit]:
             continue
         if own in [e["source_id"] for e in h.meta.get("evidence", [])]:
             continue
-        if _overlap(h.text, stems) >= MIN_OVERLAP:
+        if _enough(h.text, stems):
             seen.add(h.meta.get("fact_id"))
             out.append(h)
     return out
@@ -162,7 +168,7 @@ def sufficiency(bug: dict[str, Any], r: Retriever) -> dict[str, Any]:
     stems = report_stems(bug)
     n1 = len(matching_facts(bug, r.graph(q, ["R1"], limit=12)))
     obs = r.text(q, ["R1"], kinds=["ui", "live_observation"], limit=3)
-    n1 += sum(1 for h in obs if _overlap(h.text, stems) >= MIN_OVERLAP)
+    n1 += sum(1 for h in obs if _enough(h.text, stems))
     n2 = len(matching_facts(bug, r.graph(q, ["R2"], limit=12)))
     return {"r1": n1, "r2": n2, "insufficient": n1 < MIN_FACTS and n2 < MIN_FACTS,
             "stems": sorted(stems)}  # fmt: skip
