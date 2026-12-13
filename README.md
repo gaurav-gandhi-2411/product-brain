@@ -41,7 +41,9 @@ brain build --release R1                 # docs, code, tests, issues, then facts
 brain build --release R1 --stage live    # Docker crawl of the slice, needs the 0.30.0 image
 brain update --to R2                     # incremental update R1 to R2
 brain eval --release R2 --config no-graph --split test
-brain triage                             # label the frozen bug set against the brain
+brain score                              # judge the eval runs blind, write out/results.md
+brain triage                             # label the frozen bug set against the brain (--v2 adds live reproduction)
+brain correct fact:140 "<text>" --release R2 --db copy.db   # retire a wrong fact, write its replacement
 brain testgen                            # write and run a Playwright test against R2
 ```
 
@@ -55,10 +57,16 @@ Measured runtimes on my machine:
 | R2 ingest and crawl | docs 11.0 s, code 9.1 s, issues 137.2 s, live 194 s | `docs/ingest_r2.md` |
 | `brain update --to R2` | 698.5 s, 86 calls (a full rebuild is 837.0 s, 107 calls) | `docs/update_r2.md` |
 | One eval question | mean 67.8 s at R1 and 94.6 s at R2 on the dev split | `out/eval/dev_base_r1/det_scores.json`, `out/eval/dev_base_r2/det_scores.json` |
+| `brain triage --v2`, 21 bugs | 598 s, 117 model calls, 16 live investigations (v1: 9 s, mostly cached) | `out/triage2_report.md` |
+| `brain testgen`, one feature | 17 s total, 6.1 s for the test itself | `out/tests/RUN.md` |
 
 Reruns read the call cache in `.cache/llm/` and cost no model calls. Everything that touches the cache or a container can be cleaned up with `brain sandbox-clean`.
 
-I did not time `brain triage` and `brain testgen` on a clean clone. Their runtimes are not in this table because I have not measured them.
+The triage and testgen rows are from one run each on my machine, not a clean clone. Early runs spent about 100k input tokens per `claude -p` call on harness context, which commit 99ffc73 cut to about 650, so older token and cost figures in `docs/` are inflated (see section 11 of the design doc).
+
+## Results in one place
+
+Eval, 67 questions, LLM-consensus grading (judge kappa 0.314): full R1+R2 accuracy 0.48, full@R2 0.51, no-graph 0.53, no-live 0.50, no-memory 0.50. The ablations show no effect separable from noise. Triage on 21 bugs: v1 11/21, v2 10/21, majority baseline 11/21, so the triager is not shown to work. Source-type join target (15 facts with three types) was missed: 10. Details and caveats: `docs/design.md` section 10, `out/results.md`.
 
 ## Layout
 
