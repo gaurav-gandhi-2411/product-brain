@@ -109,7 +109,15 @@ def preclassify(question: str) -> dict[str, Any]:
     }.items():
         if re.search(pat, s):
             time_tags.append(tag)
-    live = bool(re.search(r"\b(what happens (if|when|to)|what if|when i\b|after i\b|if i\b)", s))
+    # scenario wording ("try ...", "script N ...", "alice archives ... can bob still ...") asks for
+    # something only a running instance shows; the dev baseline planned live too late for these
+    live = bool(
+        re.search(
+            r"\b(what happens (if|when|to)|what if|when i\b|after i\b|if i\b|try|tries|script\w*|"
+            r"upload\w*|flips?|switches|in a row|the very same|archives|place|each try)\b",
+            s,
+        )
+    )
     conflict_cue = bool(
         re.search(
             r"\b(docs? (say|says|tell|tells)|says?|tells? me|but|actually|contradict\w*|yet|"
@@ -224,6 +232,12 @@ def planner_prompt(
             f"{MAX_ROUTES_PER_ROUND} routes that together are likely to find evidence, for "
             "every release in scope. Use short keyword queries, not the whole question."
         )
+        if hints.get("live_hint") and "live" in allowed:
+            lines.append(
+                "The hints say this question describes a scenario to run. Put a live route in "
+                "this round (not a later one), with one goal that lists every step and the "
+                "roles involved, and keep the stored-evidence routes too."
+            )
     else:
         lines.append("RESULTS SO FAR (id | release | kind | confidence | text):")
         lines.append(view or "(nothing found yet)")
@@ -511,9 +525,8 @@ def _answer_line(line: str, claims: list[dict[str, Any]], status: str) -> tuple[
         if ok:
             out.append(s)
         else:
-            out.append("unknown.")
-            bad += 1
-    if not out or all(s == "unknown." for s in out):
+            bad += 1  # dropped, not replaced: a stray "unknown." read as part of the answer
+    if not out:
         return (claims[0]["text"] if claims else "unknown."), bad
     return " ".join(out), bad
 

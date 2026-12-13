@@ -76,6 +76,8 @@ def test_preclassifier_cases() -> None:
     assert "as_of_r1" in p["time"] and p["roles"] == ["guest"]
     p = ag.preclassify("What happens if I make a memo PRIVATE after I've shared it?")
     assert p["live_hint"] is True
+    assert ag.preclassify("Script 130 share creations in a row, how many succeed?")["live_hint"]
+    assert not ag.preclassify("How do I invite a colleague into a Space?")["live_hint"]
     p = ag.preclassify("The docs say only I can read it, but an admin gets in. Why?")
     assert p["conflict_cue"] and "admin" in p["roles"]
     p = ag.preclassify("What changed since 0.30 for a space admin?")
@@ -202,7 +204,7 @@ def test_surviving_claim_keeps_valid_ids_only(dbp: Path) -> None:
 def test_unsupported_answer_sentence_becomes_unknown(dbp: Path) -> None:
     line = "Signed-in users can read a protected memo. Admins may also delete every attachment."
     a = run(dbp, Fake([ROUND1, ENOUGH], good_answer(answer_line=line)))
-    assert a.answer_line.endswith("unknown.") and a.rewritten_sentences == 1
+    assert a.answer_line == "Signed-in users can read a protected memo." and a.rewritten_sentences == 1
 
 
 def test_claims_and_ids_are_capped(dbp: Path) -> None:
