@@ -46,7 +46,7 @@
   "cached": 10,
   "model": "sonnet",
   "wall_s": 597.9812335968018,
-  "work_db": "C:\\Users\\gaura\\AppData\\Local\\Temp\\claude\\product-brain\\20261214\\triage_v2.db",
+  "work_db": "<tmp>\\triage_v2.db",
   "max_context_tokens": 1500
  },
  "rows": [

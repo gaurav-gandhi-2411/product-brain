@@ -1,6 +1,6 @@
 # M5 demo: live findings kept as facts, a rerun that skips the live look, one correction
 
-Everything ran on copies under `%TEMP%\claude\product-brain\20261214\`. brain.db was only read
+Everything ran on copies under `<tmp>`. brain.db was only read
 (its last write, 01:58:15 IST, is the same instant as the last line of out/m6.log). Procedure
 replay stays cut. Numbers are from out/triage2_report.json, out/m5_retriage.json and the ask
 transcripts named below; one run each, so differences of a few seconds are noise.
