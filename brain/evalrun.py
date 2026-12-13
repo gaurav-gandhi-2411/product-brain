@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import threading
 import time
 from collections.abc import Callable
@@ -153,6 +154,9 @@ def run_eval(
         print(f"resuming: {len(all_tasks) - len(tasks)} of {len(all_tasks)} already answered")
     t0 = time.time()
 
+    dev_ids = set(load_split()["dev"])
+    code_sha = subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--short",
+                               "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
     halt = threading.Event()  # set when the subscription window runs out; the rest would just fail
 
     def work(task: tuple[dict[str, Any], int]) -> dict[str, Any]:
@@ -170,7 +174,8 @@ def run_eval(
         finally:
             agent.r.close()
         row = ans.to_json()
-        row.update({"qid": q["id"], "kind": q["kind"], "scope": q["release_scope"]})
+        row.update({"qid": q["id"], "kind": q["kind"], "scope": q["release_scope"],
+                    "split": "dev" if q["id"] in dev_ids else "test"})  # fmt: skip
         return row
 
     results = pool_map(work, tasks, workers)
@@ -192,7 +197,7 @@ def run_eval(
     meta = {"run": run_name, "release": release, "config": cfg.name, "split": split,
             "repeats": repeats, "workers": workers, "t_start": t0, "t_end": t1,
             "n_questions": len(qs), "n_skipped": len(skipped), "wall_s": round(t1 - t0, 1),
-            "halted_on_usage_limit": halt.is_set()}  # fmt: skip
+            "halted_on_usage_limit": halt.is_set(), "code_sha": code_sha}  # fmt: skip
     if halt.is_set():
         print("usage limit reached: rerun the same command later, finished calls come from cache")
     (out_dir / "run.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")

@@ -4,7 +4,7 @@
 PY=/d/ml-projects/product-brain/.venv/Scripts/python.exe
 cd /d/ml-projects/product-brain || exit 1
 run() {
-  "$PY" -m brain.cli eval --release "$1" --config "$2" --split test --repeats 1 --workers 3 \
+  "$PY" -m brain.cli eval --release "$1" --config "$2" --split all --repeats 1 --workers 3 \
     --run-name "$3" >> out/m6.log 2>&1
 }
 run R2 full m6_r2_full
