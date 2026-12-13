@@ -130,6 +130,12 @@ def main(argv: list[str] | None = None) -> None:
     tr.add_argument("--v2", action="store_true",
                     help="doc reserve plus live reproduction, on a temp copy of the db")  # fmt: skip
     tr.add_argument("--only", nargs="*", default=None, help="bug ids, for a partial v2 run")
+    co = sub.add_parser("correct", help="replace a wrong fact with a correction")
+    co.add_argument("target", help="fact:<id>, or words that find the fact")
+    co.add_argument("correction", help="what is true instead")
+    co.add_argument("--release", default="R2")
+    co.add_argument("--obj", default=None, help="object of the new fact, default the correction")
+    co.add_argument("--db", default=None, help="default brain.db, use a copy for demos")
     tg = sub.add_parser("testgen", help="write and run a Playwright test for one feature")
     tg.add_argument("--feature", required=True)
     tg.add_argument("--release", default="R2")
@@ -160,6 +166,16 @@ def main(argv: list[str] | None = None) -> None:
         res = triage.run_triage(db_path=args.db, model=args.model)
         print(mask(f"accuracy {res['metrics']['accuracy']} n={res['metrics']['n']} "
                    f"run {res['run']}"))  # fmt: skip
+    elif args.cmd == "correct":
+        import json
+
+        from brain import learn
+
+        try:
+            res = learn.correct(args.db or db.DEFAULT_DB, args.target, args.correction, args.release, args.obj)
+        except learn.CorrectionError as e:
+            raise SystemExit(str(e)) from e
+        print(json.dumps(res, indent=1))
     elif args.cmd == "testgen":
         from brain import testgen
 

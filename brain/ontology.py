@@ -22,6 +22,7 @@ def source_type(source_id: str) -> str:
     return {
         "live": "live", "ui": "ui", "test": "test", "code": "code", "doc": "docs",
         "issue": "issue", "pr": "issue",
+        "correction": "live",  # a person's correction ranks with a fresh look at the app
     }[head]  # fmt: skip
 
 
