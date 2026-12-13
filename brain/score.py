@@ -590,7 +590,9 @@ def render_results(
 
 
 def default_writers() -> list[Callable[..., None]]:
-    return []
+    from brain import answers_md
+
+    return [answers_md.write_all]
 
 
 def write_judge_log(path: Path, verdicts: dict[tuple[str, str], dict[str, Any]]) -> None:
