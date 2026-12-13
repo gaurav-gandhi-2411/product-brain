@@ -408,9 +408,12 @@ def live_pair(
 def triage_bug(
     bug: dict[str, Any], db_path: str | Path, llm_fn: LLMFn, investigate_fn: InvestigateFn,
     inv_llm: inv_mod.LLMFn | None = None, retriever_factory: RetrieverFactory = _retriever,
+    memory: bool = False,
 ) -> dict[str, Any]:  # fmt: skip
     """Sufficiency test, gate, live pair when both pass, then the label from brain facts only.
-    db_path must be a scratch copy: live facts are written to it."""
+    db_path must be a scratch copy: live facts are written to it. memory=True lets the
+    sufficiency test count facts earlier live runs wrote (the M5 re-triage); the first pass
+    leaves it off so one report's live facts never decide another report's gate."""
     if Path(db_path).resolve() == db.DEFAULT_DB.resolve():
         raise ValueError("triage v2 writes live facts, give it a copy of brain.db, not brain.db")
     t0 = time.time()
@@ -418,7 +421,15 @@ def triage_bug(
     live: dict[str, Any] = {"insufficient": False, "gated": False, "reproducible": None,
                             "investigated": False, "facts": 0, "error": None}  # fmt: skip
     r = retriever_factory(db_path, False)
-    suff = sufficiency(bug, r)
+    if memory:
+        from brain.retrieve import ensure_fact_fts
+
+        ensure_fact_fts(db_path)  # the live facts are not in the search table until now
+        rm = retriever_factory(db_path, True)
+        suff = sufficiency(bug, rm)
+        rm.close()
+    else:
+        suff = sufficiency(bug, r)
     live["insufficient"], live["r1_matches"], live["r2_matches"] = (
         suff["insufficient"], suff["r1"], suff["r2"])  # fmt: skip
     run = run_id_for(bug)
@@ -438,7 +449,7 @@ def triage_bug(
             finally:
                 con.close()
     items: list[Item] = []
-    if live["investigated"]:
+    if live["investigated"] or memory:
         con = db.connect(db_path)
         try:
             items = live_items(con, run)
