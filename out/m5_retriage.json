@@ -1,0 +1,100 @@
+[
+ {
+  "id": "bug-19",
+  "first": {
+   "label": "bug_not_regression",
+   "live": {
+    "insufficient": true,
+    "gated": true,
+    "reproducible": true,
+    "investigated": true,
+    "facts": 5,
+    "error": null,
+    "r1_matches": 0,
+    "r2_matches": 0,
+    "goal": "Send unauthenticated HTTP GET requests to /.well-known/oauth-protected-resource/mcp and /.well-known/oauth-protected-resource on the Memos server and look at the response status code and Content-Type header (and whether the body is the SPA HTML page)."
+   },
+   "counters": {
+    "llm_calls": 8,
+    "live_investigations": 2,
+    "live_pairs": 1,
+    "tokens_in": 15837,
+    "tokens_out": 1351,
+    "cached": 3,
+    "wall_s": 26.0
+   }
+  },
+  "second": {
+   "label": "bug_not_regression",
+   "live": {
+    "insufficient": false,
+    "gated": false,
+    "reproducible": null,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "r1_matches": 7,
+    "r2_matches": 5
+   },
+   "counters": {
+    "llm_calls": 1,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 4316,
+    "tokens_out": 171,
+    "cached": 0,
+    "wall_s": 3.6
+   }
+  },
+  "label_unchanged": true
+ },
+ {
+  "id": "bug-20",
+  "first": {
+   "label": "bug_not_regression",
+   "live": {
+    "insufficient": true,
+    "gated": true,
+    "reproducible": true,
+    "investigated": true,
+    "facts": 13,
+    "error": null,
+    "r1_matches": 0,
+    "r2_matches": 0,
+    "goal": "As alice, create an attachment with the MIME type \"image/*\" via the REST API, create a memo that references that attachment, then call the memo export endpoint for her own memos and look at whether the zip downloads or the request returns a \"Failed to export memos\" error."
+   },
+   "counters": {
+    "llm_calls": 11,
+    "live_investigations": 2,
+    "live_pairs": 1,
+    "tokens_in": 23041,
+    "tokens_out": 3605,
+    "cached": 1,
+    "wall_s": 62.9
+   }
+  },
+  "second": {
+   "label": "bug_not_regression",
+   "live": {
+    "insufficient": false,
+    "gated": false,
+    "reproducible": null,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "r1_matches": 1,
+    "r2_matches": 1
+   },
+   "counters": {
+    "llm_calls": 1,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 4543,
+    "tokens_out": 410,
+    "cached": 1,
+    "wall_s": 0.2
+   }
+  },
+  "label_unchanged": true
+ }
+]
