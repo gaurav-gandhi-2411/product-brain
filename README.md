@@ -16,6 +16,7 @@ cd product-brain
 python -m venv .venv
 .venv\Scripts\activate          # Windows; on Linux or macOS: source .venv/bin/activate
 pip install -e ".[dev]"
+# the next three lines are only for the live, rebuild and testgen paths, not for `brain ask`
 playwright install chromium
 docker pull neosmemo/memos:0.30.0
 docker pull neosmemo/memos:0.31.0
@@ -23,7 +24,7 @@ docker pull neosmemo/memos:0.31.0
 
 ### Ask the committed brain (no rebuild)
 
-`data/brain_public.db` is the brain for both releases with share tokens masked. It is about 5.7 MB (measured). Use it directly:
+`data/brain_public.db` is the brain for both releases with share tokens masked. It is 5.7 MB (5,705,728 bytes, measured). Use it directly:
 
 ```
 brain ask --db data/brain_public.db --release R1 "Can a guest read a private memo?"
