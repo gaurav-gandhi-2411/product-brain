@@ -1,0 +1,417 @@
+{
+ "metrics": {
+  "n": 21,
+  "correct": 11,
+  "accuracy": 0.524,
+  "per_label": {
+   "duplicate": {
+    "tp": 1,
+    "predicted": 4,
+    "reference": 3,
+    "precision": 0.25,
+    "recall": 0.333
+   },
+   "regression": {
+    "tp": 0,
+    "predicted": 1,
+    "reference": 3,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "expected": {
+    "tp": 0,
+    "predicted": 0,
+    "reference": 4,
+    "precision": null,
+    "recall": 0.0
+   },
+   "bug_not_regression": {
+    "tp": 10,
+    "predicted": 16,
+    "reference": 11,
+    "precision": 0.625,
+    "recall": 0.909
+   }
+  },
+  "majority_label": "bug_not_regression",
+  "majority_correct": 11,
+  "majority_baseline": 0.524
+ },
+ "run": {
+  "model": "sonnet",
+  "calls": 21,
+  "cached": 18,
+  "tokens_in": 82596,
+  "tokens_out": 6475,
+  "wall_s": 9.095004796981812,
+  "max_context_tokens": 1500
+ },
+ "rows": [
+  {
+   "id": "bug-01",
+   "issue_number": 6131,
+   "url": "https://github.com/usememos/memos/issues/6131",
+   "title": "Public shares do not work for me",
+   "predicted": "duplicate",
+   "reason": "Public memo links redirecting anonymous visitors to the login page match #6140, where a public memo link requires authentication. The report doesn't mention OIDC, so the shared root cause is not confirmed.",
+   "evidence_ids": [
+    "issue:#6140"
+   ],
+   "confidence": "low",
+   "reference": "expected",
+   "context_tokens": 1463,
+   "prompt_tokens_est": 1859,
+   "cached": false,
+   "tokens_in": 3432,
+   "tokens_out": 685
+  },
+  {
+   "id": "bug-02",
+   "issue_number": 6140,
+   "url": "https://github.com/usememos/memos/issues/6140",
+   "title": "Public notes require authentication after enabling OIDC SSO",
+   "predicted": "duplicate",
+   "reason": "Report of public memo links redirecting anonymous viewers to the login page matches existing issue #6131 (public memo link requires auth in a private window).",
+   "evidence_ids": [
+    "issue:#6131"
+   ],
+   "confidence": "medium",
+   "reference": "duplicate",
+   "context_tokens": 1481,
+   "prompt_tokens_est": 2051,
+   "cached": false,
+   "tokens_in": 3672,
+   "tokens_out": 89
+  },
+  {
+   "id": "bug-03",
+   "issue_number": 6128,
+   "url": "https://github.com/usememos/memos/issues/6128",
+   "title": "Shared memo: inline image thumbnail returns 401 for anonymous viewers (missing share_token), download link for same file works fine",
+   "predicted": "duplicate",
+   "reason": "The report matches the issue fixed by PR #6155 (share token dropped on shared-memo attachment thumbnails): anonymous viewers get a 401 on inline image previews while download links for the same files work. The access rule itself is unchanged: a thumbnail request without share_token returns 401 for g",
+   "evidence_ids": [
+    "pr:#6155",
+    "ui:R2:pub:guest:file_private_thumbnail",
+    "doc:R2:usage/sharing.mdx#share-links"
+   ],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 2058,
+   "cached": false,
+   "tokens_in": 3915,
+   "tokens_out": 589
+  },
+  {
+   "id": "bug-04",
+   "issue_number": 6268,
+   "url": "https://github.com/usememos/memos/issues/6268",
+   "title": "S3 key expired, no way to update presigned url manually",
+   "predicted": "bug_not_regression",
+   "reason": "Presigned S3 URL expiry with no manual refresh already existed at R1 (0.30.0, where the report was filed), and nothing shows R1 handled it correctly. R2 sidesteps it by serving S3 attachments through authenticated routes (PR #6210), but that does not make this a regression or a duplicate.",
+   "evidence_ids": [
+    "pr:#6210",
+    "doc:R2:operations/upgrade.mdx#integrations-and-links",
+    "code:R1:server/router/fileserver/fileserver.go@63c4dc1#FileServerService.serveMediaStream"
+   ],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 1903,
+   "cached": true,
+   "tokens_in": 3664,
+   "tokens_out": 687
+  },
+  {
+   "id": "bug-05",
+   "issue_number": 6366,
+   "url": "https://github.com/usememos/memos/issues/6366",
+   "title": "Space User in Web UI cannot see all space memos that have visiblity space",
+   "predicted": "bug_not_regression",
+   "reason": "Spaces are new in R2 (0.31.0), so there is no R1 behaviour that worked. The design says space memos are visible to active space members, but the Home UI filters by creator, which is a real defect in a feature that never worked. No listed issue shares this root cause.",
+   "evidence_ids": [],
+   "confidence": "medium",
+   "reference": "expected",
+   "context_tokens": 1473,
+   "prompt_tokens_est": 2057,
+   "cached": true,
+   "tokens_in": 3794,
+   "tokens_out": 313
+  },
+  {
+   "id": "bug-06",
+   "issue_number": 6489,
+   "url": "https://github.com/usememos/memos/issues/6489",
+   "title": "GetInstanceProfile exposes the admin's username to unauthenticated visitors, even in Private access mode",
+   "predicted": "bug_not_regression",
+   "reason": "The report describes a real info-disclosure defect: GetInstanceProfile is on the public ACL allowlist and returns the admin username to anonymous callers. Nothing in the context shows R1 behaved differently. The only related fact is the retired R1 AuthBootstrapMethods entry, which concerns how priva",
+   "evidence_ids": [
+    "code:R1:server/router/api/v1/acl_config.go@a9233cb#AuthBootstrapMethods"
+   ],
+   "confidence": "low",
+   "reference": "bug_not_regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 1921,
+   "cached": true,
+   "tokens_in": 3741,
+   "tokens_out": 491
+  },
+  {
+   "id": "bug-07",
+   "issue_number": 6573,
+   "url": "https://github.com/usememos/memos/issues/6573",
+   "title": "Attachments with EXTERNAL storage type render as blank thumbnails (file route returns 200 with empty body)",
+   "predicted": "bug_not_regression",
+   "reason": "The file route returns 200 with an empty body for EXTERNAL attachments. Nothing in the context shows R1 served these correctly, and the report does not say 0.30.0 worked. #6128 is a different root cause (401 from a missing share_token), and the S3 proxying change concerns S3 attachments, not EXTERNA",
+   "evidence_ids": [
+    "issue:#6128"
+   ],
+   "confidence": "low",
+   "reference": "bug_not_regression",
+   "context_tokens": 1481,
+   "prompt_tokens_est": 2152,
+   "cached": true,
+   "tokens_in": 3999,
+   "tokens_out": 359
+  },
+  {
+   "id": "bug-08",
+   "issue_number": 6575,
+   "url": "https://github.com/usememos/memos/issues/6575",
+   "title": "Share link's copy button throws and copies nothing over plain HTTP (navigator.clipboard is undefined)",
+   "predicted": "bug_not_regression",
+   "reason": "Real defect: the share-link copy button calls navigator.clipboard.writeText, which is undefined in non-secure HTTP contexts. Share links were introduced in PR #5742 at R1 and nothing shows the copy button ever worked over HTTP at R1. No existing issue covers it, and it is not intended design.",
+   "evidence_ids": [
+    "pr:#5742"
+   ],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1479,
+   "prompt_tokens_est": 2145,
+   "cached": true,
+   "tokens_in": 4017,
+   "tokens_out": 149
+  },
+  {
+   "id": "bug-09",
+   "issue_number": 6605,
+   "url": "https://github.com/usememos/memos/issues/6605",
+   "title": "All spaces dropdown overflows and overlaps sidebar labels with 8 or more spaces",
+   "predicted": "bug_not_regression",
+   "reason": "A real UI defect in the Space switcher dropdown (max-h-64 cap without scrolling) with no evidence that R1 behaved correctly; no matching existing issue, documented design, or retired/changed fact in the context relates to it.",
+   "evidence_ids": [],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1466,
+   "prompt_tokens_est": 2093,
+   "cached": true,
+   "tokens_in": 4099,
+   "tokens_out": 115
+  },
+  {
+   "id": "bug-10",
+   "issue_number": 6736,
+   "url": "https://github.com/usememos/memos/issues/6736",
+   "title": "Pinned memos are only for logged-in users.",
+   "predicted": "duplicate",
+   "reason": "Pinning is per-user, so pinned memos don't appear at the top for logged-out viewers. That is the same root cause as known issue #3560 (pinned memo not shown at top in public view), which has existed since R1 and is still open.",
+   "evidence_ids": [
+    "issue:#3560"
+   ],
+   "confidence": "medium",
+   "reference": "expected",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 1881,
+   "cached": true,
+   "tokens_in": 3653,
+   "tokens_out": 236
+  },
+  {
+   "id": "bug-11",
+   "issue_number": 6503,
+   "url": "https://github.com/usememos/memos/issues/6503",
+   "title": "REST API auth errors are sent as `text/plain`, so JSON clients can't read them",
+   "predicted": "bug_not_regression",
+   "reason": "The auth middleware writes a JSON body with a text/plain content type, which is a real defect. No fact in the context shows R1 returned application/json for these errors, and no existing issue covers the same root cause. #6107 concerns MCP error results, which is a different problem.",
+   "evidence_ids": [],
+   "confidence": "low",
+   "reference": "bug_not_regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 2160,
+   "cached": true,
+   "tokens_in": 4086,
+   "tokens_out": 122
+  },
+  {
+   "id": "bug-12",
+   "issue_number": 6458,
+   "url": "https://github.com/usememos/memos/issues/6458",
+   "title": "PAT: unexpected store errors silently become 401 \u2014 no log, resolveBearer contract mismatch",
+   "predicted": "bug_not_regression",
+   "reason": "Real defect: resolveBearer swallows unexpected store errors from AuthenticateByPAT and returns 401 with no log. Nothing in the context shows R1 behaved differently (AuthenticateByPAT facts are unchanged R1..now), and no existing issue covers this root cause (#6043 is a different MCP/API report).",
+   "evidence_ids": [
+    "code:R1:server/auth/authenticator.go@c3208b1#Authenticator.AuthenticateByPAT",
+    "code:R2:server/auth/authenticator.go@f8a4afd#Authenticator.AuthenticateByPAT"
+   ],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 2162,
+   "cached": true,
+   "tokens_in": 4181,
+   "tokens_out": 233
+  },
+  {
+   "id": "bug-13",
+   "issue_number": 6419,
+   "url": "https://github.com/usememos/memos/issues/6419",
+   "title": "Regression in the way delete memo works",
+   "predicted": "bug_not_regression",
+   "reason": "Deleting a parent memo leaves its comments orphaned, which looks like a real defect. Nothing in the context shows that R1 (0.30.0) cascaded the delete or that this changed at R2. The delete-related facts cover only permissions and auth, and no listed issue matches this root cause. The reporter cites",
+   "evidence_ids": [
+    "code:R1:server/router/api/v1/memo_service.go@5938b80#APIV1Service.DeleteMemo",
+    "code:R2:store/db/sqlite/memo_delete_policy.go@0332fa7#DB.DeleteMemoWithPolicy"
+   ],
+   "confidence": "low",
+   "reference": "regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 1935,
+   "cached": true,
+   "tokens_in": 3741,
+   "tokens_out": 427
+  },
+  {
+   "id": "bug-14",
+   "issue_number": 6399,
+   "url": "https://github.com/usememos/memos/issues/6399",
+   "title": "YouTube links do not generate link previews in v0.31.0",
+   "predicted": "bug_not_regression",
+   "reason": "The report claims v0.30.0 had a YouTube-specific thumbnail fallback that was removed in the 0.31.0 refactor, but nothing in the context confirms R1 worked: no fact about link previews or YouTube handling and no matching issue. The claim rests on the reporter's own code reading, so it is treated as a",
+   "evidence_ids": [],
+   "confidence": "low",
+   "reference": "regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 2109,
+   "cached": true,
+   "tokens_in": 4128,
+   "tokens_out": 160
+  },
+  {
+   "id": "bug-15",
+   "issue_number": 6603,
+   "url": "https://github.com/usememos/memos/issues/6603",
+   "title": "26.11.1 release still fails the 26.11 MySQL/MariaDB migration with `Unknown column 'IS_VISIBLE'` \u2014 the fix is merged but not in any tagged release",
+   "predicted": "bug_not_regression",
+   "reason": "The 26.11 MySQL/MariaDB migration selects information_schema.STATISTICS.IS_VISIBLE, which MariaDB lacks, so it has never worked there. The migration is new at R2 and nothing shows R1 handled it correctly. The listed issues (#2494, #5859, #750, #5313) are different failures, so this is not a duplicat",
+   "evidence_ids": [],
+   "confidence": "medium",
+   "reference": "regression",
+   "context_tokens": 1466,
+   "prompt_tokens_est": 2144,
+   "cached": true,
+   "tokens_in": 4253,
+   "tokens_out": 347
+  },
+  {
+   "id": "bug-16",
+   "issue_number": 6518,
+   "url": "https://github.com/usememos/memos/issues/6518",
+   "title": "Unable to Rename tags",
+   "predicted": "bug_not_regression",
+   "reason": "Nothing shows tag rename or a hover menu worked at R1. Global tag rename exists only as open PR #6185 at R2, so the feature was never working and this is not a regression.",
+   "evidence_ids": [
+    "pr:#6185"
+   ],
+   "confidence": "low",
+   "reference": "duplicate",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 1859,
+   "cached": true,
+   "tokens_in": 3656,
+   "tokens_out": 318
+  },
+  {
+   "id": "bug-17",
+   "issue_number": 6712,
+   "url": "https://github.com/usememos/memos/issues/6712",
+   "title": "SSO OAuth2 requests cannot set User-Agent, breaking providers that reject the default Go UA",
+   "predicted": "bug_not_regression",
+   "reason": "The report is a real gap: OAuth2 identity provider requests always use Go's default User-Agent and there is no way to configure one. Nothing in the context shows R1 behaved differently, and no listed issue shares this root cause.",
+   "evidence_ids": [],
+   "confidence": "medium",
+   "reference": "duplicate",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 2157,
+   "cached": true,
+   "tokens_in": 4135,
+   "tokens_out": 113
+  },
+  {
+   "id": "bug-18",
+   "issue_number": 6515,
+   "url": "https://github.com/usememos/memos/issues/6515",
+   "title": "bug: unable to open PDFs (26.10.0)",
+   "predicted": "regression",
+   "reason": "The reporter says their PDF-in-new-tab change worked when tested and broke after maintainers' later tweaks, so PDF opening worked before and is broken in this release. No fact or existing issue in the context covers PDF rendering, and #4558 and #1191 concern access control and storage, so this is no",
+   "evidence_ids": [],
+   "confidence": "low",
+   "reference": "expected",
+   "context_tokens": 1483,
+   "prompt_tokens_est": 2018,
+   "cached": true,
+   "tokens_in": 3939,
+   "tokens_out": 593
+  },
+  {
+   "id": "bug-19",
+   "issue_number": 6495,
+   "url": "https://github.com/usememos/memos/issues/6495",
+   "title": "MCP OAuth discovery well-known endpoints return HTML 200 instead of 404 (v0.31.0)",
+   "predicted": "bug_not_regression",
+   "reason": "SPA catch-all serving HTML for unknown /.well-known paths is a real defect, but nothing in the context shows R1 returned 404 for these paths or that OAuth discovery worked at R1; no matching existing issue or documented design covers it.",
+   "evidence_ids": [
+    "issue:#6043"
+   ],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1498,
+   "prompt_tokens_est": 2168,
+   "cached": true,
+   "tokens_in": 4105,
+   "tokens_out": 126
+  },
+  {
+   "id": "bug-20",
+   "issue_number": 6720,
+   "url": "https://github.com/usememos/memos/issues/6720",
+   "title": "memo export failed",
+   "predicted": "bug_not_regression",
+   "reason": "Export in 0.31.0 fails because memoexport validateMemo (new core/memoexport code) rejects an attachment with wildcard type 'image/*'; nothing in the context shows export worked at R1 or any retired fact about export, and no existing issue matches this root cause.",
+   "evidence_ids": [],
+   "confidence": "low",
+   "reference": "bug_not_regression",
+   "context_tokens": 1481,
+   "prompt_tokens_est": 2125,
+   "cached": true,
+   "tokens_in": 4256,
+   "tokens_out": 127
+  },
+  {
+   "id": "bug-21",
+   "issue_number": 6434,
+   "url": "https://github.com/usememos/memos/issues/6434",
+   "title": "New memos all get the same createTime while a date filter is active",
+   "predicted": "bug_not_regression",
+   "reason": "The composer applying the displayTime filter date to new memos is a new R2 feature (#5925), and its timestamp freezing at filter time never worked correctly. Nothing in the context shows R1 behaved correctly, and no listed issue shares the root cause.",
+   "evidence_ids": [],
+   "confidence": "medium",
+   "reference": "bug_not_regression",
+   "context_tokens": 1500,
+   "prompt_tokens_est": 2158,
+   "cached": true,
+   "tokens_in": 4130,
+   "tokens_out": 196
+  }
+ ]
+}

@@ -124,6 +124,13 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("--workers", type=int, default=3)
     e.add_argument("--run-name", default="run")
     e.add_argument("--db", default=None)
+    tr = sub.add_parser("triage", help="label the 21 frozen bug reports from the R2 brain")
+    tr.add_argument("--db", default=None)
+    tr.add_argument("--model", default="sonnet")
+    tg = sub.add_parser("testgen", help="write and run a Playwright test for one feature")
+    tg.add_argument("--feature", required=True)
+    tg.add_argument("--release", default="R2")
+    tg.add_argument("--db", default=None)
     s = sub.add_parser("stats", help="latency and cost numbers for one finished eval run")
     s.add_argument("run_name")
     args = ap.parse_args(argv)
@@ -134,6 +141,17 @@ def main(argv: list[str] | None = None) -> None:
 
         run_eval(args.release, args.config, args.split, args.repeats, args.workers,
                  args.run_name, args.db)  # fmt: skip
+    elif args.cmd == "triage":
+        from brain import triage
+        from brain.redact import mask
+
+        res = triage.run_triage(db_path=args.db, model=args.model)
+        print(mask(f"accuracy {res['metrics']['accuracy']} n={res['metrics']['n']} "
+                   f"run {res['run']}"))  # fmt: skip
+    elif args.cmd == "testgen":
+        from brain import testgen
+
+        testgen.run_testgen(args.feature, args.release, args.db)
     elif args.cmd == "stats":
         import json
 
