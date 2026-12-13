@@ -31,7 +31,13 @@ ABLATIONS = ["no-graph@R2", "no-live@R2", "no-memory@R2"]
 MIN_ANSWERED = 0.5  # below this share of answered questions a run counts as not run
 SPLIT_NOTE = (
     "The test split was launched once, errored mid-run on the usage limit, and was rerun with "
-    "no agent changes in between. Dev and test questions were all run in these runs (split all)."
+    "no agent changes in between. Dev and test questions were all run in these runs (split all). "
+    "The code_sha differs between runs because it records the repo HEAD at launch; "
+    "git diff 653024b..HEAD over agent, retrieve, pack, render, evalrun, score_det and llm "
+    "is empty, so the answering code was identical. The full@R2 row shows run wall 0.0 s and "
+    "about 10x the tokens of the other configs, which suggests its rows were carried over from "
+    "an earlier pass; its per-question calls, wall and tokens are not comparable with the "
+    "others (inference, not verified)."
 )
 RULE = (
     "Consensus rule: both judges map to the same label (correct, partial, wrong; "
