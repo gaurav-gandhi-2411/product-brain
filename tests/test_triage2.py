@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from brain import db, pack, triage2, update
+from brain import db, pack, triage, triage2, update
 from brain.agent import LLMOut
 from brain.live.investigator import Investigation
 from brain.retrieve import Hit
@@ -303,6 +303,14 @@ def test_copy_db_and_run_leave_the_source_alone(tmp_path: Path) -> None:
     bugs = tmp_path / "bugs.json"
     bugs.write_text(json.dumps([BUG]), encoding="utf-8")
     c = Calls()
+    (tmp_path / "out").mkdir()
+    v1row = {"id": "bug-xx", "predicted": "bug_not_regression", "reference": "regression"}
+    v1m = triage.metrics([v1row])
+    v1run = {"calls": 1, "cached": 0, "tokens_in": 5, "tokens_out": 6, "wall_s": 1.0}
+    (tmp_path / "out" / "triage_report.json").write_text(
+        json.dumps({"metrics": v1m, "run": v1run, "rows": [v1row]}), encoding="utf-8"
+    )
+    (tmp_path / "out" / "triage_report.md").write_text("V1TABLE\n", encoding="utf-8")
     res = triage2.run_triage2(
         bugs,
         src,
@@ -323,3 +331,6 @@ def test_copy_db_and_run_leave_the_source_alone(tmp_path: Path) -> None:
     md = (tmp_path / "out" / "triage2_report.md").read_text(encoding="utf-8")
     assert "Triage report v2" in md and "| pair |" in md
     assert json.loads((tmp_path / "out" / "triage2_report.json").read_text())["metrics"]["n"] == 1
+    both = (tmp_path / "out" / "triage_report.md").read_text(encoding="utf-8")
+    assert "v1 and v2" in both and both.endswith("V1TABLE\n") and "no held-out set" in both
+    assert (tmp_path / "out" / "triage_report_v1.md").read_text(encoding="utf-8") == "V1TABLE\n"

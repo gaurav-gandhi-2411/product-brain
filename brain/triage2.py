@@ -504,6 +504,83 @@ def render_report(rows: list[dict[str, Any]], m: dict[str, Any], run: dict[str, 
     return "\n".join(out) + "\n"
 
 
+NOTES = """What this is. v2 is a design change I made after seeing v1's results on these same 21
+bugs, and I evaluate it on them too. There is no held-out set, so the v2 numbers are optimistic
+and one bug moves accuracy by 4.8 points. I ran v2 once and changed nothing after seeing it. The
+sufficiency test had three measurement defects (duplicated plural stems, three-letter words
+dropped, `regression` counted as a content word); I fixed them after running the test read-only
+over all 21 bugs, no threshold was tuned. bug-10 (pinned memos) and bug-18 (PDFs) have no intent
+text anywhere in the brain, so no context change can reach them."""
+
+
+def _links(ids: list[str]) -> str:
+    return "<br>".join(triage._cell(triage.link_for(i)) for i in ids) or "none"
+
+
+def render_combined(
+    rows: list[dict[str, Any]], m: dict[str, Any], run: dict[str, Any],
+    v1_rows: list[dict[str, Any]], m1: dict[str, Any], v1_run: dict[str, Any], v1_md: str,
+) -> str:  # fmt: skip
+    """v1 and v2 side by side, then the v1 report text exactly as it was."""
+    one = {r["id"]: r for r in v1_rows}
+    out = ["# Triage report: v1 and v2 on the same 21 bugs", "", NOTES.replace("\n", " "), ""]
+    out += ["| | v1 | v2 |", "|---|---|---|"]
+    out.append(f"| accuracy | {m1['correct']}/{m1['n']} = {m1['accuracy']:.1%} "
+               f"| {m['correct']}/{m['n']} = {m['accuracy']:.1%} |")  # fmt: skip
+    out.append(f"| majority baseline (always `{m['majority_label']}`) "
+               f"| {m['majority_correct']}/{m['n']} = {m['majority_baseline']:.1%} "
+               f"| {m['majority_correct']}/{m['n']} = {m['majority_baseline']:.1%} |")  # fmt: skip
+    out.append("")
+    out.append("| label | ref n | v1 predicted | v1 precision | v1 recall | v2 predicted "
+               "| v2 precision | v2 recall |")  # fmt: skip
+    out.append("|---|---|---|---|---|---|---|---|")
+
+    def f(x: float | None) -> str:
+        return "n/a" if x is None else f"{x:.2f}"
+
+    for lab in triage.LABELS:
+        a, b = m1["per_label"][lab], m["per_label"][lab]
+        out.append(f"| {lab} | {b['reference']} | {a['predicted']} | {f(a['precision'])} "
+                   f"| {f(a['recall'])} | {b['predicted']} | {f(b['precision'])} "
+                   f"| {f(b['recall'])} |")  # fmt: skip
+    out.append("")
+    out.append(f"v2 run: {run['live_investigations']} live investigations in {run['live_pairs']} "
+               f"pairs, {run['llm_calls']} model calls (gate, label and investigator steps; "
+               f"{run['cached']} cached), {run['tokens_in']} input and {run['tokens_out']} output "
+               f"tokens, {run['wall_s']:.0f} s wall, model {run['model']}.")  # fmt: skip
+    out.append(f"v1 run: {v1_run['calls']} model calls ({v1_run['cached']} cached), "
+               f"{v1_run['tokens_in']} input and {v1_run['tokens_out']} output tokens, "
+               f"{v1_run['wall_s']:.0f} s wall.")  # fmt: skip
+    out.append("")
+    out.append("| bug | reference | v1 | v1 match | v2 | v2 match | live used | v2 reason "
+               "| v2 evidence |")  # fmt: skip
+    out.append("|---|---|---|---|---|---|---|---|---|")
+    for r in rows:
+        v1p = one.get(r["id"], {}).get("predicted", "n/a")
+        t = f"[{r['id']} #{r['issue_number']}]({r['url']})"
+        out.append(f"| {t} | {r['reference']} | {v1p} | {'yes' if v1p == r['reference'] else 'no'} "
+                   f"| {r['predicted']} | {'yes' if r['predicted'] == r['reference'] else 'no'} "
+                   f"| {'yes' if r['live']['investigated'] else 'no'} "
+                   f"| {triage._cell(r['reason'])} | {_links(r['evidence_ids'])} |")  # fmt: skip
+    return "\n".join(out) + "\n\n---\n\n" + v1_md
+
+
+def write_combined(out_dir: Path, rows: list[dict[str, Any]], m: dict[str, Any],
+                   run: dict[str, Any]) -> bool:  # fmt: skip
+    """out/triage_report.md becomes the side by side report. The v1 text is kept in
+    out/triage_report_v1.md and out/triage_report.json stays v1's."""
+    p1, md = out_dir / "triage_report.json", out_dir / "triage_report.md"
+    keep = out_dir / "triage_report_v1.md"
+    if not p1.exists() or not md.exists():
+        return False
+    if not keep.exists():
+        keep.write_text(md.read_text(encoding="utf-8"), encoding="utf-8")
+    v1 = json.loads(p1.read_text(encoding="utf-8"))
+    md.write_text(render_combined(rows, m, run, v1["rows"], v1["metrics"], v1["run"],
+                                  keep.read_text(encoding="utf-8")), encoding="utf-8")  # fmt: skip
+    return True
+
+
 def run_triage2(
     bugs_path: Path | None = None, src_db: str | Path | None = None,
     work_db: Path | None = None, llm_fn: LLMFn | None = None, model: str = "sonnet",
@@ -547,4 +624,6 @@ def run_triage2(
     (out_dir / "triage2_report.json").write_text(
         mask(json.dumps({"metrics": m, "run": run, "rows": rows}, indent=1)), encoding="utf-8"
     )
+    if not only:
+        write_combined(out_dir, rows, m, run)
     return {"metrics": m, "run": run, "rows": rows}
