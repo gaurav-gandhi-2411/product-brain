@@ -5,6 +5,7 @@ import json
 import os
 import random
 import subprocess
+import tempfile
 import threading
 import time
 import urllib.request
@@ -40,6 +41,9 @@ class UsageLimit(LLMError):
     """The subscription window is used up. Retrying inside the run is pointless."""
 
 
+_CLEAN_CWD = tempfile.mkdtemp(prefix="brain_llm_")
+
+
 def _subprocess_runner(argv: list[str], stdin_text: str) -> tuple[int, str, str]:
     p = subprocess.run(
         argv,
@@ -49,6 +53,7 @@ def _subprocess_runner(argv: list[str], stdin_text: str) -> tuple[int, str, str]
         text=True,
         encoding="utf-8",
         timeout=600,
+        cwd=_CLEAN_CWD,  # no project CLAUDE.md or settings discovery from the repo dir
     )
     return p.returncode, p.stdout, p.stderr
 
@@ -130,6 +135,9 @@ def call(
     argv = [
         "claude", "-p", "--model", model, "--output-format", "json",
         "--no-session-persistence", "--tools", "", "--system-prompt", sys_prompt,
+        # without these each call carried ~85k input tokens of harness, user memory and mcp
+        # config for a 2-5k token prompt; with them it is ~650 (measured, docs/design.md)
+        "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands",
     ]  # fmt: skip
     run = runner or _subprocess_runner
 
