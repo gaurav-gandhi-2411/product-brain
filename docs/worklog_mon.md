@@ -66,3 +66,27 @@ fraction is the number to read; it is flat across configs.
 Not done: no tuning of the threshold or deterministic rules; no repeats of the judges.
 out/results_claims.md has a hand-written notes section at the end that `brain rescore` will not
 regenerate.
+
+## Step 2: dev diagnosis
+
+Wrote docs/diagnosis.md from scripts/diagnose_dev.py (writes out/diagnosis_dev.json). Dev split
+only: 39 questions, 20 in the R2 runs, 19 in the R1 run. Every loader filters by dev qid first.
+
+Numbers (out/diagnosis_dev.json):
+
+- Failures (claim fraction < 0.7): full@R2 18 of 20, full@R1 18 of 19. Classes, read by hand:
+  retrieval_miss 11, over_unknown 5, missed_conflict 3, judge_error 3, wrong_release 0,
+  other 14 (incomplete 10, claim_format 3, wrong_claim 1).
+- Live: in the full runs 11 of 12 needs_live questions had a live call, against 8 of 27 others.
+  29 of 48 live calls were refused with "live budget used: one investigation per question".
+  All 11 needs_live failures had a live call.
+- Graph (R2, n=20): mean claim fraction 0.36 full vs 0.33 no-graph, binary 0.10 both. Calls,
+  retrievals and packed tokens per answer are within noise. tokens_in is not comparable across
+  configs (cache share differs).
+
+Top two by count: other (14, mostly incomplete answers) and retrieval_miss (11). Fix candidates
+are written up in docs/diagnosis.md and not implemented.
+
+Caveats: one reader for the error labels; n is small; the judges disagree on 15 of the 36
+failures. An earlier look at eval/questions.yaml printed a few test-split question and gold
+texts (q-002 to q-004) by accident; no test-split answer, trace or score was read.
