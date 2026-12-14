@@ -516,6 +516,10 @@ RULES_NOTE = (
 )
 
 
+DEFAULT_NOTE = (
+    "Where no rule fires the label is the default, so recall of the default class is high by "
+    "construction and says nothing."
+)
 FIRST_NOTE = (
     "It used MIN_TOPIC 2, MIN_DUP_TOPIC 3, no SIDE_MIN, an unpaired static rule and a findings "
     "rule, and over-fired on generic words (share, link, attachment). I read its traces, then "
@@ -543,7 +547,11 @@ def render_report(dev: dict[str, Any], hold: dict[str, Any] | None, v1: dict[str
                 "|---|" + "---|" * (len(triage.LABELS) + 1)]  # fmt: skip
         for r, cells in confusion(hold["rows"]).items():
             out.append(f"| {r} | " + " | ".join(str(v) for v in cells.values()) + " |")
-        out += ["", HOLDOUT_CAVEAT, "", _cost(hold["run"]), ""]
+        fired: dict[str, int] = {}
+        for r in hold["rows"]:
+            fired[r["rule"]] = fired.get(r["rule"], 0) + 1
+        out += ["", f"Rules that fired: {fired}. {DEFAULT_NOTE}", "", HOLDOUT_CAVEAT, "",
+                _cost(hold["run"]), ""]
         out += _bug_table(hold["rows"])
         out.append("")
     else:
