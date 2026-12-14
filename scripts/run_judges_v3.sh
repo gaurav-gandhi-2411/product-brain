@@ -28,6 +28,13 @@ dev)
     --run f1@R2=dev_s3_f1_r2:R2 --run f1@R1=dev_s3_f1_r1:R1 \
     --run f2b@R2=dev_s3_f2b_r2:R2 --run f2b@R1=dev_s3_f2b_r1:R1 >> out/judges_v3_dev.log 2>&1
   ;;
+ea_dev)
+  # step B2: entity-anchored retrieval on dev, with the m6 baseline rescored from the cache
+  $R --stem final/judges_v3/results_ea_dev --baseline base@R2 --combine none \
+    --run base@R2=m6_r2_full:R2 --run base@R1=m6_r1_full:R1 \
+    --run ea@R2=ea_dev_r2:R2 --run ea@R1=ea_dev_r1:R1 --llama-workers 0 \
+    >> out/judges_v3_ea_dev.log 2>&1
+  ;;
 a4)
   # clean reference run fin2_full_r2, the three other fin2_* runs, all older runs, m6 runs
   $R --stem final/judges_v3/results_a4 --baseline full-clean@R2 --combine none \
