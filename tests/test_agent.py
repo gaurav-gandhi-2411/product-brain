@@ -212,18 +212,6 @@ def test_claims_and_ids_are_capped(dbp: Path) -> None:
                "evidence_ids": [LIVE_PROT, SHARING]} for n in range(8)]  # fmt: skip
     a = run(dbp, Fake([ROUND1, ENOUGH], good_answer(claims=claims)))
     assert len(a.claims) == ag.MAX_CLAIMS
-    subs = ["who can open it", "can a visitor", "what about the admin"]
-    b = run(dbp, Fake([ROUND1, ENOUGH], good_answer(claims=claims, sub_questions=subs)))
-    assert len(b.claims) == ag.MAX_CLAIMS_MULTI
-    two = run(dbp, Fake([ROUND1, ENOUGH], good_answer(claims=claims, sub_questions=subs[:2])))
-    assert len(two.claims) == ag.MAX_CLAIMS  # two parts keep the old cap
-
-
-def test_answer_prompt_asks_for_sub_questions_first() -> None:
-    from brain.pack import Packed
-
-    p = ag.answer_prompt("q?", ["R1"], {}, Packed("[x] ev", [], [], 1, 10))
-    assert '"sub_questions"' in p and "at least one claim for each" in p
 
 
 def test_unknown_answer_line_is_not_rewritten(dbp: Path) -> None:

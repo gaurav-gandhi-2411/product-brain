@@ -26,8 +26,6 @@ from brain.retrieve import (
 MIN_CLAIM_CONF = 0.6
 MAX_ROUTES_PER_ROUND = 4
 MAX_CLAIMS = 5
-MAX_CLAIMS_MULTI = 8  # a question with three or more parts; the gold answers have up to 8 claims
-MULTI_PART = 3
 MAX_IDS_PER_CLAIM = 4  # the first dev run listed 13 evidence lines for one answer
 PLANNER_VIEW_BUDGET = 2500
 ANSWER_STATUSES = ("answer", "unknown", "ask_human")
@@ -311,19 +309,13 @@ RULES
   readings, with one claim per piece of code.
 - conflict_note is for a disagreement between sources that bears on THIS question and is visible in
   the evidence. Leave it empty otherwise; do not mention old issues unless they are the point.
-- First list "sub_questions": every separate thing the question asks (each question mark, each
-  "and" part, each person or release it names). Then write at least one claim for each
-  sub-question the evidence covers, in the same order. A sub-question the evidence does not
-  cover goes into "missing", not into a claim.
 - Cite the one to three most direct ids per claim (the exact request line that shows the result),
-  at most five claims (eight when there are three or more sub-questions), and no ids that merely
-  sit nearby.
+  at most five claims, and no ids that merely sit nearby.
 - For a question about two releases, answer for each release and say what differs.
 - Write for a non-engineer: say "a signed-in user", not "authenticated principal". Short.
 
 Return exactly:
-{{"status": "answer|unknown|ask_human", "sub_questions": ["..."],
- "answer_line": "one or two sentences",
+{{"status": "answer|unknown|ask_human", "answer_line": "one or two sentences",
  "claims": [{{"text": "...", "evidence_ids": ["..."]}}], "conflict_note": "" ,
  "missing": [], "ab_question": "", "confidence_hint": "low|medium|high"}}"""
 
@@ -512,8 +504,7 @@ def validate(raw: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             continue
         claims.append({"text": text, "evidence_ids": good[:MAX_IDS_PER_CLAIM],
                        "confidence": round(conf, 2)})  # fmt: skip
-    subs = [s for s in (raw.get("sub_questions") or []) if isinstance(s, str) and s.strip()]
-    claims = claims[: MAX_CLAIMS_MULTI if len(subs) >= MULTI_PART else MAX_CLAIMS]
+    claims = claims[:MAX_CLAIMS]
 
     note = str(raw.get("conflict_note") or "").strip()
     ab = str(raw.get("ab_question") or "").strip()
