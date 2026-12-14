@@ -42,7 +42,7 @@ def compare(before: dict[str, float], after: dict[str, float]) -> dict[str, Any]
         "after": statistics.fmean(after[q] for q in common),
         "diff": statistics.fmean(diffs), "ci": claims.bootstrap_ci(diffs),
         "up": sum(d > 1e-9 for d in diffs), "down": sum(d < -1e-9 for d in diffs),
-        "moves": sorted(((after[q] - before[q], q) for q in common)),
+        "moves": sorted((after[q] - before[q], q) for q in common),
     }  # fmt: skip
 
 
@@ -79,9 +79,12 @@ def main() -> None:
     before = after if not a.before_src else json.loads(Path(a.before_src).read_text("utf-8"))["answers"]
     c = compare(fractions(before, a.before, a.split, rels), fractions(after, a.after, a.split, rels))
     ci = c["ci"]
-    lines = [f"{a.after} vs {a.before}, split {a.split}, n={c['n']}",
-             f"before {c['before']:.3f} after {c['after']:.3f} diff {c['diff']:+.3f} "
-             f"[{ci[0]:+.3f}, {ci[1]:+.3f}] up/down {c['up']}/{c['down']}"]  # fmt: skip
+    head = f"{a.after} vs {a.before}, split {a.split}, n={c['n']}"
+    stats = (
+        f"before {c['before']:.3f} after {c['after']:.3f} diff {c['diff']:+.3f} "
+        f"[{ci[0]:+.3f}, {ci[1]:+.3f}] up/down {c['up']}/{c['down']}"
+    )
+    lines = [head, stats]
     lines.append("biggest drops: " + ", ".join(f"{q} {d:+.2f}" for d, q in c["moves"][:5]))
     lines.append("biggest gains: " + ", ".join(f"{q} {d:+.2f}" for d, q in c["moves"][::-1][:5]))
     if a.rundirs:
