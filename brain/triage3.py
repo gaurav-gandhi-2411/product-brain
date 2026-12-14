@@ -516,8 +516,17 @@ RULES_NOTE = (
 )
 
 
+FIRST_NOTE = (
+    "It used MIN_TOPIC 2, MIN_DUP_TOPIC 3, no SIDE_MIN, an unpaired static rule and a findings "
+    "rule, and over-fired on generic words (share, link, attachment). I read its traces, then "
+    "tightened the thresholds, paired the static rule, dropped the findings rule, kept fix prs "
+    "out of duplicate, and added the endpoint check to the live goal. The table below is the "
+    "second pass, still on these seen 21."
+)
+
+
 def render_report(dev: dict[str, Any], hold: dict[str, Any] | None, v1: dict[str, Any] | None,
-                  v2: dict[str, Any] | None) -> str:  # fmt: skip
+                  v2: dict[str, Any] | None, first: dict[str, Any] | None = None) -> str:  # fmt: skip
     out = ["# Triage v3: deterministic rules over brain facts", ""]
     if hold:
         m = hold["metrics"]
@@ -556,6 +565,12 @@ def render_report(dev: dict[str, Any], hold: dict[str, Any] | None, v1: dict[str
             cells += [_f(p["recall"]) if p else "n/a", _f(p["precision"]) if p else "n/a"]
         out.append(f"| {lab} | {md['per_label'][lab]['reference']} | " + " | ".join(cells) + " |")
     out += ["", "v3 on the 21: " + _cost(dev["run"]), ""]
+    if first:
+        fm = first["metrics"]
+        by = {lab: p["predicted"] for lab, p in fm["per_label"].items()}
+        head = (f"First pass on these 21, before any change (kept in out/triage3_dev_first.json): "
+                f"{fm['correct']}/{fm['n']} = {fm['accuracy']:.1%}, predicted {by}. {FIRST_NOTE}")
+        out += [head, ""]
     out += _bug_table(dev["rows"])
     out += ["", RULES_NOTE, ""]
     return "\n".join(out)
@@ -574,11 +589,13 @@ def write_report(out_dir: Path | None = None) -> Path:
     if dev is None:
         raise SystemExit("run the dev set first: brain triage --v3 --set dev")
     v1, v2 = load("triage_report.json"), load("triage2_report.json")
+    first = load("triage3_dev_first.json")
     m1, m2 = (v1 or {}).get("metrics"), (v2 or {}).get("metrics")
     (out_dir / "triage3_report.md").write_text(
-        mask(render_report(dev, hold, m1, m2)), encoding="utf-8")
+        mask(render_report(dev, hold, m1, m2, first)), encoding="utf-8")
     (out_dir / "triage3_report.json").write_text(mask(json.dumps({
-        "dev_seen": dev, "holdout": hold, "v1_metrics": m1, "v2_metrics": m2}, indent=1)),
+        "dev_seen": dev, "dev_first_pass": first, "holdout": hold, "v1_metrics": m1,
+        "v2_metrics": m2}, indent=1)),
         encoding="utf-8")  # fmt: skip
     md = out_dir / "triage_report.md"
     pointer = "See out/triage3_report.md for v3 and the held-out run. The v1 and v2 tables follow.\n\n"
