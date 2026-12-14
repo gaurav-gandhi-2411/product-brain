@@ -223,3 +223,17 @@ prompts, so they understate a cold run.
 Not done: the five pass-2 configs, the test-split headline, the ablation table with McNemar and calls and
 tokens deltas, and the memory result. When they run, the ablations share the learned db, so no-graph and
 no-live are confounded with memory; no-memory isolates memory. Diagnosis reference: docs/diagnosis.md.
+
+## Step 6: docs
+
+Updated docs/design.md (sections 8 to 13, claim-level scoring in 9 and 10, v1 results moved to an appendix in 10) and README.md (results summary, learn, rescore and triage --v3 in the quickstart). No code, tests or results files touched.
+
+Length: docs/design.md is 5197 words by `wc -w` (limit 5200). To fit, sections 1 to 7 were tightened. Numeric tokens of sections 1 to 7 compared with the previous version by script: only one repeat of 1,106 and two bare '2' tokens (from the word R2 in dropped phrases) are gone.
+
+Sources: out/final/results_final.md and .json, out/results.md (v1, appendix), docs/diagnosis.md, out/diagnosis_dev.json, this worklog (steps 1 to 5), out/triage3_report.md, eval/bugs_holdout.README.md, out/token_probe.json, eval/FROZEN_CLAIMS, git log for a941506. Every number in sections 8 to 13 was checked by substring search against these files (plus the earlier committed docs for inherited numbers). The list with a source per number is out/numbers_to_check.md (local, untracked).
+
+Not sourced to a file: the count of four five-hour usage-limit pauses (my own session count, as the doc says). Derived, not read from a file: the claim-fraction differences in the ablation table (differences of rounded means; no paired interval exists in the results), 311 more claims marked present by qwen than haiku (513 minus 202), and the 0.44 CI width.
+
+Cut for length (numbers dropped from the design doc, all still in their source files): v1 per-kind and live-by-reader tables, v1 deterministic-check rates, the v1 flips and test-rerun notes, the dev tuning figures 0.368 and 0.421 and the 8 errors of 20 rerun, token and cost detail of the v1 and v2 triage runs and of the held-out run, the bug-19 and bug-20 token columns, the false correction of fact:304, the masked-token bullet in section 11, and the learn-pass R1 and the three ablation rows of the test-split table.
+
+Inconsistency found: out/final/results_final.md says the full@R2 row carries rows from an earlier pass. For fin_full_r2 that note is correct in substance, though the cited cause is generic text hard-coded in brain/claims.py. run.json says 36 questions, wall 172.0 s, halted false, and answers.jsonl has 36 rows with 0 errors, but out/fin_full_r2.log shows 'resuming: 26 of 36 already answered' and then 'answered 36 of 36'. So 26 rows come from the interrupted pass and only 10 were answered in the final run, and the 172.0 s wall covers those 10. Wall and token columns for full@R2 are not comparable (design.md says so). The step 3c and 5 paragraph above ('Not done: the five pass-2 configs...') is superseded by commit 3607b6f, where all five configs finished.
