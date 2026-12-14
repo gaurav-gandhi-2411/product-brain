@@ -69,23 +69,44 @@ def scratch_copy(path: str | Path) -> Iterator[Path]:
         yield dst
 
 
+PUBLIC_DB = db.ROOT / "data" / "brain_public.db"
+
+
+def ask_db_plan(db_arg: str | None, learn: bool) -> bool:
+    """True when `ask` must work on a temp copy. A db given with --db (the committed public one)
+    is never written: connect() and the search-table build both write, so they run on a copy.
+    --learn has to write, so it never gets a copy: it writes to brain.db, or to the working copy
+    named with --db, and refuses the committed data/brain_public.db."""
+    if learn:
+        if db_arg is not None and Path(db_arg).resolve() == PUBLIC_DB.resolve():
+            raise SystemExit(
+                "--learn would write into the committed data/brain_public.db; copy it and pass "
+                "the copy with --db, or leave --db out to learn into brain.db"
+            )
+        return False
+    return db_arg is not None and Path(db_arg).resolve() != db.DEFAULT_DB.resolve()
+
+
 def _ask(args: argparse.Namespace) -> None:
-    from brain import agent, retrieve
+    from brain import agent, learn, retrieve
     from brain.evalrun import OUT_TRACES
 
     cfg = agent.Config(no_graph=args.no_graph, no_live=args.no_live, no_memory=args.no_memory)
-    # a db given with --db (the committed public one) is never written: connect() and the
-    # search-table build both write, so they run on a temp copy
-    use_copy = args.db is not None and Path(args.db).resolve() != db.DEFAULT_DB.resolve()
+    use_copy = ask_db_plan(args.db, args.learn)
+    learned = ""
     with scratch_copy(args.db) if use_copy else contextlib.nullcontext(args.db) as path:
         retrieve.ensure_fact_fts(path)
         ag = agent.build_agent(cfg, db_path=path, trace_dir=OUT_TRACES / "ask")
         qid = "ask-" + hashlib.sha256(args.question.encode("utf-8")).hexdigest()[:8]
         ans = ag.run(args.question, agent.releases_for_scope(args.release), qid=qid)
+        invs = list(ag.r.investigations)
         ag.r.close()
+        if args.learn:
+            n = learn.learn_live(path or db.DEFAULT_DB, invs, args.question)
+            learned = f", learned {n['facts']} facts from {n['sources']} live observations"
     print(ans.rendered)
     print(f"-- {ans.status}, {ans.rounds} retrieval rounds, {ans.calls} model calls, "
-          f"{ans.wall_s:.1f} s, trace out/traces/ask/{qid}.jsonl")  # fmt: skip
+          f"{ans.wall_s:.1f} s, trace out/traces/ask/{qid}.jsonl{learned}")  # fmt: skip
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -136,6 +157,9 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--no-graph", action="store_true")
     a.add_argument("--no-live", action="store_true")
     a.add_argument("--no-memory", action="store_true")
+    a.add_argument("--learn", action="store_true",
+                   help="keep what a live investigation saw as facts (created_by=live), in "
+                        "brain.db or the working copy given with --db, never the public db")  # fmt: skip
     a.add_argument("--db", default=None)
     e = sub.add_parser("eval", help="run the frozen question set through the agent")
     e.add_argument("--release", default="R1", choices=["R1", "R2"])

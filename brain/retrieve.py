@@ -181,6 +181,7 @@ class Retriever:
         self.investigator: Investigator = investigator or NotAvailable()
         self.live_calls = 0  # the agent resets this per question
         self.live_hints: list[str] = []
+        self.investigations: list[Any] = []  # what the live investigator ran, for `ask --learn`
         self.code_root = code_root or (db.ROOT / "data" / "raw")
         self._chunks: dict[tuple[str, str], list[tuple[int, str]]] = {}
 
@@ -459,6 +460,8 @@ class Retriever:
         for rel in releases:
             extra = {"hints": self.live_hints} if self.live_hints else {}
             res = self.investigator(goal, role or "guest", rel, mode, **extra)
+            if res.get("investigation") is not None:
+                self.investigations.append(res["investigation"])
             if res.get("error"):
                 err = str(res["error"])
             for o in res.get("observations", []):

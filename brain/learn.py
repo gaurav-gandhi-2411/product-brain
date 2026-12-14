@@ -16,6 +16,57 @@ class CorrectionError(ValueError):
     """The correction cannot be written as asked; the message says what to do instead."""
 
 
+def learn_live(
+    db_path: str | Path, invs: list[Any], goal: str
+) -> dict[str, int]:  # fmt: skip
+    """Keep what `ask` saw in a live run: the observations become live_observation sources and
+    the findings and responses become created_by='live' facts. Seen at both releases, a fact
+    runs from R1 (as triage does); seen at one release only, it is stored for that release, and
+    an R1-only fact is stored as R1..R1, the shape check_staleness needs for R1-only evidence.
+    A fact that is already there is not written twice."""
+    from brain import triage2
+    from brain.live.investigator import Investigation, persist
+
+    merged: dict[str, Investigation] = {}
+    for inv in invs:
+        if not inv.observations:
+            continue
+        m = merged.setdefault(inv.release, Investigation(goal, inv.role, inv.release, inv.mode,
+                                                         inv.run_id))  # fmt: skip
+        m.observations += inv.observations
+        m.findings += inv.findings
+    if not merged:
+        return {"sources": 0, "facts": 0}
+    con = db.connect(db_path)
+    try:
+        n_src = sum(len(persist(con, i.run_id, i)) for i in invs if i.observations)
+        if len(merged) == len(triage2.RELEASES):
+            facts = triage2.derive_live(merged, goal)
+        else:
+            (rel, inv), = merged.items()
+            facts = [triage2.LiveFact(s, p, v["obj"], rel, "R1" if rel == "R1" else None, v["ev"])
+                     for (s, p, _), v in triage2._release_facts(inv, goal).items()]  # fmt: skip
+        n_fact = 0
+        for f in facts:
+            if con.execute("SELECT 1 FROM fact WHERE subj = ? AND pred = ? AND obj = ? AND "
+                           "valid_from = ? AND created_by = ?",
+                           (f.subj, f.pred, f.obj, f.valid_from, triage2.LIVE_BY)).fetchone():
+                continue  # fmt: skip
+            cur = con.execute(
+                "INSERT INTO fact(subj, pred, obj, confidence, valid_from, valid_to, status, "
+                "created_by) VALUES (?,?,?,?,?,?,?,?)",
+                (f.subj, f.pred, f.obj, triage2.inv_mod.CONFIDENCE, f.valid_from, f.valid_to,
+                 "retired" if f.valid_to else "current", triage2.LIVE_BY))  # fmt: skip
+            con.executemany("INSERT INTO fact_evidence(fact_id, source_id, span) VALUES (?,?,?)",
+                            [(int(cur.lastrowid or 0), s, sp) for s, sp in f.evidence])  # fmt: skip
+            n_fact += 1
+        con.commit()
+    finally:
+        con.close()
+    retrieve.ensure_fact_fts(db_path)
+    return {"sources": n_src, "facts": n_fact}
+
+
 def find_target(con: sqlite3.Connection, db_path: str | Path, target: str, release: str) -> int:
     """`fact:<id>` names a fact. Anything else is searched like a question and the best fact that
     holds at the release wins."""

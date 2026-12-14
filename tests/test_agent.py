@@ -343,6 +343,21 @@ def test_planner_is_told_the_live_budget() -> None:
     assert "LIVE BUDGET" not in no_live
 
 
+def test_retriever_keeps_the_investigations_for_ask_learn(dbp: Path) -> None:
+    def investigator(
+        goal: str, role: str, release: str, mode: str, hints: Any = None
+    ) -> dict[str, Any]:
+        return {"observations": [], "error": None, "investigation": f"inv-{release}"}
+
+    plan = {"routes": [{"route": "live", "query": "try it", "role": "bob"}]}
+    r = Retriever(dbp, investigator=investigator)
+    agent = ag.Agent(r, Fake([plan, ENOUGH, plan, ENOUGH], good_answer()))
+    agent.run("Try it as bob", ["R1", "R2"], qid="q-t")
+    assert r.investigations == ["inv-R1", "inv-R2"]
+    agent.run("Try it again", ["R1"], qid="q-t")
+    assert r.investigations == ["inv-R1"]  # reset per question
+
+
 def test_live_runs_twice_at_most_and_the_second_goal_comes_from_missing(dbp: Path) -> None:
     goals: list[str] = []
 

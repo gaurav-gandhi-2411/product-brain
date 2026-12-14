@@ -671,7 +671,7 @@ class Agent:
         from brain.render import render
 
         self._steps, self._qid, self._t0 = [], qid, time.time()
-        self.r.live_calls, self.r.live_hints = 0, []
+        self.r.live_calls, self.r.live_hints, self.r.investigations = 0, [], []
         if self.trace_dir and (self.trace_dir / f"{qid}.jsonl").exists():
             (self.trace_dir / f"{qid}.jsonl").unlink()  # one trace file per run of a question
         acc = {"calls": 0, "cached": 0, "tin": 0, "tout": 0}
