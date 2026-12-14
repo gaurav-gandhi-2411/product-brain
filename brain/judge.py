@@ -116,7 +116,16 @@ def qwen_judge(prompt: str) -> str:
     return llm.ollama_call(SYSTEM + "\n\n" + prompt)
 
 
+LLAMA_MODEL = "llama3.1:8b"
+
+
+def llama_judge(prompt: str) -> str:
+    """Third family (Meta), local. Same system text and prompt as qwen."""
+    return llm.ollama_call(SYSTEM + "\n\n" + prompt, LLAMA_MODEL)
+
+
 JUDGES: dict[str, Judge] = {"haiku": haiku_judge, "qwen": qwen_judge}
+JUDGES3: dict[str, Judge] = {**JUDGES, "llama": llama_judge}
 
 
 def collapse(verdict: str | None) -> str | None:

@@ -298,11 +298,14 @@ def run_claim_judges(
     judges: dict[str, judge.Judge],
     workers: dict[str, int] | None = None,
     log: Callable[[str], None] | None = None,
+    skip: dict[str, set[tuple[str, str, int]]] | None = None,
 ) -> Verdicts:
     """(label, qid) -> judge -> one 'yes'/'no'/None per gold claim, in claim order.
 
-    The two judges run at the same time, each with its own pool; qwen defaults to one worker.
+    The judges run at the same time, each with its own pool; qwen defaults to one worker. skip
+    maps a judge to (label, qid, claim index) keys it is not asked about (they stay None).
     """
+    skip = skip or {}
     workers = workers or {"haiku": 3, "qwen": 1}
     by_label = {r.label: r for r in runs if r.usable}
     keys: list[tuple[str, str]] = []
@@ -317,6 +320,8 @@ def run_claim_judges(
     def run_one(jname: str, fn: judge.Judge) -> None:
         def one(job: tuple[tuple[str, str], int]) -> str | None:
             (lab, qid), i = job
+            if (lab, qid, i) in skip.get(jname, ()):
+                return None
             prompt = build_claim_prompt(
                 qmap[qid]["question"],
                 claims[qid]["claims"][i],

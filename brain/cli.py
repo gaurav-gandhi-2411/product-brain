@@ -201,6 +201,11 @@ def main(argv: list[str] | None = None) -> None:
     rs.add_argument("--stem", default="results_claims", help="output file stem under out/")
     rs.add_argument("--haiku-workers", type=int, default=3)
     rs.add_argument("--qwen-workers", type=int, default=1)
+    rs.add_argument("--method", choices=["v2", "v3"], default="v2",
+                    help="v2 is haiku+qwen (default, unchanged); v3 needs `brain calibrate` first")
+    rs.add_argument("--llama-workers", type=int, default=1)
+    sub.add_parser("calibrate", help="run each judge on eval/calibration_claims.yaml, "
+                   "write out/final/judges_v3/calibration.json")
     s = sub.add_parser("stats", help="latency and cost numbers for one finished eval run")
     s.add_argument("run_name")
     args = ap.parse_args(argv)
@@ -272,15 +277,37 @@ def main(argv: list[str] | None = None) -> None:
         if args.combine != "none":
             comb_label, _, parts = args.combine.partition("=")
             comb_parts = parts.split(",")
+        workers = {"haiku": args.haiku_workers, "qwen": args.qwen_workers,
+                   "llama": args.llama_workers}  # fmt: skip
         try:
-            res = claims.rescore(
-                specs, args.baseline, combine_label=comb_label, combine_parts=comb_parts,
-                workers={"haiku": args.haiku_workers, "qwen": args.qwen_workers},
-                stem=args.stem, log=claims.main_log,
-            )
+            if args.method == "v3":
+                from brain import claims_v3
+
+                res = claims_v3.rescore_v3(
+                    specs, args.baseline, combine_label=comb_label, combine_parts=comb_parts,
+                    workers=workers, stem=args.stem, log=claims.main_log,
+                )
+            else:
+                res = claims.rescore(
+                    specs, args.baseline, combine_label=comb_label, combine_parts=comb_parts,
+                    workers=workers, stem=args.stem, log=claims.main_log,
+                )
         except claims.ClaimsFrozenError as e:
             raise SystemExit(str(e)) from e
         print(f"wrote {score.OUT / (args.stem + '.md')} in {res['wall_s']} s")
+    elif args.cmd == "calibrate":
+        import json
+
+        from brain import claims, claims_v3, judge, score
+
+        qtext = {q["id"]: q["question"] for q in score.load_questions()}
+        try:
+            rep = claims_v3.run_calibration(judge.JUDGES3, qtext, log=claims.main_log)
+        except claims.ClaimsFrozenError as e:
+            raise SystemExit(str(e)) from e
+        claims_v3.CALIB_REPORT.parent.mkdir(parents=True, exist_ok=True)
+        claims_v3.CALIB_REPORT.write_text(json.dumps(rep, indent=1), encoding="utf-8")
+        print({j: round(v["accuracy"], 3) for j, v in rep["judges"].items()}, rep["passing"])
     elif args.cmd == "stats":
         import json
 

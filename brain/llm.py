@@ -202,18 +202,20 @@ def call_many(
 
 def ollama_call(
     prompt: str,
+    model: str | None = None,
     *,
     post: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     sleep: Callable[[int], None] = _sleep_backoff,
 ) -> str:
-    key = _key(OLLAMA_MODEL, None, prompt, False)
+    mdl = model or OLLAMA_MODEL
+    key = _key(mdl, None, prompt, False)
     hit = _cached(key)
     if hit is not None:
-        _log({"ts": time.time(), "model": OLLAMA_MODEL, "cached": True, "wall_s": 0.0,
+        _log({"ts": time.time(), "model": mdl, "cached": True, "wall_s": 0.0,
               "prompt_sig": key[:12]})  # fmt: skip
         return hit["text"]
     body = {
-        "model": OLLAMA_MODEL, "prompt": prompt, "stream": False,
+        "model": mdl, "prompt": prompt, "stream": False,
         "options": {"temperature": 0, "seed": 42},
     }  # fmt: skip
 
@@ -231,7 +233,7 @@ def ollama_call(
     data = _with_retries(lambda: (post or default_post)(body), sleep)
     text = str(data.get("response", ""))
     _store(key, {"text": text, "usage": {}, "cost_usd": 0})
-    _log({"ts": time.time(), "model": OLLAMA_MODEL, "cached": False,
+    _log({"ts": time.time(), "model": mdl, "cached": False,
           "wall_s": round(time.time() - t0, 2), "tokens_in": data.get("prompt_eval_count"),
           "tokens_out": data.get("eval_count"), "prompt_sig": key[:12]})  # fmt: skip
     return text
