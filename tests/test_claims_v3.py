@@ -116,6 +116,25 @@ def test_calibration_refuses_a_changed_file(tmp_path: Path) -> None:
         claims_v3.load_calibration(f, h)
 
 
+def test_dev_fix_compare_is_paired() -> None:
+    spec = importlib.util.spec_from_file_location(
+        "dev_fixes", ROOT / "scripts" / "dev_fixes_v3.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    before = {"a": 0.5, "b": 0.5, "c": 0.2, "only_before": 1.0}
+    after = {"a": 0.25, "b": 0.75, "c": 0.2, "only_after": 0.0}
+    c = mod.compare(before, after)
+    assert c["n"] == 3 and (c["up"], c["down"]) == (1, 1)
+    assert c["diff"] == pytest.approx(0.0)
+    assert c["before"] == pytest.approx(0.4) and c["after"] == pytest.approx(0.4)
+    ans = {"3a@R2": {"q-1": {"split": "dev", "fraction": 0.3, "v2": {"fraction": 0.5}},
+                     "q-2": {"split": "test", "fraction": 0.9, "v2": {"fraction": 0.9}}}}  # fmt: skip
+    assert mod.fractions(ans, "3a", "v3") == {"q-1": 0.3}
+    assert mod.fractions(ans, "3a", "v2") == {"q-1": 0.5}
+
+
 def test_ollama_model_is_part_of_the_cache_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(llm, "CACHE_DIR", tmp_path / "c")
     monkeypatch.setattr(llm, "LOG_PATH", tmp_path / "log.jsonl")
