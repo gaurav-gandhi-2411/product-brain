@@ -249,3 +249,31 @@ Read-only diagnosis of the 8 held-out bugs from the stored v3 traces, scores rec
 Root causes (primary): no relevant fact in the brain 7 (hold-02, 03, 04, 05, 06, 07, 08), live repro unavailable 1 (hold-01: UI-only bug, and the pair failed with a docker exit 125, cause not determined), entity matching miss 0. Substring checks for mcp, emoji, postgres, migration, upload, stream, memory, i18n, translat, popover, locale, pdf found 0 facts; sso/oidc 1 to 2 facts, all about public share links.
 
 Decision: dominant cause is not entity matching, so no v3.1 was built, nothing was re-run, and out/triage3_report.md is unchanged. Needed instead: brain coverage of editor input, migrations, SSO linking, deployment storage config, i18n and upload/MCP code, then new unseen bugs. The held-out 8 stay as seen once by v3.
+
+## Step A2: clean runs
+
+R2 scope (36 questions, split all, 1 repeat, 3 workers) as scripts/run_final.sh p2a, each on a fresh copy of its db, no resume rows, code sha 42117c3 or later. All runs: 0 errors, not halted, `brain stats` numbers below.
+
+Cache salt: brain/llm.py mixes env BRAIN_LLM_CACHE_SALT into the cache key only when it is set (commit 42117c3; unset or empty leaves every key unchanged; test in tests/test_llm_cache.py). Runs marked salt rerun1 draw fresh model samples, so their answers can differ from fin_full_r2 and fin_nolive_r2. Differences between a rerun and the original are sampling noise plus, where stated, a db difference.
+
+| run dir | config, db | salt | calls/q | tokens in/out per q | mean wall per answer | run wall | cache hit |
+|---|---|---|---|---|---|---|---|
+| fin2_full_r2 | full, copy of brain_learned_p1.db (722 ingest, 299 live) | rerun1 | 3.67 | 25379 / 1846 | 50.1 s | 606.3 s | 0.095 |
+| fin2_nolive_fresh_r2 | no-live, copy of brain.db (722 ingest, 0 other, checked) | rerun1 | 3.81 | 26349 / 2045 | 28.8 s | 350.0 s | 0.078 |
+| fin2_nolive_clean_r2 | no-live, copy of brain.db (checked 0 non-ingest facts) | none | 3.81 | 26241 / 1979 | 1.2 s | 15.2 s | 0.958 |
+| fin2_full_prelearn_r2 | full, copy of brain.db (checked 0 non-ingest facts) | rerun1 | 3.78 | 25993 / 2008 | 46.3 s | 567.6 s | 0.223 |
+
+Cache hit is the share of calls in the run's time window found in the cache, from the shared llm log; other processes running at the same time (judging by another agent) can add to the window, so treat it as approximate.
+
+fin2_nolive_clean_r2 is an exact replay: all 36 answers (line and claims) are text-identical to out/eval/m6_r2_nolive, which was already a no-live run on a db with 0 live facts. Its prompts were byte-identical, so the cache returned the old samples; the wall and token columns are replay values, not a cold run. It is a legitimate clean no-live answer set, but not a new sample. fin2_nolive_fresh_r2 is the fresh sample of the same condition.
+
+Labels: old fin_nolive_r2 is 'no-live-with-memory' (no query-time live, but the 299 learned live facts in the db). fin2_nolive_clean_r2 and fin2_nolive_fresh_r2 are no-live without memory. fin2_full_prelearn_r2 is 'full without memory facts', the comparator for them.
+
+Text-identical answers, from answers.jsonl with scripts/noise_floor.py (answer line only / answer line and all claim texts), of 36:
+- fin_full_r2 vs fin2_full_r2: 0 / 0
+- m6_r2_nolive vs fin2_nolive_clean_r2: 36 / 36
+- m6_r2_nolive vs fin2_nolive_fresh_r2: 1 / 0
+- fin_nolive_r2 vs fin2_nolive_fresh_r2: 1 / 0
+- fin2_full_r2 vs fin2_full_prelearn_r2: 1 / 0 (different db, so not a noise measure)
+
+Not done: no rescoring (claim-level scores come from `brain rescore`); scripts/noise_floor.py takes the rescore json with --a/--b run keys and has been run only for the text counts here, plus a smoke test on results_final.json (full@R2 vs no-memory@R2, not a noise measure).
