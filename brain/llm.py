@@ -74,7 +74,11 @@ def last_call() -> dict[str, Any]:
 
 
 def _key(model: str, system: str | None, prompt: str, json_mode: bool) -> str:
-    raw = json.dumps([model, system or "", prompt, json_mode])
+    parts: list[Any] = [model, system or "", prompt, json_mode]
+    salt = os.environ.get("BRAIN_LLM_CACHE_SALT")
+    if salt:  # a rerun that must draw fresh samples; unset keeps every existing key
+        parts.append(salt)
+    raw = json.dumps(parts)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 

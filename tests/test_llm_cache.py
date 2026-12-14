@@ -28,6 +28,22 @@ def test_env_moves_cache_and_log(tmp_path, monkeypatch):
     assert llm.CACHE_DIR.name == "llm" and llm.LOG_PATH.name == "llm_log.jsonl"
 
 
+def test_cache_salt_changes_key_only_when_set(monkeypatch):
+    import hashlib
+
+    monkeypatch.delenv("BRAIN_LLM_CACHE_SALT", raising=False)
+    base = llm._key("m", "s", "p", False)
+    legacy = hashlib.sha256(json.dumps(["m", "s", "p", False]).encode()).hexdigest()
+    assert base == legacy
+    monkeypatch.setenv("BRAIN_LLM_CACHE_SALT", "")
+    assert llm._key("m", "s", "p", False) == base
+    monkeypatch.setenv("BRAIN_LLM_CACHE_SALT", "rerun1")
+    salted = llm._key("m", "s", "p", False)
+    assert salted != base
+    monkeypatch.setenv("BRAIN_LLM_CACHE_SALT", "rerun2")
+    assert llm._key("m", "s", "p", False) not in (base, salted)
+
+
 def ok(text: str) -> str:
     return json.dumps({"result": text, "usage": {"input_tokens": 3, "output_tokens": 1}})
 
