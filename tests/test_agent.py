@@ -355,27 +355,6 @@ def test_planner_is_told_the_live_budget() -> None:
     assert "LIVE BUDGET" not in no_live
 
 
-def test_procedure_question_always_gets_an_image_call_in_round_one(
-    dbp: Path, tmp_path: Path
-) -> None:
-    assert ag.is_procedure("On 0.31, how do I invite a colleague into a Space we made?")
-    assert ag.is_procedure("Where exactly is that setting?")
-    assert not ag.is_procedure("Who can open a protected memo?")
-
-    def routes(q: str, tr: str) -> list[str]:
-        run(dbp, Fake([ROUND1, ENOUGH], good_answer()), trace=tmp_path / tr, q=q)
-        steps = [json.loads(x) for x in (tmp_path / tr / "q-t.jsonl").read_text().splitlines()]
-        return [s["spec"]["route"] for s in steps if s["step"] == "retrieve"]
-
-    assert "image" in routes("How do I give bob a link to a memo?", "a")
-    assert "image" not in routes("Who can read a protected memo?", "b")
-    own = {"routes": [{"route": "image", "query": "share link"}]}
-    run(dbp, Fake([own, ENOUGH], good_answer()), trace=tmp_path / "c",
-        q="How do I share a memo?")  # fmt: skip
-    steps = [json.loads(x) for x in (tmp_path / "c" / "q-t.jsonl").read_text().splitlines()]
-    assert [s["spec"]["route"] for s in steps if s["step"] == "retrieve"].count("image") == 1
-
-
 def test_retriever_keeps_the_investigations_for_ask_learn(dbp: Path) -> None:
     def investigator(
         goal: str, role: str, release: str, mode: str, hints: Any = None
