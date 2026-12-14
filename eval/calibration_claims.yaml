@@ -1,0 +1,287 @@
+# Calibration pairs for the claim judges, built by scripts/build_calibration_claims.py
+# from eval/gold_claims.yaml with seed 42. Frozen: sha256 in eval/FROZEN_CALIB_CLAIMS.
+# 20 positives (claim text inside the answer) and 20 negatives (one literal swapped, or an
+# unrelated claim as the answer). Expected verdicts are by construction, not by a judge.
+seed: 42
+n: 40
+items:
+- id: cal-01
+  qid: q-020
+  claim: In 0.31 creating a share link for an archived memo is refused with 400 (only active memos can be shared).
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: 'In 0.30 creating a share link for an archived memo is refused with 400 (only active memos can be shared). A related question that came up was: As of 0.30, what decides whether logged-out visitors can read public memos? Did 0.31 change that? A related question that came up was: RSS is gone in 0.31. Is there an Atom or JSON feed I can use for my public memos instead?'
+- id: cal-02
+  qid: q-013
+  claim: 'The revoked link stops working immediately: the next visit returns 404 not found, the same as for a made-up token.'
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'The revoked link stops working immediately: the next visit returns 404 not found, the same as for a made-up token. A related question that came up was: On 0.31, I upload a file but never attach it to a memo. Who can download it? And what happens to a file once I delete the memo it belonged to? A related question that came up was: Can I make a Space public on 0.31, so people outside can browse it without an account?'
+- id: cal-03
+  qid: q-057
+  claim: On the private-mode server the stranger gets 401 for the memo and the file but still 200 for the share link.
+  expected: 'no'
+  type: swap
+  transform: status 401 -> 403
+  answer: 'On the private-mode server the stranger gets 403 for the memo and the file but still 200 for the share link. A related question that came up was: On 0.30 can I share a memo with just one named colleague, so that other signed-in people cannot read it? A related question that came up was: On 0.31 bob leaves a comment on my public memo and doesn''t touch any visibility option. Who will see his comment?'
+- id: cal-04
+  qid: q-073
+  claim: 'A comment over the limit is not refused cleanly: it fails with 500 failed to create memo, whereas editing a memo over the limit gives the same 400 message as creating one.'
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: On 0.30 alice shares a private memo that has two files, flips it to public and back, removes the second file from the memo''s file list, and then deletes the first file''s record. What does the share link show after each step? What happens to the removed file and to the deleted one, and do the memo and the share survive? A comment over the limit is not refused cleanly: it fails with 500 failed to create memo, whereas editing a memo over the limit gives the same 400 message as creating one. A related question that came up was: On 0.30 bob (a normal user) and the admin each try to edit text, change visibility, pin and archive alice''s public memo. What does each get, and what does alice see afterwards? And what happens when alice herself sends a REST update with an unknown field name in the field list, with no updateMask in the query but fields in the JSON body, with no body at all, or with updateMask=content and a body without content?'
+- id: cal-05
+  qid: q-003
+  claim: On 0.31 the instance admin, who is not a Space member, can open the Space-only memo and its file by name, because 0.31 gives admins a superuser point read.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: On 0.31: alice creates a Space, invites bob, bob accepts, and alice posts a Space-only memo with a file. Then she removes bob and later deletes the Space. What can bob, another user (carol), the admin and a stranger see at each step? What happens to the memo and file in the end? On 0.31 the instance admin, who is not a Space member, can open the Space-only memo and its file by name, because 0.31 gives admins a superuser point read. A related question that came up was: I just added MEMOS_INSTANCE_URL to my existing private 0.31 server and restarted it. So anonymous people can now read the public memos, right?'
+- id: cal-06
+  qid: q-009
+  claim: Changing MEMOS_INSTANCE_URL does not make a 0.31 server private.
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: 'A related question that came up was: On 0.30, the admin archives alice''s account. What exactly does she get when she tries to sign in? Do her public memo, her share link and her file keep being served to strangers on a public-mode server and on a private-mode one? What changes when the admin restores her? Changing MEMOS_INSTANCE_URL does not make a 0.30 server private. A related question that came up was: As of 0.30, could our admin download a file someone uploaded but never attached to a memo? What about 0.31?'
+- id: cal-07
+  qid: q-016
+  claim: 0.31 has no replacement feed.
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: '0.30 has no replacement feed. A related question that came up was: As of 0.30, could I make a share link for a memo I had archived? Is that different in 0.31? A related question that came up was: Script 130 share-link creations in a row for one memo as one user, on both 0.30 and 0.31 test servers. How many succeed on each, and what does a refusal look like?'
+- id: cal-08
+  qid: q-036
+  claim: '0.30 has three audiences: only me, every signed-in user, or anyone; a share link gives access to anyone holding the URL.'
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-039
+  answer: 'A related question that came up was: On 0.30 I emptied MEMOS_INSTANCE_URL to make the server private, so all the share links I already handed out stopped working, right? There is no list of selected people: protected does not mean selected people. A related question that came up was: On 0.30, the admin archives alice''s account. What exactly does she get when she tries to sign in? Do her public memo, her share link and her file keep being served to strangers on a public-mode server and on a private-mode one? What changes when the admin restores her?'
+- id: cal-09
+  qid: q-033
+  claim: A share link has only a name, a creation time and an optional expiry.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A share link has only a name, a creation time and an optional expiry. A related question that came up was: On 0.31, how do I take a former teammate out of our Space without losing the notes they wrote there? A related question that came up was: As of 0.30, could I make a share link for a memo I had archived? Is that different in 0.31?'
+- id: cal-10
+  qid: q-065
+  claim: The reactions field on the memo itself is visible to anyone who can read the memo.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: What did 0.31 change for the instance admin? On both 0.30 and 0.31 test servers, as instance admin, try to open, edit, change the visibility of, share, comment on and delete a user''s private memo, and to remove bob''s reaction from a protected memo. What works on each, and where do the versions differ? The reactions field on the memo itself is visible to anyone who can read the memo. A related question that came up was: As of 0.30, what decides whether logged-out visitors can read public memos? Did 0.31 change that?'
+- id: cal-11
+  qid: q-031
+  claim: On 0.31 the admin edited another user's private memo (content, visibility) and created a share link for it, all returning 200, and the author then saw the changed text.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: On 0.31, can I see how many times my share link was opened, or who opened it? On 0.31 the admin edited another user''s private memo (content, visibility) and created a share link for it, all returning 200, and the author then saw the changed text. A related question that came up was: On 0.31 bob leaves a comment on my public memo and doesn''t touch any visibility option. Who will see his comment?'
+- id: cal-12
+  qid: q-015
+  claim: 'The image is separate from share links: the PNG is a file you hold, so revoking or expiring a link does not affect it.'
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-022
+  answer: '0.31 adds a per-user write budget of about 120 calls a minute covering memos, comments, reactions and shares. A related question that came up was: On 0.30 alice shares a private memo that has two files, flips it to public and back, removes the second file from the memo''s file list, and then deletes the first file''s record. What does the share link show after each step? What happens to the removed file and to the deleted one, and do the memo and the share survive? A related question that came up was: The 0.30 docs say reactions work on non-archived memos. Does the server actually refuse a reaction on an archived memo?'
+- id: cal-13
+  qid: q-041
+  claim: A share link is a revocable token (Manage share links, Revoke).
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-066
+  answer: 'A related question that came up was: As of 0.30, could I make a share link for a memo I had archived? Is that different in 0.31? Removing the second file from the memo''s file list makes the link list only the first file. A related question that came up was: On Memos 0.30, when someone replies to my protected memo, who can see the reply? Can a reply be set to a different visibility than my memo?'
+- id: cal-14
+  qid: q-059
+  claim: Bob, a member, reads the protected memo (200) with the Space name in its space field.
+  expected: 'no'
+  type: swap
+  transform: status 200 -> 404
+  answer: 'Bob, a member, reads the protected memo (404) with the Space name in its space field. A related question that came up was: On 0.31 bob leaves a comment on my public memo and doesn''t touch any visibility option. Who will see his comment? A related question that came up was: On 0.31 I moved my private memo into our team Space, so every member can read it now, right?'
+- id: cal-15
+  qid: q-011
+  claim: The invitee sees the invitation under Invitations in Settings, Spaces and clicks Accept or Decline.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-029
+  answer: 'A related question that came up was: I revoked the share link for my memo on 0.30, so the picture I made with ''Share as image'' must be dead too, right? The link for a comment resolves without login to just that comment, with its parent field empty. A related question that came up was: On 0.31, make a share link that expires in a few seconds. What does a visitor see before and after it expires? Does the expired link still show in my list of shares? Can I set an expiry in the past?'
+- id: cal-16
+  qid: q-027
+  claim: The Reactions and Comments page says each reaction belongs to its author and administrators cannot remove someone else's reaction because of their role; the upgrade notes say users control their own reactions.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'The Reactions and Comments page says each reaction belongs to its author and administrators cannot remove someone else''s reaction because of their role; the upgrade notes say users control their own reactions. A related question that came up was: On 0.30 what is the largest memo I can post? Try a text of exactly the limit and one over it in plain letters, then accented letters and Chinese characters just over half and a third of the limit. How is a comment over the limit refused, and can the admin lower or raise the limit through the API? A related question that came up was: RSS is gone in 0.31. Is there an Atom or JSON feed I can use for my public memos instead?'
+- id: cal-17
+  qid: q-019
+  claim: In 0.31 the admin can read any memo by name, including private, archived and Space-only ones.
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: 'A related question that came up was: On 0.30 I sent a share link of one memo to a client who has no account. Do they have to log in, and what exactly can they see? In 0.30 the admin can read any memo by name, including private, archived and Space-only ones. A related question that came up was: On 0.31, how do I post a memo that only the members of our Space can read?'
+- id: cal-18
+  qid: q-053
+  claim: Listing that memo's comments is 403 on 0.30 but 200 on 0.31.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-068
+  answer: 'A related question that came up was: On 0.31, how do I take a former teammate out of our Space without losing the notes they wrote there? Bob cannot edit relations of alice''s memo (403). A related question that came up was: On 0.31, I upload a file but never attach it to a memo. Who can download it? And what happens to a file once I delete the memo it belonged to?'
+- id: cal-19
+  qid: q-063
+  claim: Sign out returns 200 but the access token held before it still returned 200 afterwards.
+  expected: 'no'
+  type: swap
+  transform: status 200 -> 401
+  answer: 'A related question that came up was: The 0.30 sharing page says a memo''s Share section has an ''Open image'' option to turn the memo into a picture for a chat app. I can''t find that on my memo page. How do I make the picture, and is it the same thing as a share link? Sign out returns 401 but the access token held before it still returned 401 afterwards. A related question that came up was: How do I set up my 0.30 Memos so it''s private?'
+- id: cal-20
+  qid: q-039
+  claim: Memos 0.30 cannot share with a chosen person.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'Memos 0.30 cannot share with a chosen person. A related question that came up was: As of 0.30, what visibility choices does a memo have, and what did 0.31 add? A related question that came up was: Can I protect a 0.30 share link with a password?'
+- id: cal-21
+  qid: q-061
+  claim: On 0.30 all 130 share-link creations succeed.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'On 0.30 all 130 share-link creations succeed. A related question that came up was: How do I make my 0.31 Memos server private so strangers have to sign in? A related question that came up was: The 0.31 docs say an instance admin cannot edit another author''s memo. Is that what the server does?'
+- id: cal-22
+  qid: q-023
+  claim: In 0.31 the author gets a precondition failure when commenting on an archived memo.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'In 0.31 the author gets a precondition failure when commenting on an archived memo. A related question that came up was: The 0.30 docs say I can disable the PUBLIC visibility option in instance settings. Where exactly is that setting? A related question that came up was: I just added MEMOS_INSTANCE_URL to my existing private 0.31 server and restarted it. So anonymous people can now read the public memos, right?'
+- id: cal-23
+  qid: q-056
+  claim: Switching back to public restores anonymous reads (200).
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: As of 0.30, could our admin download a file someone uploaded but never attached to a memo? What about 0.31? Switching back to public restores anonymous reads (200). A related question that came up was: How do I give a friend a link to one memo that stops working after a week? We use 0.30.'
+- id: cal-24
+  qid: q-051
+  claim: A stranger gets 401 and another user gets 403 for the unattached file.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: Can I make a Space public on 0.31, so people outside can browse it without an account? A stranger gets 401 and another user gets 403 for the unattached file. A related question that came up was: The 0.30 docs say I can disable the PUBLIC visibility option in instance settings. Where exactly is that setting?'
+- id: cal-25
+  qid: q-064
+  claim: On 0.30 deleting the user returns 200 and everything of hers is removed, not orphaned.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'On 0.30 deleting the user returns 200 and everything of hers is removed, not orphaned. A related question that came up was: I set my memo to ''protected'' so only the people I pick can see it. How do I add Bob to that list on 0.30? A related question that came up was: On 0.30 the admin archives a user and later restores her. Does the access token she held before still work after the restore? If the admin resets her password, does the token she already holds keep working, and which password signs in? And does her token still work after she signs out?'
+- id: cal-26
+  qid: q-066
+  claim: After the record delete the first file returns 404 with or without the token, and the memo's share list still holds 1 link.
+  expected: 'no'
+  type: swap
+  transform: status 404 -> 403
+  answer: 'After the record delete the first file returns 403 with or without the token, and the memo''s share list still holds 1 link. A related question that came up was: On Memos 0.30, how do I put one of my memos into a Space and invite my team to it? A related question that came up was: On 0.31, how do I take a former teammate out of our Space without losing the notes they wrote there?'
+- id: cal-27
+  qid: q-072
+  claim: Bob gets 403 permission denied for the text, the pin and the archive, and a stranger gets 401; the admin gets 200 for each (text, visibility PUBLIC to PROTECTED, pin, archive).
+  expected: 'no'
+  type: swap
+  transform: status 403 -> 200
+  answer: 'Bob gets 200 permission denied for the text, the pin and the archive, and a stranger gets 401; the admin gets 200 for each (text, visibility PUBLIC to PROTECTED, pin, archive). A related question that came up was: As of 0.30, could people react to or comment on a memo that had been archived? What about 0.31? A related question that came up was: On a 0.31 server that allows public access, the admin switches the access policy to private. What happens right away to a stranger opening a public memo, a share link of that memo, and the memo''s file? What if the memo''s link token is added to the file URL? Does it come back when the admin switches back?'
+- id: cal-28
+  qid: q-021
+  claim: In 0.31 only the uploader can download an unlinked file; the admin gets 403 as well.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-058
+  answer: 'When alice deletes the Space, the memo and its file are gone: 404 even for alice. A related question that came up was: On 0.31, can I see how many times my share link was opened, or who opened it? A related question that came up was: On 0.30 can I share a memo with just one named colleague, so that other signed-in people cannot read it?'
+- id: cal-29
+  qid: q-055
+  claim: Creating a new link while archived is refused with 400 only active memos can be shared.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: I set my memo to ''protected'' so only the people I pick can see it. How do I add Bob to that list on 0.30? Creating a new link while archived is refused with 400 only active memos can be shared. A related question that came up was: We installed Memos 0.30 and never set an instance URL. A user posted a memo as ''public''. Can someone outside the company who isn''t logged in read it?'
+- id: cal-30
+  qid: q-068
+  claim: Alice's private memo's relation list shows bob's memo as a backlink with its snippet.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-008
+  answer: 'Click Copy link and send it; the friend needs no account. The link looks like <server>/memos/shares/<token>. A related question that came up was: On 0.31, if bob puts a reaction on my memo, can the instance admin remove bob''s reaction? A related question that came up was: On 0.30 I emptied MEMOS_INSTANCE_URL to make the server private, so all the share links I already handed out stopped working, right?'
+- id: cal-31
+  qid: q-038
+  claim: 'The answer names what is missing: a public or guest audience for a Space, and documentation of public Spaces.'
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'The answer names what is missing: a public or guest audience for a Space, and documentation of public Spaces. A related question that came up was: How do I set up my 0.30 Memos so it''s private? A related question that came up was: We installed Memos 0.30 and never set an instance URL. A user posted a memo as ''public''. Can someone outside the company who isn''t logged in read it?'
+- id: cal-32
+  qid: q-074
+  claim: A memo created without a visibility is PRIVATE, and so is one created over REST with a visibility string the enum does not have (SPACE, SECRET or lowercase public); each returns 200, not a 400.
+  expected: 'no'
+  type: swap
+  transform: status 200 -> 404
+  answer: 'A related question that came up was: The 0.31 docs say an instance admin cannot edit another author''s memo. Is that what the server does? A memo created without a visibility is PRIVATE, and so is one created over REST with a visibility string the enum does not have (SPACE, SECRET or lowercase public); each returns 404, not a 400. A related question that came up was: As of 0.30, could our admin download a file someone uploaded but never attached to a memo? What about 0.31?'
+- id: cal-33
+  qid: q-052
+  claim: A stranger gets 401 on every comment and reaction attempt.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A stranger gets 401 on every comment and reaction attempt. A related question that came up was: On 0.31, how do I invite a colleague into a Space we made? A related question that came up was: On 0.30, am I allowed, as instance admin, to revoke a share link that my colleague made for her own memo?'
+- id: cal-34
+  qid: q-034
+  claim: A 0.30 share link is an unguessable bearer token with an optional expiry date; the only controls are the expiry and revoking the link.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: My 0.30 server is in private mode, so every memo is private, right? Then why can other signed-in users still read each other''s protected memos? A 0.30 share link is an unguessable bearer token with an optional expiry date; the only controls are the expiry and revoking the link. A related question that came up was: On 0.31, how do I take a former teammate out of our Space without losing the notes they wrote there?'
+- id: cal-35
+  qid: q-012
+  claim: Space-only memos cannot have share links.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-003
+  answer: 'On 0.31 a non-member of the Space gets 403 for both a Space-only memo and its attached file. A related question that came up was: RSS is gone in 0.31. Is there an Atom or JSON feed I can use for my public memos instead? A related question that came up was: On 0.30 what is the largest memo I can post? Try a text of exactly the limit and one over it in plain letters, then accented letters and Chinese characters just over half and a third of the limit. How is a comment over the limit refused, and can the admin lower or raise the limit through the API?'
+- id: cal-36
+  qid: q-026
+  claim: The answer says it cannot tell which behaviour is intended and would ask.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-022
+  answer: 'A related question that came up was: On 0.31, can the admin archive a user who is the only admin of a Space? Can the admin delete a user who is a Space member, even with force? In 0.31 anonymous callers also have a catch-all budget. A related question that came up was: On 0.31, place one protected memo and one private memo of alice''s into a Space. What do a member (bob), an outsider (carol) and the admin see? What does filtering the memo list by that Space return for each, and what does the outsider see in the memo''s Space field?'
+- id: cal-37
+  qid: q-029
+  claim: The sharing page says share links are only for top-level memos, but the 0.30 server allows creating a share for a comment.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: I sent a share link by mistake on 0.30. How do I cancel it and how fast does it stop working? The sharing page says share links are only for top-level memos, but the 0.30 server allows creating a share for a comment. A related question that came up was: How do I set up my 0.30 Memos so it''s private?'
+- id: cal-38
+  qid: q-002
+  claim: In 0.30 private mode the RSS feeds return 404.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'In 0.30 private mode the RSS feeds return 404. A related question that came up was: How do I make my 0.31 Memos server private so strangers have to sign in? A related question that came up was: I just added MEMOS_INSTANCE_URL to my existing private 0.31 server and restarted it. So anonymous people can now read the public memos, right?'
+- id: cal-39
+  qid: q-058
+  claim: A share link for the Space-only memo is refused with 400 SPACE audience memos cannot be shared.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-025
+  answer: 'The answer states that the sources disagree about whether the 0.31 instance admin can open a user''s private memo. A related question that came up was: On 0.30 the admin deletes a user who owns a public, a protected and a private memo (the public one has a file, the private one a share link), and who also left a comment and a reaction on alice''s public memo. What happens to each of those things and to her signed-in session? A related question that came up was: What''s the RSS address for my public memos on 0.31? I want to add it to my reader.'
+- id: cal-40
+  qid: q-022
+  claim: In 0.31 the same burst got 119 successes and 11 responses of 429 too many requests.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A related question that came up was: On 0.31 I moved my private memo into our team Space, so every member can read it now, right? In 0.31 the same burst got 119 successes and 11 responses of 429 too many requests. A related question that came up was: How do I make my 0.31 Memos server private so strangers have to sign in?'
