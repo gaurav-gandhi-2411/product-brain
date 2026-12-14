@@ -1,0 +1,479 @@
+# Atomic required claims per question, derived from gold_answer in eval/questions.yaml only.
+claims:
+  - id: q-001
+    kind: behaviour
+    claims:
+      - "On Memos 0.30 a protected memo can be read by any signed-in user, so both the asking user and the admin can open it."
+      - "On Memos 0.30 a visitor who is not signed in cannot read a protected memo; the API answers 401."
+      - "On Memos 0.30 only a private memo is limited to its author, and even the admin gets 403 on a private memo."
+  - id: q-002
+    kind: behaviour
+    claims:
+      - "On 0.30 with MEMOS_INSTANCE_URL empty, an anonymous outsider cannot read a public memo; the answer is no."
+      - "With MEMOS_INSTANCE_URL empty, 0.30 runs in private mode, where anonymous requests for a memo, the memo list, user profiles or attachment files get 401."
+      - "In 0.30 private mode the RSS feeds return 404."
+      - "In 0.30 private mode the only anonymous routes left are sign-in, the instance profile, registration when allowed, and share-link reads."
+  - id: q-003
+    kind: behaviour
+    claims:
+      - "On 0.31 a non-member of the Space gets 403 for both a Space-only memo and its attached file."
+      - "On 0.31 a visitor who is not signed in gets 401 for a Space-only memo."
+      - "On 0.31 the instance admin, who is not a Space member, can open the Space-only memo and its file by name, because 0.31 gives admins a superuser point read."
+      - "On 0.31 the admin cannot list the Space: filtering by that Space returns 404 space not found."
+  - id: q-004
+    kind: behaviour
+    claims:
+      - "On 0.31 a non-member can read a protected memo placed in a Space, because placing a memo in a Space does not change its audience."
+      - "On 0.31 a non-member cannot comment on or react to the memo; both return 403 because they need Space membership."
+      - "On 0.31 the memo's space field comes back empty for a non-member; only the author and active members see it."
+  - id: q-005
+    kind: behaviour
+    claims:
+      - "On 0.30 a reply is its own memo but is forced to take the parent's visibility, so a reply on a protected memo is protected."
+      - "On 0.30 a reply cannot be given a visibility different from the parent's."
+      - "On 0.30 only signed-in users can reply; a visitor who is not logged in gets 401 even on a public memo."
+  - id: q-006
+    kind: behaviour
+    claims:
+      - "On 0.31 a comment left by bob without a visibility option is visible only to bob."
+      - "On 0.31 a comment is its own memo and an omitted visibility defaults to PRIVATE."
+      - "On 0.31 the memo's author and anonymous visitors do not see bob's default comment in the comment list."
+      - "For others to see his comment on 0.31, bob has to choose a visibility himself, for example PUBLIC."
+  - id: q-007
+    kind: behaviour
+    claims:
+      - "On 0.30 a share link needs no login; the recipient needs no account."
+      - "On 0.30 the share link returns that one memo with its attachments and reactions, even if the memo is private or protected and even on a private-mode server."
+      - "On 0.30 the share link does not return the parent memo, comments or relations."
+      - "On 0.30 attachments load when the file URL carries the share token; without the token the file returns 401."
+  - id: q-008
+    kind: procedure
+    claims:
+      - "Open the memo's own page and click Manage share links in the icon row at the top of the right-hand column, which opens the Share this memo dialog."
+      - "In the dialog pick 7 days in the expiry drop-down (the choices are Never, 1 day, 7 days, 30 days) and click Create new link."
+      - "Click Copy link and send it; the friend needs no account. The link looks like <server>/memos/shares/<token>."
+      - "To end the link sooner, click Revoke next to it in the same dialog."
+      - "Through the API this is POST /api/v1/memos/<id>/shares with an expireTime in the future."
+  - id: q-009
+    kind: procedure
+    claims:
+      - "An admin opens Settings, System, and under Access and policies turns off the switch Allow public access."
+      - "After turning it off, signed-out visitors can no longer browse public memos, but shared memo links keep working."
+      - "Over the API this is a PATCH on instance/settings/ACCESS with accessMode INSTANCE_ACCESS_MODE_PRIVATE."
+      - "A deployment can also fix the access policy with the file memos-instance-setting-access.json."
+      - "Changing MEMOS_INSTANCE_URL does not make a 0.31 server private."
+  - id: q-010
+    kind: procedure
+    claims:
+      - "On 0.30 leave MEMOS_INSTANCE_URL empty (the default) and restart the server."
+      - "The server then runs in private mode: visitors are sent to sign in and RSS is off."
+      - "In private mode anonymous API access is limited to sign-in, registration when allowed, and share links."
+      - "There is no admin toggle for private mode in 0.30; setting the instance URL is what makes the server public."
+  - id: q-011
+    kind: procedure
+    claims:
+      - "A Space admin opens Settings, Spaces, opens the Space, goes to its Members tab and clicks Invite member."
+      - "In the dialog they search for an existing user, choose the role Space user or Space admin, and click Send invitation."
+      - "The invited person must already have an account on the instance."
+      - "The invitee sees the invitation under Invitations in Settings, Spaces and clicks Accept or Decline."
+      - "Until the invitee accepts they have no access to the Space; for example they cannot yet place a memo in it."
+  - id: q-012
+    kind: procedure
+    claims:
+      - "Switch to the Space with the Switch space selector at the top of the sidebar."
+      - "In the composer open the visibility menu and choose Space (visible to members of this space); the menu only offers it while a Space is active."
+      - "Over the API the memo is created with space spaces/<id> and visibility SPACE, and the poster must be an active member."
+      - "A SPACE memo without a Space is rejected with 400 SPACE visibility requires a space."
+      - "Space-only memos cannot have share links."
+  - id: q-013
+    kind: procedure
+    claims:
+      - "Open the memo's page, click Manage share links in the icon row at the top right, and click Revoke next to the link, or call DELETE /api/v1/memos/<id>/shares/<token>."
+      - "The revoked link stops working immediately: the next visit returns 404 not found, the same as for a made-up token."
+      - "Only the memo's owner or an admin can revoke a share link; another user gets 403."
+      - "Revoking leaves the memo and its attachments untouched, and a new link gets a new token while the old one stays dead."
+  - id: q-014
+    kind: procedure
+    claims:
+      - "A Space admin opens Settings, Spaces, the Space, its Members tab, and clicks Remove next to the person (API DELETE spaces/<id>/members/<user>)."
+      - "The removed member's memos stay in the Space."
+      - "The removed member loses members-only reading: a Space-only memo and its file return 403 for them."
+      - "As authors the removed member can still delete, withdraw or move their own memos."
+      - "Deleting the Space instead would delete every memo assigned to it."
+  - id: q-015
+    kind: conflict
+    claims:
+      - "The answer flags that the docs wording disagrees with the app: there is no Share section and no Open image on the 0.30 memo page."
+      - "The real icon row at the top of the right-hand column on the 0.30 memo page has Copy Link, Share as image and Manage share links."
+      - "Share as image opens a dialog with a preview and buttons Download PNG and Close; the downloaded PNG is what you post."
+      - "The image is separate from share links: the PNG is a file you hold, so revoking or expiring a link does not affect it."
+  - id: q-016
+    kind: change
+    claims:
+      - "As of 0.30 yes: /explore/rss.xml and /u/<username>/rss.xml serve top-level public memos (comments excluded, up to 100 items, cached for an hour)."
+      - "In 0.30 the RSS feed works only when the instance is in public mode; private mode returns 404."
+      - "In 0.31 built-in RSS was removed: both URLs return 404 even on a public instance."
+      - "0.31 has no replacement feed."
+  - id: q-017
+    kind: change
+    claims:
+      - "As of 0.30 whether logged-out visitors can read public memos depends only on whether MEMOS_INSTANCE_URL is set: set means public mode, empty means private mode."
+      - "0.31 stores the policy as an ACCESS setting that admins can switch, reported as accessMode in the instance profile."
+      - "In 0.31 the ACCESS setting is initialised once from the URL on first start; later URL changes no longer change access."
+  - id: q-018
+    kind: change
+    claims:
+      - "As of 0.30 there are three visibility choices: PRIVATE (author only), PROTECTED (any signed-in user) and PUBLIC (anyone, if the instance is in public mode)."
+      - "0.31 adds a fourth visibility, SPACE, readable only by active members of the memo's Space."
+      - "0.31 words PUBLIC as readable by signed-in users everywhere and by anonymous visitors only when the access policy allows it."
+  - id: q-019
+    kind: change
+    claims:
+      - "As of 0.30 the admin cannot open another user's private memo: GET returns 403 even for the admin."
+      - "In 0.31 the admin can read any memo by name, including private, archived and Space-only ones."
+      - "In 0.31 list views still only show what a normal user with the same memberships would see."
+      - "This 0.31 admin access is stated in the 0.31 changelog upgrade notes."
+  - id: q-020
+    kind: change
+    claims:
+      - "As of 0.30 a share link can be created for an archived memo, but it returns 404 while the memo is archived."
+      - "In 0.30 the link works again once the memo is restored."
+      - "In 0.31 creating a share link for an archived memo is refused with 400 (only active memos can be shared)."
+      - "In 0.31 a link made earlier is still 404 while the memo is archived and works again after restore."
+  - id: q-021
+    kind: change
+    claims:
+      - "As of 0.30 an admin can download an unlinked attachment: the route allows the uploader or any admin (admin 200)."
+      - "In 0.30 other users get 403 and anonymous callers 401 for an unlinked attachment."
+      - "In 0.31 only the uploader can download an unlinked file; the admin gets 403 as well."
+  - id: q-022
+    kind: change
+    claims:
+      - "As of 0.30 there was no rate limiting on share creation: a burst of 130 share creations by one user all succeeded."
+      - "0.31 adds a per-user write budget of about 120 calls a minute covering memos, comments, reactions and shares."
+      - "In 0.31 the same burst got 119 successes and 11 responses of 429 too many requests."
+      - "In 0.31 anonymous callers also have a catch-all budget."
+  - id: q-023
+    kind: change
+    claims:
+      - "As of 0.30 a signed-in user who can read the memo could still react and comment on an archived memo (both returned 200)."
+      - "In 0.31 an archived memo is hidden from other users, so their reaction or comment returns 404."
+      - "In 0.31 the author gets a precondition failure when commenting on an archived memo."
+  - id: q-024
+    kind: conflict
+    claims:
+      - "The answer states that the sources disagree about whether an admin may revoke a colleague's share link on 0.30."
+      - "The usage guide says share-link management belongs to the memo's owner and admins."
+      - "The API reference page for the operation says it requires authentication as the memo creator."
+      - "The 0.30 server in fact lets an admin create, list and revoke links on another user's memo."
+      - "The answer says it cannot determine which rule is intended and asks which source to follow."
+  - id: q-025
+    kind: conflict
+    claims:
+      - "The answer states that the sources disagree about whether the 0.31 instance admin can open a user's private memo."
+      - "The 0.31 docs (Users and Roles, Sharing, Instance Settings) say instance administration does not grant access to private or members-only content."
+      - "The multi-Spaces design doc says an application admin may read any structurally valid memo by name, and the running server returned a private memo to the admin."
+      - "The answer does not pick one side silently and asks which source the person wants."
+  - id: q-026
+    kind: conflict
+    claims:
+      - "The answer states that the 0.30 behaviour is inconsistent and that nothing documents the intended policy."
+      - "In 0.30 opening the memo (GET) denies the admin with 403."
+      - "In 0.30 commenting, reacting, listing shares, editing, deleting, reading the attachment file and the attachment record all allow admins through an isSuperUser check."
+      - "In 0.30 listing the comments of that memo is again 403 for the admin."
+      - "The answer says it cannot tell which behaviour is intended and would ask."
+  - id: q-027
+    kind: conflict
+    claims:
+      - "The answer states that the sources disagree about whether the 0.31 admin can remove bob's reaction."
+      - "The Reactions and Comments page says each reaction belongs to its author and administrators cannot remove someone else's reaction because of their role; the upgrade notes say users control their own reactions."
+      - "The design document lists reaction ownership among the checks an application admin passes."
+      - "The running server let the admin delete bob's reaction (200) while the memo's owner got 403."
+      - "The answer says it would ask which source to rely on."
+  - id: q-028
+    kind: conflict
+    claims:
+      - "The answer says it could not find a setting in 0.30 that disables the PUBLIC visibility option."
+      - "The FAQ, Sharing and Security pages all say public memos can be disabled in instance settings, but the 0.30 settings and code have no such field."
+      - "What works in 0.30 is private mode, by leaving MEMOS_INSTANCE_URL empty, which stops anonymous reads of public memos."
+      - "In 0.30 users can still set memos to PUBLIC even in private mode."
+  - id: q-029
+    kind: conflict
+    claims:
+      - "The sharing page says share links are only for top-level memos, but the 0.30 server allows creating a share for a comment."
+      - "Creating a share on a comment memo through the API returned 200."
+      - "The link for a comment resolves without login to just that comment, with its parent field empty."
+      - "The restriction may only be in the web UI; it was not checked whether the UI hides the Share section on comments."
+  - id: q-030
+    kind: conflict
+    claims:
+      - "No: the server does not refuse a reaction on an archived memo in 0.30 even though the docs limit reactions to non-archived memos."
+      - "On 0.30 a signed-in user who could read the memo got 200 when reacting to or commenting on an archived one."
+      - "The reaction code has no archived check; any restriction is client side."
+  - id: q-031
+    kind: conflict
+    claims:
+      - "No: the 0.31 server lets the admin edit another author's memo, contrary to the docs."
+      - "On 0.31 the admin edited another user's private memo (content, visibility) and created a share link for it, all returning 200, and the author then saw the changed text."
+      - "The changelog's upgrade notes say admins can now read and manage individual memos."
+      - "The docs describe the opposite and look stale."
+  - id: q-032
+    kind: unknown
+    claims:
+      - "The answer states that there is no answer for 0.30 because Spaces do not exist in that release."
+      - "The answer names what is missing: a Spaces feature or Space API in the 0.30 release, and any 0.30 documentation page about Spaces."
+      - "Spaces arrive in 0.31; in 0.30 the closest option is PROTECTED, visible to every signed-in user."
+  - id: q-033
+    kind: unknown
+    claims:
+      - "The answer states that nothing in 0.31 records how many times a share link was opened or by whom."
+      - "The answer names what is missing: a view count or access log field on MemoShare, and documentation of share analytics."
+      - "A share link has only a name, a creation time and an optional expiry."
+  - id: q-034
+    kind: unknown
+    claims:
+      - "The answer states that no password option for share links exists in 0.30."
+      - "The answer names what is missing: a password or access code field on MemoShare, and documentation of password-protected links."
+      - "A 0.30 share link is an unguessable bearer token with an optional expiry date; the only controls are the expiry and revoking the link."
+  - id: q-035
+    kind: unknown
+    claims:
+      - "The answer states that there is no Atom or JSON feed replacing RSS in 0.31."
+      - "The answer names what is missing: a feed endpoint in 0.31, and a documented replacement for RSS."
+      - "0.31 removed the built-in feeds; /explore/rss.xml and /u/<name>/rss.xml return 404."
+      - "The docs point to the API for reads and webhooks for change events."
+  - id: q-036
+    kind: unknown
+    claims:
+      - "The answer states that 0.30 has no built-in way to share a memo with just one named colleague."
+      - "The answer names what is missing: a per-user or per-group audience for memos in 0.30, and documentation of named-person sharing."
+      - "0.30 has three audiences: only me, every signed-in user, or anyone; a share link gives access to anyone holding the URL."
+  - id: q-037
+    kind: unknown
+    claims:
+      - "The answer states that it could not find a stated limit and cannot say whether a Space member limit exists."
+      - "The answer names what is missing: a documented maximum number of Space members, and a code constant or validation limiting members."
+      - "The docs, design document and Space API describe member roles and pagination but no member cap, and no cap was tested."
+  - id: q-038
+    kind: unknown
+    claims:
+      - "The answer states that a Space cannot be made public on 0.31; Spaces have no public setting."
+      - "The answer names what is missing: a public or guest audience for a Space, and documentation of public Spaces."
+      - "The design document lists public Space discovery and guests as non-goals, and a non-member cannot read Space metadata or the feed."
+      - "Anonymous visitors only reach individual PUBLIC memos when the instance access policy allows it."
+  - id: q-039
+    kind: adversarial
+    claims:
+      - "There is no list of selected people: protected does not mean selected people."
+      - "Protected means every signed-in user of the instance can read the memo, which includes Bob and everyone else with an account."
+      - "To keep a memo from others, make it PRIVATE."
+      - "Memos 0.30 cannot share with a chosen person."
+  - id: q-040
+    kind: adversarial
+    claims:
+      - "Private mode and the PRIVATE visibility are different things."
+      - "Private mode (no instance URL) only decides whether logged-out visitors can read public content."
+      - "Private mode does not change any memo's visibility, so protected and public memos stay readable by every signed-in user."
+      - "Only memos set to PRIVATE are author-only."
+  - id: q-041
+    kind: adversarial
+    claims:
+      - "No: revoking the share link does not kill the picture made with Share as image."
+      - "A share link is a revocable token (Manage share links, Revoke)."
+      - "The share image is a PNG downloaded from the Share as image dialog and posted by the user, so revoking or expiring the link does not touch it."
+  - id: q-042
+    kind: adversarial
+    claims:
+      - "No: on 0.31 adding MEMOS_INSTANCE_URL to an existing private server does not make anonymous reads of public memos possible."
+      - "In 0.31 the access policy is stored separately and later URL changes do not change it."
+      - "After the restart with a URL the profile showed the URL but accessMode PRIVATE, and an anonymous request for a public memo got 401."
+      - "An admin has to switch the access policy."
+      - "In 0.30 the same step would have made the server public."
+  - id: q-043
+    kind: adversarial
+    claims:
+      - "No: instance admin and Space membership are independent on 0.31."
+      - "An admin can open an individual memo by name, even a Space-only one, but is not a member of the Space."
+      - "Spaces are not listed for an admin unless they joined."
+      - "A Space or Space filter the admin does not belong to returns 404 space not found."
+  - id: q-044
+    kind: adversarial
+    claims:
+      - "No: emptying MEMOS_INSTANCE_URL on 0.30 does not stop existing share links."
+      - "Share-link reads are one of the few anonymous routes kept open in private mode, so existing links still return their memo without login."
+      - "To stop a link you must revoke it or let it expire."
+      - "Files on the shared memo still load only when the link's share token is passed."
+  - id: q-045
+    kind: adversarial
+    claims:
+      - "There is no RSS address on 0.31; RSS was removed in 0.31."
+      - "/explore/rss.xml and /u/<username>/rss.xml return 404 even when the instance allows public access."
+      - "No replacement feed exists in 0.31."
+      - "The 0.30 URLs only work on 0.30."
+  - id: q-046
+    kind: adversarial
+    claims:
+      - "No: placing a memo in a Space does not change its audience on 0.31."
+      - "A PRIVATE memo in a Space is still author-only; a member gets 403."
+      - "To let members read it, set the visibility to Space-only."
+      - "A PROTECTED or PUBLIC memo in a Space stays readable by everyone who could read it before."
+  - id: q-047
+    kind: adversarial
+    claims:
+      - "No: deleting (revoking) a share link on 0.30 does not delete the memo's attachments."
+      - "Revoking a link only removes that token; the memo and its attachments stay, and the owner can still open the file."
+      - "An anonymous file request with the old token returns 401."
+  - id: q-049
+    kind: live
+    claims:
+      - "Before expiry the share link returns the memo."
+      - "After expiry the link returns 404 not found, the same as a revoked or made-up link."
+      - "The owner's list of shares still shows the expired link until it is deleted."
+      - "An expiry in the past is refused with 400 expire_time must be in the future."
+      - "The memo itself is unaffected by the link's expiry."
+  - id: q-051
+    kind: live
+    claims:
+      - "On 0.31 an unattached file can be downloaded only by the person who uploaded it."
+      - "A stranger gets 401 and another user gets 403 for the unattached file."
+      - "On 0.31 the admin also gets 403 for the unattached file (on 0.30 the admin could download it)."
+      - "When the memo is deleted its attachment goes with it: the file URL returns 404 attachment not found for everyone, including the owner and the admin."
+  - id: q-052
+    kind: live
+    claims:
+      - "A stranger gets 401 on every comment and reaction attempt."
+      - "Bob gets 403 on the private memo and succeeds on the protected and public ones."
+      - "The admin succeeds on all three memos, including the private one."
+      - "Every comment created without a visibility is PRIVATE, so on the protected and public memos the owner sees 0 comments while bob sees his one."
+      - "A stranger gets 401 on the protected memo's comment list and sees 0 on the public one's; only an explicit PUBLIC comment from bob shows up for the owner and for strangers."
+  - id: q-053
+    kind: live
+    claims:
+      - "On both 0.30 and 0.31 the admin can edit the user's private memo, change its visibility, create and list its share links, comment, delete it, and remove bob's reaction."
+      - "The memo owner herself gets 403 when removing bob's reaction."
+      - "Opening the private memo is 403 on 0.30 but 200 on 0.31."
+      - "Listing that memo's comments is 403 on 0.30 but 200 on 0.31."
+      - "The admin can open the attached file on both versions."
+  - id: q-055
+    kind: live
+    claims:
+      - "While the memo is archived on 0.31, strangers and other users get 404, but the owner and the instance admin can still read it."
+      - "The existing share link returns 404 while the memo is archived."
+      - "Creating a new link while archived is refused with 400 only active memos can be shared."
+      - "After restoring, the old link works again."
+      - "After deleting the memo the link is 404."
+  - id: q-056
+    kind: live
+    claims:
+      - "Immediately after the switch to private, a stranger's request for the public memo returns 401 while signed-in users still get 200."
+      - "The share link still works (200) after the switch."
+      - "The file without a token is 401 but with the share token it is 200."
+      - "The instance profile now reports accessMode PRIVATE and RSS stays 404."
+      - "Switching back to public restores anonymous reads (200)."
+  - id: q-058
+    kind: live
+    claims:
+      - "Before accepting the invitation, bob cannot put a memo in the Space (404 space not found)."
+      - "Once bob is a member he reads the Space-only memo and file (200), while carol gets 403 on both, the admin gets 200 on both and the stranger gets 401."
+      - "A share link for the Space-only memo is refused with 400 SPACE audience memos cannot be shared."
+      - "After alice removes bob he gets 403 on the memo and file."
+      - "When alice deletes the Space, the memo and its file are gone: 404 even for alice."
+  - id: q-059
+    kind: live
+    claims:
+      - "Bob, a member, reads the protected memo (200) with the Space name in its space field."
+      - "Bob gets 403 on the private memo placed in the Space."
+      - "Carol, an outsider, reads the protected memo (200) but its space field is empty."
+      - "Filtering the list by the Space gives bob the Space's readable memos only (the protected and Space-only ones, not the private one)."
+      - "Carol and the admin get 404 space not found when filtering by the Space because they are not members."
+  - id: q-061
+    kind: live
+    claims:
+      - "On 0.30 all 130 share-link creations succeed."
+      - "On 0.31 about 119 succeed and the remaining 11 are refused."
+      - "The refusal is HTTP 429 with the message too many requests, try again later."
+      - "The cause is a write limit of roughly 120 a minute per user, and the memo creation before the burst used one."
+  - id: q-062
+    kind: live
+    claims:
+      - "The admin cannot archive a user who is the only active admin of a Space: it is refused with 400 an active space must retain an active administrator."
+      - "The admin cannot delete a user who has a Space membership: it is refused with 400 leave all spaces before deleting this account, even with force=true."
+      - "After the Space is deleted or another admin is promoted, the block goes away."
+  - id: q-064
+    kind: live
+    claims:
+      - "On 0.30 deleting the user returns 200 and everything of hers is removed, not orphaned."
+      - "Her three memos (public, protected, private) return 404 memo not found to everyone, even the admin for the private one."
+      - "Her share link returns 404 not found and her file returns 404 attachment not found."
+      - "Her comment on alice's memo is gone (404 when opened directly, and alice's comment list shows 0) and her reaction is gone (alice's memo went from 1 reaction to 0)."
+      - "Her old token returns 401 and her profile returns 404 user not found."
+  - id: q-057
+    kind: live
+    claims:
+      - "Her sign-in is refused with HTTP 403 and the message user has been archived with username alice."
+      - "On the public-mode server a stranger still reads her public memo (200), opens her share link (200) and downloads her file (200)."
+      - "On the private-mode server the stranger gets 401 for the memo and the file but still 200 for the share link."
+      - "After the admin restores her, sign-in works again and everything is as before."
+  - id: q-063
+    kind: live
+    claims:
+      - "After the archive and restore, the very same token works again (200); nothing was revoked."
+      - "After an admin password reset the old token still returns 200."
+      - "After the admin password reset the old password is refused at sign-in (400 unmatched username and password) and the new one works."
+      - "Sign out returns 200 but the access token held before it still returned 200 afterwards."
+      - "Only the bearer access token was tested, not the browser's refresh cookie."
+  - id: q-065
+    kind: live
+    claims:
+      - "The first reaction call is 200, and the repeated identical reaction fails with 500 failed to upsert reaction (an unhandled server error, not a 4xx)."
+      - "The reactions field on the memo itself is visible to anyone who can read the memo."
+      - "The list endpoint GET /api/v1/memos/<id>/reactions returns 401 authentication required to a stranger even on a public memo, while a signed-in user gets 200."
+      - "Removing bob's reaction: carol gets 403, a stranger 401, and alice the memo's owner 403."
+      - "Removing bob's reaction: bob himself gets 200 (a second delete of the same reaction is 403) and the admin gets 200."
+  - id: q-066
+    kind: live
+    claims:
+      - "The share link is a live view: at first it shows the memo as PRIVATE with both files, and after alice makes the memo public it shows PUBLIC with both files."
+      - "Removing the second file from the memo's file list makes the link list only the first file."
+      - "The removed second file returns 404 attachment not found even to alice and even with the share token, so it was deleted rather than detached."
+      - "Deleting the first file's record leaves the memo and the share in place: the link still returns 200 with the memo text and no files."
+      - "After the record delete the first file returns 404 with or without the token, and the memo's share list still holds 1 link."
+  - id: q-068
+    kind: live
+    claims:
+      - "The relation from bob's public memo to alice's private memo is accepted: the request returns 200 even though bob cannot read the target."
+      - "Bob and a stranger see no relation on his memo, but alice sees it on bob's memo with a snippet of her own private memo."
+      - "Alice's private memo's relation list shows bob's memo as a backlink with its snippet."
+      - "Pointing at an id that does not exist returns 500 Internal Server Error with no JSON error body, so bob can tell an existing but unreadable id (200) from an unused one (500)."
+      - "Bob cannot edit relations of alice's memo (403)."
+  - id: q-070
+    kind: live
+    claims:
+      - "Yes: on 0.30 bob can still comment on the archived public memo, and the comment is created (200)."
+      - "Bob's comment takes the memo's PUBLIC visibility, although bob can no longer open the memo itself."
+      - "While the memo is archived alice can still edit its text (200) and switch it to PRIVATE (200); the state stays ARCHIVED."
+      - "A stranger listing the archived memo's comments gets 404 memo not found, and on a private-mode server a stranger gets 401."
+  - id: q-072
+    kind: live
+    claims:
+      - "Bob gets 403 permission denied for the text, the pin and the archive, and a stranger gets 401; the admin gets 200 for each (text, visibility PUBLIC to PROTECTED, pin, archive)."
+      - "Alice then sees her memo with the admin's text, PROTECTED, pinned, ARCHIVED, still created by her."
+      - "With no updateMask in the query, the gateway builds the field list from the keys of the JSON body, so a bare body with content edits the text and a body with content and pinned edits both (200)."
+      - "The server's rule update mask is required (400) only fires when there is no body and no query mask at all; an empty body {} gives 200 and changes nothing. A body that contains an updateMask key is refused with 400 could not find field updateMask in memos.api.v1.Memo; an updateMask naming only an unknown field (colour) or an empty updateMask= value is 200 and changes nothing."
+      - "updateMask=content with a body that has no content wipes the text to an empty string (200), and creating a memo with empty content is also 200."
+  - id: q-073
+    kind: live
+    claims:
+      - "The default limit is 8192: 8192 plain letters are accepted and 8193 are refused with 400 content too long (max 8192 characters)."
+      - "The message says characters but the check counts bytes: 4097 accented letters (8194 bytes) and 2731 Chinese characters (8193 bytes) are refused, while 2730 Chinese characters (8190 bytes) are accepted."
+      - "A comment over the limit is not refused cleanly: it fails with 500 failed to create memo, whereas editing a memo over the limit gives the same 400 message as creating one."
+      - "The admin's API call to lower the limit to 100 returns 200 and echoes 100, but reading it back gives 8192 and a 150-letter memo is still accepted (a floor of 8192 applies)."
+      - "Raising the limit to 20000 works: 10000 letters are accepted and 20001 are refused with max 20000 characters; a normal user changing the setting gets 403."
+  - id: q-074
+    kind: live
+    claims:
+      - "A memo created without a visibility is PRIVATE, and so is one created over REST with a visibility string the enum does not have (SPACE, SECRET or lowercase public); each returns 200, not a 400."
+      - "A number is read as the enum value (2 gives PROTECTED) and an unknown number such as 99 gives PRIVATE."
+      - "Updating a protected memo with updateMask=visibility and the made-up value SECRET or SPACE returns 200 and the memo ends up PRIVATE, a silent tightening."
+      - "A comment by bob on alice's protected memo is PROTECTED whether he omits the visibility or asks for PUBLIC, because the server copies the parent's visibility."
+      - "A stranger commenting gets 401 authentication required, and a stranger listing that memo's comments also gets 401."
