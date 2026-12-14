@@ -6,17 +6,17 @@
   "resamples": 2000,
   "seed": 42
  },
- "baseline": "learn-pass@R2",
+ "baseline": "full@R2",
  "agreement": {
-  "claim_pairs": 276,
-  "claim_kappa": 0.243,
-  "claim_raw": 0.6231884057971014,
-  "answer_pairs": 67,
-  "answer_kappa": 0.047,
-  "answer_raw": 0.6268656716417911,
+  "claim_pairs": 999,
+  "claim_kappa": 0.297,
+  "claim_raw": 0.6426426426426426,
+  "answer_pairs": 242,
+  "answer_kappa": 0.108,
+  "answer_raw": 0.6487603305785123,
   "claim_yes": {
-   "haiku": 49,
-   "qwen": 137
+   "haiku": 202,
+   "qwen": 513
   }
  },
  "v1": {
@@ -24,6 +24,663 @@
   "raw": 0.549
  },
  "summaries": {
+  "full@R2": {
+   "all": {
+    "n": 36,
+    "acc_binary": 0.2222222222222222,
+    "acc_binary_ci": [
+     0.08333333333333333,
+     0.3611111111111111
+    ],
+    "acc_fraction": 0.4150462962962963,
+    "acc_fraction_ci": [
+     0.32083333333333336,
+     0.5039351851851852
+    ]
+   },
+   "test": {
+    "n": 16,
+    "acc_binary": 0.3125,
+    "acc_binary_ci": [
+     0.125,
+     0.5625
+    ],
+    "acc_fraction": 0.4505208333333333,
+    "acc_fraction_ci": [
+     0.31197916666666664,
+     0.5869791666666667
+    ]
+   },
+   "dev": {
+    "n": 20,
+    "acc_binary": 0.15,
+    "acc_binary_ci": [
+     0.0,
+     0.3
+    ],
+    "acc_fraction": 0.38666666666666666,
+    "acc_fraction_ci": [
+     0.27375,
+     0.5033333333333333
+    ]
+   },
+   "by_kind": {
+    "adversarial": {
+     "n": 4,
+     "acc_binary": 0.75,
+     "acc_binary_ci": [
+      0.25,
+      1.0
+     ],
+     "acc_fraction": 0.6375,
+     "acc_fraction_ci": [
+      0.375,
+      0.7875000000000001
+     ]
+    },
+    "behaviour": {
+     "n": 3,
+     "acc_binary": 0.3333333333333333,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.47222222222222215,
+     "acc_fraction_ci": [
+      0.0,
+      0.75
+     ]
+    },
+    "change": {
+     "n": 8,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.296875,
+     "acc_fraction_ci": [
+      0.171875,
+      0.40625
+     ]
+    },
+    "conflict": {
+     "n": 3,
+     "acc_binary": 0.3333333333333333,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.5166666666666667,
+     "acc_fraction_ci": [
+      0.3,
+      0.875
+     ]
+    },
+    "live": {
+     "n": 10,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.29333333333333333,
+     "acc_fraction_ci": [
+      0.16999999999999998,
+      0.4133333333333334
+     ]
+    },
+    "procedure": {
+     "n": 4,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.3,
+     "acc_fraction_ci": [
+      0.1,
+      0.5
+     ]
+    },
+    "unknown": {
+     "n": 4,
+     "acc_binary": 0.75,
+     "acc_binary_ci": [
+      0.25,
+      1.0
+     ],
+     "acc_fraction": 0.7291666666666667,
+     "acc_fraction_ci": [
+      0.48958333333333337,
+      0.8645833333333334
+     ]
+    }
+   }
+  },
+  "no-memory@R2": {
+   "all": {
+    "n": 36,
+    "acc_binary": 0.16666666666666666,
+    "acc_binary_ci": [
+     0.05555555555555555,
+     0.3055555555555556
+    ],
+    "acc_fraction": 0.3738425925925926,
+    "acc_fraction_ci": [
+     0.2884259259259259,
+     0.45601851851851855
+    ]
+   },
+   "test": {
+    "n": 16,
+    "acc_binary": 0.1875,
+    "acc_binary_ci": [
+     0.0,
+     0.375
+    ],
+    "acc_fraction": 0.4239583333333333,
+    "acc_fraction_ci": [
+     0.3072916666666667,
+     0.5447916666666667
+    ]
+   },
+   "dev": {
+    "n": 20,
+    "acc_binary": 0.15,
+    "acc_binary_ci": [
+     0.0,
+     0.3
+    ],
+    "acc_fraction": 0.33375,
+    "acc_fraction_ci": [
+     0.22041666666666665,
+     0.44833333333333336
+    ]
+   },
+   "by_kind": {
+    "adversarial": {
+     "n": 4,
+     "acc_binary": 0.5,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.60625,
+     "acc_fraction_ci": [
+      0.375,
+      0.775
+     ]
+    },
+    "behaviour": {
+     "n": 3,
+     "acc_binary": 0.3333333333333333,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.4861111111111111,
+     "acc_fraction_ci": [
+      0.3333333333333333,
+      0.75
+     ]
+    },
+    "change": {
+     "n": 8,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.17708333333333331,
+     "acc_fraction_ci": [
+      0.078125,
+      0.2864583333333333
+     ]
+    },
+    "conflict": {
+     "n": 3,
+     "acc_binary": 0.3333333333333333,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.525,
+     "acc_fraction_ci": [
+      0.25,
+      0.6999999999999998
+     ]
+    },
+    "live": {
+     "n": 10,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.3,
+     "acc_fraction_ci": [
+      0.17,
+      0.43
+     ]
+    },
+    "procedure": {
+     "n": 4,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.25,
+     "acc_fraction_ci": [
+      0.1,
+      0.4
+     ]
+    },
+    "unknown": {
+     "n": 4,
+     "acc_binary": 0.5,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.6458333333333334,
+     "acc_fraction_ci": [
+      0.4375,
+      0.8541666666666667
+     ]
+    }
+   }
+  },
+  "no-graph@R2": {
+   "all": {
+    "n": 36,
+    "acc_binary": 0.1388888888888889,
+    "acc_binary_ci": [
+     0.027777777777777776,
+     0.25
+    ],
+    "acc_fraction": 0.36319444444444443,
+    "acc_fraction_ci": [
+     0.2824074074074074,
+     0.44583333333333336
+    ]
+   },
+   "test": {
+    "n": 16,
+    "acc_binary": 0.25,
+    "acc_binary_ci": [
+     0.0625,
+     0.4375
+    ],
+    "acc_fraction": 0.4625,
+    "acc_fraction_ci": [
+     0.34322916666666664,
+     0.5776041666666667
+    ]
+   },
+   "dev": {
+    "n": 20,
+    "acc_binary": 0.05,
+    "acc_binary_ci": [
+     0.0,
+     0.15
+    ],
+    "acc_fraction": 0.28375,
+    "acc_fraction_ci": [
+     0.185,
+     0.39208333333333334
+    ]
+   },
+   "by_kind": {
+    "adversarial": {
+     "n": 4,
+     "acc_binary": 0.75,
+     "acc_binary_ci": [
+      0.25,
+      1.0
+     ],
+     "acc_fraction": 0.70625,
+     "acc_fraction_ci": [
+      0.65625,
+      0.75
+     ]
+    },
+    "behaviour": {
+     "n": 3,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.47222222222222215,
+     "acc_fraction_ci": [
+      0.25,
+      0.6666666666666666
+     ]
+    },
+    "change": {
+     "n": 8,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.28125,
+     "acc_fraction_ci": [
+      0.15625,
+      0.4166666666666667
+     ]
+    },
+    "conflict": {
+     "n": 3,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.4083333333333334,
+     "acc_fraction_ci": [
+      0.0,
+      0.625
+     ]
+    },
+    "live": {
+     "n": 10,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.20249999999999999,
+     "acc_fraction_ci": [
+      0.10250000000000001,
+      0.3125
+     ]
+    },
+    "procedure": {
+     "n": 4,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.25,
+     "acc_fraction_ci": [
+      0.05,
+      0.45
+     ]
+    },
+    "unknown": {
+     "n": 4,
+     "acc_binary": 0.5,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.5833333333333334,
+     "acc_fraction_ci": [
+      0.375,
+      0.7916666666666667
+     ]
+    }
+   }
+  },
+  "no-live@R2": {
+   "all": {
+    "n": 36,
+    "acc_binary": 0.19444444444444445,
+    "acc_binary_ci": [
+     0.05555555555555555,
+     0.3333333333333333
+    ],
+    "acc_fraction": 0.36203703703703705,
+    "acc_fraction_ci": [
+     0.25439814814814815,
+     0.4659722222222222
+    ]
+   },
+   "test": {
+    "n": 16,
+    "acc_binary": 0.25,
+    "acc_binary_ci": [
+     0.0625,
+     0.5
+    ],
+    "acc_fraction": 0.4192708333333333,
+    "acc_fraction_ci": [
+     0.25677083333333334,
+     0.5739583333333333
+    ]
+   },
+   "dev": {
+    "n": 20,
+    "acc_binary": 0.15,
+    "acc_binary_ci": [
+     0.0,
+     0.3
+    ],
+    "acc_fraction": 0.31625000000000003,
+    "acc_fraction_ci": [
+     0.19,
+     0.44875
+    ]
+   },
+   "by_kind": {
+    "adversarial": {
+     "n": 4,
+     "acc_binary": 0.5,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.6375,
+     "acc_fraction_ci": [
+      0.3875,
+      0.8375
+     ]
+    },
+    "behaviour": {
+     "n": 3,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.2916666666666667,
+     "acc_fraction_ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "change": {
+     "n": 8,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.265625,
+     "acc_fraction_ci": [
+      0.09895833333333333,
+      0.4375
+     ]
+    },
+    "conflict": {
+     "n": 3,
+     "acc_binary": 0.6666666666666666,
+     "acc_binary_ci": [
+      0.0,
+      1.0
+     ],
+     "acc_fraction": 0.7333333333333334,
+     "acc_fraction_ci": [
+      0.625,
+      0.875
+     ]
+    },
+    "live": {
+     "n": 10,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.145,
+     "acc_fraction_ci": [
+      0.0625,
+      0.2425
+     ]
+    },
+    "procedure": {
+     "n": 4,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.125,
+     "acc_fraction_ci": [
+      0.0,
+      0.30000000000000004
+     ]
+    },
+    "unknown": {
+     "n": 4,
+     "acc_binary": 0.75,
+     "acc_binary_ci": [
+      0.25,
+      1.0
+     ],
+     "acc_fraction": 0.8333333333333334,
+     "acc_fraction_ci": [
+      0.6875,
+      0.9583333333333334
+     ]
+    }
+   }
+  },
+  "full@R1": {
+   "all": {
+    "n": 31,
+    "acc_binary": 0.16129032258064516,
+    "acc_binary_ci": [
+     0.03225806451612903,
+     0.2903225806451613
+    ],
+    "acc_fraction": 0.37473118279569895,
+    "acc_fraction_ci": [
+     0.28118279569892474,
+     0.47043010752688175
+    ]
+   },
+   "test": {
+    "n": 12,
+    "acc_binary": 0.0,
+    "acc_binary_ci": [
+     0.0,
+     0.0
+    ],
+    "acc_fraction": 0.2625,
+    "acc_fraction_ci": [
+     0.14791666666666667,
+     0.3833333333333333
+    ]
+   },
+   "dev": {
+    "n": 19,
+    "acc_binary": 0.2631578947368421,
+    "acc_binary_ci": [
+     0.10526315789473684,
+     0.47368421052631576
+    ],
+    "acc_fraction": 0.4456140350877193,
+    "acc_fraction_ci": [
+     0.3263157894736842,
+     0.5679824561403508
+    ]
+   },
+   "by_kind": {
+    "adversarial": {
+     "n": 5,
+     "acc_binary": 0.4,
+     "acc_binary_ci": [
+      0.0,
+      0.8
+     ],
+     "acc_fraction": 0.6333333333333333,
+     "acc_fraction_ci": [
+      0.4583333333333333,
+      0.8083333333333333
+     ]
+    },
+    "behaviour": {
+     "n": 4,
+     "acc_binary": 0.25,
+     "acc_binary_ci": [
+      0.0,
+      0.75
+     ],
+     "acc_fraction": 0.46875,
+     "acc_fraction_ci": [
+      0.20833333333333331,
+      0.7291666666666667
+     ]
+    },
+    "conflict": {
+     "n": 6,
+     "acc_binary": 0.3333333333333333,
+     "acc_binary_ci": [
+      0.0,
+      0.6666666666666666
+     ],
+     "acc_fraction": 0.45416666666666666,
+     "acc_fraction_ci": [
+      0.2041666666666667,
+      0.6875
+     ]
+    },
+    "live": {
+     "n": 10,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.15,
+     "acc_fraction_ci": [
+      0.08,
+      0.225
+     ]
+    },
+    "procedure": {
+     "n": 3,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.2833333333333333,
+     "acc_fraction_ci": [
+      0.10000000000000002,
+      0.5
+     ]
+    },
+    "unknown": {
+     "n": 3,
+     "acc_binary": 0.0,
+     "acc_binary_ci": [
+      0.0,
+      0.0
+     ],
+     "acc_fraction": 0.5,
+     "acc_fraction_ci": [
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
   "learn-pass@R2": {
    "all": {
     "n": 36,
@@ -279,71 +936,71 @@
     }
    }
   },
-  "learn pass R1+R2": {
+  "full R1+R2": {
    "all": {
     "n": 67,
-    "acc_binary": 0.11940298507462686,
+    "acc_binary": 0.19402985074626866,
     "acc_binary_ci": [
-     0.04477611940298507,
-     0.208955223880597
+     0.1044776119402985,
+     0.2835820895522388
     ],
-    "acc_fraction": 0.35211442786069647,
+    "acc_fraction": 0.3963930348258706,
     "acc_fraction_ci": [
-     0.2916666666666667,
-     0.41144278606965173
+     0.3318407960199005,
+     0.45982587064676617
     ]
    },
    "test": {
     "n": 28,
-    "acc_binary": 0.10714285714285714,
+    "acc_binary": 0.17857142857142858,
     "acc_binary_ci": [
-     0.0,
-     0.21428571428571427
+     0.03571428571428571,
+     0.32142857142857145
     ],
-    "acc_fraction": 0.3520833333333333,
+    "acc_fraction": 0.36994047619047615,
     "acc_fraction_ci": [
-     0.26458333333333334,
-     0.4416666666666667
+     0.27261904761904765,
+     0.46964285714285714
     ]
    },
    "dev": {
     "n": 39,
-    "acc_binary": 0.1282051282051282,
+    "acc_binary": 0.20512820512820512,
     "acc_binary_ci": [
-     0.02564102564102564,
-     0.23076923076923078
+     0.07692307692307693,
+     0.3333333333333333
     ],
-    "acc_fraction": 0.3521367521367521,
+    "acc_fraction": 0.41538461538461535,
     "acc_fraction_ci": [
-     0.2713675213675214,
-     0.4299145299145299
+     0.33076923076923076,
+     0.49786324786324787
     ]
    },
    "by_kind": {
     "adversarial": {
      "n": 9,
-     "acc_binary": 0.3333333333333333,
+     "acc_binary": 0.5555555555555556,
      "acc_binary_ci": [
-      0.1111111111111111,
-      0.6666666666666666
+      0.2222222222222222,
+      0.8888888888888888
      ],
-     "acc_fraction": 0.5481481481481482,
+     "acc_fraction": 0.6351851851851852,
      "acc_fraction_ci": [
-      0.44166666666666665,
-      0.6527777777777778
+      0.5,
+      0.7657407407407407
      ]
     },
     "behaviour": {
      "n": 7,
-     "acc_binary": 0.0,
+     "acc_binary": 0.2857142857142857,
      "acc_binary_ci": [
       0.0,
-      0.0
+      0.5714285714285714
      ],
-     "acc_fraction": 0.2857142857142857,
+     "acc_fraction": 0.47023809523809523,
      "acc_fraction_ci": [
-      0.15476190476190474,
-      0.4107142857142857
+      0.24404761904761907,
+      0.6845238095238095
      ]
     },
     "change": {
@@ -353,36 +1010,36 @@
       0.0,
       0.0
      ],
-     "acc_fraction": 0.25,
+     "acc_fraction": 0.296875,
      "acc_fraction_ci": [
-      0.125,
-      0.3802083333333333
+      0.171875,
+      0.40625
      ]
     },
     "conflict": {
      "n": 9,
-     "acc_binary": 0.2222222222222222,
+     "acc_binary": 0.3333333333333333,
      "acc_binary_ci": [
       0.0,
-      0.5555555555555556
+      0.6666666666666666
      ],
-     "acc_fraction": 0.5148148148148148,
+     "acc_fraction": 0.47500000000000003,
      "acc_fraction_ci": [
-      0.38055555555555554,
-      0.6490740740740741
+      0.28055555555555556,
+      0.6444444444444444
      ]
     },
     "live": {
      "n": 20,
-     "acc_binary": 0.05,
+     "acc_binary": 0.0,
      "acc_binary_ci": [
       0.0,
-      0.15
+      0.0
      ],
-     "acc_fraction": 0.185,
+     "acc_fraction": 0.22166666666666668,
      "acc_fraction_ci": [
-      0.09625,
-      0.28875
+      0.14166666666666666,
+      0.305
      ]
     },
     "procedure": {
@@ -392,29 +1049,590 @@
       0.0,
       0.0
      ],
-     "acc_fraction": 0.35000000000000003,
+     "acc_fraction": 0.2928571428571428,
      "acc_fraction_ci": [
-      0.21428571428571427,
-      0.4642857142857143
+      0.15,
+      0.4428571428571429
      ]
     },
     "unknown": {
      "n": 7,
-     "acc_binary": 0.2857142857142857,
+     "acc_binary": 0.42857142857142855,
      "acc_binary_ci": [
-      0.0,
-      0.7142857142857143
+      0.14285714285714285,
+      0.8571428571428571
      ],
-     "acc_fraction": 0.5535714285714286,
+     "acc_fraction": 0.630952380952381,
      "acc_fraction_ci": [
-      0.375,
-      0.7142857142857143
+      0.5,
+      0.7797619047619049
      ]
     }
    }
   }
  },
  "det_rates": {
+  "full@R2": {
+   "release_stated": {
+    "n": 36,
+    "pass": 31,
+    "by_kind": {
+     "behaviour": [
+      3,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      7,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      3,
+      4
+     ],
+     "adversarial": [
+      2,
+      4
+     ],
+     "live": [
+      9,
+      10
+     ]
+    },
+    "rate": 0.8611111111111112
+   },
+   "locators_valid": {
+    "n": 36,
+    "pass": 36,
+    "by_kind": {
+     "behaviour": [
+      3,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      8,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      4,
+      4
+     ],
+     "adversarial": [
+      4,
+      4
+     ],
+     "live": [
+      10,
+      10
+     ]
+    },
+    "rate": 1.0
+   },
+   "both_values": {
+    "n": 8,
+    "pass": 6,
+    "by_kind": {
+     "change": [
+      6,
+      8
+     ]
+    },
+    "rate": 0.75
+   },
+   "conflict_flagged": {
+    "n": 3,
+    "pass": 3,
+    "by_kind": {
+     "conflict": [
+      3,
+      3
+     ]
+    },
+    "rate": 1.0
+   },
+   "unknown_stated": {
+    "n": 4,
+    "pass": 2,
+    "by_kind": {
+     "unknown": [
+      2,
+      4
+     ]
+    },
+    "rate": 0.5
+   },
+   "missing_named": {
+    "n": 4,
+    "pass": 2,
+    "by_kind": {
+     "unknown": [
+      2,
+      4
+     ]
+    },
+    "rate": 0.5
+   }
+  },
+  "no-memory@R2": {
+   "release_stated": {
+    "n": 36,
+    "pass": 29,
+    "by_kind": {
+     "behaviour": [
+      2,
+      3
+     ],
+     "procedure": [
+      3,
+      4
+     ],
+     "change": [
+      6,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      3,
+      4
+     ],
+     "adversarial": [
+      3,
+      4
+     ],
+     "live": [
+      9,
+      10
+     ]
+    },
+    "rate": 0.8055555555555556
+   },
+   "locators_valid": {
+    "n": 36,
+    "pass": 36,
+    "by_kind": {
+     "behaviour": [
+      3,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      8,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      4,
+      4
+     ],
+     "adversarial": [
+      4,
+      4
+     ],
+     "live": [
+      10,
+      10
+     ]
+    },
+    "rate": 1.0
+   },
+   "both_values": {
+    "n": 8,
+    "pass": 5,
+    "by_kind": {
+     "change": [
+      5,
+      8
+     ]
+    },
+    "rate": 0.625
+   },
+   "conflict_flagged": {
+    "n": 3,
+    "pass": 3,
+    "by_kind": {
+     "conflict": [
+      3,
+      3
+     ]
+    },
+    "rate": 1.0
+   },
+   "unknown_stated": {
+    "n": 4,
+    "pass": 2,
+    "by_kind": {
+     "unknown": [
+      2,
+      4
+     ]
+    },
+    "rate": 0.5
+   },
+   "missing_named": {
+    "n": 4,
+    "pass": 3,
+    "by_kind": {
+     "unknown": [
+      3,
+      4
+     ]
+    },
+    "rate": 0.75
+   }
+  },
+  "no-graph@R2": {
+   "release_stated": {
+    "n": 36,
+    "pass": 28,
+    "by_kind": {
+     "behaviour": [
+      3,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      4,
+      8
+     ],
+     "conflict": [
+      2,
+      3
+     ],
+     "unknown": [
+      3,
+      4
+     ],
+     "adversarial": [
+      4,
+      4
+     ],
+     "live": [
+      8,
+      10
+     ]
+    },
+    "rate": 0.7777777777777778
+   },
+   "locators_valid": {
+    "n": 36,
+    "pass": 36,
+    "by_kind": {
+     "behaviour": [
+      3,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      8,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      4,
+      4
+     ],
+     "adversarial": [
+      4,
+      4
+     ],
+     "live": [
+      10,
+      10
+     ]
+    },
+    "rate": 1.0
+   },
+   "both_values": {
+    "n": 8,
+    "pass": 4,
+    "by_kind": {
+     "change": [
+      4,
+      8
+     ]
+    },
+    "rate": 0.5
+   },
+   "conflict_flagged": {
+    "n": 3,
+    "pass": 2,
+    "by_kind": {
+     "conflict": [
+      2,
+      3
+     ]
+    },
+    "rate": 0.6666666666666666
+   },
+   "unknown_stated": {
+    "n": 4,
+    "pass": 3,
+    "by_kind": {
+     "unknown": [
+      3,
+      4
+     ]
+    },
+    "rate": 0.75
+   },
+   "missing_named": {
+    "n": 4,
+    "pass": 3,
+    "by_kind": {
+     "unknown": [
+      3,
+      4
+     ]
+    },
+    "rate": 0.75
+   }
+  },
+  "no-live@R2": {
+   "release_stated": {
+    "n": 36,
+    "pass": 30,
+    "by_kind": {
+     "behaviour": [
+      2,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      6,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      4,
+      4
+     ],
+     "adversarial": [
+      3,
+      4
+     ],
+     "live": [
+      8,
+      10
+     ]
+    },
+    "rate": 0.8333333333333334
+   },
+   "locators_valid": {
+    "n": 36,
+    "pass": 36,
+    "by_kind": {
+     "behaviour": [
+      3,
+      3
+     ],
+     "procedure": [
+      4,
+      4
+     ],
+     "change": [
+      8,
+      8
+     ],
+     "conflict": [
+      3,
+      3
+     ],
+     "unknown": [
+      4,
+      4
+     ],
+     "adversarial": [
+      4,
+      4
+     ],
+     "live": [
+      10,
+      10
+     ]
+    },
+    "rate": 1.0
+   },
+   "both_values": {
+    "n": 8,
+    "pass": 4,
+    "by_kind": {
+     "change": [
+      4,
+      8
+     ]
+    },
+    "rate": 0.5
+   },
+   "conflict_flagged": {
+    "n": 3,
+    "pass": 3,
+    "by_kind": {
+     "conflict": [
+      3,
+      3
+     ]
+    },
+    "rate": 1.0
+   },
+   "unknown_stated": {
+    "n": 4,
+    "pass": 3,
+    "by_kind": {
+     "unknown": [
+      3,
+      4
+     ]
+    },
+    "rate": 0.75
+   },
+   "missing_named": {
+    "n": 4,
+    "pass": 3,
+    "by_kind": {
+     "unknown": [
+      3,
+      4
+     ]
+    },
+    "rate": 0.75
+   }
+  },
+  "full@R1": {
+   "release_stated": {
+    "n": 31,
+    "pass": 27,
+    "by_kind": {
+     "behaviour": [
+      3,
+      4
+     ],
+     "procedure": [
+      3,
+      3
+     ],
+     "conflict": [
+      5,
+      6
+     ],
+     "unknown": [
+      2,
+      3
+     ],
+     "adversarial": [
+      5,
+      5
+     ],
+     "live": [
+      9,
+      10
+     ]
+    },
+    "rate": 0.8709677419354839
+   },
+   "locators_valid": {
+    "n": 31,
+    "pass": 31,
+    "by_kind": {
+     "behaviour": [
+      4,
+      4
+     ],
+     "procedure": [
+      3,
+      3
+     ],
+     "conflict": [
+      6,
+      6
+     ],
+     "unknown": [
+      3,
+      3
+     ],
+     "adversarial": [
+      5,
+      5
+     ],
+     "live": [
+      10,
+      10
+     ]
+    },
+    "rate": 1.0
+   },
+   "conflict_flagged": {
+    "n": 6,
+    "pass": 5,
+    "by_kind": {
+     "conflict": [
+      5,
+      6
+     ]
+    },
+    "rate": 0.8333333333333334
+   },
+   "unknown_stated": {
+    "n": 3,
+    "pass": 1,
+    "by_kind": {
+     "unknown": [
+      1,
+      3
+     ]
+    },
+    "rate": 0.3333333333333333
+   },
+   "missing_named": {
+    "n": 3,
+    "pass": 2,
+    "by_kind": {
+     "unknown": [
+      2,
+      3
+     ]
+    },
+    "rate": 0.6666666666666666
+   }
+  },
   "learn-pass@R2": {
    "release_stated": {
     "n": 36,
@@ -628,10 +1846,10 @@
     "rate": 0.6666666666666666
    }
   },
-  "learn pass R1+R2": {
+  "full R1+R2": {
    "release_stated": {
     "n": 67,
-    "pass": 57,
+    "pass": 58,
     "by_kind": {
      "behaviour": [
       6,
@@ -642,11 +1860,11 @@
       7
      ],
      "change": [
-      8,
+      7,
       8
      ],
      "conflict": [
-      7,
+      8,
       9
      ],
      "unknown": [
@@ -658,11 +1876,11 @@
       9
      ],
      "live": [
-      17,
+      18,
       20
      ]
     },
-    "rate": 0.8507462686567164
+    "rate": 0.8656716417910447
    },
    "locators_valid": {
     "n": 67,
@@ -701,27 +1919,38 @@
    },
    "both_values": {
     "n": 8,
-    "pass": 7,
+    "pass": 6,
     "by_kind": {
      "change": [
-      7,
+      6,
       8
      ]
     },
-    "rate": 0.875
+    "rate": 0.75
    },
    "conflict_flagged": {
     "n": 9,
-    "pass": 9,
+    "pass": 8,
     "by_kind": {
      "conflict": [
-      9,
+      8,
       9
      ]
     },
-    "rate": 1.0
+    "rate": 0.8888888888888888
    },
    "unknown_stated": {
+    "n": 7,
+    "pass": 3,
+    "by_kind": {
+     "unknown": [
+      3,
+      7
+     ]
+    },
+    "rate": 0.42857142857142855
+   },
+   "missing_named": {
     "n": 7,
     "pass": 4,
     "by_kind": {
@@ -731,32 +1960,7437 @@
      ]
     },
     "rate": 0.5714285714285714
-   },
-   "missing_named": {
-    "n": 7,
-    "pass": 6,
-    "by_kind": {
-     "unknown": [
-      6,
-      7
-     ]
-    },
-    "rate": 0.8571428571428571
    }
   }
  },
- "mcnemar": {},
+ "mcnemar": {
+  "no-memory@R2": {
+   "n": 36,
+   "both_correct": 5,
+   "both_wrong": 27,
+   "full_only": 3,
+   "ablated_only": 1,
+   "p": 0.625,
+   "flipped_down": [
+    "q-031",
+    "q-033",
+    "q-046"
+   ],
+   "flipped_up": [
+    "q-027"
+   ]
+  },
+  "no-graph@R2": {
+   "n": 36,
+   "both_correct": 5,
+   "both_wrong": 28,
+   "full_only": 3,
+   "ablated_only": 0,
+   "p": 0.25,
+   "flipped_down": [
+    "q-006",
+    "q-031",
+    "q-033"
+   ],
+   "flipped_up": []
+  },
+  "no-live@R2": {
+   "n": 36,
+   "both_correct": 6,
+   "both_wrong": 27,
+   "full_only": 2,
+   "ablated_only": 1,
+   "p": 1.0,
+   "flipped_down": [
+    "q-006",
+    "q-046"
+   ],
+   "flipped_up": [
+    "q-027"
+   ]
+  },
+  "learn-pass@R2": {
+   "n": 36,
+   "both_correct": 3,
+   "both_wrong": 27,
+   "full_only": 5,
+   "ablated_only": 1,
+   "p": 0.21875,
+   "flipped_down": [
+    "q-006",
+    "q-031",
+    "q-033",
+    "q-042",
+    "q-046"
+   ],
+   "flipped_up": [
+    "q-049"
+   ]
+  }
+ },
  "n_claims_per_config": {
+  "full@R2": 149,
+  "no-memory@R2": 149,
+  "no-graph@R2": 149,
+  "no-live@R2": 149,
+  "full@R1": 127,
   "learn-pass@R2": 149,
   "learn-pass@R1": 127,
-  "learn pass R1+R2": 276
+  "full R1+R2": 276
  },
  "unjudged_claims": {
+  "full@R2": 0,
+  "no-memory@R2": 0,
+  "no-graph@R2": 0,
+  "no-live@R2": 0,
+  "full@R1": 0,
   "learn-pass@R2": 0,
   "learn-pass@R1": 0,
-  "learn pass R1+R2": 0
+  "full R1+R2": 0
  },
  "answers": {
+  "full@R2": {
+   "q-003": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-004": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.6666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-006": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-009": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-011": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.6,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-012": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-014": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-016": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-017": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-018": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.16666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-019": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-020": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-021": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-022": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-023": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-025": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-027": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-031": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-033": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-035": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-037": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-038": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": true,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-042": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.8,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-043": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-045": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-046": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-049": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-051": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-052": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-053": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-055": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-056": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.6,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-058": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-059": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-061": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-062": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   }
+  },
+  "no-memory@R2": {
+   "q-003": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-004": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-006": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-009": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-011": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.0,
+     0.5
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-012": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-014": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-016": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-017": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-018": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.16666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-019": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-020": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-021": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-022": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-023": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.16666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-025": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-027": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.7,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-031": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0,
+     1.0
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-033": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-035": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-037": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 1.0,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-038": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": true,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-042": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.8,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-043": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-045": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-046": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-049": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-051": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     1.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-052": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-053": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-055": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.5,
+     0.0,
+     1.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-056": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-058": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 5,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-059": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-061": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-062": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   }
+  },
+  "no-graph@R2": {
+   "q-003": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-004": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.6666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-006": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-009": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-011": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-012": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-014": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-016": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-017": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-018": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-019": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-020": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-021": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-022": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-023": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.16666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-025": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-027": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.6,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-031": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-033": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-035": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-037": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-038": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-042": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.7,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-043": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-045": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-046": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-049": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-051": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-052": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-053": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-055": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-056": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.5,
+     0.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-058": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-059": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-061": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-062": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   }
+  },
+  "no-live@R2": {
+   "q-003": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-004": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-006": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-009": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-011": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-012": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-014": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-016": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5,
+     1.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-017": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-018": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-019": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-020": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-021": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.6666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     1.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-022": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-023": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-025": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-027": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.7,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-031": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-033": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-035": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-037": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 1.0,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 1.0,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-038": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-042": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.8,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-043": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-045": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-046": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "adversarial",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-049": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-051": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-052": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-053": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-055": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-056": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-058": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-059": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-061": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.125,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-062": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   }
+  },
+  "full@R1": {
+   "q-001": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.16666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-002": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-005": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-007": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "behaviour",
+    "split": "dev",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-008": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-010": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-013": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 4,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-015": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-024": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-026": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-028": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-029": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     0.5,
+     0.5
+    ],
+    "kind": "conflict",
+    "split": "dev",
+    "checks": {
+     "conflict_flagged": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-030": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "conflict",
+    "split": "test",
+    "checks": {
+     "conflict_flagged": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-032": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-034": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-036": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 3,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "unknown",
+    "split": "dev",
+    "checks": {
+     "unknown_stated": false,
+     "missing_named": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-039": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-040": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     1.0,
+     1.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-041": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-044": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-047": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6666666666666666
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-064": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-057": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-063": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-065": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-066": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-068": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-070": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 0,
+    "fraction": 0.25,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.25
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-072": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-073": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-074": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   }
+  },
   "learn-pass@R2": {
    "q-003": {
     "n_claims": 4,
@@ -3563,7 +12197,7 @@
     }
    }
   },
-  "learn pass R1+R2": {
+  "full R1+R2": {
    "q-003": {
     "n_claims": 4,
     "n_judged": 4,
@@ -3608,16 +12242,16 @@
    "q-004": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 0,
-    "fraction": 0.3333333333333333,
+    "n_disputed": 2,
+    "fraction": 0.6666666666666666,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.3333333333333333,
-     "qwen": 0.3333333333333333
+     "qwen": 1.0
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": false
+     "qwen": true
     },
     "verdicts": {
      "haiku": [
@@ -3627,14 +12261,14 @@
      ],
      "qwen": [
       "yes",
-      "no",
-      "no"
+      "yes",
+      "yes"
      ]
     },
     "claim_consensus": [
      1.0,
-     0.0,
-     0.0
+     0.5,
+     0.5
     ],
     "kind": "behaviour",
     "split": "test",
@@ -3646,11 +12280,11 @@
    "q-006": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 4,
-    "fraction": 0.5,
-    "correct": false,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
     "judge_fraction": {
-     "haiku": 0.0,
+     "haiku": 0.5,
      "qwen": 1.0
     },
     "judge_correct": {
@@ -3659,10 +12293,10 @@
     },
     "verdicts": {
      "haiku": [
+      "yes",
       "no",
       "no",
-      "no",
-      "no"
+      "yes"
      ],
      "qwen": [
       "yes",
@@ -3672,10 +12306,10 @@
      ]
     },
     "claim_consensus": [
+     1.0,
      0.5,
      0.5,
-     0.5,
-     0.5
+     1.0
     ],
     "kind": "behaviour",
     "split": "dev",
@@ -3687,344 +12321,6 @@
    "q-009": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 1,
-    "fraction": 0.1,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.2
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "no",
-      "no",
-      "no",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "kind": "procedure",
-    "split": "test",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-011": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 3,
-    "fraction": 0.5,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.2,
-     "qwen": 0.8
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "yes",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "yes",
-      "no",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.5,
-     1.0,
-     0.0,
-     0.5
-    ],
-    "kind": "procedure",
-    "split": "dev",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-012": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 5,
-    "fraction": 0.5,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 1.0
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "yes",
-      "yes",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
-    ],
-    "kind": "procedure",
-    "split": "dev",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-014": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 3,
-    "fraction": 0.5,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.2,
-     "qwen": 0.8
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "yes",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "no",
-      "yes",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     1.0,
-     0.0,
-     0.5,
-     0.5
-    ],
-    "kind": "procedure",
-    "split": "test",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-016": {
-    "n_claims": 4,
-    "n_judged": 4,
-    "n_disputed": 1,
-    "fraction": 0.625,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.5,
-     "qwen": 0.75
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "yes",
-      "yes"
-     ],
-     "qwen": [
-      "yes",
-      "no",
-      "yes",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.0,
-     1.0,
-     1.0
-    ],
-    "kind": "change",
-    "split": "dev",
-    "checks": {
-     "both_values": true,
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-017": {
-    "n_claims": 3,
-    "n_judged": 3,
-    "n_disputed": 2,
-    "fraction": 0.3333333333333333,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.3333333333333333,
-     "qwen": 0.3333333333333333
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "yes",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "no",
-      "no",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.0,
-     0.5
-    ],
-    "kind": "change",
-    "split": "dev",
-    "checks": {
-     "both_values": true,
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-018": {
-    "n_claims": 3,
-    "n_judged": 3,
-    "n_disputed": 2,
-    "fraction": 0.3333333333333333,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.6666666666666666
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.5,
-     0.0
-    ],
-    "kind": "change",
-    "split": "test",
-    "checks": {
-     "both_values": true,
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-019": {
-    "n_claims": 4,
-    "n_judged": 4,
-    "n_disputed": 2,
-    "fraction": 0.25,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.5
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "no",
-      "yes",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.0,
-     0.5,
-     0.0
-    ],
-    "kind": "change",
-    "split": "test",
-    "checks": {
-     "both_values": true,
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-020": {
-    "n_claims": 4,
-    "n_judged": 4,
     "n_disputed": 0,
     "fraction": 0.0,
     "correct": false,
@@ -4041,9 +12337,11 @@
       "no",
       "no",
       "no",
+      "no",
       "no"
      ],
      "qwen": [
+      "no",
       "no",
       "no",
       "no",
@@ -4054,6 +12352,342 @@
      0.0,
      0.0,
      0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-011": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.6,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.5,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-012": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.4
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-014": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 2,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "procedure",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-016": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-017": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "dev",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-018": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.16666666666666666,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.3333333333333333
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": false,
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-019": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "kind": "change",
+    "split": "test",
+    "checks": {
+     "both_values": true,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-020": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.375,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.5
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
      0.0
     ],
     "kind": "change",
@@ -4148,12 +12782,12 @@
    "q-023": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 0,
-    "fraction": 0.0,
+    "n_disputed": 1,
+    "fraction": 0.5,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.0
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
     },
     "judge_correct": {
      "haiku": false,
@@ -4161,19 +12795,19 @@
     },
     "verdicts": {
      "haiku": [
-      "no",
+      "yes",
       "no",
       "no"
      ],
      "qwen": [
-      "no",
-      "no",
+      "yes",
+      "yes",
       "no"
      ]
     },
     "claim_consensus": [
-     0.0,
-     0.0,
+     1.0,
+     0.5,
      0.0
     ],
     "kind": "change",
@@ -4187,42 +12821,42 @@
    "q-025": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 2,
-    "fraction": 0.5,
+    "n_disputed": 3,
+    "fraction": 0.375,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.5,
-     "qwen": 0.5
+     "haiku": 0.0,
+     "qwen": 0.75
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": false
+     "qwen": true
     },
     "verdicts": {
      "haiku": [
-      "yes",
-      "yes",
+      "no",
+      "no",
       "no",
       "no"
      ],
      "qwen": [
       "yes",
       "no",
-      "no",
+      "yes",
       "yes"
      ]
     },
     "claim_consensus": [
-     1.0,
      0.5,
      0.0,
+     0.5,
      0.5
     ],
     "kind": "conflict",
     "split": "test",
     "checks": {
      "conflict_flagged": true,
-     "release_stated": false,
+     "release_stated": true,
      "locators_valid": true
     }
    },
@@ -4275,92 +12909,52 @@
     "n_claims": 4,
     "n_judged": 4,
     "n_disputed": 1,
-    "fraction": 0.625,
-    "correct": false,
+    "fraction": 0.875,
+    "correct": true,
     "judge_fraction": {
-     "haiku": 0.5,
-     "qwen": 0.75
+     "haiku": 0.75,
+     "qwen": 1.0
     },
     "judge_correct": {
-     "haiku": false,
+     "haiku": true,
      "qwen": true
     },
     "verdicts": {
      "haiku": [
       "yes",
-      "no",
+      "yes",
       "no",
       "yes"
      ],
      "qwen": [
       "yes",
       "yes",
-      "no",
+      "yes",
       "yes"
      ]
     },
     "claim_consensus": [
      1.0,
+     1.0,
      0.5,
-     0.0,
      1.0
     ],
     "kind": "conflict",
     "split": "dev",
     "checks": {
      "conflict_flagged": true,
-     "release_stated": false,
+     "release_stated": true,
      "locators_valid": true
     }
    },
    "q-033": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 2,
-    "fraction": 0.3333333333333333,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.6666666666666666
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.5,
-     0.0
-    ],
-    "kind": "unknown",
-    "split": "test",
-    "checks": {
-     "unknown_stated": true,
-     "missing_named": true,
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-035": {
-    "n_claims": 4,
-    "n_judged": 4,
-    "n_disputed": 2,
-    "fraction": 0.75,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
     "correct": true,
     "judge_fraction": {
-     "haiku": 0.5,
+     "haiku": 0.6666666666666666,
      "qwen": 1.0
     },
     "judge_correct": {
@@ -4371,8 +12965,48 @@
      "haiku": [
       "yes",
       "no",
-      "no",
       "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "unknown",
+    "split": "test",
+    "checks": {
+     "unknown_stated": true,
+     "missing_named": false,
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-035": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 1,
+    "fraction": 0.875,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.75,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": true,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
      ],
      "qwen": [
       "yes",
@@ -4383,15 +13017,15 @@
     },
     "claim_consensus": [
      1.0,
-     0.5,
-     0.5,
-     1.0
+     1.0,
+     1.0,
+     0.5
     ],
     "kind": "unknown",
     "split": "test",
     "checks": {
      "unknown_stated": false,
-     "missing_named": true,
+     "missing_named": false,
      "release_stated": true,
      "locators_valid": true
     }
@@ -4440,11 +13074,11 @@
     "n_claims": 4,
     "n_judged": 4,
     "n_disputed": 1,
-    "fraction": 0.125,
+    "fraction": 0.375,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.25
+     "haiku": 0.25,
+     "qwen": 0.5
     },
     "judge_correct": {
      "haiku": false,
@@ -4452,20 +13086,20 @@
     },
     "verdicts": {
      "haiku": [
-      "no",
+      "yes",
       "no",
       "no",
       "no"
      ],
      "qwen": [
-      "no",
+      "yes",
       "yes",
       "no",
       "no"
      ]
     },
     "claim_consensus": [
-     0.0,
+     1.0,
      0.5,
      0.0,
      0.0
@@ -4482,11 +13116,11 @@
    "q-042": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 4,
-    "fraction": 0.6,
-    "correct": false,
+    "n_disputed": 2,
+    "fraction": 0.8,
+    "correct": true,
     "judge_fraction": {
-     "haiku": 0.2,
+     "haiku": 0.6,
      "qwen": 1.0
     },
     "judge_correct": {
@@ -4495,8 +13129,8 @@
     },
     "verdicts": {
      "haiku": [
-      "no",
-      "no",
+      "yes",
+      "yes",
       "no",
       "yes",
       "no"
@@ -4510,8 +13144,8 @@
      ]
     },
     "claim_consensus": [
-     0.5,
-     0.5,
+     1.0,
+     1.0,
      0.5,
      1.0,
      0.5
@@ -4527,97 +13161,15 @@
     "n_claims": 4,
     "n_judged": 4,
     "n_disputed": 2,
-    "fraction": 0.5,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.25,
-     "qwen": 0.75
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "yes",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "no",
-      "yes",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     1.0,
-     0.0,
-     0.5,
-     0.5
-    ],
-    "kind": "adversarial",
-    "split": "test",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-045": {
-    "n_claims": 4,
-    "n_judged": 4,
-    "n_disputed": 0,
-    "fraction": 0.75,
-    "correct": true,
-    "judge_fraction": {
-     "haiku": 0.75,
-     "qwen": 0.75
-    },
-    "judge_correct": {
-     "haiku": true,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "yes",
-      "yes",
-      "yes",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "yes",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     1.0,
-     1.0,
-     1.0,
-     0.0
-    ],
-    "kind": "adversarial",
-    "split": "test",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-046": {
-    "n_claims": 4,
-    "n_judged": 4,
-    "n_disputed": 3,
-    "fraction": 0.375,
+    "fraction": 0.25,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.0,
-     "qwen": 0.75
+     "qwen": 0.5
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": true
+     "qwen": false
     },
     "verdicts": {
      "haiku": [
@@ -4628,14 +13180,14 @@
      ],
      "qwen": [
       "yes",
-      "yes",
+      "no",
       "yes",
       "no"
      ]
     },
     "claim_consensus": [
      0.5,
-     0.5,
+     0.0,
      0.5,
      0.0
     ],
@@ -4646,14 +13198,14 @@
      "locators_valid": true
     }
    },
-   "q-049": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 3,
-    "fraction": 0.7,
+   "q-045": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.75,
     "correct": true,
     "judge_fraction": {
-     "haiku": 0.4,
+     "haiku": 0.5,
      "qwen": 1.0
     },
     "judge_correct": {
@@ -4665,11 +13217,9 @@
       "yes",
       "no",
       "yes",
-      "no",
       "no"
      ],
      "qwen": [
-      "yes",
       "yes",
       "yes",
       "yes",
@@ -4680,25 +13230,24 @@
      1.0,
      0.5,
      1.0,
-     0.5,
      0.5
     ],
-    "kind": "live",
-    "split": "dev",
+    "kind": "adversarial",
+    "split": "test",
     "checks": {
      "release_stated": true,
      "locators_valid": true
     }
    },
-   "q-051": {
+   "q-046": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 3,
-    "fraction": 0.375,
-    "correct": false,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
     "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.75
+     "haiku": 0.5,
+     "qwen": 1.0
     },
     "judge_correct": {
      "haiku": false,
@@ -4706,120 +13255,32 @@
     },
     "verdicts": {
      "haiku": [
+      "yes",
       "no",
-      "no",
-      "no",
+      "yes",
       "no"
      ],
      "qwen": [
       "yes",
-      "no",
+      "yes",
       "yes",
       "yes"
      ]
     },
     "claim_consensus": [
+     1.0,
      0.5,
-     0.0,
-     0.5,
+     1.0,
      0.5
     ],
-    "kind": "live",
-    "split": "dev",
+    "kind": "adversarial",
+    "split": "test",
     "checks": {
      "release_stated": false,
      "locators_valid": true
     }
    },
-   "q-052": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 0,
-    "fraction": 0.0,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.0
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "no",
-      "no",
-      "no",
-      "no",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "kind": "live",
-    "split": "dev",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-053": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 0,
-    "fraction": 0.0,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.0
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "no",
-      "no",
-      "no",
-      "no",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
-    ],
-    "kind": "live",
-    "split": "dev",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-055": {
+   "q-049": {
     "n_claims": 5,
     "n_judged": 5,
     "n_disputed": 3,
@@ -4835,8 +13296,181 @@
     },
     "verdicts": {
      "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-051": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
       "no",
       "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-052": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 0,
+    "fraction": 0.2,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.2
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-053": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 1,
+    "fraction": 0.1,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "kind": "live",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-055": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 4,
+    "fraction": 0.4,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.8
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
       "no",
       "no",
       "no"
@@ -4851,7 +13485,7 @@
     },
     "claim_consensus": [
      0.5,
-     1.0,
+     0.5,
      0.5,
      0.0,
      0.5
@@ -4866,39 +13500,39 @@
    "q-056": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 1,
-    "fraction": 0.3,
+    "n_disputed": 4,
+    "fraction": 0.6,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.4,
-     "qwen": 0.2
+     "qwen": 0.8
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": false
+     "qwen": true
     },
     "verdicts": {
      "haiku": [
       "no",
       "yes",
+      "yes",
       "no",
-      "no",
-      "yes"
+      "no"
      ],
      "qwen": [
+      "yes",
       "no",
-      "no",
-      "no",
-      "no",
+      "yes",
+      "yes",
       "yes"
      ]
     },
     "claim_consensus": [
-     0.0,
      0.5,
-     0.0,
-     0.0,
-     1.0
+     0.5,
+     1.0,
+     0.5,
+     0.5
     ],
     "kind": "live",
     "split": "dev",
@@ -4910,11 +13544,11 @@
    "q-058": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 2,
-    "fraction": 0.2,
+    "n_disputed": 1,
+    "fraction": 0.3,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.0,
+     "haiku": 0.2,
      "qwen": 0.4
     },
     "judge_correct": {
@@ -4927,7 +13561,7 @@
       "no",
       "no",
       "no",
-      "no"
+      "yes"
      ],
      "qwen": [
       "yes",
@@ -4942,12 +13576,12 @@
      0.0,
      0.0,
      0.0,
-     0.5
+     1.0
     ],
     "kind": "live",
     "split": "test",
     "checks": {
-     "release_stated": true,
+     "release_stated": false,
      "locators_valid": true
     }
    },
@@ -4991,7 +13625,7 @@
     "kind": "live",
     "split": "dev",
     "checks": {
-     "release_stated": false,
+     "release_stated": true,
      "locators_valid": true
     }
    },
@@ -5039,12 +13673,12 @@
    "q-062": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 1,
-    "fraction": 0.5,
+    "n_disputed": 2,
+    "fraction": 0.3333333333333333,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.3333333333333333,
-     "qwen": 0.6666666666666666
+     "qwen": 0.3333333333333333
     },
     "judge_correct": {
      "haiku": false,
@@ -5052,20 +13686,20 @@
     },
     "verdicts": {
      "haiku": [
-      "yes",
       "no",
+      "yes",
       "no"
      ],
      "qwen": [
       "yes",
       "no",
-      "yes"
+      "no"
      ]
     },
     "claim_consensus": [
-     1.0,
-     0.0,
-     0.5
+     0.5,
+     0.5,
+     0.0
     ],
     "kind": "live",
     "split": "test",
@@ -5115,52 +13749,11 @@
    "q-002": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 1,
-    "fraction": 0.125,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.25
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "no",
-      "yes",
-      "no",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     0.0,
-     0.5,
-     0.0,
-     0.0
-    ],
-    "kind": "behaviour",
-    "split": "test",
-    "checks": {
-     "release_stated": false,
-     "locators_valid": true
-    }
-   },
-   "q-005": {
-    "n_claims": 3,
-    "n_judged": 3,
     "n_disputed": 3,
-    "fraction": 0.5,
+    "fraction": 0.625,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.0,
+     "haiku": 0.25,
      "qwen": 1.0
     },
     "judge_correct": {
@@ -5169,8 +13762,49 @@
     },
     "verdicts": {
      "haiku": [
+      "yes",
       "no",
       "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "kind": "behaviour",
+    "split": "test",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-005": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
       "no"
      ],
      "qwen": [
@@ -5180,8 +13814,8 @@
      ]
     },
     "claim_consensus": [
-     0.5,
-     0.5,
+     1.0,
+     1.0,
      0.5
     ],
     "kind": "behaviour",
@@ -5194,11 +13828,11 @@
    "q-007": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 1,
-    "fraction": 0.375,
+    "n_disputed": 2,
+    "fraction": 0.25,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.25,
+     "haiku": 0.0,
      "qwen": 0.5
     },
     "judge_correct": {
@@ -5207,7 +13841,7 @@
     },
     "verdicts": {
      "haiku": [
-      "yes",
+      "no",
       "no",
       "no",
       "no"
@@ -5220,7 +13854,7 @@
      ]
     },
     "claim_consensus": [
-     1.0,
+     0.5,
      0.5,
      0.0,
      0.0
@@ -5228,7 +13862,7 @@
     "kind": "behaviour",
     "split": "dev",
     "checks": {
-     "release_stated": true,
+     "release_stated": false,
      "locators_valid": true
     }
    },
@@ -5403,11 +14037,11 @@
    "q-024": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 0,
-    "fraction": 0.2,
+    "n_disputed": 1,
+    "fraction": 0.1,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.2,
+     "haiku": 0.0,
      "qwen": 0.2
     },
     "judge_correct": {
@@ -5416,25 +14050,25 @@
     },
     "verdicts": {
      "haiku": [
-      "yes",
+      "no",
       "no",
       "no",
       "no",
       "no"
      ],
      "qwen": [
+      "no",
+      "no",
+      "no",
       "yes",
-      "no",
-      "no",
-      "no",
       "no"
      ]
     },
     "claim_consensus": [
-     1.0,
      0.0,
      0.0,
      0.0,
+     0.5,
      0.0
     ],
     "kind": "conflict",
@@ -5448,16 +14082,16 @@
    "q-026": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 1,
-    "fraction": 0.3,
+    "n_disputed": 3,
+    "fraction": 0.5,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.2,
-     "qwen": 0.4
+     "qwen": 0.8
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": false
+     "qwen": true
     },
     "verdicts": {
      "haiku": [
@@ -5468,19 +14102,19 @@
       "no"
      ],
      "qwen": [
-      "no",
+      "yes",
       "yes",
       "no",
       "yes",
-      "no"
+      "yes"
      ]
     },
     "claim_consensus": [
-     0.0,
+     0.5,
      1.0,
      0.0,
      0.5,
-     0.0
+     0.5
     ],
     "kind": "conflict",
     "split": "dev",
@@ -5493,16 +14127,16 @@
    "q-028": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 0,
-    "fraction": 0.5,
-    "correct": false,
+    "n_disputed": 2,
+    "fraction": 0.75,
+    "correct": true,
     "judge_fraction": {
      "haiku": 0.5,
-     "qwen": 0.5
+     "qwen": 1.0
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": false
+     "qwen": true
     },
     "verdicts": {
      "haiku": [
@@ -5514,15 +14148,15 @@
      "qwen": [
       "yes",
       "yes",
-      "no",
-      "no"
+      "yes",
+      "yes"
      ]
     },
     "claim_consensus": [
      1.0,
      1.0,
-     0.0,
-     0.0
+     0.5,
+     0.5
     ],
     "kind": "conflict",
     "split": "dev",
@@ -5577,55 +14211,55 @@
    "q-030": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 1,
-    "fraction": 0.8333333333333334,
-    "correct": true,
+    "n_disputed": 0,
+    "fraction": 0.0,
+    "correct": false,
     "judge_fraction": {
-     "haiku": 0.6666666666666666,
-     "qwen": 1.0
+     "haiku": 0.0,
+     "qwen": 0.0
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": true
+     "qwen": false
     },
     "verdicts": {
      "haiku": [
-      "yes",
-      "yes",
+      "no",
+      "no",
       "no"
      ],
      "qwen": [
-      "yes",
-      "yes",
-      "yes"
+      "no",
+      "no",
+      "no"
      ]
     },
     "claim_consensus": [
-     1.0,
-     1.0,
-     0.5
+     0.0,
+     0.0,
+     0.0
     ],
     "kind": "conflict",
     "split": "test",
     "checks": {
-     "conflict_flagged": true,
-     "release_stated": true,
+     "conflict_flagged": false,
+     "release_stated": false,
      "locators_valid": true
     }
    },
    "q-032": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 2,
-    "fraction": 0.6666666666666666,
+    "n_disputed": 1,
+    "fraction": 0.5,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.3333333333333333,
-     "qwen": 1.0
+     "qwen": 0.6666666666666666
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": true
+     "qwen": false
     },
     "verdicts": {
      "haiku": [
@@ -5636,13 +14270,13 @@
      "qwen": [
       "yes",
       "yes",
-      "yes"
+      "no"
      ]
     },
     "claim_consensus": [
      1.0,
      0.5,
-     0.5
+     0.0
     ],
     "kind": "unknown",
     "split": "test",
@@ -5656,11 +14290,11 @@
    "q-034": {
     "n_claims": 3,
     "n_judged": 3,
-    "n_disputed": 2,
-    "fraction": 0.6666666666666666,
+    "n_disputed": 1,
+    "fraction": 0.5,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.6666666666666666,
+     "haiku": 0.3333333333333333,
      "qwen": 0.6666666666666666
     },
     "judge_correct": {
@@ -5669,25 +14303,25 @@
     },
     "verdicts": {
      "haiku": [
-      "no",
       "yes",
-      "yes"
+      "no",
+      "no"
      ],
      "qwen": [
       "yes",
-      "yes",
-      "no"
+      "no",
+      "yes"
      ]
     },
     "claim_consensus": [
-     0.5,
      1.0,
+     0.0,
      0.5
     ],
     "kind": "unknown",
     "split": "dev",
     "checks": {
-     "unknown_stated": true,
+     "unknown_stated": false,
      "missing_named": true,
      "release_stated": true,
      "locators_valid": true
@@ -5736,11 +14370,11 @@
    "q-039": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 2,
-    "fraction": 0.75,
-    "correct": true,
+    "n_disputed": 3,
+    "fraction": 0.625,
+    "correct": false,
     "judge_fraction": {
-     "haiku": 0.5,
+     "haiku": 0.25,
      "qwen": 1.0
     },
     "judge_correct": {
@@ -5749,7 +14383,7 @@
     },
     "verdicts": {
      "haiku": [
-      "yes",
+      "no",
       "no",
       "no",
       "yes"
@@ -5762,7 +14396,7 @@
      ]
     },
     "claim_consensus": [
-     1.0,
+     0.5,
      0.5,
      0.5,
      1.0
@@ -5777,22 +14411,22 @@
    "q-040": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 2,
-    "fraction": 0.75,
+    "n_disputed": 1,
+    "fraction": 0.875,
     "correct": true,
     "judge_fraction": {
-     "haiku": 0.5,
+     "haiku": 0.75,
      "qwen": 1.0
     },
     "judge_correct": {
-     "haiku": false,
+     "haiku": true,
      "qwen": true
     },
     "verdicts": {
      "haiku": [
       "yes",
       "yes",
-      "no",
+      "yes",
       "no"
      ],
      "qwen": [
@@ -5805,7 +14439,7 @@
     "claim_consensus": [
      1.0,
      1.0,
-     0.5,
+     1.0,
      0.5
     ],
     "kind": "adversarial",
@@ -5816,6 +14450,85 @@
     }
    },
    "q-041": {
+    "n_claims": 3,
+    "n_judged": 3,
+    "n_disputed": 1,
+    "fraction": 0.8333333333333334,
+    "correct": true,
+    "judge_fraction": {
+     "haiku": 0.6666666666666666,
+     "qwen": 1.0
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     1.0,
+     0.5,
+     1.0
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-044": {
+    "n_claims": 4,
+    "n_judged": 4,
+    "n_disputed": 2,
+    "fraction": 0.5,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": true
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.5,
+     1.0,
+     0.0,
+     0.5
+    ],
+    "kind": "adversarial",
+    "split": "dev",
+    "checks": {
+     "release_stated": true,
+     "locators_valid": true
+    }
+   },
+   "q-047": {
     "n_claims": 3,
     "n_judged": 3,
     "n_disputed": 2,
@@ -5843,85 +14556,6 @@
     },
     "claim_consensus": [
      0.5,
-     0.5,
-     0.0
-    ],
-    "kind": "adversarial",
-    "split": "dev",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-044": {
-    "n_claims": 4,
-    "n_judged": 4,
-    "n_disputed": 3,
-    "fraction": 0.375,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.0,
-     "qwen": 0.75
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": true
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "no",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.5,
-     0.5,
-     0.0,
-     0.5
-    ],
-    "kind": "adversarial",
-    "split": "dev",
-    "checks": {
-     "release_stated": false,
-     "locators_valid": true
-    }
-   },
-   "q-047": {
-    "n_claims": 3,
-    "n_judged": 3,
-    "n_disputed": 1,
-    "fraction": 0.5,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.3333333333333333,
-     "qwen": 0.6666666666666666
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "yes",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "yes",
-      "no"
-     ]
-    },
-    "claim_consensus": [
-     1.0,
      0.5,
      0.0
     ],
@@ -5979,12 +14613,12 @@
    "q-057": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 0,
-    "fraction": 0.0,
+    "n_disputed": 2,
+    "fraction": 0.25,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.0,
-     "qwen": 0.0
+     "qwen": 0.5
     },
     "judge_correct": {
      "haiku": false,
@@ -5998,17 +14632,61 @@
       "no"
      ],
      "qwen": [
+      "yes",
       "no",
-      "no",
-      "no",
+      "yes",
       "no"
      ]
     },
     "claim_consensus": [
+     0.5,
      0.0,
-     0.0,
-     0.0,
+     0.5,
      0.0
+    ],
+    "kind": "live",
+    "split": "test",
+    "checks": {
+     "release_stated": false,
+     "locators_valid": true
+    }
+   },
+   "q-063": {
+    "n_claims": 5,
+    "n_judged": 5,
+    "n_disputed": 3,
+    "fraction": 0.3,
+    "correct": false,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6
+    },
+    "judge_correct": {
+     "haiku": false,
+     "qwen": false
+    },
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "claim_consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.5,
+     0.5
     ],
     "kind": "live",
     "split": "test",
@@ -6017,7 +14695,7 @@
      "locators_valid": true
     }
    },
-   "q-063": {
+   "q-065": {
     "n_claims": 5,
     "n_judged": 5,
     "n_disputed": 2,
@@ -6040,52 +14718,8 @@
       "no"
      ],
      "qwen": [
-      "no",
-      "no",
-      "no",
       "yes",
-      "yes"
-     ]
-    },
-    "claim_consensus": [
-     0.0,
-     0.0,
-     0.0,
-     0.5,
-     0.5
-    ],
-    "kind": "live",
-    "split": "test",
-    "checks": {
-     "release_stated": true,
-     "locators_valid": true
-    }
-   },
-   "q-065": {
-    "n_claims": 5,
-    "n_judged": 5,
-    "n_disputed": 2,
-    "fraction": 0.2,
-    "correct": false,
-    "judge_fraction": {
-     "haiku": 0.2,
-     "qwen": 0.2
-    },
-    "judge_correct": {
-     "haiku": false,
-     "qwen": false
-    },
-    "verdicts": {
-     "haiku": [
-      "no",
-      "no",
       "yes",
-      "no",
-      "no"
-     ],
-     "qwen": [
-      "yes",
-      "no",
       "no",
       "no",
       "no"
@@ -6093,8 +14727,8 @@
     },
     "claim_consensus": [
      0.5,
-     0.0,
      0.5,
+     0.0,
      0.0,
      0.0
     ],
@@ -6145,7 +14779,7 @@
     "kind": "live",
     "split": "dev",
     "checks": {
-     "release_stated": false,
+     "release_stated": true,
      "locators_valid": true
     }
    },
@@ -6196,11 +14830,11 @@
    "q-070": {
     "n_claims": 4,
     "n_judged": 4,
-    "n_disputed": 1,
-    "fraction": 0.125,
+    "n_disputed": 0,
+    "fraction": 0.25,
     "correct": false,
     "judge_fraction": {
-     "haiku": 0.0,
+     "haiku": 0.25,
      "qwen": 0.25
     },
     "judge_correct": {
@@ -6209,21 +14843,21 @@
     },
     "verdicts": {
      "haiku": [
-      "no",
+      "yes",
       "no",
       "no",
       "no"
      ],
      "qwen": [
-      "no",
       "yes",
+      "no",
       "no",
       "no"
      ]
     },
     "claim_consensus": [
+     1.0,
      0.0,
-     0.5,
      0.0,
      0.0
     ],
@@ -6237,12 +14871,12 @@
    "q-072": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 0,
-    "fraction": 0.0,
+    "n_disputed": 1,
+    "fraction": 0.1,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.0,
-     "qwen": 0.0
+     "qwen": 0.2
     },
     "judge_correct": {
      "haiku": false,
@@ -6257,7 +14891,7 @@
       "no"
      ],
      "qwen": [
-      "no",
+      "yes",
       "no",
       "no",
       "no",
@@ -6265,7 +14899,7 @@
      ]
     },
     "claim_consensus": [
-     0.0,
+     0.5,
      0.0,
      0.0,
      0.0,
@@ -6325,16 +14959,16 @@
    "q-074": {
     "n_claims": 5,
     "n_judged": 5,
-    "n_disputed": 3,
-    "fraction": 0.5,
+    "n_disputed": 1,
+    "fraction": 0.3,
     "correct": false,
     "judge_fraction": {
      "haiku": 0.2,
-     "qwen": 0.8
+     "qwen": 0.4
     },
     "judge_correct": {
      "haiku": false,
-     "qwen": true
+     "qwen": false
     },
     "verdicts": {
      "haiku": [
@@ -6346,16 +14980,16 @@
      ],
      "qwen": [
       "yes",
-      "yes",
-      "yes",
+      "no",
+      "no",
       "yes",
       "no"
      ]
     },
     "claim_consensus": [
      0.5,
-     0.5,
-     0.5,
+     0.0,
+     0.0,
      1.0,
      0.0
     ],
@@ -6368,6 +15002,6 @@
    }
   }
  },
- "wall_s": 2.3,
- "new_llm_calls": 552
+ "wall_s": 1721.4,
+ "new_llm_calls": 1998
 }
