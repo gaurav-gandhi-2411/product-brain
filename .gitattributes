@@ -1,2 +1,2 @@
-eval/* text eol=lf
+eval/** text eol=lf
 data/*.db binary

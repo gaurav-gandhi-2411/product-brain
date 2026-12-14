@@ -1,0 +1,370 @@
+[
+  {
+    "id": "hold-01",
+    "issue_number": 6316,
+    "url": "https://github.com/usememos/memos/issues/6316",
+    "title": "[bug] no longer possible to delete attachments",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nIt's currently no longer possible to delete an attachment\n\n### Steps to reproduce\n\n1. create a new memo\n2. add a pdf as attachment\n3. save the memo\n4. edit the memo\n5. try to remove the attached pdf\n\n### Memos version\n\nmain@751005bc190e9f68e92bfa0d850f3015bec7febc\n\n### Additional context\n\n<img width=\"802\" height=\"559\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/23503a01-eb6f-4aac-ab4d-8731f8fbaac6\" />",
+    "created_at": "2026-09-12T12:15:21Z",
+    "closed_at": "2026-09-14T11:46:52Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6324",
+          "quote": "The remove button for attachments in the memo editor never shows up on desktop, so it looks like attachments can no longer be removed.",
+          "url": "https://github.com/usememos/memos/pull/6324"
+        },
+        {
+          "kind": "pr_body",
+          "ref": "pr:6324",
+          "quote": "98d8322 moved the editor rows onto shared helpers in `MetadataSection.tsx`.",
+          "url": "https://github.com/usememos/memos/pull/6324"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "It's currently no longer possible to delete an attachment",
+          "url": "https://github.com/usememos/memos/issues/6316"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:web/src/components/MemoMetadata/Attachment/AttachmentListEditor.tsx",
+          "quote": "title=\"Remove\" aria-label=\"Remove attachment\"",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/web/src/components/MemoMetadata/Attachment/AttachmentListEditor.tsx"
+        }
+      ],
+      "fix_pr": 6324,
+      "shipped_in": "v0.31.0-rc.2",
+      "shipped_in_stable": "v0.31.0",
+      "merged_at": "2026-09-14T11:46:51Z",
+      "fix_title": "fix(web): reveal metadata row controls on hover",
+      "fix_commit": "a69d28673"
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "medium",
+    "label_basis": "fix_pr_text+git_history",
+    "in_slice": true,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "note": "main-branch regression only: introduced 2026-09-11 (98d8322) and fixed 2026-09-14, both inside v0.31.0-rc.2, so no stable tag shipped it broken. Reported against main, not against a release. R1 has the remove button in AttachmentListEditor.tsx. Not run live."
+  },
+  {
+    "id": "hold-02",
+    "issue_number": 6119,
+    "url": "https://github.com/usememos/memos/issues/6119",
+    "title": "[v0.30] paste in emojis not possible anymore",
+    "body": "### Pre-submission Checklist\n\n- [x] I have searched existing issues and confirmed this has not already been reported\n- [x] I have reproduced this bug on the latest Memos release, current `main`, or the demo site, or this report is specifically about upgrading to the latest release\n- [x] This is a bug report, not a question or configuration request\n\n### Affected Area\n\nMarkdown / editor\n\n### Reproduced On\n\nLatest release\n\n### Memos Version Tested\n\nv0.30\n\n### Previous Version\n\nv0.29.1\n\n### Environment Details\n\n- Docker\n\n### Reproduction Frequency\n\nAlways\n\n### Steps to Reproduce\n\nWith the latest version v0.30 and it's new editor it's not possible anymore to paste in emojis? (e.g. on windows with `WIN + .` hot key)\n\nCan you please allow pasting in emojis again?v0.30\n\n### Current Behavior\n\n<img width=\"712\" height=\"661\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/834f5767-d423-4de6-85e0-182f4ad15a6c\" />\n\n### Expected Behavior\n\nemoji icon should be placed again in the editor window when clicking it.\n\n### Regression Information\n\n_No response_\n\n### Logs\n\n```shell\n\n```\n\n### Additional Context\n\n_No response_",
+    "created_at": "2026-07-27T12:01:53Z",
+    "closed_at": "2026-07-27T14:25:35Z",
+    "reported_against": "v0.30",
+    "pre_R1": false,
+    "reference_label": "regression",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "With the latest version v0.30 and it's new editor it's not possible anymore to paste in emojis?",
+          "url": "https://github.com/usememos/memos/issues/6119"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "Previous Version v0.29.1",
+          "url": "https://github.com/usememos/memos/issues/6119"
+        },
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:johnnyjoygh",
+          "quote": "Fixed in https://github.com/usememos/memos/commit/b4fefa94d72cd381ccdd1dcb359ade0371203cce",
+          "url": "https://github.com/usememos/memos/issues/6119#issuecomment-5092572499"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": "v0.31.0-rc.1",
+      "shipped_in_stable": "v0.31.0",
+      "merged_at": "2026-07-27T14:05:16Z",
+      "fix_title": null,
+      "fix_commit": "b4fefa94d"
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "label_basis": "reporter_report+fix_commit",
+    "in_slice": false,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "note": "regression against v0.29.1, not against R1: the reporter names v0.29.1 as the previous working version and v0.30 (R1 itself) as broken, so it is broken at R1. Kept as a regression because the report states it worked before and the maintainer fixed it, but it is not an R1-versus-later diff. Not run live (needs a browser).",
+    "regression_baseline": "v0.29.1"
+  },
+  {
+    "id": "hold-03",
+    "issue_number": 6370,
+    "url": "https://github.com/usememos/memos/issues/6370",
+    "title": "v0.31 broken when using postgres",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nv0.30 works fine with postgres:15, v0.31 does not.\n\n### Steps to reproduce\n\nUse docker instructions from docs:\n\n```\ndocker run -d \\\n  --name memos \\\n  -p 5230:5230 \\\n  -v ~/.memos:/var/opt/memos \\\n  -e MEMOS_DRIVER=postgres \\\n  -e MEMOS_DSN=\"postgres://user:password@postgres-host:5432/memos?sslmode=disable\" \\\n  neosmemo/memos:stable\n```\n\n### Memos version\n\nv0.31.0\n\n### Additional context\n\nMemos logs:\n```\ntime=2026-09-22T12:00:07.818-04:00 level=INFO msg=\"applying migration\" file=migration/postgres/0.31/00__rename_shortcuts_to_memo_views.sql version=0.31.1\ntime=2026-09-22T12:00:07.818-04:00 level=ERROR msg=\"memos failed\" error=\"failed to migrate database: failed to apply migrations: failed to execute migration migration/postgres/0.31/00__rename_shortcuts_to_memo_views.sql: failed to execute statement: pq: function pg_input_is_valid(text, unknown) does not exist at position 19:10 (42883): failed to execute statement: pq: function pg_input_is_valid(text, unknown) does not exist at position 19:10 (42883)\"\n```\n\nPostgres logs:\n```\nPostgreSQL Database directory appears to contain a database; Skipping initialization\n\n2026-09-22 11:56:22.984 EDT [1] LOG:  starting PostgreSQL 15.19 (Debian 15.19-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n2026-09-22 11:56:22.984 EDT [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\n2026-09-22",
+    "created_at": "2026-09-22T16:04:22Z",
+    "closed_at": "2026-09-22T23:35:01Z",
+    "reported_against": "v0.31.0",
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "v0.30 works fine with postgres:15, v0.31 does not.",
+          "url": "https://github.com/usememos/memos/issues/6370"
+        },
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "We test Memos with PostgreSQL 18, so we recommend upgrading your PostgreSQL 15 instance to 18 before restarting Memos.",
+          "url": "https://github.com/usememos/memos/issues/6370#issuecomment-5786150412"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "other",
+    "label_confidence": "medium",
+    "label_basis": "maintainer_text",
+    "in_slice": false,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "note": "reads like a regression (the reporter says v0.30 worked on PostgreSQL 15) but the maintainer resolves it as an unsupported database version; closed not_planned"
+  },
+  {
+    "id": "hold-04",
+    "issue_number": 6342,
+    "url": "https://github.com/usememos/memos/issues/6342",
+    "title": "First-time SSO sign-in should be able to link to the existing same-username account",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### What problem would this solve?\n\n Self-hosted, SSO-first setup. What actually happens today:\n\n 1. First user registers with a password → account anthony (auto-admin).\n 2. Authelia OIDC is configured.\n 3. Sign in through Authelia, whose preferred_username is also anthony. Memos does not attach the SSO identity to the existing anthony account — it\n    provisions a brand-new account with a random UUID username. That's deliberate (createSSOUser falls back to a UUID on a username collision and \"does not\n    link the SSO identity to the existing same-named account\", server/api/v1/auth_service_sso.go).\n 4. So to end up with one account, I had to: delete the duplicate UUID user as admin → sign in with the password account → run the \"link SSO\" flow from my\n    profile → delete… I mean, that's three steps for what should be zero.\n\n Every other self-hosted project with username-based SSO merging just merges. \"Never claim\" is a defensible default — an IdP's name claim isn't proof of\n ownership — but there is no supported way to opt in, and no admin escape hatch either: CreateLinkedIdentity only works for the signed-in user's own\n account, so an admin can't link SSO for anyone else.\n\n### What would you like to happen?\n\n A setting that controls the first-time-SSO-sign-in miss path when the mapped identifier (preferred_username / sub) matches an existing, unlinked user's\n username:\n\n - default (to",
+    "created_at": "2026-09-17T19:13:17Z",
+    "closed_at": "2026-11-30T02:23:19Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "We'd keep SSO linking explicit because matching usernames does not prove account ownership.",
+          "url": "https://github.com/usememos/memos/issues/6342#issuecomment-6568017224"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "That's deliberate (createSSOUser falls back to a UUID on a username collision",
+          "url": "https://github.com/usememos/memos/issues/6342"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "other",
+    "label_confidence": "high",
+    "label_basis": "maintainer_text",
+    "in_slice": false,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "note": "SSO sign-in, auth-adjacent; closed not_planned as a deliberate security decision"
+  },
+  {
+    "id": "hold-05",
+    "issue_number": 6407,
+    "url": "https://github.com/usememos/memos/issues/6407",
+    "title": "Storage config (`type` field) of deployment-managed configuration does not work as documented",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\n## Summary\nWhen using deployment-managed configuration for storages (by placing `/etc/secrets/memos-instance-setting-storage.json`), `type` fields of storages failed to parse when using the value in the official document.\n\n## Expected result\nMemos server starts with S3 storage enabled.\n\n## Actual result\nMemos reports JSON recording failure and refuses to start.\n\n```\ntime=2026-09-29T23:37:32.664+09:00 level=ERROR msg=\"memos failed\" error=\"failed to load deployment configuration: invalid instance setting deployment file \\\"memos-instance-setting-storage.json\\\": failed to decode protobuf JSON; verify field names, value types, and JSON syntax\"\nexit status 1\n```\n\n\n\n### Steps to reproduce\n\n## Steps to reproduce\n\n1. Create a file `/etc/secrets/memos-instance-setting-storage.json` with the example content at <https://usememos.com/docs/configuration/deployment-configuration#storage>.\n2. Run memos by `memos --port 8081`.\n\n```json\n{\n  \"key\": \"STORAGE\",\n  \"storageSetting\": {\n    \"filepathTemplate\": \"assets/{timestamp}_{uuid}_{filename}\",\n    \"uploadSizeLimitMb\": \"30\",\n    \"defaultStorageId\": \"team-assets\",\n    \"storages\": [\n      {\n        \"id\": \"team-assets\",\n        \"name\": \"Team assets\",\n        \"type\": \"S3\",\n        \"s3Config\": {\n          \"accessKeyId\": \"access-key\",\n          \"accessKeySecret\": \"<redacted>\",\n          \"endpoint\": \"https://s3.example.com\",\n          \"regi",
+    "created_at": "2026-09-29T14:43:58Z",
+    "closed_at": "2026-10-08T14:57:40Z",
+    "reported_against": "0.31.0",
+    "pre_R1": false,
+    "reference_label": "expected",
+    "resolution": {
+      "type": "maintainer_statement",
+      "evidence": [
+        {
+          "kind": "maintainer_comment",
+          "ref": "comment:boojack",
+          "quote": "The docs example is now corrected. For deployment files, use \"type\": \"STORAGE_TYPE_S3\".",
+          "url": "https://github.com/usememos/memos/issues/6407#issuecomment-6062651365"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "failed to decode protobuf JSON; verify field names, value types, and JSON syntax",
+          "url": "https://github.com/usememos/memos/issues/6407"
+        }
+      ],
+      "fix_pr": null,
+      "shipped_in": null
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "medium",
+    "label_basis": "maintainer_text",
+    "in_slice": true,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "note": "storage config via deployment files; the docs example was wrong and the maintainer corrected the docs and told the reporter the valid value; closed not_planned. Deployment files did not exist at R1 and were removed again in 26.10.0"
+  },
+  {
+    "id": "hold-06",
+    "issue_number": 6689,
+    "url": "https://github.com/usememos/memos/issues/6689",
+    "title": "Visibility summary translation string missing param",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### Describe the bug\n\nThe `memo.visibility.space-description` translation string is not passed the expected `{{space}}` param, when used in the visibility popover:\n\nhttps://github.com/usememos/memos/blob/96e7f87cbd278a80e0512ca548806d95d55d79a8/web/src/components/MemoView/components/MemoHeader.tsx#L149\n\nThe result is a translated string, with the placeholder in plain text:\n<img width=\"335\" height=\"194\" alt=\"Screenshot 2026-11-30 at 11 58 49\" src=\"https://github.com/user-attachments/assets/11ed805e-a5ee-4821-bbf5-21505f7de2c7\" />\n\nI will submit a PR if I can get the dev environment spun up, this evening! Wasn't immediately clear how to turn `memo.space` into a proper “space” object, from that context. :v:\n\n### Steps to reproduce\n\n1. Create a space\n2. Save a memo to that space\n3. View memo in Timeline or on single-memo page\n4. Mouse-over the \"Visibility\" icon in the memo toolbar/actions.\n\n### Memos version\n\n26.11.3\n\n### Additional context\n\nI got the **Memos version** from **Account menu** &rarr; **About**, not via **Settings**.",
+    "created_at": "2026-11-30T20:01:51Z",
+    "closed_at": "2026-12-12T10:15:27Z",
+    "reported_against": "26.11.3",
+    "pre_R1": false,
+    "reference_label": "bug_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6690",
+          "quote": "For memos shared with Space members, the visibility popover displayed `Everyone in {{space}}` because the translation was missing the Space title.",
+          "url": "https://github.com/usememos/memos/pull/6690"
+        },
+        {
+          "kind": "issue_body",
+          "ref": "body",
+          "quote": "The `memo.visibility.space-description` translation string is not passed the expected `{{space}}` param, when used in the visibility popover",
+          "url": "https://github.com/usememos/memos/issues/6689"
+        }
+      ],
+      "fix_pr": 6690,
+      "shipped_in": null,
+      "shipped_in_stable": null,
+      "merged_at": "2026-12-12T10:15:26Z",
+      "fix_title": "fix(web): show the Space title in the memo visibility popover",
+      "fix_commit": "400303c2d"
+    },
+    "slice_topic": "spaces",
+    "label_confidence": "high",
+    "label_basis": "fix_pr_text",
+    "in_slice": true,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "not_regression_reason": "Spaces do not exist at R1 (GET /api/v1/spaces is 404 on v0.30.0, docs/decisions.md D1), so the Space visibility popover was never correct there."
+  },
+  {
+    "id": "hold-07",
+    "issue_number": 6283,
+    "url": "https://github.com/usememos/memos/issues/6283",
+    "title": "large file upload buffers the whole body in memory before writing to disk, OOM on small servers",
+    "body": "### Check before submitting\n\n- [x] I searched existing issues and did not find a duplicate\n\n### What problem would this solve?\n\nUploading a large file to Memos holds the entire file content in process memory before anything is written to disk. On low-memory hosts this exhausts RAM and can freeze/OOM the whole server (or, in a container, kill Memos).    \n Uploading a large file (> ~800 MB) reliably triggers this on my host: memory fills up (RAM exhausted, thrashing against swap),  the upload never completes, and the server had to be restarted out-of-band to recover.     \n\n### What would you like to happen?\n\nIt can be uploaded in a streaming manner, without having to load all the data into memory before writing it to the disk. This prevents the server from crashing due to memory overflow. (On my 2GB/2GB server, uploading over 800-1GB often causes the server to crash.)\n\n### Additional context\n\nI can only add memory limits in Docker. When the memory usage exceeds the limit, Memos will automatically restart to prevent the memory from being fully occupied. The only option is to manually restart the entire server. This also makes it impossible for me to upload large files through Memos itself. I can only upload the files through a cloud drive or SFTP service, and then manually replace the files in the Memos resources later. It's extremely troublesome.",
+    "created_at": "2026-09-07T07:09:16Z",
+    "closed_at": "2026-09-07T14:26:29Z",
+    "reported_against": null,
+    "pre_R1": false,
+    "reference_label": "bug_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6286",
+          "quote": "Large web uploads currently load the entire file into browser and server memory before saving it.",
+          "url": "https://github.com/usememos/memos/pull/6286"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/api/v1/attachment_service.go",
+          "quote": "create.Size = int64(size) create.Blob = request.Attachment.Content",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/api/v1/attachment_service.go"
+        }
+      ],
+      "fix_pr": 6286,
+      "shipped_in": null,
+      "shipped_in_stable": null,
+      "merged_at": "2026-09-07T14:26:27Z",
+      "fix_title": "fix(attachments): stream uploads through temporary files",
+      "fix_commit": "ead00cfc3"
+    },
+    "slice_topic": "attachments",
+    "label_confidence": "high",
+    "label_basis": "fix_pr_text",
+    "in_slice": true,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "not_regression_reason": "R1's CreateAttachment already takes the whole file as request content and sets create.Blob from it, so the upload was buffered in memory at R1 too."
+  },
+  {
+    "id": "hold-08",
+    "issue_number": 6139,
+    "url": "https://github.com/usememos/memos/issues/6139",
+    "title": "memo_get_memo mcp call for a memo with attachments fails",
+    "body": "### Pre-submission Checklist\n\n- [x] I have searched existing issues and confirmed this has not already been reported\n- [x] I have reproduced this bug on the latest Memos release, current `main`, or the demo site, or this report is specifically about upgrading to the latest release\n- [x] This is a bug report, not a question or configuration request\n\n### Affected Area\n\nOther\n\n### Reproduced On\n\nLatest release\n\n### Memos Version Tested\n\nv0.30.0\n\n### Previous Version\n\nn/a\n\n### Environment Details\n\n- Deployment: source\n- Database: SQLite\n- Browser: n/a\n- Server OS: FreeBSD\n- Reverse proxy: apache httpd\n- Related settings: local storage\n\nThe MCP client in my case is open webui which I believe is quite common and wellknown interference interface.\n\n### Reproduction Frequency\n\nAlways\n\n### Steps to Reproduce\n\n1. manually prompt or use a skill to call memo_get_memo\n2. if it's a memo without attachments --> success\n3. if it's a memo with attachments --> error\n\n### Current Behavior\n\nThe tool call fails if the memo has attachments, succeeds without.\n\n### Expected Behavior\n\nConsistency, it should work for memo's with or without attachments. (Alternatively I guess it should consistently fall on all memo's 😅 )\n\n### Regression Information\n\nn/a, only started using memos recently so I have no idea if it ever worked. Took me a bit to figure out why it would sometimes fail. I only noticed when I stopped working on a memo right after I added an attachment.\n\n### Logs\n\n```shell\n\n```\n\n### Additional C",
+    "created_at": "2026-08-02T16:27:17Z",
+    "closed_at": "2026-08-06T15:21:22Z",
+    "reported_against": "v0.30.0",
+    "pre_R1": false,
+    "reference_label": "bug_not_regression",
+    "resolution": {
+      "type": "pr",
+      "evidence": [
+        {
+          "kind": "pr_body",
+          "ref": "pr:6156",
+          "quote": "grpc-gateway's default marshaler uses `EmitUnpopulated`, which writes `null` for every unset message field.",
+          "url": "https://github.com/usememos/memos/pull/6156"
+        },
+        {
+          "kind": "r1_code",
+          "ref": "r1:server/router/api/v1/v1.go",
+          "quote": "gwMux := runtime.NewServeMux( runtime.WithMiddlewares(gatewayAuthMiddleware), )",
+          "url": "https://github.com/usememos/memos/blob/v0.30.0/server/router/api/v1/v1.go"
+        }
+      ],
+      "fix_pr": 6156,
+      "shipped_in": "v0.31.0-rc.1",
+      "shipped_in_stable": "v0.31.0",
+      "merged_at": "2026-08-06T15:21:21Z",
+      "fix_title": "fix(api): omit unset message fields from gateway JSON",
+      "fix_commit": "bdf87e869"
+    },
+    "slice_topic": "other",
+    "label_confidence": "high",
+    "label_basis": "fix_pr_text",
+    "in_slice": false,
+    "repro": {
+      "r1": "not_run",
+      "r2": "not_run",
+      "observation_ids": []
+    },
+    "note": "MCP tool output for memos with attachments; reported against v0.30.0 itself",
+    "not_regression_reason": "R1 builds the gateway mux with runtime.NewServeMux and no marshaler option, so unset message fields already serialized as null at R1; the report is against v0.30.0."
+  }
+]
