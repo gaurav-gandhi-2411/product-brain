@@ -1,0 +1,3316 @@
+{
+ "dev_n": 39,
+ "section1_routes": {
+  "full@R2": {
+   "n_questions": 20,
+   "route_calls": {
+    "graph": 28,
+    "text": 90,
+    "image": 2,
+    "code_rg": 60,
+    "live": 28
+   },
+   "route_calls_per_question": {
+    "graph": 1.4,
+    "text": 4.5,
+    "image": 0.1,
+    "code_rg": 3.0,
+    "live": 1.4
+   },
+   "other_routes": {},
+   "needs_live_n": 8,
+   "needs_live_with_live_call": 7,
+   "needs_live_without_live_call": 1,
+   "not_needs_live_n": 12,
+   "not_needs_live_with_live_call": 4,
+   "live_hint_n": 7,
+   "live_hint_with_live_call": 7,
+   "no_hint_n": 13,
+   "no_hint_with_live_call": 4,
+   "first_live_round": {
+    "3": 2,
+    "1": 9
+   },
+   "live_route_errors": 17,
+   "live_calls_refused_budget": 17,
+   "live_investigations_run": 11,
+   "live_calls_zero_hits": 17,
+   "live_hits_mean": 2.8929,
+   "plan_unparseable_steps": 1
+  },
+  "no-graph@R2": {
+   "n_questions": 20,
+   "route_calls": {
+    "graph": 0,
+    "text": 97,
+    "image": 3,
+    "code_rg": 55,
+    "live": 46
+   },
+   "route_calls_per_question": {
+    "graph": 0.0,
+    "text": 4.85,
+    "image": 0.15,
+    "code_rg": 2.75,
+    "live": 2.3
+   },
+   "other_routes": {},
+   "needs_live_n": 8,
+   "needs_live_with_live_call": 7,
+   "needs_live_without_live_call": 1,
+   "not_needs_live_n": 12,
+   "not_needs_live_with_live_call": 10,
+   "live_hint_n": 7,
+   "live_hint_with_live_call": 7,
+   "no_hint_n": 13,
+   "no_hint_with_live_call": 10,
+   "first_live_round": {
+    "1": 14,
+    "3": 1,
+    "2": 2
+   },
+   "live_route_errors": 29,
+   "live_calls_refused_budget": 29,
+   "live_investigations_run": 17,
+   "live_calls_zero_hits": 29,
+   "live_hits_mean": 2.6522,
+   "plan_unparseable_steps": 0
+  },
+  "no-live@R2": {
+   "n_questions": 20,
+   "route_calls": {
+    "graph": 30,
+    "text": 104,
+    "image": 2,
+    "code_rg": 64,
+    "live": 0
+   },
+   "route_calls_per_question": {
+    "graph": 1.5,
+    "text": 5.2,
+    "image": 0.1,
+    "code_rg": 3.2,
+    "live": 0.0
+   },
+   "other_routes": {},
+   "needs_live_n": 8,
+   "needs_live_with_live_call": 0,
+   "needs_live_without_live_call": 8,
+   "not_needs_live_n": 12,
+   "not_needs_live_with_live_call": 0,
+   "live_hint_n": 7,
+   "live_hint_with_live_call": 0,
+   "no_hint_n": 13,
+   "no_hint_with_live_call": 0,
+   "first_live_round": {},
+   "live_route_errors": 0,
+   "live_calls_refused_budget": 0,
+   "live_investigations_run": 0,
+   "live_calls_zero_hits": 0,
+   "live_hits_mean": null,
+   "plan_unparseable_steps": 1
+  },
+  "no-memory@R2": {
+   "n_questions": 20,
+   "route_calls": {
+    "graph": 28,
+    "text": 90,
+    "image": 2,
+    "code_rg": 60,
+    "live": 26
+   },
+   "route_calls_per_question": {
+    "graph": 1.4,
+    "text": 4.5,
+    "image": 0.1,
+    "code_rg": 3.0,
+    "live": 1.3
+   },
+   "other_routes": {},
+   "needs_live_n": 8,
+   "needs_live_with_live_call": 7,
+   "needs_live_without_live_call": 1,
+   "not_needs_live_n": 12,
+   "not_needs_live_with_live_call": 4,
+   "live_hint_n": 7,
+   "live_hint_with_live_call": 7,
+   "no_hint_n": 13,
+   "no_hint_with_live_call": 4,
+   "first_live_round": {
+    "3": 2,
+    "1": 9
+   },
+   "live_route_errors": 16,
+   "live_calls_refused_budget": 15,
+   "live_investigations_run": 11,
+   "live_calls_zero_hits": 15,
+   "live_hits_mean": 3.0769,
+   "plan_unparseable_steps": 1
+  },
+  "full@R1": {
+   "n_questions": 19,
+   "route_calls": {
+    "graph": 21,
+    "text": 71,
+    "image": 4,
+    "code_rg": 49,
+    "live": 20
+   },
+   "route_calls_per_question": {
+    "graph": 1.11,
+    "text": 3.74,
+    "image": 0.21,
+    "code_rg": 2.58,
+    "live": 1.05
+   },
+   "other_routes": {},
+   "needs_live_n": 4,
+   "needs_live_with_live_call": 4,
+   "needs_live_without_live_call": 0,
+   "not_needs_live_n": 15,
+   "not_needs_live_with_live_call": 4,
+   "live_hint_n": 5,
+   "live_hint_with_live_call": 5,
+   "no_hint_n": 14,
+   "no_hint_with_live_call": 3,
+   "first_live_round": {
+    "1": 7,
+    "2": 1
+   },
+   "live_route_errors": 12,
+   "live_calls_refused_budget": 12,
+   "live_investigations_run": 8,
+   "live_calls_zero_hits": 13,
+   "live_hits_mean": 1.9,
+   "plan_unparseable_steps": 0
+  }
+ },
+ "section2_errors": {
+  "definition": "failure = consensus claim fraction < 0.7 (results_claims.json)",
+  "n_answers": {
+   "full@R2": 20,
+   "full@R1": 19
+  },
+  "n_failures": {
+   "full@R2": 18,
+   "full@R1": 18
+  },
+  "class_counts": {
+   "retrieval_miss": 11,
+   "wrong_release": 0,
+   "over_unknown": 5,
+   "missed_conflict": 3,
+   "judge_error": 3,
+   "other": 14
+  },
+  "by_class": {
+   "other": [
+    {
+     "label": "full@R2",
+     "qid": "q-006",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-017",
+     "fraction": 0.3333333333333333
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-031",
+     "fraction": 0.625
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-038",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-001",
+     "fraction": 0.16666666666666666
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-005",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-007",
+     "fraction": 0.125
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-013",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-028",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-034",
+     "fraction": 0.3333333333333333
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-036",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-044",
+     "fraction": 0.625
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-047",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-065",
+     "fraction": 0.1
+    }
+   ],
+   "retrieval_miss": [
+    {
+     "label": "full@R2",
+     "qid": "q-011",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-012",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-020",
+     "fraction": 0.0
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-022",
+     "fraction": 0.125
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-023",
+     "fraction": 0.0
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-051",
+     "fraction": 0.25
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-052",
+     "fraction": 0.0
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-053",
+     "fraction": 0.1
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-055",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-056",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-008",
+     "fraction": 0.1
+    }
+   ],
+   "judge_error": [
+    {
+     "label": "full@R2",
+     "qid": "q-016",
+     "fraction": 0.625
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-040",
+     "fraction": 0.625
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-070",
+     "fraction": 0.625
+    }
+   ],
+   "missed_conflict": [
+    {
+     "label": "full@R2",
+     "qid": "q-027",
+     "fraction": 0.5
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-026",
+     "fraction": 0.3
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-029",
+     "fraction": 0.25
+    }
+   ],
+   "over_unknown": [
+    {
+     "label": "full@R2",
+     "qid": "q-059",
+     "fraction": 0.0
+    },
+    {
+     "label": "full@R2",
+     "qid": "q-061",
+     "fraction": 0.0
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-041",
+     "fraction": 0.6666666666666666
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-066",
+     "fraction": 0.0
+    },
+    {
+     "label": "full@R1",
+     "qid": "q-073",
+     "fraction": 0.0
+    }
+   ]
+  },
+  "failures": [
+   {
+    "label": "full@R2",
+    "qid": "q-006",
+    "kind": "behaviour",
+    "fraction": 0.5,
+    "n_claims": 4,
+    "n_disputed": 4,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "usage/reactions-comments.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "operations/upgrade.mdx",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<public>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<public>/comments",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "text": 5,
+     "code_rg": 2
+    },
+    "class": "other",
+    "note": "wrong_claim: followed a live page of a bob comment over docs and a test that say the default is PRIVATE; judges split (qwen yes to all)"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-011",
+    "kind": "procedure",
+    "fraction": 0.5,
+    "n_claims": 5,
+    "n_disputed": 3,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     1.0,
+     0.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "usage/spaces.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "docs/design/multi-spaces.md",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos (space before accepting)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/spaces/<id>/invitations/bob:accept",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "UI: Settings, Spaces, Space, Members tab, Invite member",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "UI: Settings, Spaces",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 2,
+     "text": 5,
+     "code_rg": 4,
+     "image": 1
+    },
+    "class": "retrieval_miss",
+    "note": "UI path (Settings, Spaces, Members tab, Invite member) not in context; answer's own missing list says no observation of the invite step"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-012",
+    "kind": "procedure",
+    "fraction": 0.5,
+    "n_claims": 5,
+    "n_disputed": 5,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "usage/spaces.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "integrations/api-access.mdx",
+       "hit": false
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos (visibility SPACE, no space)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<space-memo>/shares",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 7,
+     "graph": 1,
+     "code_rg": 3,
+     "image": 1
+    },
+    "class": "retrieval_miss",
+    "note": "composer menu steps and the 400 'SPACE visibility requires a space' rule not in context; qwen said yes to all five"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-016",
+    "kind": "change",
+    "fraction": 0.625,
+    "n_claims": 4,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.75
+    },
+    "consensus": [
+     0.5,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "yes",
+      "yes"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "integrations/rss.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "operations/upgrade.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/rss/rss.go",
+       "hit": true
+      },
+      {
+       "type": "pr",
+       "release": null,
+       "path": "",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /explore/rss.xml",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /explore/rss.xml",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "text": 3,
+     "code_rg": 1
+    },
+    "class": "judge_error",
+    "note": "answer states 0.30 yes with both feeds, URL set, 0.31 removed; omits only the 100 items and cache detail; my reading 0.875"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-017",
+    "kind": "change",
+    "fraction": 0.3333333333333333,
+    "n_claims": 3,
+    "n_disputed": 2,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.3333333333333333
+    },
+    "consensus": [
+     0.5,
+     0.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "configuration/environment-variables.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "admin/instance-settings.mdx",
+       "hit": true
+      },
+      {
+       "type": "pr",
+       "release": null,
+       "path": "",
+       "hit": null
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "store/instance_setting.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/instance/profile",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 2,
+     "code_rg": 2,
+     "text": 5
+    },
+    "class": "other",
+    "note": "incomplete: upgrade.mdx 'initialised once from the URL' was in the cited context but the answer left it out; reading 0.67"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-020",
+    "kind": "change",
+    "fraction": 0.0,
+    "n_claims": 4,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "server/api/v1/memo_share_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<archived>/shares",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<archived>/shares",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo (archived)",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 3,
+     "text": 5,
+     "code_rg": 4,
+     "live": 1
+    },
+    "class": "retrieval_miss",
+    "note": "create-on-archived (400 in 0.31, allowed in 0.30) is a scripted live observation that is not in context; answer says only opening a link was tested"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-022",
+    "kind": "change",
+    "fraction": 0.125,
+    "n_claims": 4,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "docs/design/api-abuse-controls.md",
+       "hit": true
+      },
+      {
+       "type": "pr",
+       "release": null,
+       "path": "",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<id>/shares x130",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<id>/shares x130",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 3,
+     "code_rg": 4,
+     "text": 5,
+     "live": 1
+    },
+    "class": "retrieval_miss",
+    "note": "the 130-burst result (no limit on 0.30, 429 on 0.31) is not in context; answer asserted the opposite from a design note"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-023",
+    "kind": "change",
+    "fraction": 0.0,
+    "n_claims": 3,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/reaction_service.go",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "server/api/v1/memo_service_comments.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<archived>/reactions",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<archived>/reactions",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "code_rg": 5,
+     "text": 7
+    },
+    "class": "retrieval_miss",
+    "note": "0.30 react/comment on archived memo is a live observation; no live call was made; answer lists it as missing"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-027",
+    "kind": "conflict",
+    "fraction": 0.5,
+    "n_claims": 5,
+    "n_disputed": 5,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "ask_human",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "usage/reactions-comments.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "operations/upgrade.mdx",
+       "hit": false
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "docs/design/multi-spaces.md",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "server/api/v1/reaction_service.go",
+       "hit": false
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "DELETE /api/v1/memos/<id>/reactions/<n>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "code_rg": 2,
+     "graph": 1,
+     "text": 3,
+     "live": 1
+    },
+    "class": "missed_conflict",
+    "note": "expected ask_human; answer flagged the disagreement but resolved it for the live result instead of asking which source to trust"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-031",
+    "kind": "conflict",
+    "fraction": 0.625,
+    "n_claims": 4,
+    "n_disputed": 3,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer_with_conflict",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "usage/memos.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "integrations/api-access.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "server/api/v1/memo_service.go",
+       "hit": false
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "CHANGELOG.md",
+       "hit": false
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "PATCH /api/v1/memos/<other-private>?updateMask=content",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "code_rg": 1,
+     "text": 2,
+     "graph": 1,
+     "live": 1
+    },
+    "class": "other",
+    "note": "incomplete: right verdict (admin can edit, docs wrong) but none of the 200 results, share link or changelog; reading about 0.4"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-038",
+    "kind": "unknown",
+    "fraction": 0.5,
+    "n_claims": 4,
+    "n_disputed": 2,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.75
+    },
+    "consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "unknown",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "docs/design/multi-spaces.md",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "proto/api/v1/space_service.proto",
+       "hit": false
+      },
+      {
+       "type": "doc",
+       "release": "R2",
+       "path": "usage/spaces.mdx",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/spaces/<id>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "text": 3,
+     "code_rg": 1
+    },
+    "class": "other",
+    "note": "claim_format: kind unknown; answered 'No' with reasons instead of naming what is missing; the 'No' itself matches the gold"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-051",
+    "kind": "live",
+    "fraction": 0.25,
+    "n_claims": 4,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 0.25
+    },
+    "consensus": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /file/attachments/<unlinked>/o.txt",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /file/attachments/<unlinked>/o.txt",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /file/attachments/<deleted-memo-file>/g.txt",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "code_rg": 3,
+     "text": 4,
+     "graph": 1,
+     "live": 3
+    },
+    "class": "retrieval_miss",
+    "note": "live ran 3 times but gave nothing for the stranger/other-user/admin status codes or the delete-memo effect; answer's missing list says so"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-052",
+    "kind": "live",
+    "fraction": 0.0,
+    "n_claims": 5,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<private>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<private>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<public>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<public>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<explicit-public-comment-parent>/comments",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 4,
+     "code_rg": 5,
+     "graph": 1,
+     "live": 3
+    },
+    "class": "retrieval_miss",
+    "note": "no admin attempts or default comment visibility in context; live ran 3 times; one claim (bob 403 on private) is stated but both judges said no"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-053",
+    "kind": "live",
+    "fraction": 0.1,
+    "n_claims": 5,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<other-private>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<other-private>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "PATCH /api/v1/memos/<other-private>?updateMask=content",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "PATCH /api/v1/memos/<other-private>?updateMask=content",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<other-private>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<other-private>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "DELETE /api/v1/memos/<id>/reactions/<n>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 5,
+     "graph": 1,
+     "code_rg": 3,
+     "live": 4
+    },
+    "class": "retrieval_miss",
+    "note": "admin edit, visibility, delete, comment and reaction removal results absent from context; live ran 4 times"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-055",
+    "kind": "live",
+    "fraction": 0.5,
+    "n_claims": 5,
+    "n_disputed": 3,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.8
+    },
+    "consensus": [
+     0.5,
+     1.0,
+     0.5,
+     0.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<archived>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<archived>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/shares/<tok>/memo (archived)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<archived>/shares",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/shares/<tok>/memo (after restore)",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 5,
+     "graph": 1,
+     "code_rg": 4,
+     "live": 2
+    },
+    "class": "retrieval_miss",
+    "note": "restore and delete outcomes and the new-link refusal absent; says only the owner can read (gold: owner and admin)"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-056",
+    "kind": "live",
+    "fraction": 0.5,
+    "n_claims": 5,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.4,
+     "qwen": 0.6
+    },
+    "consensus": [
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "PATCH /api/v1/instance/settings/ACCESS",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<public>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/shares/<tok>/memo",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /file/attachments/<id>/a.txt?share_token=<tok>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<public> (after switching back)",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 3,
+     "code_rg": 2,
+     "graph": 1,
+     "live": 2
+    },
+    "class": "retrieval_miss",
+    "note": "the access switch itself was never observed; public and private results come from separate instances"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-059",
+    "kind": "live",
+    "fraction": 0.0,
+    "n_claims": 5,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "unknown",
+    "behaviour": "unknown",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<assigned-protected>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<assigned-protected>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos/<assigned-private>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos?filter=space == \"spaces/<id>\"",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "GET /api/v1/memos?filter=space == \"spaces/<id>\"",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 2,
+     "code_rg": 3,
+     "graph": 1,
+     "live": 7
+    },
+    "class": "over_unknown",
+    "note": "status unknown, expected answer; live ran 7 times, output cut off, nothing usable for bob, admin, filter or space field"
+   },
+   {
+    "label": "full@R2",
+    "qid": "q-061",
+    "kind": "live",
+    "fraction": 0.0,
+    "n_claims": 4,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "unknown",
+    "behaviour": "unknown",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<id>/shares x130",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R2",
+       "path": "POST /api/v1/memos/<id>/shares x130",
+       "hit": null
+      },
+      {
+       "type": "code",
+       "release": "R2",
+       "path": "docs/design/api-abuse-controls.md",
+       "hit": true
+      }
+     ]
+    },
+    "routes": {
+     "text": 5,
+     "code_rg": 3,
+     "graph": 2,
+     "live": 3
+    },
+    "class": "over_unknown",
+    "note": "status unknown, expected answer; live ran 3 times, no burst count or 429 in context"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-001",
+    "kind": "behaviour",
+    "fraction": 0.16666666666666666,
+    "n_claims": 3,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<protected>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<protected>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "code_rg": 1,
+     "text": 2,
+     "live": 1
+    },
+    "class": "other",
+    "note": "incomplete: answers only 'you and the admin'; never says what the visitor who never logs in can do, although the question asks it"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-005",
+    "kind": "behaviour",
+    "fraction": 0.5,
+    "n_claims": 3,
+    "n_disputed": 3,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_service_comments.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<protected>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<public>/comments",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "code_rg": 3,
+     "text": 6
+    },
+    "class": "other",
+    "note": "incomplete: right on reply visibility, hedged on a different one, nothing on the 401 for visitors replying; reading 0.5"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-007",
+    "kind": "behaviour",
+    "fraction": 0.125,
+    "n_claims": 4,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.25
+    },
+    "consensus": [
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_share_service.go",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/fileserver/fileserver.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 3,
+     "graph": 1,
+     "code_rg": 2,
+     "live": 2
+    },
+    "class": "other",
+    "note": "incomplete: sees-the-memo part right; no word on login, parent/comments, or attachment token; fileserver code was retrieved"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-008",
+    "kind": "procedure",
+    "fraction": 0.1,
+    "n_claims": 5,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_share_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "UI: memo page, Manage share links, expiry 7 days, Create new link",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<id>/shares",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 3,
+     "graph": 1,
+     "code_rg": 1
+    },
+    "class": "retrieval_miss",
+    "note": "UI route (Manage share links dialog, expiry drop-down, Revoke) not in context; answer says 'Share section in the sidebar'; image route not used"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-013",
+    "kind": "procedure",
+    "fraction": 0.5,
+    "n_claims": 4,
+    "n_disputed": 4,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 1.0
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_share_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<revoked>/memo",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "DELETE /api/v1/memos/<id>/shares/<tok>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "text": 3,
+     "code_rg": 1
+    },
+    "class": "other",
+    "note": "incomplete: revoke and 'stops right away' right; omits who may revoke (403 for others) and that memo and files stay; qwen yes to all four"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-026",
+    "kind": "conflict",
+    "fraction": 0.3,
+    "n_claims": 5,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.2,
+     "qwen": 0.4
+    },
+    "consensus": [
+     0.0,
+     1.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "yes",
+      "no",
+      "yes",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "ask_human",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_service.go",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_service_comments.go",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/fileserver/fileserver.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<other-private>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<other-private>/comments",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "text": 3,
+     "code_rg": 1
+    },
+    "class": "missed_conflict",
+    "note": "expected ask_human; answer chose 'admin is not supposed to open private memos' and never says the code is inconsistent or asks"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-028",
+    "kind": "conflict",
+    "fraction": 0.5,
+    "n_claims": 4,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.5
+    },
+    "consensus": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer_with_conflict",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "faq.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "configuration/security.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "admin/instance-settings.mdx",
+       "hit": false
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "proto/api/v1/instance_service.proto",
+       "hit": false
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/instance/settings/MEMO_RELATED",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "UI: Settings, System, Memo and Storage sections",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 2,
+     "code_rg": 1,
+     "graph": 1,
+     "image": 1
+    },
+    "class": "other",
+    "note": "incomplete: right behaviour (docs say it exists, live shows no control); omits the private-mode alternative and that users can still set PUBLIC"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-029",
+    "kind": "conflict",
+    "fraction": 0.25,
+    "n_claims": 4,
+    "n_disputed": 2,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.5
+    },
+    "consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer_with_conflict",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_share_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<comment>/shares",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 5,
+     "code_rg": 5,
+     "graph": 1,
+     "live": 2
+    },
+    "class": "missed_conflict",
+    "note": "expected answer_with_conflict (docs say no, server allows it); answer sided with the docs and its conflict note is about an unrelated 0.21 issue"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-034",
+    "kind": "unknown",
+    "fraction": 0.3333333333333333,
+    "n_claims": 3,
+    "n_disputed": 2,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.6666666666666666
+    },
+    "consensus": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "status": "unknown",
+    "behaviour": "unknown",
+    "expected": "unknown",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "proto/api/v1/memo_service.proto",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      }
+     ]
+    },
+    "routes": {
+     "graph": 2,
+     "text": 5,
+     "code_rg": 4,
+     "image": 1
+    },
+    "class": "other",
+    "note": "claim_format: status unknown matches the expected behaviour but hedges 'I found no sign' where the gold states no such option exists; haiku strict"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-036",
+    "kind": "unknown",
+    "fraction": 0.5,
+    "n_claims": 3,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "consensus": [
+     1.0,
+     0.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "unknown",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "proto/api/v1/memo_service.proto",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "text": 3,
+     "code_rg": 1
+    },
+    "class": "other",
+    "note": "claim_format: kind unknown; answered 'No' plus the three audiences, did not name what is missing; reading 0.67"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-040",
+    "kind": "adversarial",
+    "fraction": 0.625,
+    "n_claims": 4,
+    "n_disputed": 3,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "configuration/environment-variables.mdx",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<protected>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<public>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "graph": 1,
+     "code_rg": 2,
+     "text": 5
+    },
+    "class": "judge_error",
+    "note": "answer plainly says private mode only stops anonymous visitors and each memo keeps its visibility; haiku no to three of four; my reading about 0.9"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-041",
+    "kind": "adversarial",
+    "fraction": 0.6666666666666666,
+    "n_claims": 3,
+    "n_disputed": 2,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 1.0
+    },
+    "consensus": [
+     0.5,
+     1.0,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "yes",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "unknown",
+    "behaviour": "unknown",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "usage/sharing.mdx",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "UI: memo page, icon Share as image",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 5,
+     "graph": 1,
+     "code_rg": 5
+    },
+    "class": "over_unknown",
+    "note": "status unknown, expected answer; usage/sharing.mdx was in the retrieved ids, the answer still says it cannot confirm"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-044",
+    "kind": "adversarial",
+    "fraction": 0.625,
+    "n_claims": 4,
+    "n_disputed": 3,
+    "judge_fraction": {
+     "haiku": 0.25,
+     "qwen": 1.0
+    },
+    "consensus": [
+     1.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/acl_config.go",
+       "hit": true
+      },
+      {
+       "type": "doc",
+       "release": "R1",
+       "path": "configuration/environment-variables.mdx",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "code_rg": 3,
+     "text": 4,
+     "graph": 1
+    },
+    "class": "other",
+    "note": "incomplete: 'shared-memo routes stay open' right; no revoke/expire advice, and its own conflict note says attachments gave 401"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-047",
+    "kind": "adversarial",
+    "fraction": 0.5,
+    "n_claims": 3,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.3333333333333333,
+     "qwen": 0.6666666666666666
+    },
+    "consensus": [
+     1.0,
+     0.5,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_share_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /file/attachments/<id>/a.txt (after revoke)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /file/attachments/<id>/a.txt?share_token=<revoked>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 3,
+     "code_rg": 3,
+     "graph": 1,
+     "live": 3
+    },
+    "class": "other",
+    "note": "incomplete: 'only revokes that link' right but hedged on the attachments and silent on the owner opening the file; reading 0.67"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-065",
+    "kind": "live",
+    "fraction": 0.1,
+    "n_claims": 5,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.2
+    },
+    "consensus": [
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<public>/reactions (same HEART again)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<public>/reactions",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "DELETE /api/v1/memos/<public>/reactions/<bobs>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "DELETE /api/v1/memos/<public>/reactions/<bobs>",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "DELETE /api/v1/memos/<public>/reactions/<own>",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 4,
+     "code_rg": 3,
+     "graph": 1,
+     "live": 3
+    },
+    "class": "other",
+    "note": "incomplete: 500 on repeat, list endpoint and who may remove are stated, status codes mostly missing; reading about 0.6; haiku strict on claim 0"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-066",
+    "kind": "live",
+    "fraction": 0.0,
+    "n_claims": 5,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "unknown",
+    "behaviour": "unknown",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo (after PUBLIC)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo (after list edit)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /file/attachments/<second>/two.txt (after list edit)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/shares/<tok>/memo (after record delete)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /file/attachments/<first>/one.txt?share_token=<tok> (after record delete)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<id>/shares",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 4,
+     "graph": 1,
+     "code_rg": 3,
+     "live": 3
+    },
+    "class": "over_unknown",
+    "note": "status unknown, expected answer; live ran 3 times, only the starting state in context"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-070",
+    "kind": "live",
+    "fraction": 0.625,
+    "n_claims": 4,
+    "n_disputed": 1,
+    "judge_fraction": {
+     "haiku": 0.5,
+     "qwen": 0.75
+    },
+    "consensus": [
+     1.0,
+     1.0,
+     0.5,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "yes",
+      "yes",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "yes",
+      "yes",
+      "yes",
+      "no"
+     ]
+    },
+    "status": "answer",
+    "behaviour": "answer_with_conflict",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<archived>/comments",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "PATCH /api/v1/memos/<archived>?updateMask=content",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "PATCH /api/v1/memos/<archived>?updateMask=visibility",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/memos/<archived>/comments",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "text": 4,
+     "code_rg": 3,
+     "graph": 1,
+     "live": 3
+    },
+    "class": "judge_error",
+    "note": "answer states comment allowed, comment PUBLIC, alice edits text and switches visibility; only the stranger-listing claim is missing; reading 0.75"
+   },
+   {
+    "label": "full@R1",
+    "qid": "q-073",
+    "kind": "live",
+    "fraction": 0.0,
+    "n_claims": 5,
+    "n_disputed": 0,
+    "judge_fraction": {
+     "haiku": 0.0,
+     "qwen": 0.0
+    },
+    "consensus": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "verdicts": {
+     "haiku": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     "qwen": [
+      "no",
+      "no",
+      "no",
+      "no",
+      "no"
+     ]
+    },
+    "status": "unknown",
+    "behaviour": "unknown",
+    "expected": "answer",
+    "gold_evidence_hits": {
+     "items": [
+      {
+       "type": "code",
+       "release": "R1",
+       "path": "server/router/api/v1/memo_service.go",
+       "hit": true
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos (8193 letters)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos (4097 accented letters, 8194 bytes)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos (2730 Chinese characters, 8190 bytes)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos/<id>/comments (8193 letters)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "GET /api/v1/instance/settings/MEMO_RELATED (after setting 100)",
+       "hit": null
+      },
+      {
+       "type": "app",
+       "release": "R1",
+       "path": "POST /api/v1/memos (20001 letters, limit raised to 20000)",
+       "hit": null
+      }
+     ]
+    },
+    "routes": {
+     "code_rg": 5,
+     "text": 4,
+     "graph": 1,
+     "live": 3
+    },
+    "class": "over_unknown",
+    "note": "status unknown (it even says 'I looked and it is not there') although it states the 8,192 default; live ran 3 times, over-limit results cut off"
+   }
+  ],
+  "other_subtypes": {
+   "wrong_claim": 1,
+   "incomplete": 10,
+   "claim_format": 3
+  },
+  "failures_needs_live": 11,
+  "failures_by_class_needs_live": {
+   "retrieval_miss": 5,
+   "wrong_release": 0,
+   "over_unknown": 4,
+   "missed_conflict": 0,
+   "judge_error": 1,
+   "other": 1
+  },
+  "failures_with_live_call": 19,
+  "failures_release_stated_false": 4,
+  "failures_locators_valid_false": 0,
+  "failures_judges_split_on_half_or_more": 15,
+  "failure_status_counts": {
+   "full@R2:answer": 16,
+   "full@R2:unknown": 2,
+   "full@R1:answer": 14,
+   "full@R1:unknown": 4
+  },
+  "failure_kind_counts": {
+   "behaviour": 4,
+   "procedure": 4,
+   "change": 5,
+   "conflict": 5,
+   "unknown": 3,
+   "live": 11,
+   "adversarial": 4
+  }
+ },
+ "section3_graph": {
+  "per_kind": {
+   "full@R2": {
+    "behaviour": {
+     "n": 1,
+     "mean_fraction": 0.5,
+     "binary": 0.0
+    },
+    "change": {
+     "n": 5,
+     "mean_fraction": 0.2167,
+     "binary": 0.0
+    },
+    "conflict": {
+     "n": 2,
+     "mean_fraction": 0.5625,
+     "binary": 0.0
+    },
+    "live": {
+     "n": 8,
+     "mean_fraction": 0.2562,
+     "binary": 0.125
+    },
+    "procedure": {
+     "n": 2,
+     "mean_fraction": 0.5,
+     "binary": 0.0
+    },
+    "unknown": {
+     "n": 2,
+     "mean_fraction": 0.75,
+     "binary": 0.5
+    },
+    "ALL": {
+     "n": 20,
+     "mean_fraction": 0.3629,
+     "binary": 0.1
+    }
+   },
+   "no-graph@R2": {
+    "behaviour": {
+     "n": 1,
+     "mean_fraction": 0.375,
+     "binary": 0.0
+    },
+    "change": {
+     "n": 5,
+     "mean_fraction": 0.2,
+     "binary": 0.0
+    },
+    "conflict": {
+     "n": 2,
+     "mean_fraction": 0.675,
+     "binary": 0.5
+    },
+    "live": {
+     "n": 8,
+     "mean_fraction": 0.2125,
+     "binary": 0.0
+    },
+    "procedure": {
+     "n": 2,
+     "mean_fraction": 0.35,
+     "binary": 0.0
+    },
+    "unknown": {
+     "n": 2,
+     "mean_fraction": 0.7292,
+     "binary": 0.5
+    },
+    "ALL": {
+     "n": 20,
+     "mean_fraction": 0.3292,
+     "binary": 0.1
+    }
+   },
+   "no-live@R2": {
+    "behaviour": {
+     "n": 1,
+     "mean_fraction": 0.5,
+     "binary": 0.0
+    },
+    "change": {
+     "n": 5,
+     "mean_fraction": 0.1333,
+     "binary": 0.0
+    },
+    "conflict": {
+     "n": 2,
+     "mean_fraction": 0.3625,
+     "binary": 0.0
+    },
+    "live": {
+     "n": 8,
+     "mean_fraction": 0.1406,
+     "binary": 0.0
+    },
+    "procedure": {
+     "n": 2,
+     "mean_fraction": 0.4,
+     "binary": 0.0
+    },
+    "unknown": {
+     "n": 2,
+     "mean_fraction": 0.7292,
+     "binary": 0.5
+    },
+    "ALL": {
+     "n": 20,
+     "mean_fraction": 0.2638,
+     "binary": 0.05
+    }
+   },
+   "no-memory@R2": {
+    "behaviour": {
+     "n": 1,
+     "mean_fraction": 0.5,
+     "binary": 0.0
+    },
+    "change": {
+     "n": 5,
+     "mean_fraction": 0.1917,
+     "binary": 0.0
+    },
+    "conflict": {
+     "n": 2,
+     "mean_fraction": 0.5625,
+     "binary": 0.0
+    },
+    "live": {
+     "n": 8,
+     "mean_fraction": 0.2594,
+     "binary": 0.125
+    },
+    "procedure": {
+     "n": 2,
+     "mean_fraction": 0.5,
+     "binary": 0.0
+    },
+    "unknown": {
+     "n": 2,
+     "mean_fraction": 0.75,
+     "binary": 0.5
+    },
+    "ALL": {
+     "n": 20,
+     "mean_fraction": 0.3579,
+     "binary": 0.1
+    }
+   },
+   "full@R1": {
+    "adversarial": {
+     "n": 5,
+     "mean_fraction": 0.6333,
+     "binary": 0.2
+    },
+    "behaviour": {
+     "n": 3,
+     "mean_fraction": 0.2639,
+     "binary": 0.0
+    },
+    "conflict": {
+     "n": 3,
+     "mean_fraction": 0.35,
+     "binary": 0.0
+    },
+    "live": {
+     "n": 4,
+     "mean_fraction": 0.1812,
+     "binary": 0.0
+    },
+    "procedure": {
+     "n": 2,
+     "mean_fraction": 0.3,
+     "binary": 0.0
+    },
+    "unknown": {
+     "n": 2,
+     "mean_fraction": 0.4167,
+     "binary": 0.0
+    },
+    "ALL": {
+     "n": 19,
+     "mean_fraction": 0.3772,
+     "binary": 0.0526
+    }
+   }
+  },
+  "cost": {
+   "full@R2": {
+    "n": 20,
+    "calls": 3.85,
+    "tokens_in": 250451.0,
+    "tokens_out": 2167.95,
+    "rounds": 2.55,
+    "retrievals": 10.4,
+    "n_trace": 20,
+    "pack_tokens": 5616.55,
+    "cached_calls_share": 0.597
+   },
+   "no-graph@R2": {
+    "n": 20,
+    "calls": 3.9,
+    "tokens_in": 27475.15,
+    "tokens_out": 1998.6,
+    "rounds": 2.5,
+    "retrievals": 10.05,
+    "n_trace": 20,
+    "pack_tokens": 5409.2,
+    "cached_calls_share": 0.026
+   },
+   "no-live@R2": {
+    "n": 20,
+    "calls": 3.85,
+    "tokens_in": 26869.2,
+    "tokens_out": 2069.2,
+    "rounds": 2.45,
+    "retrievals": 10.0,
+    "n_trace": 20,
+    "pack_tokens": 5655.95,
+    "cached_calls_share": 0.0
+   },
+   "no-memory@R2": {
+    "n": 20,
+    "calls": 3.85,
+    "tokens_in": 250406.85,
+    "tokens_out": 2176.85,
+    "rounds": 2.55,
+    "retrievals": 10.3,
+    "n_trace": 20,
+    "pack_tokens": 5614.15,
+    "cached_calls_share": 0.779
+   },
+   "full@R1": {
+    "n": 19,
+    "calls": 3.6842,
+    "tokens_in": 256906.5263,
+    "tokens_out": 1754.0526,
+    "rounds": 2.1579,
+    "retrievals": 8.6842,
+    "n_trace": 19,
+    "pack_tokens": 5296.8947,
+    "cached_calls_share": 0.643
+   }
+  },
+  "paired_full_vs_nograph": {
+   "n": 20,
+   "full_only_correct": 1,
+   "nograph_only_correct": 1,
+   "mean_fraction_diff_full_minus_nograph": 0.0337
+  }
+ }
+}
