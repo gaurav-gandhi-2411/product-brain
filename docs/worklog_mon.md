@@ -90,3 +90,35 @@ are written up in docs/diagnosis.md and not implemented.
 Caveats: one reader for the error labels; n is small; the judges disagree on 15 of the 36
 failures. An earlier look at eval/questions.yaml printed a few test-split question and gold
 texts (q-002 to q-004) by accident; no test-split answer, trace or score was read.
+
+## Step 4: triager v3
+
+brain/triage3.py: the label is a fixed rule over brain facts, the model only maps the report to a
+claim (subject, predicate, expected, reported, keywords, one endpoint with the expected status) and
+triage2's gate says whether a live pair is possible. Order: regression (R1 retired fact plus its R2
+successor, else a live pair read from observed_response facts), expected (doc or stated-intent fact
+matching the reported side), duplicate (issue-evidenced reported_issue fact), else bug_not_regression.
+Thresholds and rules are in the module docstring, written before the holdout run. Every bug keeps a
+trace (rule, fact ids). Both frozen hashes are checked before any run; the holdout refuses a second run.
+
+Dev set (eval/bugs.json, seen, v1 and v2 results existed): first pass 2/21 (over-fired regression 9 and
+expected 5 on generic words, findings rule gave false regressions). I read its traces and changed the
+thresholds (MIN_TOPIC 3, MIN_DUP_TOPIC 4, SIDE_MIN 2), paired the static rule, dropped the findings rule,
+kept fix prs out of duplicate and added an endpoint check to the live goal. Second pass 10/21 = 47.6%,
+majority 11/21, regression recall 0/3, expected 0/4, duplicate 0/3. This is tuned on seen bugs.
+
+Held-out 8, run once after the rule code was committed and pushed (acceb6a; later commits touch report text only): 3/8 = 37.5%, same as the majority
+baseline (bug_not_regression or expected, 3 each). No rule fired on any of the 8, so every label was the
+default; regression 0/2, expected 0/3, bug_not_regression 3/3 by construction. 3 reproducible reports
+ran live pairs, none produced an endpoint difference. n=8 and weak regression labels (see the holdout
+README), so this says v3 does not beat the baseline, not more.
+
+Why it does little: the brain has no R1 behaviour fact or intent text for most of these reports, and
+live endpoint templates conflate resources (bug-13: parent and comment share {id}, both 404).
+Rules are strict enough not to hallucinate, at the price of defaulting.
+
+Cost (calls include investigator steps): dev first pass 133 calls, 10 pairs, 233782 in / 32672 out
+tokens, 614 s; dev second pass 183 calls, 15 pairs, 320163 / 52780, 753 s; holdout 47 calls, 3 pairs,
+96352 / 9441, 243 s. Report: out/triage3_report.md and .json; out/triage_report.md points to it.
+Process note: a concurrent agent's commit swept my staged triage3.py and tests into its commit
+(0699d42); content is unchanged.
