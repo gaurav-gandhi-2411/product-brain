@@ -8,7 +8,7 @@ Design: [docs/design.md](docs/design.md). Running decision log: [docs/decisions.
 
 ## Quickstart
 
-You need Python 3.11+, the `claude` CLI signed in (the agent and the extractor call `claude -p`), Docker for the live parts, and Ollama with `qwen2.5:7b` only for the second judge.
+You need Python 3.11+, the `claude` CLI signed in (the agent and the extractor call `claude -p`), Docker for the live parts, and Ollama with `qwen2.5:7b` and `llama3.1:8b` only to rerun the two judges I dropped.
 
 ```
 git clone https://github.com/gaurav-gandhi-2411/product-brain
@@ -50,7 +50,7 @@ brain build --release R1 --stage live    # Docker crawl of the slice, needs the 
 brain update --to R2                     # incremental update R1 to R2
 brain eval --release R2 --config no-graph --split test
 brain score                              # judge the eval runs blind, write out/results.md (first-version scoring)
-brain rescore --run full@R2=<run dir>:R2 --stem final/results_final   # claim-level scoring, the one design.md reports
+brain rescore --method v3 --run full@R2=<run dir>:R2 --stem final/results_final   # claim-level scoring, the one design.md reports
 brain triage                             # label the frozen bug set against the brain (--v2 adds live reproduction, --v3 deterministic rules)
 brain correct fact:140 "<text>" --release R2 --db copy.db   # retire a wrong fact, write its replacement
 brain testgen                            # write and run a Playwright test against R2
@@ -75,7 +75,15 @@ The triage and testgen rows are from one run each on my machine, not a clean clo
 
 ## Results in one place
 
-Eval, 67 questions, claim-level scoring by two LLM judges (claim kappa 0.297, answer kappa 0.108). On the test split, full R1+R2 (28 questions) has a mean claim fraction of 0.37 [0.27, 0.47] and binary accuracy 0.18 [0.04, 0.32]; on all 67 the claim fraction is 0.40 [0.33, 0.46]. Binary accuracy is near floor because haiku is strict, so the claim fraction is the number to read. The ablations (no-graph, no-live, no-memory) show no effect separable from noise (McNemar p 0.250 to 1.000, 36 questions). The scoring method changed after the first version, so old and new numbers are not comparable. Triage on 21 seen bugs: v1 11/21, v2 10/21, v3 10/21, majority baseline 11/21. On 8 held-out bugs v3 scored 3/8, the same as the majority baseline, so the triager is not shown to work. Source-type join target (15 facts with three types) was missed: 10. Details and caveats: `docs/design.md` section 10, `out/final/results_final.md`. The first-version table is an appendix in the design doc.
+Eval, 67 questions, claim-level scoring (v3): a literal pre-check plus one LLM judge, haiku. I calibrated judges on a 40-pair synthetic set with an 85% gate. Haiku passed (0.925), llama3.1:8b (0.750) and qwen2.5:7b (0.550) did not and were dropped. The qwen result may reflect the synthetic format. No second judge remains on real claims, which is a weakness.
+
+Headline: full R1+R2 has a mean claim fraction of 0.24 [0.19, 0.30] on all 67 and 0.21 [0.13, 0.30] on the 28-question test split. Binary accuracy is 0.03 on all 67 and 0.00 on test, so read the claim fraction. Both numbers are from the earlier full run, because no clean R1 reference exists. The clean R2 reference (36 questions) is 0.24 [0.16, 0.32]. Accuracy fell from 0.40 under the earlier two-judge method, almost entirely because I dropped qwen, the lenient judge (0.396 two judges, 0.229 haiku alone, 0.242 v3). The answers did not get worse.
+
+Ablations against the clean reference (paired by question): no-graph -0.036 [-0.092, +0.018], no-live-with-memory -0.018 [-0.081, +0.054], no-memory -0.070 [-0.156, +0.009], no-live-fresh -0.079 [-0.157, -0.006]. McNemar p is 1.000 for these four (0.500 for the learn pass). I find no detectable ablation effect. The one interval that excludes 0 does so by 0.006, its twin no-live run does not, and it is one of seven unadjusted comparisons. The earlier no-memory interval that excluded 0 no longer does against the clean reference. Two samples of the same condition differ by about 0.1 per question, and the noise bound is 0.067 from one extra sample. Under v3 the three reverted dev fixes all have intervals that include 0, and the sign of fix 2 flips. No dev decision was ever statistically supported. I did not re-adopt it.
+
+Triage on 21 seen bugs: v1 11/21, v2 10/21, v3 10/21, majority baseline 11/21. On 8 held-out bugs v3 scored 3/8, the same as the baseline. In 7 of 8 the brain had no relevant fact, so I did not build v3.1. Fixing that needs brain coverage beyond the visibility and sharing slice, then new unseen bugs. The triager is not shown to work. Source-type join target (15 facts with three types) was missed: 10.
+
+Caveats: one judge, a synthetic calibration, a held-out triage set seen once, a noise floor from one extra sample, and token columns on older runs that I cannot explain. Details: `docs/design.md` sections 9, 10 and 13, and `out/final/results_final.md`. Superseded v1 and v2 tables are in the appendix of section 10.
 
 ## Layout
 
