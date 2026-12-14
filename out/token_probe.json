@@ -1,0 +1,98 @@
+[
+  {
+    "model": "haiku",
+    "variant": "old",
+    "run": 0,
+    "input_tokens_total": 84976,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "haiku",
+    "variant": "old",
+    "run": 1,
+    "input_tokens_total": 84978,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "haiku",
+    "variant": "old",
+    "run": 2,
+    "input_tokens_total": 98421,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "haiku",
+    "variant": "new",
+    "run": 0,
+    "input_tokens_total": 650,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "haiku",
+    "variant": "new",
+    "run": 1,
+    "input_tokens_total": 651,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "haiku",
+    "variant": "new",
+    "run": 2,
+    "input_tokens_total": 648,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "sonnet",
+    "variant": "old",
+    "run": 0,
+    "input_tokens_total": 98401,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "sonnet",
+    "variant": "old",
+    "run": 1,
+    "input_tokens_total": 98402,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "sonnet",
+    "variant": "old",
+    "run": 2,
+    "input_tokens_total": 98398,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "sonnet",
+    "variant": "new",
+    "run": 0,
+    "input_tokens_total": 629,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "sonnet",
+    "variant": "new",
+    "run": 1,
+    "input_tokens_total": 629,
+    "output_tokens": 4,
+    "is_error": false
+  },
+  {
+    "model": "sonnet",
+    "variant": "new",
+    "run": 2,
+    "input_tokens_total": 629,
+    "output_tokens": 4,
+    "is_error": false
+  }
+]
