@@ -31,7 +31,7 @@ brain ask --db data/brain_public.db --release R1 "Can a guest read a private mem
 brain ask --db data/brain_public.db --release R2 "Who can read a memo in a space?"
 ```
 
-One question takes a few model calls. The R1 example above took 3 calls and 37.4 s (measured, no cache). Add `--release R1,R2` for questions about what changed. `--no-graph`, `--no-live` and `--no-memory` switch the parts off.
+One question takes a few model calls. The R1 example above took 3 calls (measured; wall time was 37.4 s on one run and 70.6 s on a fresh clone, so it depends on the machine and cache). Add `--release R1,R2` for questions about what changed. `--no-graph`, `--no-live` and `--no-memory` switch the parts off.
 
 `--learn` keeps what a live investigation saw as facts (`created_by=live`), so the next question can use them. It writes to `brain.db`, or to the working copy named with `--db`; it refuses the committed `data/brain_public.db`, so copy that file first. `--no-memory` still ignores learned facts.
 
@@ -42,7 +42,7 @@ brain ask --db work.db --release R2 --learn "What happens if a guest opens a pri
 
 ### Rebuild it yourself
 
-This is the longer path. It uses the model, so it uses your Claude plan.
+This is the longer path. It uses the model, so it spends model quota from the CLI you are signed in with.
 
 ```
 brain build --release R1                 # docs, code, tests, issues, then facts, canon, conflicts
@@ -65,7 +65,7 @@ Measured runtimes on my machine:
 | R1 canon | about 1 minute | `docs/canon_r1.md` |
 | R2 ingest and crawl | docs 11.0 s, code 9.1 s, issues 137.2 s, live 194 s | `docs/ingest_r2.md` |
 | `brain update --to R2` | 698.5 s, 86 calls (a full rebuild is 837.0 s, 107 calls) | `docs/update_r2.md` |
-| One eval question | mean 67.8 s at R1 and 94.6 s at R2 on the dev split | `out/eval/dev_base_r1/det_scores.json`, `out/eval/dev_base_r2/det_scores.json` |
+| One eval question | mean 67.8 s at R1 and 94.6 s at R2 on the dev split | run directories under `out/eval/` (local, not shipped in the repo; summarised in `out/results.md`) |
 | `brain triage --v2`, 21 bugs | 598 s, 117 model calls, 16 live investigations (v1: 9 s, mostly cached) | `out/triage2_report.md` |
 | `brain testgen`, one feature | 17 s total, 6.1 s for the test itself | `out/tests/RUN.md` |
 
