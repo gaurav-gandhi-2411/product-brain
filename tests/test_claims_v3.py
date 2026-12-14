@@ -107,6 +107,36 @@ def test_calibration_builder_is_deterministic() -> None:
     assert claims.frozen_hash(ROOT / "eval" / "calibration_claims.yaml") == want
 
 
+def _load_script(name: str):  # type: ignore[no-untyped-def]
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_calibration_v2_is_frozen_and_filler_free() -> None:
+    mod = _load_script("build_calibration_claims")
+    text = mod.render(False)
+    want = (ROOT / "eval" / "FROZEN_CALIB_CLAIMS_V2").read_text(encoding="utf-8").split()[0]
+    assert hashlib.sha256(text.replace("\r\n", "\n").encode("utf-8")).hexdigest() == want
+    v1 = {i["id"]: i for i in mod.build(True)["items"]}
+    v2 = {i["id"]: i for i in mod.build(False)["items"]}
+    assert v1.keys() == v2.keys()
+    for k, i in v2.items():
+        assert i["claim"] == v1[k]["claim"] and i["expected"] == v1[k]["expected"]
+        assert "A related question" not in i["answer"]
+        assert i["answer"] in v1[k]["answer"]
+
+
+def test_agreement_line_skips_prechecked_and_missing() -> None:
+    mod = _load_script("run_calibration_v2")
+    v = {"haiku": ["yes", "yes", "no", None, "no"], "qwen": ["yes", "no", "no", "yes", "yes"]}
+    got = mod.agreement_line(v, [None, None, None, None, "no"])
+    assert got["n_compared"] == 3 and got["n_prechecked"] == 1
+    assert got["raw_agreement"] == pytest.approx(2 / 3)
+
+
 def test_calibration_refuses_a_changed_file(tmp_path: Path) -> None:
     f = tmp_path / "cal.yaml"
     f.write_text("items: []\n", encoding="utf-8")
