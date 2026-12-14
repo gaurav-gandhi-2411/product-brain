@@ -163,6 +163,15 @@ def main(argv: list[str] | None = None) -> None:
     tg.add_argument("--db", default=None)
     sc = sub.add_parser("score", help="judge the m6 runs blind and write out/results.md")
     sc.add_argument("--force", action="store_true", help="score even if out/m6.log is not done")
+    rs = sub.add_parser("rescore", help="claim-level scoring of finished runs, writes out/results_claims.*")
+    rs.add_argument("--run", action="append", metavar="LABEL=DIR:RELEASE",
+                    help="a run under out/eval (repeatable); default is the five m6 runs")
+    rs.add_argument("--baseline", default="full@R2", help="label the ablations are compared with")
+    rs.add_argument("--combine", default="full R1+R2=full@R2,full@R1",
+                    help="NAME=LABEL,LABEL joined row; 'none' to skip")
+    rs.add_argument("--stem", default="results_claims", help="output file stem under out/")
+    rs.add_argument("--haiku-workers", type=int, default=3)
+    rs.add_argument("--qwen-workers", type=int, default=1)
     s = sub.add_parser("stats", help="latency and cost numbers for one finished eval run")
     s.add_argument("run_name")
     args = ap.parse_args(argv)
@@ -209,6 +218,31 @@ def main(argv: list[str] | None = None) -> None:
         if tail != ["done"] and not args.force:
             raise SystemExit("out/m6.log does not end in 'done'; the runs are still going")
         print(score.score_all(writers=score.default_writers()))
+    elif args.cmd == "rescore":
+        from brain import claims, score
+
+        specs = score.RUNS
+        if args.run:
+            specs = []
+            for item in args.run:
+                lab, _, rest = item.partition("=")
+                name, _, rel = rest.rpartition(":")
+                if not (lab and name and rel):
+                    raise SystemExit(f"--run wants LABEL=DIR:RELEASE, got {item!r}")
+                specs.append((lab, name, rel))
+        comb_label, comb_parts = None, None
+        if args.combine != "none":
+            comb_label, _, parts = args.combine.partition("=")
+            comb_parts = parts.split(",")
+        try:
+            res = claims.rescore(
+                specs, args.baseline, combine_label=comb_label, combine_parts=comb_parts,
+                workers={"haiku": args.haiku_workers, "qwen": args.qwen_workers},
+                stem=args.stem, log=claims.main_log,
+            )
+        except claims.ClaimsFrozenError as e:
+            raise SystemExit(str(e)) from e
+        print(f"wrote {score.OUT / (args.stem + '.md')} in {res['wall_s']} s")
     elif args.cmd == "stats":
         import json
 
