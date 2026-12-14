@@ -33,6 +33,8 @@ brain ask --db data/brain_public.db --release R2 "Who can read a memo in a space
 
 One question takes a few model calls. The R1 example above took 3 calls and 37.4 s (measured, no cache). Add `--release R1,R2` for questions about what changed. `--no-graph`, `--no-live` and `--no-memory` switch the parts off.
 
+`--learn` keeps what a live investigation saw as facts (`created_by=live`), so the next question can use them. It writes to `brain.db`, or to the working copy named with `--db`; it refuses the committed `data/brain_public.db`, so copy that file first. `--no-memory` still ignores learned facts.
+
 ### Rebuild it yourself
 
 This is the longer path. It uses the model, so it uses your Claude plan.
