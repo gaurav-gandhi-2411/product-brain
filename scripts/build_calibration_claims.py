@@ -33,8 +33,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from brain import claims as claims_mod  # noqa: E402
-from brain import precheck  # noqa: E402
+from brain import claims as claims_mod
+from brain import precheck
 
 SEED = 42
 N_POS = 20
