@@ -303,7 +303,7 @@ def main() -> int:
     # ---- section 3: per kind, full vs no-graph (R2 runs, dev) and cost per config
     def kind_cells(lab: str) -> dict[str, Any]:
         by: dict[str, list[tuple[float, bool]]] = defaultdict(list)
-        for q, v in scored[lab].items():
+        for v in scored[lab].values():
             if v["fraction"] is not None:
                 by[v["kind"]].append((v["fraction"], bool(v["correct"])))
         out = {}
@@ -326,7 +326,7 @@ def main() -> int:
             "rounds": mean([r.get("rounds", 0) for r in rs]),
             "retrievals": mean(n_ret), "n_trace": len(n_ret),
             "pack_tokens": mean([traces[lab][r["qid"]]["pack_tokens"] for r in rs
-                                 if traces[lab][r["qid"]]["has_trace"]]),  # fmt: skip
+                                 if traces[lab][r["qid"]]["has_trace"]]),
             "cached_calls_share": round(
                 sum(r.get("cached_calls", 0) for r in rs) / max(1, sum(r.get("calls", 0) for r in rs)), 3
             ),

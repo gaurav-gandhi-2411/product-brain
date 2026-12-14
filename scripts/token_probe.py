@@ -22,7 +22,7 @@ def one(model: str, variant: str, i: int) -> dict:
     if variant == "new":
         argv += CLEAN
         cwd = tempfile.mkdtemp(prefix="tokprobe_")
-    p = subprocess.run(argv, input=f"Reply with the single word ok. Run {i}.", capture_output=True,
+    p = subprocess.run(argv, check=False, input=f"Reply with the single word ok. Run {i}.", capture_output=True,
                        text=True, cwd=cwd, timeout=240)
     try:
         d = json.loads(p.stdout)

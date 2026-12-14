@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from brain.redact import mask  # noqa: E402
+from brain.redact import mask
 
 # built at query time from the tables above; they would carry unmasked copies of the text
 DERIVED = ("fact_fts", "source_fts")
@@ -65,7 +65,6 @@ def scan(con: sqlite3.Connection) -> int:
     """Count text values (plain tables and text_fts) that mask would still change."""
     bad = 0
     for t in [*_tables(con), "text_fts"]:
-        cols = [r[1] for r in con.execute(f'PRAGMA table_info("{t}")')]
         for row in con.execute(f'SELECT * FROM "{t}"'):
             for v in row:
                 if isinstance(v, str) and mask(v) != v:
