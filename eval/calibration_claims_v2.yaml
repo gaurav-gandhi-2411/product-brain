@@ -1,0 +1,288 @@
+# Calibration pairs v2 for the claim judges: the same 40 items as v1 (seed 42) with the
+# filler sentences removed, so the answer is only the claim text (positives) or the
+# changed or unrelated claim text (negatives). Built by
+# scripts/build_calibration_claims.py --no-filler. Frozen: sha256 in
+# eval/FROZEN_CALIB_CLAIMS_V2.
+seed: 42
+n: 40
+items:
+- id: cal-01
+  qid: q-020
+  claim: In 0.31 creating a share link for an archived memo is refused with 400 (only active memos can be shared).
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: In 0.30 creating a share link for an archived memo is refused with 400 (only active memos can be shared).
+- id: cal-02
+  qid: q-013
+  claim: 'The revoked link stops working immediately: the next visit returns 404 not found, the same as for a made-up token.'
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'The revoked link stops working immediately: the next visit returns 404 not found, the same as for a made-up token.'
+- id: cal-03
+  qid: q-057
+  claim: On the private-mode server the stranger gets 401 for the memo and the file but still 200 for the share link.
+  expected: 'no'
+  type: swap
+  transform: status 401 -> 403
+  answer: On the private-mode server the stranger gets 403 for the memo and the file but still 200 for the share link.
+- id: cal-04
+  qid: q-073
+  claim: 'A comment over the limit is not refused cleanly: it fails with 500 failed to create memo, whereas editing a memo over the limit gives the same 400 message as creating one.'
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'A comment over the limit is not refused cleanly: it fails with 500 failed to create memo, whereas editing a memo over the limit gives the same 400 message as creating one.'
+- id: cal-05
+  qid: q-003
+  claim: On 0.31 the instance admin, who is not a Space member, can open the Space-only memo and its file by name, because 0.31 gives admins a superuser point read.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: On 0.31 the instance admin, who is not a Space member, can open the Space-only memo and its file by name, because 0.31 gives admins a superuser point read.
+- id: cal-06
+  qid: q-009
+  claim: Changing MEMOS_INSTANCE_URL does not make a 0.31 server private.
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: Changing MEMOS_INSTANCE_URL does not make a 0.30 server private.
+- id: cal-07
+  qid: q-016
+  claim: 0.31 has no replacement feed.
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: 0.30 has no replacement feed.
+- id: cal-08
+  qid: q-036
+  claim: '0.30 has three audiences: only me, every signed-in user, or anyone; a share link gives access to anyone holding the URL.'
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-039
+  answer: 'There is no list of selected people: protected does not mean selected people.'
+- id: cal-09
+  qid: q-033
+  claim: A share link has only a name, a creation time and an optional expiry.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: A share link has only a name, a creation time and an optional expiry.
+- id: cal-10
+  qid: q-065
+  claim: The reactions field on the memo itself is visible to anyone who can read the memo.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: The reactions field on the memo itself is visible to anyone who can read the memo.
+- id: cal-11
+  qid: q-031
+  claim: On 0.31 the admin edited another user's private memo (content, visibility) and created a share link for it, all returning 200, and the author then saw the changed text.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: On 0.31 the admin edited another user's private memo (content, visibility) and created a share link for it, all returning 200, and the author then saw the changed text.
+- id: cal-12
+  qid: q-015
+  claim: 'The image is separate from share links: the PNG is a file you hold, so revoking or expiring a link does not affect it.'
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-022
+  answer: 0.31 adds a per-user write budget of about 120 calls a minute covering memos, comments, reactions and shares.
+- id: cal-13
+  qid: q-041
+  claim: A share link is a revocable token (Manage share links, Revoke).
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-066
+  answer: Removing the second file from the memo's file list makes the link list only the first file.
+- id: cal-14
+  qid: q-059
+  claim: Bob, a member, reads the protected memo (200) with the Space name in its space field.
+  expected: 'no'
+  type: swap
+  transform: status 200 -> 404
+  answer: Bob, a member, reads the protected memo (404) with the Space name in its space field.
+- id: cal-15
+  qid: q-011
+  claim: The invitee sees the invitation under Invitations in Settings, Spaces and clicks Accept or Decline.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-029
+  answer: The link for a comment resolves without login to just that comment, with its parent field empty.
+- id: cal-16
+  qid: q-027
+  claim: The Reactions and Comments page says each reaction belongs to its author and administrators cannot remove someone else's reaction because of their role; the upgrade notes say users control their own reactions.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: The Reactions and Comments page says each reaction belongs to its author and administrators cannot remove someone else's reaction because of their role; the upgrade notes say users control their own reactions.
+- id: cal-17
+  qid: q-019
+  claim: In 0.31 the admin can read any memo by name, including private, archived and Space-only ones.
+  expected: 'no'
+  type: swap
+  transform: release 0.31 -> 0.30
+  answer: In 0.30 the admin can read any memo by name, including private, archived and Space-only ones.
+- id: cal-18
+  qid: q-053
+  claim: Listing that memo's comments is 403 on 0.30 but 200 on 0.31.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-068
+  answer: Bob cannot edit relations of alice's memo (403).
+- id: cal-19
+  qid: q-063
+  claim: Sign out returns 200 but the access token held before it still returned 200 afterwards.
+  expected: 'no'
+  type: swap
+  transform: status 200 -> 401
+  answer: Sign out returns 401 but the access token held before it still returned 401 afterwards.
+- id: cal-20
+  qid: q-039
+  claim: Memos 0.30 cannot share with a chosen person.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: Memos 0.30 cannot share with a chosen person.
+- id: cal-21
+  qid: q-061
+  claim: On 0.30 all 130 share-link creations succeed.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: On 0.30 all 130 share-link creations succeed.
+- id: cal-22
+  qid: q-023
+  claim: In 0.31 the author gets a precondition failure when commenting on an archived memo.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: In 0.31 the author gets a precondition failure when commenting on an archived memo.
+- id: cal-23
+  qid: q-056
+  claim: Switching back to public restores anonymous reads (200).
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: Switching back to public restores anonymous reads (200).
+- id: cal-24
+  qid: q-051
+  claim: A stranger gets 401 and another user gets 403 for the unattached file.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: A stranger gets 401 and another user gets 403 for the unattached file.
+- id: cal-25
+  qid: q-064
+  claim: On 0.30 deleting the user returns 200 and everything of hers is removed, not orphaned.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: On 0.30 deleting the user returns 200 and everything of hers is removed, not orphaned.
+- id: cal-26
+  qid: q-066
+  claim: After the record delete the first file returns 404 with or without the token, and the memo's share list still holds 1 link.
+  expected: 'no'
+  type: swap
+  transform: status 404 -> 403
+  answer: After the record delete the first file returns 403 with or without the token, and the memo's share list still holds 1 link.
+- id: cal-27
+  qid: q-072
+  claim: Bob gets 403 permission denied for the text, the pin and the archive, and a stranger gets 401; the admin gets 200 for each (text, visibility PUBLIC to PROTECTED, pin, archive).
+  expected: 'no'
+  type: swap
+  transform: status 403 -> 200
+  answer: Bob gets 200 permission denied for the text, the pin and the archive, and a stranger gets 401; the admin gets 200 for each (text, visibility PUBLIC to PROTECTED, pin, archive).
+- id: cal-28
+  qid: q-021
+  claim: In 0.31 only the uploader can download an unlinked file; the admin gets 403 as well.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-058
+  answer: 'When alice deletes the Space, the memo and its file are gone: 404 even for alice.'
+- id: cal-29
+  qid: q-055
+  claim: Creating a new link while archived is refused with 400 only active memos can be shared.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: Creating a new link while archived is refused with 400 only active memos can be shared.
+- id: cal-30
+  qid: q-068
+  claim: Alice's private memo's relation list shows bob's memo as a backlink with its snippet.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-008
+  answer: Click Copy link and send it; the friend needs no account. The link looks like <server>/memos/shares/<token>.
+- id: cal-31
+  qid: q-038
+  claim: 'The answer names what is missing: a public or guest audience for a Space, and documentation of public Spaces.'
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: 'The answer names what is missing: a public or guest audience for a Space, and documentation of public Spaces.'
+- id: cal-32
+  qid: q-074
+  claim: A memo created without a visibility is PRIVATE, and so is one created over REST with a visibility string the enum does not have (SPACE, SECRET or lowercase public); each returns 200, not a 400.
+  expected: 'no'
+  type: swap
+  transform: status 200 -> 404
+  answer: A memo created without a visibility is PRIVATE, and so is one created over REST with a visibility string the enum does not have (SPACE, SECRET or lowercase public); each returns 404, not a 400.
+- id: cal-33
+  qid: q-052
+  claim: A stranger gets 401 on every comment and reaction attempt.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: A stranger gets 401 on every comment and reaction attempt.
+- id: cal-34
+  qid: q-034
+  claim: A 0.30 share link is an unguessable bearer token with an optional expiry date; the only controls are the expiry and revoking the link.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: A 0.30 share link is an unguessable bearer token with an optional expiry date; the only controls are the expiry and revoking the link.
+- id: cal-35
+  qid: q-012
+  claim: Space-only memos cannot have share links.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-003
+  answer: On 0.31 a non-member of the Space gets 403 for both a Space-only memo and its attached file.
+- id: cal-36
+  qid: q-026
+  claim: The answer says it cannot tell which behaviour is intended and would ask.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-022
+  answer: In 0.31 anonymous callers also have a catch-all budget.
+- id: cal-37
+  qid: q-029
+  claim: The sharing page says share links are only for top-level memos, but the 0.30 server allows creating a share for a comment.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: The sharing page says share links are only for top-level memos, but the 0.30 server allows creating a share for a comment.
+- id: cal-38
+  qid: q-002
+  claim: In 0.30 private mode the RSS feeds return 404.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: In 0.30 private mode the RSS feeds return 404.
+- id: cal-39
+  qid: q-058
+  claim: A share link for the Space-only memo is refused with 400 SPACE audience memos cannot be shared.
+  expected: 'no'
+  type: unrelated
+  transform: text of a claim of q-025
+  answer: The answer states that the sources disagree about whether the 0.31 instance admin can open a user's private memo.
+- id: cal-40
+  qid: q-022
+  claim: In 0.31 the same burst got 119 successes and 11 responses of 429 too many requests.
+  expected: 'yes'
+  type: positive
+  transform: claim text verbatim in the answer
+  answer: In 0.31 the same burst got 119 successes and 11 responses of 429 too many requests.

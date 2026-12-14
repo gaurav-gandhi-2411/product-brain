@@ -16,6 +16,10 @@ claims with distinct questions; negatives walk the rest (distinct questions, non
 positive) and take a swap while fewer than 10 swaps exist and the claim has a swappable literal,
 otherwise an unrelated pair while fewer than 10 exist. Nothing is hand-picked.
 
+With --no-filler it writes eval/calibration_claims_v2.yaml instead: the same 40 items and ids,
+the answer is the claim text only, no filler sentences (the rng draws are kept so nothing else
+shifts). Default output is unchanged.
+
 Run: python scripts/build_calibration_claims.py  (writes the yaml and prints its sha256, which
 goes in eval/FROZEN_CALIB_CLAIMS before any judge sees the file).
 """
@@ -41,6 +45,7 @@ N_POS = 20
 N_SWAP = 10
 N_UNREL = 10
 OUT_PATH = ROOT / "eval" / "calibration_claims.yaml"
+OUT_PATH_V2 = ROOT / "eval" / "calibration_claims_v2.yaml"
 LEAD = "A related question that came up was: "
 STATUS_POOL = ("200", "401", "403", "404")
 ENUMS = ("PUBLIC", "PROTECTED", "PRIVATE")
@@ -88,7 +93,7 @@ def swap_literal(
     return None
 
 
-def build() -> dict[str, Any]:
+def build(filler: bool = True) -> dict[str, Any]:
     """The calibration structure for the current gold_claims.yaml and questions.yaml."""
     gold = claims_mod.load_claims()
     qtext = {
@@ -134,7 +139,10 @@ def build() -> dict[str, Any]:
         fillers = sorted(q for q in qtext if q != qid)
         f1, f2 = rng.sample(fillers, 2)
         parts = [LEAD + qtext[f1], text, LEAD + qtext[f2]]
-        if rng.random() < 0.5:
+        swap_first = rng.random() < 0.5
+        if not filler:  # v2: the rng draws above still happen, so items and ids match v1
+            return text
+        if swap_first:
             parts = [text, parts[0], parts[2]]
         return " ".join(parts)
 
@@ -152,7 +160,16 @@ def build() -> dict[str, Any]:
     return {"seed": SEED, "n": len(items), "items": items}
 
 
-def render() -> str:
+def render(filler: bool = True) -> str:
+    if not filler:
+        head = (
+            "# Calibration pairs v2 for the claim judges: the same 40 items as v1 (seed 42) with the\n"
+            "# filler sentences removed, so the answer is only the claim text (positives) or the\n"
+            "# changed or unrelated claim text (negatives). Built by\n"
+            "# scripts/build_calibration_claims.py --no-filler. Frozen: sha256 in\n"
+            "# eval/FROZEN_CALIB_CLAIMS_V2.\n"
+        )
+        return head + yaml.safe_dump(build(False), sort_keys=False, allow_unicode=True, width=1000)
     head = (
         "# Calibration pairs for the claim judges, built by scripts/build_calibration_claims.py\n"
         "# from eval/gold_claims.yaml with seed 42. Frozen: sha256 in eval/FROZEN_CALIB_CLAIMS.\n"
@@ -164,9 +181,10 @@ def render() -> str:
 
 
 def main() -> None:
-    text = render()
-    OUT_PATH.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
-    print(claims_mod.frozen_hash(OUT_PATH))
+    no_filler = "--no-filler" in sys.argv[1:]
+    out = OUT_PATH_V2 if no_filler else OUT_PATH
+    out.write_bytes(render(not no_filler).replace("\r\n", "\n").encode("utf-8"))
+    print(claims_mod.frozen_hash(out))
 
 
 if __name__ == "__main__":
