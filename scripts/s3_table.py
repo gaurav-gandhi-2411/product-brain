@@ -34,10 +34,8 @@ def main(labels: list[str]) -> None:
     """Each arg is LABEL=run_r2,run_r1 where the runs hold dev answers; results from the
     claims json named by the stem in the LABEL part is out/results_claims_s3.json or the m6 one."""
     claims = {}
-    for f in ("results_claims.json", "results_claims_s3.json"):
-        p = ROOT / "out" / f
-        if p.exists():
-            claims |= json.loads(p.read_text(encoding="utf-8"))["answers"]
+    for p in sorted((ROOT / "out").glob("results_claims*.json")):
+        claims |= json.loads(p.read_text(encoding="utf-8"))["answers"]
     print("| variant | n | mean claim fraction | binary at 0.7 | locators_valid | calls/answer "
           "| live calls/answer (ran) | wall s (R2+R1) |")
     print("|---|---|---|---|---|---|---|---|")

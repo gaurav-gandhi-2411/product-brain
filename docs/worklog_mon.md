@@ -122,3 +122,64 @@ tokens, 614 s; dev second pass 183 calls, 15 pairs, 320163 / 52780, 753 s; holdo
 96352 / 9441, 243 s. Report: out/triage3_report.md and .json; out/triage_report.md points to it.
 Process note: a concurrent agent's commit swept my staged triage3.py and tests into its commit
 (0699d42); content is unchanged.
+
+## Step 3: fixes on dev
+
+Dev split only (39 questions, 20 at R2 and 19 at R1), config full, `--workers 3`, R2 then R1. Scored with
+`brain rescore` into out/results_claims_s3a.json, _s3f1.json, _s3f2.json (judge calls are cached, only new
+answers cost calls). Table built by `scripts/s3_table.py`. Baseline is the m6 full runs restricted to dev.
+Run dirs: out/eval/dev_s3_3a_r2/r1, dev_s3_f1_r2/r1, dev_s3_f2b_r2/r1.
+
+| variant | n | mean claim fraction | binary at 0.7 | locators_valid | calls/answer | live calls/answer (ran) | wall s (R2+R1) |
+|---|---|---|---|---|---|---|---|
+| baseline (m6, dev) | 39 | 0.370 | 0.077 (3/39) | 39/39 | 3.77 | 1.23 (0.49) | n/a, cached replay |
+| 3a live budget | 39 | 0.345 | 0.077 (3/39) | 39/39 | 3.64 | 0.90 (0.90) | 1014 |
+| 3a + fix 1 (image call) | 39 | 0.318 | 0.051 (2/39) | 39/39 | 3.69 | 0.95 (0.95) | 698 |
+| 3a + fix 2 (sub-questions) | 39 | 0.334 | 0.077 (3/39) | 39/39 | 3.69 | 0.97 (0.97) | 692 |
+
+Live calls "ran" means not refused. Wall is not comparable across rows: the later runs replayed live
+investigator and planner steps from the llm cache, and rescoring overlapped with the f1 and f2 evals.
+Fix 2 was evaluated on 3a alone: its first run
+(dev_s3_f2_r2/r1) had fix 1 still in, so after reverting fix 1 it was rerun as dev_s3_f2b and the first pair
+was never scored.
+
+**3a (kept, commit 1a49880).** The planner is told whether a live investigation is left, live is dropped
+from the allowed routes once used, a second live call is allowed (cap 2) with a goal built from the
+planner's `missing` list (a live spec with no missing items is dropped), round 1 keeps at most one live
+spec, the pre-classifier hint also fires on verify, observe and "actually do/does/happen/work", and the
+round 2 and 3 prompt says to route live instead of stopping when a try-it fact is absent or under 0.6.
+Mechanically it did what it was meant to: refused live calls went from 0.74 per answer to 0 (0.90 live
+calls per answer, all of them ran), calls per answer 3.77 to 3.64. The claim fraction did not improve:
+0.370 to 0.345 (R2 20 q: 12 questions moved, 3 up and 9 down, mean -0.079; R1 19 q: +0.032). I kept it
+because the task makes it the baseline for fix 1 and because per-question swings on unrelated questions were as large as the effect (I did not measure a
+rerun-to-rerun noise floor; q-041 went 1.00 to 0.00 at R1 in both the fix 1 and the fix 2 run, untraced),
+but it is not an improvement on this evidence and a decision for you.
+The second investigation did not obviously help: needs_live questions (q-049 to q-073) stayed low.
+
+**Fix 1, image call in round 1 for how-do-i questions (reverted, 10d49c9; code was 5ce0b42).** 0.345 to
+0.318, binary 3 to 2 of 39. Of the dev procedure questions only q-012 moved up (0.50 to 0.60) and q-013
+down (0.50 to 0.38); q-008 and q-011 did not move. The largest movements were on live questions the
+change cannot touch, which says the noise floor is larger than the effect.
+
+**Fix 2, sub-questions first and cap 8 claims for 3 or more parts (reverted, 53e452c; code was ec0fed5).**
+0.345 to 0.334, binary unchanged at 3 of 39. R2 +0.006 (6 up, 7 down), R1 -0.029 (6 up, 6 down). q-001,
+the question the diagnosis named for this class, went 0.33 to 0.00 at R1; q-005 went 0.17 to 0.83.
+
+**Kept at the end:** 3a and 3b (below). **Reverted:** fix 1 and fix 2. locators_valid stayed 39/39 in
+every variant.
+
+**3b `brain ask --learn` (commit 0699d42, README 361b7c4).** After a live investigation the observations
+are stored as live_observation sources and the findings and observed responses as facts with
+created_by=live (`learn.learn_live`, reusing the triage derive rules). Seen at both releases a fact runs
+from R1; seen at one release only it is stored for that release, and an R1-only fact as R1..R1, the shape
+`update.check_staleness` needs (a test runs the check). A fact already there is not written twice.
+Write target: with `--learn` there is no temp copy. It writes to brain.db, or to the working copy given
+with `--db`, and it refuses the committed data/brain_public.db with a message to copy it first.
+Without `--learn` nothing changed. `--no-memory` still hides created_by live facts (tested). Tests use
+fake investigators, no live calls.
+
+Limits of this step: one run per variant, judges disagree a lot, so differences of a few hundredths are
+not evidence either way, and only fix-by-fix reverts were possible under the rule. The test split was
+not run or read. Process note: while this step ran, another session edited brain/cli.py and committed
+triage3 files; my 3b commit 0699d42 carried its staged triage3.py and tests/test_triage3.py by accident
+(content unchanged).
