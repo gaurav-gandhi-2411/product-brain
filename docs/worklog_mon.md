@@ -328,3 +328,32 @@ The v2 column reproduces the figures of step 3 exactly (0.370, 0.345, 0.318, 0.3
 **Cost.** Wall: calibration 345.9 s (`time`, real 5m45.9s), rescoring m6 869.9 s, final 1156.7 s, dev 577.9 s (sum 2604.5 s, derived), llama about 1.5 s per call. Fresh llama calls 989 (grep of cached=false in .cache/llm_log.jsonl), of which 40 calibration, 4 for a check of replies, the rest (945, derived) on real claims. Fresh qwen calls since the start: 40 (all calibration, so every real-claim qwen verdict came from the cache). Haiku: 40 fresh calibration calls expected; the log also holds a concurrent agent's calls, so the haiku count is not separable and not measured. No usage-limit errors.
 
 Not done / limits: calibration is one 40-pair synthetic set with one seed; no second filler format; only haiku remains in the vote; the pre-check is untuned and its no-verdicts are unaudited by hand. ruff check on brain and tests is clean; `ruff check` over the whole repo reports 5 existing errors in scripts/diagnose_dev.py, export_public_db.py and token_probe.py that this step did not touch. pytest -q: 292 passed.
+
+## Step A4a: rescore and results
+
+Rescored every run of step A2 and the older ones with `scripts/run_judges_v3.sh a4` (method v3, claims sha 9bd0e87c0bb0, calibration unchanged: haiku passes alone) into out/final/judges_v3/results_a4.json and .md, then built out/final/results_final.md and .json from it with `python scripts/final_report.py` (replaces the earlier v2 file; out/results.md stays v1, out/results_claims.md stays v2 on M6; earlier v3 sets stay in out/final/judges_v3/results_final.md and results_m6.md). The scoring run took 709.3 s and was cache-served for all old answers. Reference for all deltas is full-clean (fin2_full_r2); deltas are paired by question, bootstrap 2000 resamples seed 42, McNemar exact.
+
+Process notes. The first attempt ran qwen and llama at the same time, which made ollama swap models on every call (about 10 s a call), so I stopped it (own PIDs only) and changed rescore_v3 to run llama after the other judges, and to skip llama with `--llama-workers 0`. The a4 run used 0 llama workers to stay inside the deadline, so llama has no verdicts on the new answers and the agreement tables in results_a4 hold haiku and qwen only; the three-judge agreement numbers are the ones in step A1 (judges_v3/results_final.md). The run-notes line in brain/claims.py no longer says the full@R2 row is from an earlier pass; brain/runnotes.py reads the run log (`resuming: X of Y`) and answers.jsonl (`cached_calls` equal to `calls`) and states per run what applies (tests/test_runnotes.py, 6 tests). Not done: llama on the fin2 runs, a clean R1 reference run (so the 67-question rows are the earlier full run), pre-check no-verdicts still unaudited.
+
+Headline, v3 claim fraction (v2 in brackets), n=36, R2, all measured by the rescore:
+
+| config | v3 fraction | v3 binary | delta vs clean ref [95% CI] | McNemar lost/won, p |
+|---|---|---|---|---|
+| full, clean reference | 0.24 (0.36) | 0.06 | n/a | n/a |
+| full-prelearn | 0.19 (0.32) | 0.03 | -0.051 [-0.116, +0.009] | 1/0, 1.000 |
+| no-memory | 0.17 (0.37) | 0.03 | -0.070 [-0.156, +0.009] | 2/1, 1.000 |
+| no-graph | 0.21 (0.36) | 0.08 | -0.036 [-0.092, +0.018] | 1/2, 1.000 |
+| no-live-with-memory | 0.23 (0.36) | 0.08 | -0.018 [-0.081, +0.054] | 1/2, 1.000 |
+| no-live-clean (replay of m6) | 0.19 (0.33) | 0.03 | -0.059 [-0.138, +0.018] | 2/1, 1.000 |
+| no-live-fresh | 0.17 (0.33) | 0.03 | -0.079 [-0.157, -0.006] | 2/1, 1.000 |
+| learn pass | 0.19 (0.35) | 0.00 | -0.053 [-0.130, +0.019] | 2/0, 0.500 |
+| full-old (earlier reference) | 0.25 (0.42) | 0.03 | +0.001 [-0.067, +0.068] | 1/0, 1.000 |
+| full@R1 / learn pass@R1 (n=31) | 0.24 / 0.18 | 0.03 / 0.03 | n/a (other questions) | n/a |
+
+Test split n=16 full clean 0.28, binary 0.00. All 67 (earlier full R2+R1) 0.24 [0.19, 0.30], binary 0.03 (v2 0.40, 0.19); no clean R1 exists.
+
+Noise floor (v3, 36 identical questions; flips are binary label changes): full earlier vs clean reference 1 flip (0.03), mean abs fraction diff 0.134, signed -0.001; no-live m6 vs fresh sample 2 flips (0.06), abs 0.098, signed -0.020; exact replay m6 vs fin2_nolive_clean 0 flips (36 of 36 texts identical). Different db (full vs full-prelearn, memory effect, not noise): 1 flip, abs 0.113, signed -0.051. Under v2 the same pairs flip 6, 3, 0 and 5 answers (flip rate 0.17, 0.08, 0.00, 0.14). The bound used for 'within noise' is the larger CI half-width of the signed paired difference over the two same-condition pairs, 0.067 (derived from the bootstrap in the report). Per-question movement is about 0.1 in claim fraction between two samples of the same condition, so single-question changes mean nothing.
+
+Conclusions. No ablation has a detectable effect on claim fraction except no-live-fresh (-0.079, CI excludes 0 by 0.006), which is one of seven unadjusted comparisons (about 0.35 expected chance exclusions, derived) and is not confirmed by its twin no-live-clean (-0.059, CI includes 0). Memory shows the same sign everywhere (prelearn -0.05, no-memory -0.07, no-live -0.02 to -0.08) but every interval but one includes 0 and the deltas sit at the noise bound. Binary accuracy is at the floor (0 to 3 of 36 correct, 2 for the reference) so McNemar has no power.
+
+What changed against the earlier published numbers (same ablation runs, old mixed reference fin_full_r2 against the clean one): no-memory was -0.072 [-0.150, -0.007] (interval excluded 0) and is now -0.070 [-0.156, +0.009], so the 'memory helps' reading is no longer detectable; no-graph -0.037 to -0.036, no-live-with-memory -0.019 to -0.018, learn pass -0.054 to -0.053 (all unchanged, still not detectable); the reference itself moved 0.25 to 0.24 (v3) and 0.42 to 0.36 (v2), and the old reference sat +0.059 above the clean one under v2, so the old v2 ablation gaps were partly sampling noise. Cost columns: the clean runs average 3.6 to 3.8 calls and about 25k tokens in per answer; fin_nomem_r2, fin_p1_r2, fin_p1_r1, fin_full_r2 and fin_full_r1 show 69k to 206k tokens in per answer, cause not determined, and are flagged not comparable (resumed or partly cached rows); fin2_nolive_clean_r2 is a replay.
