@@ -28,4 +28,17 @@ dev)
     --run f1@R2=dev_s3_f1_r2:R2 --run f1@R1=dev_s3_f1_r1:R1 \
     --run f2b@R2=dev_s3_f2b_r2:R2 --run f2b@R1=dev_s3_f2b_r1:R1 >> out/judges_v3_dev.log 2>&1
   ;;
+a4)
+  # clean reference run fin2_full_r2, the three other fin2_* runs, all older runs, m6 runs
+  $R --stem final/judges_v3/results_a4 --baseline full-clean@R2 --combine none \
+    --run full-clean@R2=fin2_full_r2:R2 --run full-old@R2=fin_full_r2:R2 \
+    --run full-prelearn@R2=fin2_full_prelearn_r2:R2 --run no-memory@R2=fin_nomem_r2:R2 \
+    --run no-graph@R2=fin_nograph_r2:R2 --run no-live-mem@R2=fin_nolive_r2:R2 \
+    --run no-live-clean@R2=fin2_nolive_clean_r2:R2 --run no-live-fresh@R2=fin2_nolive_fresh_r2:R2 \
+    --run learn-pass@R2=fin_p1_r2:R2 --run learn-pass@R1=fin_p1_r1:R1 \
+    --run full@R1=fin_full_r1:R1 --run m6-full@R2=m6_r2_full:R2 \
+    --run m6-nograph@R2=m6_r2_nograph:R2 --run m6-nolive@R2=m6_r2_nolive:R2 \
+    --run m6-nomemory@R2=m6_r2_nomemory:R2 --run m6-full@R1=m6_r1_full:R1 \
+    >> out/judges_v3_a4.log 2>&1
+  ;;
 esac

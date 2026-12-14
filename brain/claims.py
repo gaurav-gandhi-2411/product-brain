@@ -62,7 +62,7 @@ from typing import Any
 
 import yaml
 
-from brain import judge, llm, score
+from brain import judge, llm, runnotes, score
 
 CLAIMS_PATH = score.EVAL_DIR / "gold_claims.yaml"
 HASH_PATH = score.EVAL_DIR / "FROZEN_CLAIMS"
@@ -761,9 +761,11 @@ def render(
           "conflict_flagged apply to one kind each; release_stated to every question that "
           "names 0.30 or 0.31."), ""]  # fmt: skip
     L += ["## Calls and tokens per answer", "", score.cost_table(runs), "",
-          ("From out/eval/<run>/answers.jsonl and run.json, as in out/results.md. The full@R2 row "
-          "carries rows from an earlier pass, so its wall and token numbers are not comparable. "
-          "Wall times are indicative."), ""]  # fmt: skip
+          ("From out/eval/<run>/answers.jsonl and run.json, as in out/results.md. Wall times "
+          "are indicative. Comparability per run, read from the run log and answers.jsonl "
+          "(brain/runnotes.py):"), ""]  # fmt: skip
+    L += [f"- {n}" for n in runnotes.run_notes(score.OUT, [r.name for r in runs if r.usable])]
+    L += [""]
     cnt = Counter({k: v for k, v in s["unjudged_claims"].items()})
     L += [
         "## Run notes",
