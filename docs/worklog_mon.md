@@ -241,3 +241,11 @@ Inconsistency found: out/final/results_final.md says the full@R2 row carries row
 ## Correction (orchestrator)
 
 Step 3 above says 3a was kept. It was reverted at ff021f5 because dev mean claim fraction fell from 0.370 to 0.345. Main carries only 3b (`brain ask --learn`). The final eval in step 3c and 5 ran on that state. Step 3c and 5 "not done" text is superseded by the final results in out/final/results_final.md.
+
+## Step A3: triager held-out diagnosis
+
+Read-only diagnosis of the 8 held-out bugs from the stored v3 traces, scores recomputed from the stored claims against brain.db (no new runs, no live container). Full per-bug blocks in docs/triage_holdout_diagnosis.md.
+
+Root causes (primary): no relevant fact in the brain 7 (hold-02, 03, 04, 05, 06, 07, 08), live repro unavailable 1 (hold-01: UI-only bug, and the pair failed with a docker exit 125, cause not determined), entity matching miss 0. Substring checks for mcp, emoji, postgres, migration, upload, stream, memory, i18n, translat, popover, locale, pdf found 0 facts; sso/oidc 1 to 2 facts, all about public share links.
+
+Decision: dominant cause is not entity matching, so no v3.1 was built, nothing was re-run, and out/triage3_report.md is unchanged. Needed instead: brain coverage of editor input, migrations, SSO linking, deployment storage config, i18n and upload/MCP code, then new unseen bugs. The held-out 8 stay as seen once by v3.
