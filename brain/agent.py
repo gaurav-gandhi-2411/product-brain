@@ -146,6 +146,18 @@ def preclassify(question: str) -> dict[str, Any]:
     }  # fmt: skip
 
 
+_PROCEDURE = (
+    r"\b(how (do|can|should|would|could) (i|we)\b|how to\b|where (exactly )?(is|do i|can i)\b|"
+    r"what are the steps|walk me through)"
+)
+
+
+def is_procedure(question: str) -> bool:
+    """A how-do-I question. The click path lives in screenshot captions, which the planner
+    rarely searched (0 to 1 image calls on the dev procedure questions)."""
+    return bool(re.search(_PROCEDURE, question.lower()))
+
+
 # ---------------------------------------------------------------- JSON helpers ------------------
 def parse_json(text: str) -> dict[str, Any] | None:
     t = text.strip()
@@ -719,6 +731,11 @@ class Agent:
                 auto = {"route": "text", "kinds": ["ui"], "why": "auto",
                         "query": " ".join(terms(question, 10))}  # fmt: skip
                 todo += self._clean_specs([auto], allowed, ran)
+            if rnd == 1 and "image" in allowed and is_procedure(question):
+                img = {"route": "image", "why": "auto", "query": " ".join(terms(question, 10))}
+                todo += self._clean_specs([img], allowed, ran) if not any(
+                    s.get("route") == "image" for s in todo
+                ) else []  # fmt: skip
             if rnd == 1:  # round 1 spends at most one live call, the other is for `missing`
                 lives = [s for s in todo if s.get("route") == "live"]
                 todo = [s for s in todo if s.get("route") != "live"] + lives[:1]
