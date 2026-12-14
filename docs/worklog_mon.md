@@ -381,3 +381,17 @@ Question: was qwen2.5:7b dropped in step A1 only because of the filler sentences
 | llama3.1:8b | 0.775 (31/40) | 0.75 | 0.20 | 0 | 7/10 | 15/20 | 9/10 | 0.750 |
 
 Result: qwen fails the gate (0.775 < 0.85), so it is not a passing second judge and the agreement run on fin2_full_r2 was not done (no qwen_v2_agreement file). Removing the filler lifted qwen from 0.55 to 0.775 and haiku to 0.975, so the filler hurt qwen, but even on bare claim text qwen misses 6 of 20 positives and says yes to 3 of 20 negatives. The headline stays haiku plus pre-check. Calibration wall 325.3 s, 249 new lines in the llm call log (counts retries; 120 judge-item calls). Not tuned after seeing results.
+
+## Step B2/B3: entity-anchored retrieval
+
+Gate failed on dev, so the retrieval commit was reverted and step 3 (test split) was not run.
+
+Design (fixed before any run, in the module docstring of brain/anchor.py, commit 480aef0, now reverted by 374e423): deterministic entity match over config/entities.yaml (exact alias match plus token-set Jaccard >= 0.6 with at least 2 shared tokens for names of 2 or more content tokens, max 5 entities), release named in the question matched to scope, then up to 24 facts per release (subject, object, one hop) and a text search expanded with aliases (up to 10 per release), merged into the hit pool before round 1. Prompts unchanged. Option `--entity-anchor`, default off; ablation flags kept (tests/test_anchor.py, 9 tests; pytest 307 passed, ruff clean at that commit).
+
+Run: config full, dev split, R2 (20 q) and R1 (19 q), on out/eval/db_ea_dev.db, a copy of brain.db (fact count by created_by checked before the run: ingest 722, no live), no --learn, workers 3, run dirs out/eval/ea_dev_r2 and ea_dev_r1. The first pass hit the 5-hour usage limit (R2 17 of 20 answered, R1 0 of 19); the errored rows were rerun after the reset (resume) and all 39 answered, 0 errors. Scored with `brain rescore --method v3` (scripts/run_judges_v3.sh ea_dev, llama skipped, baseline m6 full dev runs, calibration unchanged). Compared with scripts/ea_compare.py, paired by question, bootstrap 2000 resamples seed 42 (out/final/judges_v3/ea_dev_compare.txt, results_ea_dev.json).
+
+Result (n=39, mean claim fraction): baseline 0.195, anchor 0.200, diff +0.005 [-0.054, +0.065], up 7 / down 8. Gate was delta > +0.067 and CI lower bound > 0: failed on both. Biggest gains q-028 +0.50, q-027 +0.40, q-047 +0.33, q-034 +0.33; biggest drops q-036 -0.33, q-041 -0.33, q-006 -0.25, q-016 -0.25 (single-question moves are about noise size, see step A4a).
+
+Cost of the anchor runs (per answer, mean over 39): 3.82 model calls, 107074 tokens in, 2074 tokens out, 50.8 s wall per answer, run wall 370.5 s for the two runs as the sum of the resumed passes. Extra evidence items added by the anchor: 34.97 on average (answers with no matched entity add 0). Baseline cost columns were not recomputed here (NOT MEASURED).
+
+Notes. No bug was fixed and nothing was tuned after seeing results; the run was not repeated. Two R2 questions failed twice with zero-usage errors right after the limit reset and succeeded on a third resume; the rescore started before that rerun finished, so it was run once more (cached) to reach n=39; the first pass at n=37 gave +0.005 [-0.055, +0.068]. Kept: scripts/ea_compare.py and the ea_dev case in run_judges_v3.sh (commit a4ca96c). Reverted: brain/anchor.py, its tests, the --entity-anchor flag. Not done: step 3 (test split, no-graph, fix and graph effects) by the stop rule.

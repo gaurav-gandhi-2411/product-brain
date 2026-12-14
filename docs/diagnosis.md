@@ -200,3 +200,7 @@ fail, and all of them got only one live investigation. The one needs_live questi
 live call did not fail (all 11 failing needs_live questions made a live call). Caveats: n is 12,
 there is one run per config with no repeats, and the claim-level judges disagree on 15 of the 36
 failures, so small shifts in the fail count are within judge noise.
+
+## Addendum: entity-anchored retrieval (step B2)
+
+Adding a deterministic entity step before planning (matched entities, their facts one hop, alias-expanded text search; on average 35 extra evidence items per answer) did not move dev claim fraction under scoring v3: 0.195 to 0.200, diff +0.005 [-0.054, +0.065], up 7 down 8, n=39. The pre-set gate (delta > +0.067 and CI lower bound > 0) failed, so the change was reverted. This does not show retrieval misses are not the bottleneck; it shows this one design, with this packer budget, did not help on 39 questions with one run each. Details in docs/worklog_mon.md, step B2/B3.
