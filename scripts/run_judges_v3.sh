@@ -38,7 +38,7 @@ a4)
     --run learn-pass@R2=fin_p1_r2:R2 --run learn-pass@R1=fin_p1_r1:R1 \
     --run full@R1=fin_full_r1:R1 --run m6-full@R2=m6_r2_full:R2 \
     --run m6-nograph@R2=m6_r2_nograph:R2 --run m6-nolive@R2=m6_r2_nolive:R2 \
-    --run m6-nomemory@R2=m6_r2_nomemory:R2 --run m6-full@R1=m6_r1_full:R1 \
+    --run m6-nomemory@R2=m6_r2_nomemory:R2 --run m6-full@R1=m6_r1_full:R1 --llama-workers 0 \
     >> out/judges_v3_a4.log 2>&1
   ;;
 esac

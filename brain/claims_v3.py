@@ -270,7 +270,15 @@ def rescore_v3(
         j: {(lab, qid, i) for (lab, qid), ps in pre.items() for i, p in enumerate(ps) if p}
         for j in need if j not in ("haiku", "qwen")
     }
-    verdicts = claims.run_claim_judges(runs, qmap, cdefs, need, workers, log, skip)
+    # llama runs after the others: qwen and llama share the one local GPU, and calling both at
+    # once makes ollama swap models on every call (about 10 s a call instead of about 1.5 s)
+    first = {j: f for j, f in need.items() if j != "llama"}
+    verdicts = claims.run_claim_judges(runs, qmap, cdefs, first, workers, log, skip)
+    if "llama" in need and (workers or {}).get("llama", 1) > 0:  # 0 workers: skip llama
+        more = claims.run_claim_judges(runs, qmap, cdefs, {"llama": need["llama"]}, workers, log,
+                                       skip)  # fmt: skip
+        for k, per in more.items():
+            verdicts[k]["llama"] = per["llama"]
     res3: dict[str, dict[str, dict[str, Any]]] = {}
     res2: dict[str, dict[str, dict[str, Any]]] = {}
     dets: dict[str, dict[str, dict[str, bool | None]]] = {}
