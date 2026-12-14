@@ -210,7 +210,7 @@ I rejected three dev changes under v2 (section 11). Rescoring the same 39 dev qu
 | fix 1 image call vs 3a | -0.028 [-0.104, +0.038] | -0.008 [-0.091, +0.064] |
 | fix 2 sub-questions vs 3a | -0.011 [-0.104, +0.077] | +0.025 [-0.051, +0.088] |
 
-Every interval includes 0 under both methods, so no dev decision was ever statistically supported. Under v3 the sign of fix 2 flips. I did not re-adopt it, and I did not rerun anything.
+Every interval includes 0 under both methods, so no dev decision was ever statistically supported. Under v3 the sign of fix 2 flips. Fix 2 stays reverted; no dev decision was statistically supported either way, and I did not rerun anything.
 
 ### Triage
 
