@@ -277,3 +277,54 @@ Text-identical answers, from answers.jsonl with scripts/noise_floor.py (answer l
 - fin2_full_r2 vs fin2_full_prelearn_r2: 1 / 0 (different db, so not a noise measure)
 
 Not done: no rescoring (claim-level scores come from `brain rescore`); scripts/noise_floor.py takes the rescore json with --a/--b run keys and has been run only for the text counts here, plus a smoke test on results_final.json (full@R2 vs no-memory@R2, not a noise measure).
+
+## Step A1: judge reliability
+
+Re-scoring of existing answers only, no agent runs. Method v3 is `brain rescore --method v3` (module brain/claims_v3.py, pre-check in brain/precheck.py); `brain rescore` without the flag is the old v2 and is unchanged (its haiku+qwen numbers are reproduced inside the v3 outputs: full@R2 0.42, dev baseline 0.370, 3a 0.345, fix 1 0.318, fix 2 0.334, as in the earlier steps). Chain: `scripts/run_judges_v3.sh calibrate | m6 | final | dev`. Outputs in out/final/judges_v3/ (results_m6, results_final, results_dev as .md and .json, calibration.json, dev_fixes.md, decompose.md); out/final/results_final.md is untouched.
+
+**Third judge.** llama3.1:8b through local ollama, same system text, same blind claim prompt, same disk cache (model name is part of the cache key; `llm.ollama_call` got an optional model argument, default unchanged).
+
+**Calibration.** eval/calibration_claims.yaml, built by scripts/build_calibration_claims.py (seed 42, from gold_claims.yaml and the question texts), sha256 c069c206b9e3dbaea28c8befc74bea8f479cb45cc7fa68cb37dd1fc2f4f52971 in eval/FROZEN_CALIB_CLAIMS, committed in 0778990 before any judge saw it. 20 positives (the claim text inside a short paragraph with two filler sentences taken from other questions' question texts) and 20 negatives (10 with one literal swapped: first HTTP status, else PUBLIC/PROTECTED/PRIVATE, else the release; 10 with an unrelated claim of another question as the answer). Transform is documented in the script docstring and per item in the yaml. Gate: accuracy >= 0.85, fixed in the module docstring before the run.
+
+| judge | accuracy | yes on 20 positives | yes on 20 negatives | unanswered |
+|---|---|---|---|---|
+| haiku | 0.925 (37/40) | 0.85 | 0.00 | 0 |
+| qwen2.5:7b | 0.550 (22/40) | 0.10 | 0.00 | 0 |
+| llama3.1:8b | 0.750 (30/40) | 0.55 | 0.05 | 0 |
+
+Passed: haiku only. Dropped from the vote: qwen2.5:7b and llama3.1:8b. Source: out/final/judges_v3/calibration.json.
+
+Caveat that matters. On the 20 positives qwen says yes only 2 times, yet on the real answers it said yes to 513 of 999 claims against haiku's 202 (out/results_claims.json, step 1). Its calibration replies read e.g. "Additional questions are asked, not addressing the claim", so the filler sentences (other questions' text) probably hurt it more than anything in real answers does. The calibration is synthetic and the filler format may be harsher than real answers; the gate was applied as fixed, I did not change the filler after seeing results and did not re-run with another format. So qwen's drop is a result of this calibration set, not a proven fact about qwen on real answers.
+
+Consequence: the remaining vote is haiku alone. There is no second judge on the real claims for the vote, so Fleiss' kappa over the passing judges is undefined (one judge). llama and qwen were still run on the real claims, for the agreement tables only.
+
+**Pre-check.** Rules in the precheck.py docstring (literals: HTTP status from a list, PUBLIC/PROTECTED/PRIVATE, release, endpoint path, setting or field name; all literals present means yes, one missing means no, negation near a literal in the claim or in the answer means unsure and goes to the judges; a claim whose only literal is a release is not pre-checked). 134 of the 276 gold claims carry a non-release literal (answer-independent count). Claims it settled on the real answers (claim-answer pairs, not unique claims): m6 350 of 723 (54 yes, 296 no), final 485 of 999 (70 yes, 415 no), dev set 372 of 759 (43 yes, 329 no). On the calibration set it covers 20 of 40 and is right on 18 of those (0.90); the 2 wrong are release swaps (cal-01, cal-06) where the question-text filler contained the other release. Against real answers it is a blunt tool: where haiku and qwen agreed with each other, the pre-check matched them 192 of 236 (m6), 247 of 313 (final), 218 of 260 (dev), i.e. 0.81, 0.79, 0.84 (derived). It says no when the literal is absent even if the answer states the fact in words ("Forbidden"), so some of its 415 and 296 no verdicts are likely misses. Not tuned after seeing results. One bug found and fixed before any real run: a status code at the end of a sentence ("gets 401.") was not recognised as a literal.
+
+**Vote.** Claims the pre-check settled: 1.0 or 0.0. Others: share of passing judges saying yes above half 1.0, below half 0.0, exactly half 0.5 (so with two passing judges a split is 0.5 as before, with one it is that judge's verdict). Answer correct at fraction >= 0.7, unchanged.
+
+**Agreement, old against new.** Judge-scored (not pre-checked) claims; Fleiss over all three judges is a diagnostic only because two of them are dropped. 0.7 bar is not reached anywhere.
+
+| set | claim pairs old (haiku-qwen, all claims) | claim, new subset: n, Fleiss all 3, haiku-qwen, haiku-llama, llama-qwen | answer old (haiku-qwen) | answer new: n, Fleiss all 3, haiku-qwen, haiku-llama, llama-qwen |
+|---|---|---|---|---|
+| m6 | 0.255 (723) | 373, 0.226, 0.242, 0.208, 0.351 | 0.161 (175) | 161, 0.144, 0.162, 0.072, 0.334 |
+| final | 0.297 (999) | 514, 0.278, 0.332, 0.244, 0.356 | 0.108 (242) | 223, 0.128, 0.136, 0.063, 0.320 |
+| dev set | 0.282 (759) | 387, 0.199, 0.270, 0.158, 0.319 | 0.135 (184) | 173, 0.151, 0.158, 0.085, 0.337 |
+
+Haiku-qwen kappa on the claims that were not pre-checked is about the same as on all claims (m6 0.242 against 0.255, final 0.332 against 0.297, dev 0.270 against 0.282): near 0.3 at claim level and 0.1 to 0.16 at answer level. Llama agrees with qwen more than with haiku. The judges disagree because they differ in strictness (qwen yes rate far above haiku's), not because a vote is missing.
+
+**Which conclusions changed** (all from the saved results, out/final/judges_v3/*.md, decompose.md):
+- Absolute level falls a lot. Final run, full R1+R2 (n=67): mean claim fraction 0.40 [0.33, 0.46] under v2 to 0.24 [0.19, 0.30] under v3, binary 0.19 [0.10, 0.28] to 0.03 [0.00, 0.07]. M6 full R1+R2: 0.36 to 0.18, binary 0.09 to 0.04. Test split final full R1+R2: 0.37 to 0.21, binary 0.18 to 0.00. Cause split (decompose.md, final, full R1+R2, fraction): v2 0.396, haiku only without pre-check 0.229, v3 0.242. So the drop is almost all from dropping qwen, which was the lenient judge; the pre-check on net moves it +0.013 there. The headline accuracy under the old method was inflated by qwen if haiku is the better judge, and that rests on a 40-pair synthetic calibration with n=1 judge left. Treat 0.24 as a floor-ish estimate under one strict judge, not as a measured truth.
+- Ablation direction on the final set is the same as before on mean claim fraction: full@R2 0.25 against no-memory 0.17, no-graph 0.21, no-live 0.23, learn-pass 0.19 (v2: 0.42, 0.37, 0.36, 0.36, 0.35). McNemar on the binary label, which sits at the floor under v3 (0 to 3 answers of 36 correct), is p = 1.000, 0.500, 0.500, 1.000 for no-memory, no-graph, no-live, learn-pass (v2: 0.625, 0.250, 1.000, 0.219). No ablation effect is detectable under either method; v3 does not rescue one. Not paired CIs on the fraction; differences are of means.
+- Dev-fix revert decisions (out/final/judges_v3/dev_fixes.md, 39 dev questions, paired per question, bootstrap CI 2000 resamples seed 42):
+
+| change vs | v2 before to after, diff [CI], up/down | v3 before to after, diff [CI], up/down | revert survives |
+|---|---|---|---|
+| 3a vs baseline (m6 dev) | 0.370 to 0.345, -0.025 [-0.093, +0.041], 11/13 | 0.195 to 0.158, -0.038 [-0.113, +0.044], 5/11 | yes in sign, CI spans 0 |
+| fix 1 vs 3a | 0.345 to 0.318, -0.028 [-0.104, +0.038], 7/8 | 0.158 to 0.150, -0.008 [-0.091, +0.064], 6/4 | yes in sign, effect about zero |
+| fix 2 vs 3a | 0.345 to 0.334, -0.011 [-0.104, +0.077], 12/13 | 0.158 to 0.183, +0.025 [-0.051, +0.088], 9/4 | sign flips, CI spans 0 |
+
+The v2 column reproduces the figures of step 3 exactly (0.370, 0.345, 0.318, 0.334). No interval excludes zero under either method, so no dev decision was ever supported by this data; under v3 the fix 2 revert would have gone the other way on the point estimate. I did not act on it (no code change, nothing re-run); it is a decision for you. Note dev baseline is the m6 full runs, scored with the same calibrated judge as the variants.
+
+**Cost.** Wall: calibration 345.9 s (`time`, real 5m45.9s), rescoring m6 869.9 s, final 1156.7 s, dev 577.9 s (sum 2604.5 s, derived), llama about 1.5 s per call. Fresh llama calls 989 (grep of cached=false in .cache/llm_log.jsonl), of which 40 calibration, 4 for a check of replies, the rest (945, derived) on real claims. Fresh qwen calls since the start: 40 (all calibration, so every real-claim qwen verdict came from the cache). Haiku: 40 fresh calibration calls expected; the log also holds a concurrent agent's calls, so the haiku count is not separable and not measured. No usage-limit errors.
+
+Not done / limits: calibration is one 40-pair synthetic set with one seed; no second filler format; only haiku remains in the vote; the pre-check is untuned and its no-verdicts are unaudited by hand. ruff check on brain and tests is clean; `ruff check` over the whole repo reports 5 existing errors in scripts/diagnose_dev.py, export_public_db.py and token_probe.py that this step did not touch. pytest -q: 292 passed.
