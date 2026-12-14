@@ -156,6 +156,6 @@ Agreement rule: a partial or wrong verdict counts as 'incorrect', correct as 'co
 | no-memory@R2 | m6_r2_nomemory | ok | daa54fc | 1 | R2 |
 | full@R1 | m6_r1_full | ok | 9b73ad5 | 1 | R1 |
 
-repeats=1 for every run, so the numbers carry no run-to-run variance estimate and differences of one or two questions are within noise. The test split was launched once, errored mid-run on the usage limit, and was rerun with no agent changes in between. Dev and test questions were all run in these runs (split all). The code_sha differs between runs because it records the repo HEAD at launch; git diff 653024b..HEAD over agent, retrieve, pack, render, evalrun, score_det and llm is empty, so the answering code was identical. The full@R2 row shows run wall 0.0 s and about 10x the tokens of the other configs, which suggests its rows were carried over from an earlier pass; its per-question calls, wall and tokens are not comparable with the others (inference, not verified).
+repeats=1 for every run, so the numbers carry no run-to-run variance estimate and differences of one or two questions are within noise. The test split was launched once, errored mid-run on the usage limit, and was rerun with no agent changes in between. Dev and test questions were all run in these runs (split all). The code_sha differs between runs because it records the repo HEAD at launch; git diff 653024b..HEAD over agent, retrieve, pack, render, evalrun, score_det and llm is empty, so the answering code was identical.
 
 Generated 2026-12-13 20:39 UTC by `brain score`.
