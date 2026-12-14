@@ -175,6 +175,9 @@ def main(argv: list[str] | None = None) -> None:
     tr.add_argument("--v2", action="store_true",
                     help="doc reserve plus live reproduction, on a temp copy of the db")  # fmt: skip
     tr.add_argument("--only", nargs="*", default=None, help="bug ids, for a partial v2 run")
+    tr.add_argument("--v3", action="store_true", help="deterministic rules over brain facts")
+    tr.add_argument("--set", default="dev", choices=["dev", "holdout"],
+                    help="v3 only: dev is eval/bugs.json, holdout is run once")  # fmt: skip
     co = sub.add_parser("correct", help="replace a wrong fact with a correction")
     co.add_argument("target", help="fact:<id>, or words that find the fact")
     co.add_argument("correction", help="what is true instead")
@@ -210,6 +213,15 @@ def main(argv: list[str] | None = None) -> None:
         from brain import triage
         from brain.redact import mask
 
+        if args.v3:
+            from brain import triage3
+
+            res = triage3.run_set(args.set, src_db=args.db, model=args.model, only=args.only)
+            print(mask(f"v3 {args.set} accuracy {res['metrics']['accuracy']} "
+                       f"n={res['metrics']['n']} run {res['run']}"))  # fmt: skip
+            if not args.only:
+                print(triage3.write_report())
+            return
         if args.v2:
             from brain import triage2
 
