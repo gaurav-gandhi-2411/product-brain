@@ -1,0 +1,2943 @@
+{
+ "dev_seen": {
+  "metrics": {
+   "n": 21,
+   "correct": 10,
+   "accuracy": 0.476,
+   "per_label": {
+    "duplicate": {
+     "tp": 0,
+     "predicted": 0,
+     "reference": 3,
+     "precision": null,
+     "recall": 0.0
+    },
+    "regression": {
+     "tp": 0,
+     "predicted": 2,
+     "reference": 3,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "expected": {
+     "tp": 0,
+     "predicted": 1,
+     "reference": 4,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "bug_not_regression": {
+     "tp": 10,
+     "predicted": 18,
+     "reference": 11,
+     "precision": 0.556,
+     "recall": 0.909
+    }
+   },
+   "majority_label": "bug_not_regression",
+   "majority_correct": 11,
+   "majority_baseline": 0.524
+  },
+  "run": {
+   "llm_calls": 183,
+   "live_investigations": 30,
+   "live_pairs": 15,
+   "tokens_in": 320163,
+   "tokens_out": 52780,
+   "cached": 77,
+   "model": "sonnet",
+   "wall_s": 753.1,
+   "set": "dev",
+   "n": 21
+  },
+  "rows": [
+   {
+    "id": "bug-01",
+    "issue_number": 6131,
+    "url": "https://github.com/usememos/memos/issues/6131",
+    "title": "Public shares do not work for me",
+    "reference": "expected",
+    "predicted": "regression",
+    "rule": "regression_live",
+    "fact_ids": [
+     782,
+     787
+    ],
+    "why": "endpoint answered status 200 at R1 and not at R2",
+    "claim": {
+     "subject": "public memo share link",
+     "predicate": "access without login",
+     "expected": "Public notes can be opened via the shared link by unauthenticated clients.",
+     "actual": "Opening the public note link in a private window redirects to the login page.",
+     "keywords": [
+      "public memo",
+      "visibility",
+      "share link",
+      "memo detail",
+      "unauthenticated access",
+      "login redirect"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 200,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": {
+      "fact_ids": [
+       782,
+       787
+      ],
+      "why": "endpoint answered status 200 at R1 and not at R2"
+     },
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 11,
+     "error": null,
+     "goal": "As alice, create a memo with Public visibility, then open its memo page URL (/m/<memo-id>) in a fresh headless browser session that is not signed in and note whether the page shows the memo or redirects to the login page. Last, send GET /api/v1/memos/{id} as guest for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 10,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 16288,
+     "tokens_out": 1485,
+     "cached": 2,
+     "wall_s": 53.6
+    }
+   },
+   {
+    "id": "bug-02",
+    "issue_number": 6140,
+    "url": "https://github.com/usememos/memos/issues/6140",
+    "title": "Public notes require authentication after enabling OIDC SSO",
+    "reference": "duplicate",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "public shared memo access",
+     "predicate": "anonymous access to public memos when OIDC SSO is enabled",
+     "expected": "Public/shared notes remain accessible anonymously after enabling OIDC SSO.",
+     "actual": "Public/shared note links redirect to login and require authentication after enabling OIDC.",
+     "keywords": [
+      "public memo",
+      "shared memo",
+      "anonymous access",
+      "OIDC",
+      "SSO",
+      "visibility"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 200,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Create a public memo as alice, then open its shared link as a signed-out visitor in the headless browser and check whether the memo is shown or the page redirects to login after an OIDC identity provider is configured in admin settings."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 2823,
+     "tokens_out": 403,
+     "cached": 2,
+     "wall_s": 0.1
+    }
+   },
+   {
+    "id": "bug-03",
+    "issue_number": 6128,
+    "url": "https://github.com/usememos/memos/issues/6128",
+    "title": "Shared memo: inline image thumbnail returns 401 for anonymous viewers (missing share_token), download link for same file works fine",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Shared memo image attachment",
+     "predicate": "anonymous access to inline image via share link",
+     "expected": "The image attachment should render for anonymous viewers of a shared memo, like the PDF attachment does.",
+     "actual": "The image thumbnail request returns 401 for anonymous viewers because it lacks the share_token, while the PDF download works.",
+     "keywords": [
+      "share link",
+      "memo_share",
+      "share_token",
+      "attachment",
+      "image thumbnail",
+      "anonymous"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 13,
+     "error": null,
+     "goal": "As alice, create a PRIVATE memo with an attached PNG image and a PDF file, create a share link for it, then open the share URL as a signed-out guest in a headless browser and check the HTTP status of the image attachment request versus the PDF attachment request on the shared page."
+    },
+    "counters": {
+     "llm_calls": 10,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 16289,
+     "tokens_out": 3967,
+     "cached": 2,
+     "wall_s": 70.8
+    }
+   },
+   {
+    "id": "bug-04",
+    "issue_number": 6268,
+    "url": "https://github.com/usememos/memos/issues/6268",
+    "title": "S3 key expired, no way to update presigned url manually",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "S3 presigned URL refresh for memo attachments",
+     "predicate": "manual refresh of expiring presigned URLs",
+     "expected": "Users can manually trigger an update of memos' S3 presigned URLs, e.g. via a button.",
+     "actual": "Presigned URLs are refreshed only automatically, starting about 4 days before expiration, with no manual trigger.",
+     "keywords": [
+      "presigned url",
+      "S3",
+      "attachment",
+      "expiration",
+      "storage",
+      "memo"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Open the storage settings and a memo with an S3-stored attachment and look for a control that manually refreshes the attachment's presigned URL."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 2307,
+     "tokens_out": 241,
+     "cached": 2,
+     "wall_s": 0.1
+    }
+   },
+   {
+    "id": "bug-05",
+    "issue_number": 6366,
+    "url": "https://github.com/usememos/memos/issues/6366",
+    "title": "Space User in Web UI cannot see all space memos that have visiblity space",
+    "reference": "expected",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Space memo visibility in Web UI",
+     "predicate": "listing memos with space visibility for non-creator space members",
+     "expected": "A space member sees all memos in the space that have space visibility, not only their own.",
+     "actual": "The Web UI home page filters by creator, so a second space user only sees the creator's own messages.",
+     "keywords": [
+      "space",
+      "memo",
+      "visibility",
+      "useMemoFilters",
+      "creator filter",
+      "ListMemos"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos",
+      "expected_status": 200,
+      "actor": "bob"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 16,
+     "error": null,
+     "goal": "As alice, create a space, invite bob, have bob accept, and post a memo in that space with space visibility; then, signed in as bob, open the space's memo list in the web UI and compare the memos shown with what the REST API returns for that space. Last, send GET /api/v1/memos as bob for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 13,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 22523,
+     "tokens_out": 6625,
+     "cached": 3,
+     "wall_s": 79.0
+    }
+   },
+   {
+    "id": "bug-06",
+    "issue_number": 6489,
+    "url": "https://github.com/usememos/memos/issues/6489",
+    "title": "GetInstanceProfile exposes the admin's username to unauthenticated visitors, even in Private access mode",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "GetInstanceProfile admin field",
+     "predicate": "hides admin username from anonymous callers",
+     "expected": "The instance profile should not expose the admin's username to unauthenticated visitors.",
+     "actual": "GET /api/v1/instance/profile returns the full admin user object, including the username, to anonymous callers.",
+     "keywords": [
+      "instance profile",
+      "GetInstanceProfile",
+      "admin",
+      "username",
+      "public ACL allowlist",
+      "private access mode"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 7,
+     "error": null,
+     "goal": "Without signing in, send a GET request to /api/v1/instance/profile on the running app and inspect the response body for the admin user's username field."
+    },
+    "counters": {
+     "llm_calls": 6,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 8297,
+     "tokens_out": 1134,
+     "cached": 4,
+     "wall_s": 16.5
+    }
+   },
+   {
+    "id": "bug-07",
+    "issue_number": 6573,
+    "url": "https://github.com/usememos/memos/issues/6573",
+    "title": "Attachments with EXTERNAL storage type render as blank thumbnails (file route returns 200 with empty body)",
+    "reference": "bug_not_regression",
+    "predicted": "expected",
+    "rule": "expected",
+    "fact_ids": [
+     389,
+     390
+    ],
+    "why": "a documented or stated-intent fact matches the reported behaviour",
+    "claim": {
+     "subject": "EXTERNAL attachment file route",
+     "predicate": "serving file content for EXTERNAL storage attachments",
+     "expected": "Inline thumbnails of EXTERNAL attachments should render, via the external URL or a server-generated or proxied thumbnail.",
+     "actual": "The file route returns HTTP 200 with an empty body (Content-Length 0), so thumbnails render blank.",
+     "keywords": [
+      "attachment",
+      "EXTERNAL",
+      "storage_type",
+      "file route",
+      "externalLink",
+      "thumbnail"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       389,
+       390
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 12,
+     "error": null,
+     "goal": "As a signed-in user, create an attachment through the REST API with an externalLink pointing to an image URL (so it is stored with EXTERNAL storage type), attach it to a memo, then request that attachment's file route (/file/attachments/{uid}/{filename}) and open the memo page in the headless browse"
+    },
+    "counters": {
+     "llm_calls": 16,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 27984,
+     "tokens_out": 8355,
+     "cached": 6,
+     "wall_s": 84.7
+    }
+   },
+   {
+    "id": "bug-08",
+    "issue_number": 6575,
+    "url": "https://github.com/usememos/memos/issues/6575",
+    "title": "Share link's copy button throws and copies nothing over plain HTTP (navigator.clipboard is undefined)",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Share link copy button",
+     "predicate": "copies link to clipboard over plain HTTP",
+     "expected": "Clicking the copy button of a share link copies the link and shows confirmation even over plain HTTP.",
+     "actual": "Nothing is copied, no check mark or message appears, and an unhandled TypeError is thrown because navigator.clipboard is undefined.",
+     "keywords": [
+      "share link",
+      "copy button",
+      "clipboard",
+      "navigator.clipboard",
+      "writeText",
+      "insecure context"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 15,
+     "error": null,
+     "goal": "Open the app in a headless browser over plain HTTP using a non-localhost address (such as the host's LAN IP or container hostname), sign in as alice, create a memo, open Share then Manage share links, click Create new link, click the new link's copy button, and look at the browser console for errors"
+    },
+    "counters": {
+     "llm_calls": 12,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 21426,
+     "tokens_out": 2654,
+     "cached": 2,
+     "wall_s": 63.7
+    }
+   },
+   {
+    "id": "bug-09",
+    "issue_number": 6605,
+    "url": "https://github.com/usememos/memos/issues/6605",
+    "title": "All spaces dropdown overflows and overlaps sidebar labels with 8 or more spaces",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "All spaces dropdown in sidebar menu",
+     "predicate": "keeps Space items inside popup and scrolls on overflow",
+     "expected": "All Space items stay inside the dropdown, which scrolls when the list exceeds available height so every Space is visible and selectable.",
+     "actual": "From the eighth Space onward, rows extend outside the popup and overlap the left sidebar labels.",
+     "keywords": [
+      "Space switcher",
+      "All spaces",
+      "dropdown",
+      "SpaceSwitcher",
+      "sidebar",
+      "overflow"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 15,
+     "error": null,
+     "goal": "As alice, create eight or more Spaces through the REST API, sign in to the web UI at a desktop viewport width, open the top-left sidebar menu, expand the \"All spaces\" dropdown under Spaces, and look at how the eighth and later Space rows are positioned relative to the dropdown popup and the sidebar "
+    },
+    "counters": {
+     "llm_calls": 16,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 28619,
+     "tokens_out": 3258,
+     "cached": 10,
+     "wall_s": 31.7
+    }
+   },
+   {
+    "id": "bug-10",
+    "issue_number": 6736,
+    "url": "https://github.com/usememos/memos/issues/6736",
+    "title": "Pinned memos are only for logged-in users.",
+    "reference": "expected",
+    "predicted": "regression",
+    "rule": "regression_live",
+    "fact_ids": [
+     871,
+     878
+    ],
+    "why": "endpoint answered status 200 at R1 and not at R2",
+    "claim": {
+     "subject": "Pinned memos visibility",
+     "predicate": "pin shown to logged-out users",
+     "expected": "A pinned memo should appear as pinned for users who are not logged in.",
+     "actual": "The pin only applies to the logged-in user, and after logout there is no pinned memo.",
+     "keywords": [
+      "pinned",
+      "memo",
+      "pin",
+      "visibility",
+      "logged out",
+      "guest"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos",
+      "expected_status": 200,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": {
+      "fact_ids": [
+       871,
+       878
+      ],
+      "why": "endpoint answered status 200 at R1 and not at R2"
+     },
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 15,
+     "error": null,
+     "goal": "As alice, create a memo with public visibility and pin it, then view the home page and the memo list (including via the API list memos call) as a guest who is not signed in and check whether the pinned memo appears as pinned. Last, send GET /api/v1/memos as guest for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 12,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 22758,
+     "tokens_out": 2361,
+     "cached": 3,
+     "wall_s": 51.7
+    }
+   },
+   {
+    "id": "bug-11",
+    "issue_number": 6503,
+    "url": "https://github.com/usememos/memos/issues/6503",
+    "title": "REST API auth errors are sent as `text/plain`, so JSON clients can't read them",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "REST gateway auth middleware error response",
+     "predicate": "Content-Type header on 401 auth errors",
+     "expected": "A 401 from the auth middleware has Content-Type application/json with the same body shape as other gateway errors.",
+     "actual": "A 401 from the auth middleware has Content-Type text/plain; charset=utf-8 with a JSON body.",
+     "keywords": [
+      "auth middleware",
+      "Content-Type",
+      "writeGatewayStatusError",
+      "REST gateway",
+      "401",
+      "application/json"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expected_status": 401,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 5,
+     "error": null,
+     "goal": "Send an unauthenticated GET request to /api/v1/auth/me (and another with an invalid 'Authorization: Bearer' token) and inspect the HTTP status code, the Content-Type response header, and the body of the error response. Last, send GET /api/v1/auth/me as guest for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 6,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 8615,
+     "tokens_out": 1481,
+     "cached": 4,
+     "wall_s": 16.9
+    }
+   },
+   {
+    "id": "bug-12",
+    "issue_number": 6458,
+    "url": "https://github.com/usememos/memos/issues/6458",
+    "title": "PAT: unexpected store errors silently become 401 \u2014 no log, resolveBearer contract mismatch",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "PAT bearer authentication store errors",
+     "predicate": "handling of unexpected store errors during PAT resolution",
+     "expected": "Unexpected store errors during PAT resolution should be returned as errors (and logged) rather than being treated as a plain authentication failure.",
+     "actual": "resolveBearer swallows the error, returns a bare 401 'authentication required', and logs nothing, making data-layer failures indistinguishable from wrong credentials.",
+     "keywords": [
+      "resolveBearer",
+      "AuthenticateByPAT",
+      "personal access token",
+      "PAT",
+      "Authenticator",
+      "GetUserByPATHash"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "As alice, create a personal access token, then use it as a bearer token against an authenticated REST endpoint and look at the response status and the server log when the stored token record is unreadable."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3263,
+     "tokens_out": 400,
+     "cached": 2,
+     "wall_s": 0.0
+    }
+   },
+   {
+    "id": "bug-13",
+    "issue_number": 6419,
+    "url": "https://github.com/usememos/memos/issues/6419",
+    "title": "Regression in the way delete memo works",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "memo deletion with comments",
+     "predicate": "deleting a parent memo also deletes its child comments",
+     "expected": "Deleting a memo also deletes all of its child comments.",
+     "actual": "The comments are unparented and appear as top-level memos on the commenter's timeline.",
+     "keywords": [
+      "memo",
+      "delete",
+      "comment",
+      "cascade",
+      "parent",
+      "timeline"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 404,
+      "actor": "alice"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 16,
+     "error": null,
+     "goal": "As alice, create a memo, add a comment to it, delete the parent memo, then list alice's memos on the main timeline (via the API or the home page) and look at whether the comment memo still exists and appears as a top-level memo. Last, send GET /api/v1/memos/{id} as alice for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 14,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 28557,
+     "tokens_out": 2490,
+     "cached": 3,
+     "wall_s": 52.4
+    }
+   },
+   {
+    "id": "bug-14",
+    "issue_number": 6399,
+    "url": "https://github.com/usememos/memos/issues/6399",
+    "title": "YouTube links do not generate link previews in v0.31.0",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "YouTube link preview",
+     "predicate": "generates a preview card for YouTube URLs",
+     "expected": "YouTube links should generate a preview card with the video title and thumbnail.",
+     "actual": "Only the plain link is displayed and no preview card is generated for YouTube links.",
+     "keywords": [
+      "link preview",
+      "YouTube",
+      "thumbnail",
+      "link metadata",
+      "memo",
+      "youtube.com/watch"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "As a signed-in user, create a memo containing the YouTube watch URL https://www.youtube.com/watch?v=iFmphiZhIKA and look at whether a link preview card with the video title and thumbnail is shown for it."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3005,
+     "tokens_out": 550,
+     "cached": 2,
+     "wall_s": 0.1
+    }
+   },
+   {
+    "id": "bug-15",
+    "issue_number": 6603,
+    "url": "https://github.com/usememos/memos/issues/6603",
+    "title": "26.11.1 release still fails the 26.11 MySQL/MariaDB migration with `Unknown column 'IS_VISIBLE'` \u2014 the fix is merged but not in any tagged release",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "MySQL/MariaDB 26.11 schema migration",
+     "predicate": "completes during startup upgrade",
+     "expected": "The 26.11.1 release should complete the 26.11 migration on MariaDB and start serving HTTP.",
+     "actual": "The migration fails with error 1054 Unknown column 'IS_VISIBLE' and Memos exits during startup.",
+     "keywords": [
+      "migration",
+      "MariaDB",
+      "information_schema.STATISTICS",
+      "IS_VISIBLE",
+      "26.11",
+      "startup"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Start the released Memos image against a MariaDB 11.4 database at schema version 26.10.1 and check whether the 26.11 migration completes or the process exits with an error on startup."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3327,
+     "tokens_out": 271,
+     "cached": 2,
+     "wall_s": 0.1
+    }
+   },
+   {
+    "id": "bug-16",
+    "issue_number": 6518,
+    "url": "https://github.com/usememos/memos/issues/6518",
+    "title": "Unable to Rename tags",
+    "reference": "duplicate",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "tag rename and delete menu",
+     "predicate": "shows a menu on hover over the tag",
+     "expected": "Hovering over a tag icon shows a menu allowing the tag to be deleted or renamed.",
+     "actual": "Nothing appears when hovering over the tag icon, so tags cannot be renamed.",
+     "keywords": [
+      "tag",
+      "rename tag",
+      "delete tag",
+      "tag menu",
+      "sidebar"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 9,
+     "error": null,
+     "goal": "Sign in as alice, create a memo containing a tag (e.g. #test), then open the page that lists tags (sidebar tag list) and hover over a tag's icon to see whether a menu with rename and delete options appears."
+    },
+    "counters": {
+     "llm_calls": 11,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 17466,
+     "tokens_out": 1838,
+     "cached": 7,
+     "wall_s": 37.2
+    }
+   },
+   {
+    "id": "bug-17",
+    "issue_number": 6712,
+    "url": "https://github.com/usememos/memos/issues/6712",
+    "title": "SSO OAuth2 requests cannot set User-Agent, breaking providers that reject the default Go UA",
+    "reference": "duplicate",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "OAuth2 identity provider outbound requests",
+     "predicate": "User-Agent header sent on token and userinfo requests",
+     "expected": "The identity provider settings should allow configuring a User-Agent or custom headers, or Memos should send a descriptive default User-Agent instead of the Go default.",
+     "actual": "Both outbound OAuth2 requests use Go's default Go-http-client/1.1 User-Agent, so providers like Bangumi reject the userinfo request with HTTP 403 and SSO sign-in fails.",
+     "keywords": [
+      "OAuth2",
+      "identity provider",
+      "User-Agent",
+      "SSO",
+      "userinfo",
+      "custom headers"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "As admin, create an OAuth2 identity provider in Settings > SSO whose userinfo endpoint is a server that rejects Go's default User-Agent, attempt SSO sign-in, and look at the User-Agent on the token and userinfo requests and at whether the provider form has any field for setting it."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3191,
+     "tokens_out": 685,
+     "cached": 2,
+     "wall_s": 0.1
+    }
+   },
+   {
+    "id": "bug-18",
+    "issue_number": 6515,
+    "url": "https://github.com/usememos/memos/issues/6515",
+    "title": "bug: unable to open PDFs (26.10.0)",
+    "reference": "expected",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "PDF attachment opening",
+     "predicate": "PDF renders in new browser tab",
+     "expected": "Clicking a PDF attachment opens it in a new tab and it displays.",
+     "actual": "The PDF opens in a new tab, but Chrome cannot render it.",
+     "keywords": [
+      "PDF",
+      "attachment",
+      "new tab",
+      "preview",
+      "blob",
+      "content-type"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 18,
+     "error": null,
+     "goal": "As alice, create a memo with a small PDF file attached via the REST API, then open the PDF attachment's file URL (the one the memo's attachment link opens in a new tab) and inspect the response headers and whether the PDF renders in the browser tab."
+    },
+    "counters": {
+     "llm_calls": 15,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 30264,
+     "tokens_out": 6449,
+     "cached": 6,
+     "wall_s": 72.5
+    }
+   },
+   {
+    "id": "bug-19",
+    "issue_number": 6495,
+    "url": "https://github.com/usememos/memos/issues/6495",
+    "title": "MCP OAuth discovery well-known endpoints return HTML 200 instead of 404 (v0.31.0)",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "OAuth protected resource metadata well-known endpoint",
+     "predicate": "response status for unsupported OAuth discovery path",
+     "expected": "The server responds HTTP 404 for /.well-known/oauth-protected-resource paths when OAuth is not supported (or returns valid metadata).",
+     "actual": "The server returns HTTP 200 with the SPA HTML page (text/html) for these paths.",
+     "keywords": [
+      "oauth-protected-resource",
+      ".well-known",
+      "MCP",
+      "OAuth discovery",
+      "SPA fallback",
+      "Personal Access Token"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/.well-known/oauth-protected-resource/mcp",
+      "expected_status": 404,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 6,
+     "error": null,
+     "goal": "Send unauthenticated HTTP GET requests to /.well-known/oauth-protected-resource/mcp and /.well-known/oauth-protected-resource on the Memos server and look at the response status code and Content-Type header (and whether the body is the SPA HTML page). Last, send GET /.well-known/oauth-protected-resource/mcp as guest for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 8,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 13599,
+     "tokens_out": 1621,
+     "cached": 5,
+     "wall_s": 20.5
+    }
+   },
+   {
+    "id": "bug-20",
+    "issue_number": 6720,
+    "url": "https://github.com/usememos/memos/issues/6720",
+    "title": "memo export failed",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "memo export",
+     "predicate": "exporting all memos to a zip file",
+     "expected": "Clicking Export creates a zip file containing all of the user's memos.",
+     "actual": "Export fails with 'Failed to export memos' because an attachment with type 'image/*' is rejected as not a media type.",
+     "keywords": [
+      "memo export",
+      "ExportMemos",
+      "attachment",
+      "media type",
+      "zip",
+      "validateMemo"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 11,
+     "error": null,
+     "goal": "As alice, create an attachment with the MIME type \"image/*\" via the REST API, create a memo that references that attachment, then call the memo export endpoint for her own memos and look at whether the zip downloads or the request returns a \"Failed to export memos\" error."
+    },
+    "counters": {
+     "llm_calls": 10,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 17846,
+     "tokens_out": 3259,
+     "cached": 4,
+     "wall_s": 44.8
+    }
+   },
+   {
+    "id": "bug-21",
+    "issue_number": 6434,
+    "url": "https://github.com/usememos/memos/issues/6434",
+    "title": "New memos all get the same createTime while a date filter is active",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Memo createTime with active displayTime filter",
+     "predicate": "time of day applied to new memo createTime",
+     "expected": "The selected filter date is used but the time of day is the current time at save, so memos order naturally within the day.",
+     "actual": "Every memo created while the filter is active gets the same createTime, the moment the filter was applied.",
+     "keywords": [
+      "createTime",
+      "displayTime",
+      "date filter",
+      "memo composer",
+      "create_time"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 14,
+     "error": null,
+     "goal": "Sign in as alice, open the Home page with the URL /?filter=displayTime:<today's date> so the composer shows a timestamp, save a memo, wait about a minute, save a second memo, then compare the createTime values of both memos via the memos API or page and against the composer's displayed timestamp."
+    },
+    "counters": {
+     "llm_calls": 12,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 21716,
+     "tokens_out": 3253,
+     "cached": 4,
+     "wall_s": 56.9
+    }
+   }
+  ]
+ },
+ "dev_first_pass": {
+  "metrics": {
+   "n": 21,
+   "correct": 2,
+   "accuracy": 0.095,
+   "per_label": {
+    "duplicate": {
+     "tp": 0,
+     "predicted": 0,
+     "reference": 3,
+     "precision": null,
+     "recall": 0.0
+    },
+    "regression": {
+     "tp": 0,
+     "predicted": 9,
+     "reference": 3,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "expected": {
+     "tp": 0,
+     "predicted": 5,
+     "reference": 4,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    "bug_not_regression": {
+     "tp": 2,
+     "predicted": 7,
+     "reference": 11,
+     "precision": 0.286,
+     "recall": 0.182
+    }
+   },
+   "majority_label": "bug_not_regression",
+   "majority_correct": 11,
+   "majority_baseline": 0.524
+  },
+  "run": {
+   "llm_calls": 133,
+   "live_investigations": 20,
+   "live_pairs": 10,
+   "tokens_in": 233782,
+   "tokens_out": 32672,
+   "cached": 33,
+   "model": "sonnet",
+   "wall_s": 614.4,
+   "set": "dev",
+   "n": 21
+  },
+  "rows": [
+   {
+    "id": "bug-01",
+    "issue_number": 6131,
+    "url": "https://github.com/usememos/memos/issues/6131",
+    "title": "Public shares do not work for me",
+    "reference": "expected",
+    "predicted": "regression",
+    "rule": "regression_static",
+    "fact_ids": [
+     93,
+     94,
+     357,
+     385
+    ],
+    "why": "fact retired at R1 states the expected behaviour",
+    "claim": {
+     "subject": "public memo share link",
+     "predicate": "access without login",
+     "expected": "Public notes can be opened via the shared link by unauthenticated clients.",
+     "actual": "Opening the public note link in a private window redirects to the login page.",
+     "keywords": [
+      "public memo",
+      "visibility",
+      "share link",
+      "memo detail",
+      "unauthenticated access",
+      "login redirect"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 200,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": {
+      "fact_ids": [
+       93,
+       94,
+       357,
+       385
+      ],
+      "why": "fact retired at R1 states the expected behaviour"
+     },
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       247,
+       410,
+       415,
+       541,
+       549
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": false,
+     "reproducible": null,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": null
+    },
+    "counters": {
+     "llm_calls": 1,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 1177,
+     "tokens_out": 169,
+     "cached": 0,
+     "wall_s": 4.0
+    }
+   },
+   {
+    "id": "bug-02",
+    "issue_number": 6140,
+    "url": "https://github.com/usememos/memos/issues/6140",
+    "title": "Public notes require authentication after enabling OIDC SSO",
+    "reference": "duplicate",
+    "predicted": "expected",
+    "rule": "expected",
+    "fact_ids": [
+     507
+    ],
+    "why": "a documented or stated-intent fact matches the reported behaviour",
+    "claim": {
+     "subject": "public shared memo access",
+     "predicate": "anonymous access to public memos when OIDC SSO is enabled",
+     "expected": "Public/shared notes remain accessible anonymously after enabling OIDC SSO.",
+     "actual": "Public/shared note links redirect to login and require authentication after enabling OIDC.",
+     "keywords": [
+      "public memo",
+      "shared memo",
+      "anonymous access",
+      "OIDC",
+      "SSO",
+      "visibility"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 200,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       507
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Create a public memo as alice, then open its shared link as a signed-out visitor in the headless browser and check whether the memo is shown or the page redirects to login after an OIDC identity provider is configured in admin settings."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 2823,
+     "tokens_out": 403,
+     "cached": 0,
+     "wall_s": 8.0
+    }
+   },
+   {
+    "id": "bug-03",
+    "issue_number": 6128,
+    "url": "https://github.com/usememos/memos/issues/6128",
+    "title": "Shared memo: inline image thumbnail returns 401 for anonymous viewers (missing share_token), download link for same file works fine",
+    "reference": "bug_not_regression",
+    "predicted": "regression",
+    "rule": "regression_static",
+    "fact_ids": [
+     159,
+     166,
+     169,
+     385
+    ],
+    "why": "fact retired at R1 states the expected behaviour",
+    "claim": {
+     "subject": "Shared memo image attachment",
+     "predicate": "anonymous access to inline image via share link",
+     "expected": "The image attachment should render for anonymous viewers of a shared memo, like the PDF attachment does.",
+     "actual": "The image thumbnail request returns 401 for anonymous viewers because it lacks the share_token, while the PDF download works.",
+     "keywords": [
+      "share link",
+      "memo_share",
+      "share_token",
+      "attachment",
+      "image thumbnail",
+      "anonymous"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": {
+      "fact_ids": [
+       159,
+       166,
+       169,
+       385
+      ],
+      "why": "fact retired at R1 states the expected behaviour"
+     },
+     "regression_live": null,
+     "expected": null,
+     "duplicate": {
+      "fact_ids": [
+       765
+      ],
+      "why": "another issue's reported_issue fact matches the claim"
+     }
+    },
+    "live": {
+     "gated": false,
+     "reproducible": null,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": null
+    },
+    "counters": {
+     "llm_calls": 1,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 1428,
+     "tokens_out": 458,
+     "cached": 0,
+     "wall_s": 6.2
+    }
+   },
+   {
+    "id": "bug-04",
+    "issue_number": 6268,
+    "url": "https://github.com/usememos/memos/issues/6268",
+    "title": "S3 key expired, no way to update presigned url manually",
+    "reference": "bug_not_regression",
+    "predicted": "expected",
+    "rule": "expected",
+    "fact_ids": [
+     774
+    ],
+    "why": "a documented or stated-intent fact matches the reported behaviour",
+    "claim": {
+     "subject": "S3 presigned URL refresh for memo attachments",
+     "predicate": "manual refresh of expiring presigned URLs",
+     "expected": "Users can manually trigger an update of memos' S3 presigned URLs, e.g. via a button.",
+     "actual": "Presigned URLs are refreshed only automatically, starting about 4 days before expiration, with no manual trigger.",
+     "keywords": [
+      "presigned url",
+      "S3",
+      "attachment",
+      "expiration",
+      "storage",
+      "memo"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       774
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Open the storage settings and a memo with an S3-stored attachment and look for a control that manually refreshes the attachment's presigned URL."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 2307,
+     "tokens_out": 241,
+     "cached": 0,
+     "wall_s": 10.6
+    }
+   },
+   {
+    "id": "bug-05",
+    "issue_number": 6366,
+    "url": "https://github.com/usememos/memos/issues/6366",
+    "title": "Space User in Web UI cannot see all space memos that have visiblity space",
+    "reference": "expected",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Space memo visibility in Web UI",
+     "predicate": "listing memos with space visibility for non-creator space members",
+     "expected": "A space member sees all memos in the space that have space visibility, not only their own.",
+     "actual": "The Web UI home page filters by creator, so a second space user only sees the creator's own messages.",
+     "keywords": [
+      "space",
+      "memo",
+      "visibility",
+      "useMemoFilters",
+      "creator filter",
+      "ListMemos"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos",
+      "expected_status": 200,
+      "actor": "bob"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 0,
+     "error": "CalledProcessError: Command '['docker', 'run', '-d', '--name', 'pbi-tri6366-2', '-p', '5301:5230', 'neosmemo/memos:0.31.0']' returned non-zero exit status 125.",
+     "goal": "As alice, create a space, invite bob, have bob accept, and post a memo in that space with space visibility; then, signed in as bob, open the space's memo list in the web UI and compare the memos shown with what the REST API returns for that space."
+    },
+    "counters": {
+     "llm_calls": 10,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 19423,
+     "tokens_out": 2304,
+     "cached": 1,
+     "wall_s": 54.2
+    }
+   },
+   {
+    "id": "bug-06",
+    "issue_number": 6489,
+    "url": "https://github.com/usememos/memos/issues/6489",
+    "title": "GetInstanceProfile exposes the admin's username to unauthenticated visitors, even in Private access mode",
+    "reference": "bug_not_regression",
+    "predicted": "expected",
+    "rule": "expected",
+    "fact_ids": [
+     417,
+     488,
+     511,
+     540
+    ],
+    "why": "a documented or stated-intent fact matches the reported behaviour",
+    "claim": {
+     "subject": "GetInstanceProfile admin field",
+     "predicate": "hides admin username from anonymous callers",
+     "expected": "The instance profile should not expose the admin's username to unauthenticated visitors.",
+     "actual": "GET /api/v1/instance/profile returns the full admin user object, including the username, to anonymous callers.",
+     "keywords": [
+      "instance profile",
+      "GetInstanceProfile",
+      "admin",
+      "username",
+      "public ACL allowlist",
+      "private access mode"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       417,
+       488,
+       511,
+       540
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 9,
+     "error": null,
+     "goal": "Without signing in, send a GET request to /api/v1/instance/profile on the running app and inspect the response body for the admin user's username field."
+    },
+    "counters": {
+     "llm_calls": 6,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 8297,
+     "tokens_out": 1214,
+     "cached": 1,
+     "wall_s": 34.2
+    }
+   },
+   {
+    "id": "bug-07",
+    "issue_number": 6573,
+    "url": "https://github.com/usememos/memos/issues/6573",
+    "title": "Attachments with EXTERNAL storage type render as blank thumbnails (file route returns 200 with empty body)",
+    "reference": "bug_not_regression",
+    "predicted": "expected",
+    "rule": "expected",
+    "fact_ids": [
+     389,
+     390
+    ],
+    "why": "a documented or stated-intent fact matches the reported behaviour",
+    "claim": {
+     "subject": "EXTERNAL attachment file route",
+     "predicate": "serving file content for EXTERNAL storage attachments",
+     "expected": "Inline thumbnails of EXTERNAL attachments should render, via the external URL or a server-generated or proxied thumbnail.",
+     "actual": "The file route returns HTTP 200 with an empty body (Content-Length 0), so thumbnails render blank.",
+     "keywords": [
+      "attachment",
+      "EXTERNAL",
+      "storage_type",
+      "file route",
+      "externalLink",
+      "thumbnail"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       389,
+       390
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 12,
+     "error": null,
+     "goal": "As a signed-in user, create an attachment through the REST API with an externalLink pointing to an image URL (so it is stored with EXTERNAL storage type), attach it to a memo, then request that attachment's file route (/file/attachments/{uid}/{filename}) and open the memo page in the headless browse"
+    },
+    "counters": {
+     "llm_calls": 15,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 26246,
+     "tokens_out": 4342,
+     "cached": 2,
+     "wall_s": 81.1
+    }
+   },
+   {
+    "id": "bug-08",
+    "issue_number": 6575,
+    "url": "https://github.com/usememos/memos/issues/6575",
+    "title": "Share link's copy button throws and copies nothing over plain HTTP (navigator.clipboard is undefined)",
+    "reference": "bug_not_regression",
+    "predicted": "regression",
+    "rule": "regression_static",
+    "fact_ids": [
+     93,
+     94
+    ],
+    "why": "fact retired at R1 states the expected behaviour",
+    "claim": {
+     "subject": "Share link copy button",
+     "predicate": "copies link to clipboard over plain HTTP",
+     "expected": "Clicking the copy button of a share link copies the link and shows confirmation even over plain HTTP.",
+     "actual": "Nothing is copied, no check mark or message appears, and an unhandled TypeError is thrown because navigator.clipboard is undefined.",
+     "keywords": [
+      "share link",
+      "copy button",
+      "clipboard",
+      "navigator.clipboard",
+      "writeText",
+      "insecure context"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": {
+      "fact_ids": [
+       93,
+       94
+      ],
+      "why": "fact retired at R1 states the expected behaviour"
+     },
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": false,
+     "reproducible": null,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": null
+    },
+    "counters": {
+     "llm_calls": 1,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 1587,
+     "tokens_out": 167,
+     "cached": 0,
+     "wall_s": 3.7
+    }
+   },
+   {
+    "id": "bug-09",
+    "issue_number": 6605,
+    "url": "https://github.com/usememos/memos/issues/6605",
+    "title": "All spaces dropdown overflows and overlaps sidebar labels with 8 or more spaces",
+    "reference": "bug_not_regression",
+    "predicted": "regression",
+    "rule": "regression_live",
+    "fact_ids": [
+     808,
+     815
+    ],
+    "why": "finding matches expected at R1 only, reported at R2",
+    "claim": {
+     "subject": "All spaces dropdown in sidebar menu",
+     "predicate": "keeps Space items inside popup and scrolls on overflow",
+     "expected": "All Space items stay inside the dropdown, which scrolls when the list exceeds available height so every Space is visible and selectable.",
+     "actual": "From the eighth Space onward, rows extend outside the popup and overlap the left sidebar labels.",
+     "keywords": [
+      "Space switcher",
+      "All spaces",
+      "dropdown",
+      "SpaceSwitcher",
+      "sidebar",
+      "overflow"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": {
+      "fact_ids": [
+       808,
+       815
+      ],
+      "why": "finding matches expected at R1 only, reported at R2"
+     },
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 16,
+     "error": null,
+     "goal": "As alice, create eight or more Spaces through the REST API, sign in to the web UI at a desktop viewport width, open the top-left sidebar menu, expand the \"All spaces\" dropdown under Spaces, and look at how the eighth and later Space rows are positioned relative to the dropdown popup and the sidebar "
+    },
+    "counters": {
+     "llm_calls": 16,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 28709,
+     "tokens_out": 3363,
+     "cached": 9,
+     "wall_s": 38.0
+    }
+   },
+   {
+    "id": "bug-10",
+    "issue_number": 6736,
+    "url": "https://github.com/usememos/memos/issues/6736",
+    "title": "Pinned memos are only for logged-in users.",
+    "reference": "expected",
+    "predicted": "regression",
+    "rule": "regression_live",
+    "fact_ids": [
+     819,
+     825
+    ],
+    "why": "endpoint answered status 200 at R1 and not at R2",
+    "claim": {
+     "subject": "Pinned memos visibility",
+     "predicate": "pin shown to logged-out users",
+     "expected": "A pinned memo should appear as pinned for users who are not logged in.",
+     "actual": "The pin only applies to the logged-in user, and after logout there is no pinned memo.",
+     "keywords": [
+      "pinned",
+      "memo",
+      "pin",
+      "visibility",
+      "logged out",
+      "guest"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos",
+      "expected_status": 200,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": {
+      "fact_ids": [
+       819,
+       825
+      ],
+      "why": "endpoint answered status 200 at R1 and not at R2"
+     },
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 16,
+     "error": null,
+     "goal": "As alice, create a memo with public visibility and pin it, then view the home page and the memo list (including via the API list memos call) as a guest who is not signed in and check whether the pinned memo appears as pinned."
+    },
+    "counters": {
+     "llm_calls": 14,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 27888,
+     "tokens_out": 2653,
+     "cached": 2,
+     "wall_s": 67.7
+    }
+   },
+   {
+    "id": "bug-11",
+    "issue_number": 6503,
+    "url": "https://github.com/usememos/memos/issues/6503",
+    "title": "REST API auth errors are sent as `text/plain`, so JSON clients can't read them",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "REST gateway auth middleware error response",
+     "predicate": "Content-Type header on 401 auth errors",
+     "expected": "A 401 from the auth middleware has Content-Type application/json with the same body shape as other gateway errors.",
+     "actual": "A 401 from the auth middleware has Content-Type text/plain; charset=utf-8 with a JSON body.",
+     "keywords": [
+      "auth middleware",
+      "Content-Type",
+      "writeGatewayStatusError",
+      "REST gateway",
+      "401",
+      "application/json"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expected_status": 401,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 4,
+     "error": null,
+     "goal": "Send an unauthenticated GET request to /api/v1/auth/me (and another with an invalid 'Authorization: Bearer' token) and inspect the HTTP status code, the Content-Type response header, and the body of the error response."
+    },
+    "counters": {
+     "llm_calls": 6,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 8481,
+     "tokens_out": 1457,
+     "cached": 2,
+     "wall_s": 26.9
+    }
+   },
+   {
+    "id": "bug-12",
+    "issue_number": 6458,
+    "url": "https://github.com/usememos/memos/issues/6458",
+    "title": "PAT: unexpected store errors silently become 401 \u2014 no log, resolveBearer contract mismatch",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "PAT bearer authentication store errors",
+     "predicate": "handling of unexpected store errors during PAT resolution",
+     "expected": "Unexpected store errors during PAT resolution should be returned as errors (and logged) rather than being treated as a plain authentication failure.",
+     "actual": "resolveBearer swallows the error, returns a bare 401 'authentication required', and logs nothing, making data-layer failures indistinguishable from wrong credentials.",
+     "keywords": [
+      "resolveBearer",
+      "AuthenticateByPAT",
+      "personal access token",
+      "PAT",
+      "Authenticator",
+      "GetUserByPATHash"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "As alice, create a personal access token, then use it as a bearer token against an authenticated REST endpoint and look at the response status and the server log when the stored token record is unreadable."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3263,
+     "tokens_out": 400,
+     "cached": 1,
+     "wall_s": 4.3
+    }
+   },
+   {
+    "id": "bug-13",
+    "issue_number": 6419,
+    "url": "https://github.com/usememos/memos/issues/6419",
+    "title": "Regression in the way delete memo works",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "memo deletion with comments",
+     "predicate": "deleting a parent memo also deletes its child comments",
+     "expected": "Deleting a memo also deletes all of its child comments.",
+     "actual": "The comments are unparented and appear as top-level memos on the commenter's timeline.",
+     "keywords": [
+      "memo",
+      "delete",
+      "comment",
+      "cascade",
+      "parent",
+      "timeline"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 404,
+      "actor": "alice"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 15,
+     "error": null,
+     "goal": "As alice, create a memo, add a comment to it, delete the parent memo, then list alice's memos on the main timeline (via the API or the home page) and look at whether the comment memo still exists and appears as a top-level memo."
+    },
+    "counters": {
+     "llm_calls": 13,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 25313,
+     "tokens_out": 2332,
+     "cached": 2,
+     "wall_s": 54.5
+    }
+   },
+   {
+    "id": "bug-14",
+    "issue_number": 6399,
+    "url": "https://github.com/usememos/memos/issues/6399",
+    "title": "YouTube links do not generate link previews in v0.31.0",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "YouTube link preview",
+     "predicate": "generates a preview card for YouTube URLs",
+     "expected": "YouTube links should generate a preview card with the video title and thumbnail.",
+     "actual": "Only the plain link is displayed and no preview card is generated for YouTube links.",
+     "keywords": [
+      "link preview",
+      "YouTube",
+      "thumbnail",
+      "link metadata",
+      "memo",
+      "youtube.com/watch"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "As a signed-in user, create a memo containing the YouTube watch URL https://www.youtube.com/watch?v=iFmphiZhIKA and look at whether a link preview card with the video title and thumbnail is shown for it."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3005,
+     "tokens_out": 550,
+     "cached": 1,
+     "wall_s": 5.7
+    }
+   },
+   {
+    "id": "bug-15",
+    "issue_number": 6603,
+    "url": "https://github.com/usememos/memos/issues/6603",
+    "title": "26.11.1 release still fails the 26.11 MySQL/MariaDB migration with `Unknown column 'IS_VISIBLE'` \u2014 the fix is merged but not in any tagged release",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "MySQL/MariaDB 26.11 schema migration",
+     "predicate": "completes during startup upgrade",
+     "expected": "The 26.11.1 release should complete the 26.11 migration on MariaDB and start serving HTTP.",
+     "actual": "The migration fails with error 1054 Unknown column 'IS_VISIBLE' and Memos exits during startup.",
+     "keywords": [
+      "migration",
+      "MariaDB",
+      "information_schema.STATISTICS",
+      "IS_VISIBLE",
+      "26.11",
+      "startup"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Start the released Memos image against a MariaDB 11.4 database at schema version 26.10.1 and check whether the 26.11 migration completes or the process exits with an error on startup."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3327,
+     "tokens_out": 271,
+     "cached": 0,
+     "wall_s": 10.2
+    }
+   },
+   {
+    "id": "bug-16",
+    "issue_number": 6518,
+    "url": "https://github.com/usememos/memos/issues/6518",
+    "title": "Unable to Rename tags",
+    "reference": "duplicate",
+    "predicted": "regression",
+    "rule": "regression_live",
+    "fact_ids": [
+     857,
+     859
+    ],
+    "why": "finding matches expected at R1 only, reported at R2",
+    "claim": {
+     "subject": "tag rename and delete menu",
+     "predicate": "shows a menu on hover over the tag",
+     "expected": "Hovering over a tag icon shows a menu allowing the tag to be deleted or renamed.",
+     "actual": "Nothing appears when hovering over the tag icon, so tags cannot be renamed.",
+     "keywords": [
+      "tag",
+      "rename tag",
+      "delete tag",
+      "tag menu",
+      "sidebar"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": {
+      "fact_ids": [
+       857,
+       859
+      ],
+      "why": "finding matches expected at R1 only, reported at R2"
+     },
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 9,
+     "error": null,
+     "goal": "Sign in as alice, create a memo containing a tag (e.g. #test), then open the page that lists tags (sidebar tag list) and hover over a tag's icon to see whether a menu with rename and delete options appears."
+    },
+    "counters": {
+     "llm_calls": 11,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 17464,
+     "tokens_out": 1872,
+     "cached": 6,
+     "wall_s": 40.1
+    }
+   },
+   {
+    "id": "bug-17",
+    "issue_number": 6712,
+    "url": "https://github.com/usememos/memos/issues/6712",
+    "title": "SSO OAuth2 requests cannot set User-Agent, breaking providers that reject the default Go UA",
+    "reference": "duplicate",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "OAuth2 identity provider outbound requests",
+     "predicate": "User-Agent header sent on token and userinfo requests",
+     "expected": "The identity provider settings should allow configuring a User-Agent or custom headers, or Memos should send a descriptive default User-Agent instead of the Go default.",
+     "actual": "Both outbound OAuth2 requests use Go's default Go-http-client/1.1 User-Agent, so providers like Bangumi reject the userinfo request with HTTP 403 and SSO sign-in fails.",
+     "keywords": [
+      "OAuth2",
+      "identity provider",
+      "User-Agent",
+      "SSO",
+      "userinfo",
+      "custom headers"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "As admin, create an OAuth2 identity provider in Settings > SSO whose userinfo endpoint is a server that rejects Go's default User-Agent, attempt SSO sign-in, and look at the User-Agent on the token and userinfo requests and at whether the provider form has any field for setting it."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3191,
+     "tokens_out": 685,
+     "cached": 0,
+     "wall_s": 10.6
+    }
+   },
+   {
+    "id": "bug-18",
+    "issue_number": 6515,
+    "url": "https://github.com/usememos/memos/issues/6515",
+    "title": "bug: unable to open PDFs (26.10.0)",
+    "reference": "expected",
+    "predicted": "regression",
+    "rule": "regression_live",
+    "fact_ids": [
+     866,
+     867,
+     868,
+     869,
+     875
+    ],
+    "why": "finding matches expected at R1 only, reported at R2",
+    "claim": {
+     "subject": "PDF attachment opening",
+     "predicate": "PDF renders in new browser tab",
+     "expected": "Clicking a PDF attachment opens it in a new tab and it displays.",
+     "actual": "The PDF opens in a new tab, but Chrome cannot render it.",
+     "keywords": [
+      "PDF",
+      "attachment",
+      "new tab",
+      "preview",
+      "blob",
+      "content-type"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": {
+      "fact_ids": [
+       866,
+       867,
+       868,
+       869,
+       875
+      ],
+      "why": "finding matches expected at R1 only, reported at R2"
+     },
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 15,
+     "error": null,
+     "goal": "As alice, create a memo with a small PDF file attached via the REST API, then open the PDF attachment's file URL (the one the memo's attachment link opens in a new tab) and inspect the response headers and whether the PDF renders in the browser tab."
+    },
+    "counters": {
+     "llm_calls": 14,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 26711,
+     "tokens_out": 6090,
+     "cached": 5,
+     "wall_s": 74.4
+    }
+   },
+   {
+    "id": "bug-19",
+    "issue_number": 6495,
+    "url": "https://github.com/usememos/memos/issues/6495",
+    "title": "MCP OAuth discovery well-known endpoints return HTML 200 instead of 404 (v0.31.0)",
+    "reference": "bug_not_regression",
+    "predicted": "regression",
+    "rule": "regression_static",
+    "fact_ids": [
+     111
+    ],
+    "why": "fact retired at R1 states the expected behaviour",
+    "claim": {
+     "subject": "OAuth protected resource metadata well-known endpoint",
+     "predicate": "response status for unsupported OAuth discovery path",
+     "expected": "The server responds HTTP 404 for /.well-known/oauth-protected-resource paths when OAuth is not supported (or returns valid metadata).",
+     "actual": "The server returns HTTP 200 with the SPA HTML page (text/html) for these paths.",
+     "keywords": [
+      "oauth-protected-resource",
+      ".well-known",
+      "MCP",
+      "OAuth discovery",
+      "SPA fallback",
+      "Personal Access Token"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/.well-known/oauth-protected-resource/mcp",
+      "expected_status": 404,
+      "actor": "guest"
+     }
+    },
+    "trace": {
+     "regression_static": {
+      "fact_ids": [
+       111
+      ],
+      "why": "fact retired at R1 states the expected behaviour"
+     },
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": false,
+     "reproducible": null,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": null
+    },
+    "counters": {
+     "llm_calls": 1,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 1639,
+     "tokens_out": 250,
+     "cached": 0,
+     "wall_s": 4.1
+    }
+   },
+   {
+    "id": "bug-20",
+    "issue_number": 6720,
+    "url": "https://github.com/usememos/memos/issues/6720",
+    "title": "memo export failed",
+    "reference": "bug_not_regression",
+    "predicted": "regression",
+    "rule": "regression_static",
+    "fact_ids": [
+     168
+    ],
+    "why": "fact retired at R1 states the expected behaviour",
+    "claim": {
+     "subject": "memo export",
+     "predicate": "exporting all memos to a zip file",
+     "expected": "Clicking Export creates a zip file containing all of the user's memos.",
+     "actual": "Export fails with 'Failed to export memos' because an attachment with type 'image/*' is rejected as not a media type.",
+     "keywords": [
+      "memo export",
+      "ExportMemos",
+      "attachment",
+      "media type",
+      "zip",
+      "validateMemo"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": {
+      "fact_ids": [
+       168
+      ],
+      "why": "fact retired at R1 states the expected behaviour"
+     },
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       512,
+       526
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": false,
+     "reproducible": null,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": null
+    },
+    "counters": {
+     "llm_calls": 1,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 1726,
+     "tokens_out": 150,
+     "cached": 0,
+     "wall_s": 4.2
+    }
+   },
+   {
+    "id": "bug-21",
+    "issue_number": 6434,
+    "url": "https://github.com/usememos/memos/issues/6434",
+    "title": "New memos all get the same createTime while a date filter is active",
+    "reference": "bug_not_regression",
+    "predicted": "expected",
+    "rule": "expected",
+    "fact_ids": [
+     461
+    ],
+    "why": "a documented or stated-intent fact matches the reported behaviour",
+    "claim": {
+     "subject": "Memo createTime with active displayTime filter",
+     "predicate": "time of day applied to new memo createTime",
+     "expected": "The selected filter date is used but the time of day is the current time at save, so memos order naturally within the day.",
+     "actual": "Every memo created while the filter is active gets the same createTime, the moment the filter was applied.",
+     "keywords": [
+      "createTime",
+      "displayTime",
+      "date filter",
+      "memo composer",
+      "create_time"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": {
+      "fact_ids": [
+       461
+      ],
+      "why": "a documented or stated-intent fact matches the reported behaviour"
+     },
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 15,
+     "error": null,
+     "goal": "Sign in as alice, open the Home page with the URL /?filter=displayTime:<today's date> so the composer shows a timestamp, save a memo, wait about a minute, save a second memo, then compare the createTime values of both memos via the memos API or page and against the composer's displayed timestamp."
+    },
+    "counters": {
+     "llm_calls": 11,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 19777,
+     "tokens_out": 3301,
+     "cached": 1,
+     "wall_s": 71.7
+    }
+   }
+  ]
+ },
+ "holdout": {
+  "metrics": {
+   "n": 8,
+   "correct": 3,
+   "accuracy": 0.375,
+   "per_label": {
+    "duplicate": {
+     "tp": 0,
+     "predicted": 0,
+     "reference": 0,
+     "precision": null,
+     "recall": null
+    },
+    "regression": {
+     "tp": 0,
+     "predicted": 0,
+     "reference": 2,
+     "precision": null,
+     "recall": 0.0
+    },
+    "expected": {
+     "tp": 0,
+     "predicted": 0,
+     "reference": 3,
+     "precision": null,
+     "recall": 0.0
+    },
+    "bug_not_regression": {
+     "tp": 3,
+     "predicted": 8,
+     "reference": 3,
+     "precision": 0.375,
+     "recall": 1.0
+    }
+   },
+   "majority_label": "expected",
+   "majority_correct": 3,
+   "majority_baseline": 0.375
+  },
+  "run": {
+   "llm_calls": 47,
+   "live_investigations": 6,
+   "live_pairs": 3,
+   "tokens_in": 96352,
+   "tokens_out": 9441,
+   "cached": 2,
+   "model": "sonnet",
+   "wall_s": 243.2,
+   "set": "holdout",
+   "n": 8
+  },
+  "rows": [
+   {
+    "id": "hold-01",
+    "issue_number": 6316,
+    "url": "https://github.com/usememos/memos/issues/6316",
+    "title": "[bug] no longer possible to delete attachments",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Memo attachment deletion",
+     "predicate": "removing an attachment from a memo",
+     "expected": "The attached PDF can be removed from the memo when editing it.",
+     "actual": "It is no longer possible to delete the attachment from the memo.",
+     "keywords": [
+      "memo",
+      "attachment",
+      "delete attachment",
+      "attachment removal",
+      "edit memo"
+     ],
+     "endpoint": {
+      "method": "DELETE",
+      "path": "/api/v1/attachments/{id}",
+      "expected_status": 200,
+      "actor": "alice"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 0,
+     "error": "CalledProcessError: Command '['docker', 'run', '-d', '--name', 'pbi-tri6316-2', '-p', '5302:5230', 'neosmemo/memos:0.31.0']' returned non-zero exit status 125.",
+     "goal": "Sign in as alice, create a memo with a PDF attachment and save it, then edit that memo, try to remove the attached PDF, save the edit, and check whether the attachment is still listed on the memo (in the UI and via the memo's attachments in the REST API). Last, send DELETE /api/v1/attachments/{id} as alice for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 9,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 19049,
+     "tokens_out": 1974,
+     "cached": 0,
+     "wall_s": 48.1
+    }
+   },
+   {
+    "id": "hold-02",
+    "issue_number": 6119,
+    "url": "https://github.com/usememos/memos/issues/6119",
+    "title": "[v0.30] paste in emojis not possible anymore",
+    "reference": "regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "memo editor emoji paste",
+     "predicate": "pasting or inserting emojis into the editor",
+     "expected": "Emoji is inserted into the editor when pasted or selected from the emoji picker (e.g. WIN + .).",
+     "actual": "In v0.30 with the new editor, emojis can no longer be pasted or inserted into the editor.",
+     "keywords": [
+      "editor",
+      "emoji",
+      "paste",
+      "memo editor",
+      "markdown"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Open the memo editor in a headless browser, insert an emoji into the editor using the Windows WIN+. emoji picker paste, and observe whether the emoji appears in the editor text area."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 2463,
+     "tokens_out": 244,
+     "cached": 0,
+     "wall_s": 10.4
+    }
+   },
+   {
+    "id": "hold-03",
+    "issue_number": 6370,
+    "url": "https://github.com/usememos/memos/issues/6370",
+    "title": "v0.31 broken when using postgres",
+    "reference": "expected",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Postgres database migration to v0.31",
+     "predicate": "applies migration rename_shortcuts_to_memo_views on startup",
+     "expected": "Memos v0.31 starts and migrates an existing postgres 15 database like v0.30 did.",
+     "actual": "Migration fails with 'function pg_input_is_valid(text, unknown) does not exist' on postgres 15 and memos exits.",
+     "keywords": [
+      "postgres",
+      "migration",
+      "rename_shortcuts_to_memo_views",
+      "pg_input_is_valid",
+      "MEMOS_DRIVER",
+      "memo views"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Start Memos configured with the postgres driver against a PostgreSQL 15 database and watch the startup log while the database migrations are applied."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3381,
+     "tokens_out": 276,
+     "cached": 0,
+     "wall_s": 10.3
+    }
+   },
+   {
+    "id": "hold-04",
+    "issue_number": 6342,
+    "url": "https://github.com/usememos/memos/issues/6342",
+    "title": "First-time SSO sign-in should be able to link to the existing same-username account",
+    "reference": "expected",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "First-time SSO sign-in account linking",
+     "predicate": "linking SSO identity to existing same-username account",
+     "expected": "First-time SSO sign-in should be able to link to the existing unlinked account with the same username via an opt-in setting.",
+     "actual": "Memos provisions a new account with a random UUID username instead of linking to the existing same-named account.",
+     "keywords": [
+      "SSO",
+      "OIDC",
+      "linked identity",
+      "createSSOUser",
+      "preferred_username",
+      "username collision"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Configure an external OIDC identity provider (e.g. Authelia) in Memos, sign in through it with a preferred_username matching an existing password-based user, and compare the resulting account with the existing one."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3019,
+     "tokens_out": 253,
+     "cached": 0,
+     "wall_s": 10.7
+    }
+   },
+   {
+    "id": "hold-05",
+    "issue_number": 6407,
+    "url": "https://github.com/usememos/memos/issues/6407",
+    "title": "Storage config (`type` field) of deployment-managed configuration does not work as documented",
+    "reference": "expected",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Deployment-managed storage configuration file",
+     "predicate": "parsing the storage type field from the documented example",
+     "expected": "Memos server starts with S3 storage enabled using the documented example JSON.",
+     "actual": "Memos fails to decode the protobuf JSON for the storage type field and refuses to start.",
+     "keywords": [
+      "deployment configuration",
+      "memos-instance-setting-storage.json",
+      "storageSetting",
+      "storages",
+      "type",
+      "S3"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Place a deployment configuration file named memos-instance-setting-storage.json containing a storage entry with type \"S3\" at /etc/secrets, start the Memos server, and observe whether startup succeeds or fails with a JSON decoding error."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 3165,
+     "tokens_out": 267,
+     "cached": 0,
+     "wall_s": 7.3
+    }
+   },
+   {
+    "id": "hold-06",
+    "issue_number": 6689,
+    "url": "https://github.com/usememos/memos/issues/6689",
+    "title": "Visibility summary translation string missing param",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "Memo visibility popover translation",
+     "predicate": "interpolates the space name into the space-description string",
+     "expected": "The visibility popover shows the translated space description with the space name substituted for the {{space}} placeholder.",
+     "actual": "The popover shows the translated string with the literal {{space}} placeholder in plain text.",
+     "keywords": [
+      "memo.visibility.space-description",
+      "visibility popover",
+      "MemoHeader",
+      "space",
+      "i18n translation param"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 13,
+     "error": null,
+     "goal": "Sign in as alice, create a space, save a memo in that space, open the memo in the timeline or on its single-memo page, and hover over the Visibility icon in the memo's toolbar to read the visibility popover text."
+    },
+    "counters": {
+     "llm_calls": 10,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 16185,
+     "tokens_out": 2901,
+     "cached": 1,
+     "wall_s": 68.1
+    }
+   },
+   {
+    "id": "hold-07",
+    "issue_number": 6283,
+    "url": "https://github.com/usememos/memos/issues/6283",
+    "title": "large file upload buffers the whole body in memory before writing to disk, OOM on small servers",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "large file upload",
+     "predicate": "streams upload body to disk instead of buffering it in memory",
+     "expected": "Large files are uploaded in a streaming manner and written to disk without loading the whole content into memory.",
+     "actual": "The entire file body is held in process memory before being written to disk, exhausting RAM and crashing the server on large uploads.",
+     "keywords": [
+      "attachment",
+      "upload",
+      "streaming",
+      "memory",
+      "resource",
+      "file"
+     ],
+     "endpoint": null
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": false,
+     "investigated": false,
+     "facts": 0,
+     "error": null,
+     "goal": "Upload a file of roughly 1 GB as an attachment through the Memos API while monitoring the server process's memory usage to see whether the whole file is held in memory before being written to disk."
+    },
+    "counters": {
+     "llm_calls": 2,
+     "live_investigations": 0,
+     "live_pairs": 0,
+     "tokens_in": 2875,
+     "tokens_out": 241,
+     "cached": 0,
+     "wall_s": 8.1
+    }
+   },
+   {
+    "id": "hold-08",
+    "issue_number": 6139,
+    "url": "https://github.com/usememos/memos/issues/6139",
+    "title": "memo_get_memo mcp call for a memo with attachments fails",
+    "reference": "bug_not_regression",
+    "predicted": "bug_not_regression",
+    "rule": "default",
+    "fact_ids": [],
+    "why": "no rule fired",
+    "claim": {
+     "subject": "memo_get_memo MCP tool for memos with attachments",
+     "predicate": "succeeds when memo has attachments",
+     "expected": "memo_get_memo should work consistently for memos with or without attachments.",
+     "actual": "The tool call fails with an error when the memo has attachments, but succeeds when it has none.",
+     "keywords": [
+      "memo_get_memo",
+      "MCP",
+      "memo",
+      "attachments",
+      "GetMemo"
+     ],
+     "endpoint": {
+      "method": "GET",
+      "path": "/api/v1/memos/{id}",
+      "expected_status": 200,
+      "actor": "admin"
+     }
+    },
+    "trace": {
+     "regression_static": null,
+     "regression_live": null,
+     "expected": null,
+     "duplicate": null
+    },
+    "live": {
+     "gated": true,
+     "reproducible": true,
+     "investigated": true,
+     "facts": 7,
+     "error": null,
+     "goal": "As a signed-in user, create a memo, upload an attachment and link it to the memo, then call the MCP endpoint's memo_get_memo tool (HTTP POST to /mcp with a personal access token) for that memo and for a memo without attachments, and compare the two responses. Last, send GET /api/v1/memos/{id} as admin for the resource this is about and note the status it answers."
+    },
+    "counters": {
+     "llm_calls": 18,
+     "live_investigations": 2,
+     "live_pairs": 1,
+     "tokens_in": 46215,
+     "tokens_out": 3285,
+     "cached": 1,
+     "wall_s": 80.3
+    }
+   }
+  ]
+ },
+ "v1_metrics": {
+  "n": 21,
+  "correct": 11,
+  "accuracy": 0.524,
+  "per_label": {
+   "duplicate": {
+    "tp": 1,
+    "predicted": 4,
+    "reference": 3,
+    "precision": 0.25,
+    "recall": 0.333
+   },
+   "regression": {
+    "tp": 0,
+    "predicted": 1,
+    "reference": 3,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "expected": {
+    "tp": 0,
+    "predicted": 0,
+    "reference": 4,
+    "precision": null,
+    "recall": 0.0
+   },
+   "bug_not_regression": {
+    "tp": 10,
+    "predicted": 16,
+    "reference": 11,
+    "precision": 0.625,
+    "recall": 0.909
+   }
+  },
+  "majority_label": "bug_not_regression",
+  "majority_correct": 11,
+  "majority_baseline": 0.524
+ },
+ "v2_metrics": {
+  "n": 21,
+  "correct": 10,
+  "accuracy": 0.476,
+  "per_label": {
+   "duplicate": {
+    "tp": 1,
+    "predicted": 4,
+    "reference": 3,
+    "precision": 0.25,
+    "recall": 0.333
+   },
+   "regression": {
+    "tp": 0,
+    "predicted": 1,
+    "reference": 3,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "expected": {
+    "tp": 0,
+    "predicted": 3,
+    "reference": 4,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "bug_not_regression": {
+    "tp": 9,
+    "predicted": 13,
+    "reference": 11,
+    "precision": 0.692,
+    "recall": 0.818
+   }
+  },
+  "majority_label": "bug_not_regression",
+  "majority_correct": 11,
+  "majority_baseline": 0.524
+ }
+}

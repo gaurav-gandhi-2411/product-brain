@@ -1,3 +1,5 @@
+See out/triage3_report.md for v3 and the held-out run. The v1 and v2 tables follow.
+
 # Triage report: v1 and v2 on the same 21 bugs
 
 What this is. v2 is a design change I made after seeing v1's results on these same 21 bugs, and I evaluate it on them too. There is no held-out set, so the v2 numbers are optimistic and one bug moves accuracy by 4.8 points. I ran v2 once and changed nothing after seeing it. The sufficiency test had three measurement defects (duplicated plural stems, three-letter words dropped, `regression` counted as a content word); I fixed them after running the test read-only over all 21 bugs, no threshold was tuned. bug-10 (pinned memos) and bug-18 (PDFs) have no intent text anywhere in the brain, so no context change can reach them.

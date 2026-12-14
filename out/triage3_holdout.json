@@ -1,0 +1,452 @@
+{
+ "metrics": {
+  "n": 8,
+  "correct": 3,
+  "accuracy": 0.375,
+  "per_label": {
+   "duplicate": {
+    "tp": 0,
+    "predicted": 0,
+    "reference": 0,
+    "precision": null,
+    "recall": null
+   },
+   "regression": {
+    "tp": 0,
+    "predicted": 0,
+    "reference": 2,
+    "precision": null,
+    "recall": 0.0
+   },
+   "expected": {
+    "tp": 0,
+    "predicted": 0,
+    "reference": 3,
+    "precision": null,
+    "recall": 0.0
+   },
+   "bug_not_regression": {
+    "tp": 3,
+    "predicted": 8,
+    "reference": 3,
+    "precision": 0.375,
+    "recall": 1.0
+   }
+  },
+  "majority_label": "expected",
+  "majority_correct": 3,
+  "majority_baseline": 0.375
+ },
+ "run": {
+  "llm_calls": 47,
+  "live_investigations": 6,
+  "live_pairs": 3,
+  "tokens_in": 96352,
+  "tokens_out": 9441,
+  "cached": 2,
+  "model": "sonnet",
+  "wall_s": 243.2,
+  "set": "holdout",
+  "n": 8
+ },
+ "rows": [
+  {
+   "id": "hold-01",
+   "issue_number": 6316,
+   "url": "https://github.com/usememos/memos/issues/6316",
+   "title": "[bug] no longer possible to delete attachments",
+   "reference": "regression",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "Memo attachment deletion",
+    "predicate": "removing an attachment from a memo",
+    "expected": "The attached PDF can be removed from the memo when editing it.",
+    "actual": "It is no longer possible to delete the attachment from the memo.",
+    "keywords": [
+     "memo",
+     "attachment",
+     "delete attachment",
+     "attachment removal",
+     "edit memo"
+    ],
+    "endpoint": {
+     "method": "DELETE",
+     "path": "/api/v1/attachments/{id}",
+     "expected_status": 200,
+     "actor": "alice"
+    }
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": true,
+    "investigated": true,
+    "facts": 0,
+    "error": "CalledProcessError: Command '['docker', 'run', '-d', '--name', 'pbi-tri6316-2', '-p', '5302:5230', 'neosmemo/memos:0.31.0']' returned non-zero exit status 125.",
+    "goal": "Sign in as alice, create a memo with a PDF attachment and save it, then edit that memo, try to remove the attached PDF, save the edit, and check whether the attachment is still listed on the memo (in the UI and via the memo's attachments in the REST API). Last, send DELETE /api/v1/attachments/{id} as alice for the resource this is about and note the status it answers."
+   },
+   "counters": {
+    "llm_calls": 9,
+    "live_investigations": 2,
+    "live_pairs": 1,
+    "tokens_in": 19049,
+    "tokens_out": 1974,
+    "cached": 0,
+    "wall_s": 48.1
+   }
+  },
+  {
+   "id": "hold-02",
+   "issue_number": 6119,
+   "url": "https://github.com/usememos/memos/issues/6119",
+   "title": "[v0.30] paste in emojis not possible anymore",
+   "reference": "regression",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "memo editor emoji paste",
+    "predicate": "pasting or inserting emojis into the editor",
+    "expected": "Emoji is inserted into the editor when pasted or selected from the emoji picker (e.g. WIN + .).",
+    "actual": "In v0.30 with the new editor, emojis can no longer be pasted or inserted into the editor.",
+    "keywords": [
+     "editor",
+     "emoji",
+     "paste",
+     "memo editor",
+     "markdown"
+    ],
+    "endpoint": null
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": false,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "goal": "Open the memo editor in a headless browser, insert an emoji into the editor using the Windows WIN+. emoji picker paste, and observe whether the emoji appears in the editor text area."
+   },
+   "counters": {
+    "llm_calls": 2,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 2463,
+    "tokens_out": 244,
+    "cached": 0,
+    "wall_s": 10.4
+   }
+  },
+  {
+   "id": "hold-03",
+   "issue_number": 6370,
+   "url": "https://github.com/usememos/memos/issues/6370",
+   "title": "v0.31 broken when using postgres",
+   "reference": "expected",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "Postgres database migration to v0.31",
+    "predicate": "applies migration rename_shortcuts_to_memo_views on startup",
+    "expected": "Memos v0.31 starts and migrates an existing postgres 15 database like v0.30 did.",
+    "actual": "Migration fails with 'function pg_input_is_valid(text, unknown) does not exist' on postgres 15 and memos exits.",
+    "keywords": [
+     "postgres",
+     "migration",
+     "rename_shortcuts_to_memo_views",
+     "pg_input_is_valid",
+     "MEMOS_DRIVER",
+     "memo views"
+    ],
+    "endpoint": null
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": false,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "goal": "Start Memos configured with the postgres driver against a PostgreSQL 15 database and watch the startup log while the database migrations are applied."
+   },
+   "counters": {
+    "llm_calls": 2,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 3381,
+    "tokens_out": 276,
+    "cached": 0,
+    "wall_s": 10.3
+   }
+  },
+  {
+   "id": "hold-04",
+   "issue_number": 6342,
+   "url": "https://github.com/usememos/memos/issues/6342",
+   "title": "First-time SSO sign-in should be able to link to the existing same-username account",
+   "reference": "expected",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "First-time SSO sign-in account linking",
+    "predicate": "linking SSO identity to existing same-username account",
+    "expected": "First-time SSO sign-in should be able to link to the existing unlinked account with the same username via an opt-in setting.",
+    "actual": "Memos provisions a new account with a random UUID username instead of linking to the existing same-named account.",
+    "keywords": [
+     "SSO",
+     "OIDC",
+     "linked identity",
+     "createSSOUser",
+     "preferred_username",
+     "username collision"
+    ],
+    "endpoint": null
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": false,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "goal": "Configure an external OIDC identity provider (e.g. Authelia) in Memos, sign in through it with a preferred_username matching an existing password-based user, and compare the resulting account with the existing one."
+   },
+   "counters": {
+    "llm_calls": 2,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 3019,
+    "tokens_out": 253,
+    "cached": 0,
+    "wall_s": 10.7
+   }
+  },
+  {
+   "id": "hold-05",
+   "issue_number": 6407,
+   "url": "https://github.com/usememos/memos/issues/6407",
+   "title": "Storage config (`type` field) of deployment-managed configuration does not work as documented",
+   "reference": "expected",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "Deployment-managed storage configuration file",
+    "predicate": "parsing the storage type field from the documented example",
+    "expected": "Memos server starts with S3 storage enabled using the documented example JSON.",
+    "actual": "Memos fails to decode the protobuf JSON for the storage type field and refuses to start.",
+    "keywords": [
+     "deployment configuration",
+     "memos-instance-setting-storage.json",
+     "storageSetting",
+     "storages",
+     "type",
+     "S3"
+    ],
+    "endpoint": null
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": false,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "goal": "Place a deployment configuration file named memos-instance-setting-storage.json containing a storage entry with type \"S3\" at /etc/secrets, start the Memos server, and observe whether startup succeeds or fails with a JSON decoding error."
+   },
+   "counters": {
+    "llm_calls": 2,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 3165,
+    "tokens_out": 267,
+    "cached": 0,
+    "wall_s": 7.3
+   }
+  },
+  {
+   "id": "hold-06",
+   "issue_number": 6689,
+   "url": "https://github.com/usememos/memos/issues/6689",
+   "title": "Visibility summary translation string missing param",
+   "reference": "bug_not_regression",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "Memo visibility popover translation",
+    "predicate": "interpolates the space name into the space-description string",
+    "expected": "The visibility popover shows the translated space description with the space name substituted for the {{space}} placeholder.",
+    "actual": "The popover shows the translated string with the literal {{space}} placeholder in plain text.",
+    "keywords": [
+     "memo.visibility.space-description",
+     "visibility popover",
+     "MemoHeader",
+     "space",
+     "i18n translation param"
+    ],
+    "endpoint": null
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": true,
+    "investigated": true,
+    "facts": 13,
+    "error": null,
+    "goal": "Sign in as alice, create a space, save a memo in that space, open the memo in the timeline or on its single-memo page, and hover over the Visibility icon in the memo's toolbar to read the visibility popover text."
+   },
+   "counters": {
+    "llm_calls": 10,
+    "live_investigations": 2,
+    "live_pairs": 1,
+    "tokens_in": 16185,
+    "tokens_out": 2901,
+    "cached": 1,
+    "wall_s": 68.1
+   }
+  },
+  {
+   "id": "hold-07",
+   "issue_number": 6283,
+   "url": "https://github.com/usememos/memos/issues/6283",
+   "title": "large file upload buffers the whole body in memory before writing to disk, OOM on small servers",
+   "reference": "bug_not_regression",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "large file upload",
+    "predicate": "streams upload body to disk instead of buffering it in memory",
+    "expected": "Large files are uploaded in a streaming manner and written to disk without loading the whole content into memory.",
+    "actual": "The entire file body is held in process memory before being written to disk, exhausting RAM and crashing the server on large uploads.",
+    "keywords": [
+     "attachment",
+     "upload",
+     "streaming",
+     "memory",
+     "resource",
+     "file"
+    ],
+    "endpoint": null
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": false,
+    "investigated": false,
+    "facts": 0,
+    "error": null,
+    "goal": "Upload a file of roughly 1 GB as an attachment through the Memos API while monitoring the server process's memory usage to see whether the whole file is held in memory before being written to disk."
+   },
+   "counters": {
+    "llm_calls": 2,
+    "live_investigations": 0,
+    "live_pairs": 0,
+    "tokens_in": 2875,
+    "tokens_out": 241,
+    "cached": 0,
+    "wall_s": 8.1
+   }
+  },
+  {
+   "id": "hold-08",
+   "issue_number": 6139,
+   "url": "https://github.com/usememos/memos/issues/6139",
+   "title": "memo_get_memo mcp call for a memo with attachments fails",
+   "reference": "bug_not_regression",
+   "predicted": "bug_not_regression",
+   "rule": "default",
+   "fact_ids": [],
+   "why": "no rule fired",
+   "claim": {
+    "subject": "memo_get_memo MCP tool for memos with attachments",
+    "predicate": "succeeds when memo has attachments",
+    "expected": "memo_get_memo should work consistently for memos with or without attachments.",
+    "actual": "The tool call fails with an error when the memo has attachments, but succeeds when it has none.",
+    "keywords": [
+     "memo_get_memo",
+     "MCP",
+     "memo",
+     "attachments",
+     "GetMemo"
+    ],
+    "endpoint": {
+     "method": "GET",
+     "path": "/api/v1/memos/{id}",
+     "expected_status": 200,
+     "actor": "admin"
+    }
+   },
+   "trace": {
+    "regression_static": null,
+    "regression_live": null,
+    "expected": null,
+    "duplicate": null
+   },
+   "live": {
+    "gated": true,
+    "reproducible": true,
+    "investigated": true,
+    "facts": 7,
+    "error": null,
+    "goal": "As a signed-in user, create a memo, upload an attachment and link it to the memo, then call the MCP endpoint's memo_get_memo tool (HTTP POST to /mcp with a personal access token) for that memo and for a memo without attachments, and compare the two responses. Last, send GET /api/v1/memos/{id} as admin for the resource this is about and note the status it answers."
+   },
+   "counters": {
+    "llm_calls": 18,
+    "live_investigations": 2,
+    "live_pairs": 1,
+    "tokens_in": 46215,
+    "tokens_out": 3285,
+    "cached": 1,
+    "wall_s": 80.3
+   }
+  }
+ ]
+}
