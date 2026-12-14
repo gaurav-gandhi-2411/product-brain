@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from brain import anchor, db, llm
+from brain import db, llm
 from brain.live.investigator import NotAvailable
 from brain.ontology import RANK_DOES, source_type
 from brain.pack import BUDGET_ANSWER, Item, Packed, pack
@@ -55,7 +55,6 @@ class Config:
     no_graph: bool = False
     no_live: bool = False
     no_memory: bool = False
-    entity_anchor: bool = False  # deterministic entity step before planning, see brain/anchor.py
     model: str = "sonnet"
     max_rounds: int = 3
     budget: int = BUDGET_ANSWER
@@ -71,12 +70,12 @@ class Config:
         return "full"
 
 
-def config_from_name(name: str, entity_anchor: bool = False) -> Config:
+def config_from_name(name: str) -> Config:
     names = {"full": {}, "no-graph": {"no_graph": True}, "no-live": {"no_live": True},
              "no-memory": {"no_memory": True}}  # fmt: skip
     if name not in names:
         raise ValueError(f"unknown config {name!r}, expected one of {sorted(names)}")
-    return Config(**names[name], entity_anchor=entity_anchor)
+    return Config(**names[name])
 
 
 # ---------------------------------------------------------------- pre-classifier ----------------
@@ -354,7 +353,6 @@ class Answer:
     rounds: int = 0
     calls: int = 0
     cached_calls: int = 0
-    anchor_items: int = 0
     tokens_in: int = 0
     tokens_out: int = 0
     wall_s: float = 0.0
@@ -643,15 +641,6 @@ class Agent:
         self._trace("pre", question=question, releases=releases, hints=hints,
                     allowed=allowed, disabled=disabled, config=self.cfg.name)  # fmt: skip
         hits: dict[tuple[str, str, str], Hit] = {}
-        anchored = 0
-        if self.cfg.entity_anchor:
-            ar = anchor.anchor_hits(self.r, question, releases, graph=not self.cfg.no_graph)
-            for h in ar.hits:
-                hits.setdefault(hit_key(h), h)
-            anchored = len(ar.hits)
-            self._trace("anchor", entities=[[m.name, m.via, m.kind, m.score] for m in ar.entities],
-                        releases=ar.releases, n_hits=anchored,
-                        ids=[h.source_id for h in ar.hits][:40])  # fmt: skip
         ran: set[tuple[str, str]] = set()
         history: list[dict[str, Any]] = []
         rounds = 0
@@ -732,7 +721,7 @@ class Agent:
             served_facts=[{"fact_id": h.meta["fact_id"], "release": h.release,
                            "valid_from": h.meta["valid_from"], "valid_to": h.meta["valid_to"]}
                           for h in all_hits if h.kind == "fact"],
-            rounds=rounds, anchor_items=anchored, calls=acc["calls"], cached_calls=acc["cached"],
+            rounds=rounds, calls=acc["calls"], cached_calls=acc["cached"],
             tokens_in=acc["tin"], tokens_out=acc["tout"], config=self.cfg.name, repeat=repeat,
             **final,
         )  # fmt: skip

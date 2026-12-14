@@ -91,8 +91,7 @@ def _ask(args: argparse.Namespace) -> None:
     from brain import agent, learn, retrieve
     from brain.evalrun import OUT_TRACES
 
-    cfg = agent.Config(no_graph=args.no_graph, no_live=args.no_live, no_memory=args.no_memory,
-                       entity_anchor=args.entity_anchor)
+    cfg = agent.Config(no_graph=args.no_graph, no_live=args.no_live, no_memory=args.no_memory)
     use_copy = ask_db_plan(args.db, args.learn)
     learned = ""
     with scratch_copy(args.db) if use_copy else contextlib.nullcontext(args.db) as path:
@@ -158,8 +157,6 @@ def main(argv: list[str] | None = None) -> None:
     a.add_argument("--no-graph", action="store_true")
     a.add_argument("--no-live", action="store_true")
     a.add_argument("--no-memory", action="store_true")
-    a.add_argument("--entity-anchor", action="store_true",
-                   help="match entities in the question and add their facts before planning")
     a.add_argument("--learn", action="store_true",
                    help="keep what a live investigation saw as facts (created_by=live), in "
                         "brain.db or the working copy given with --db, never the public db")  # fmt: skip
@@ -171,8 +168,6 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("--repeats", type=int, default=1)
     e.add_argument("--workers", type=int, default=3)
     e.add_argument("--run-name", default="run")
-    e.add_argument("--entity-anchor", action="store_true",
-                   help="match entities in the question and add their facts before planning")
     e.add_argument("--learn", action="store_true",
                    help="persist live findings into --db (a working copy) as the run goes")
     e.add_argument("--db", default=None)
@@ -220,8 +215,7 @@ def main(argv: list[str] | None = None) -> None:
         from brain.evalrun import run_eval
 
         run_eval(args.release, args.config, args.split, args.repeats, args.workers,
-                 args.run_name, args.db, learn=args.learn,
-                 entity_anchor=args.entity_anchor)  # fmt: skip
+                 args.run_name, args.db, learn=args.learn)  # fmt: skip
     elif args.cmd == "triage":
         from brain import triage
         from brain.redact import mask

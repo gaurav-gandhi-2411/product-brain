@@ -163,9 +163,8 @@ def run_eval(
     traces_root: Path | None = None,
     questions: list[dict[str, Any]] | None = None,
     learn: bool = False,
-    entity_anchor: bool = False,
 ) -> dict[str, Any]:
-    cfg = ag.config_from_name(config_name, entity_anchor)
+    cfg = ag.config_from_name(config_name)
     if learn:
         check_learn_target(db_path)
     have = available_releases(db_path, release)
@@ -232,8 +231,7 @@ def run_eval(
     meta = {"run": run_name, "release": release, "config": cfg.name, "split": split,
             "repeats": repeats, "workers": workers, "t_start": t0, "t_end": t1,
             "n_questions": len(qs), "n_skipped": len(skipped), "wall_s": round(t1 - t0, 1),
-            "halted_on_usage_limit": halt.is_set(), "code_sha": code_sha,
-            "entity_anchor": entity_anchor}  # fmt: skip
+            "halted_on_usage_limit": halt.is_set(), "code_sha": code_sha}  # fmt: skip
     if halt.is_set():
         print("usage limit reached: rerun the same command later, finished calls come from cache")
     (out_dir / "run.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
