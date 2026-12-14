@@ -37,8 +37,10 @@ def run_facts(out_dir: Path, name: str) -> dict[str, Any]:
     log = out_dir / f"{name}.log"
     resumed: int | None = None
     if log.exists():
-        found = [int(m.group(1)) for m in _RESUME_RE.finditer(log.read_text(encoding="utf-8",
-                                                                            errors="replace"))]
+        found = [
+            int(m.group(1))
+            for m in _RESUME_RE.finditer(log.read_text(encoding="utf-8", errors="replace"))
+        ]
         resumed = max(found) if found else 0
     return {"n": len(rows), "resumed": resumed, "all_cached": cached,
             "cached_share": cached / len(rows) if rows else 0.0}  # fmt: skip
@@ -53,6 +55,10 @@ def run_note(name: str, facts: dict[str, Any]) -> str:
         parts.append(f"replay: {facts['all_cached']} of {n} rows had every call served from "
                      "the cache, so wall and tokens are replay values")  # fmt: skip
         comparable = False
+    elif facts["all_cached"] > 0:
+        parts.append(f"{facts['all_cached']} of {n} rows had every call served from the cache "
+                     "(their wall time is a cache read)")  # fmt: skip
+        comparable = False
     if facts["resumed"] is None:
         parts.append("no per-run log, resumed rows not known")
         comparable = False
@@ -62,8 +68,11 @@ def run_note(name: str, facts: dict[str, Any]) -> str:
     if comparable:
         parts.append(f"all {n} rows answered in one invocation, none resumed, "
                      f"{facts['all_cached']} fully cached")  # fmt: skip
-    return f"{name}: " + "; ".join(parts) + (
-        "." if comparable else "; wall and token numbers are not comparable.")
+    return (
+        f"{name}: "
+        + "; ".join(parts)
+        + ("." if comparable else "; wall and token numbers are not comparable.")
+    )
 
 
 def run_notes(out_dir: Path, names: list[str]) -> list[str]:
