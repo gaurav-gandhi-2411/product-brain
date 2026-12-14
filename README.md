@@ -75,7 +75,7 @@ The triage and testgen rows are from one run each on my machine, not a clean clo
 
 ## Results in one place
 
-Eval, 67 questions, claim-level scoring (v3): a literal pre-check plus one LLM judge, haiku. I calibrated judges on a 40-pair synthetic set with an 85% gate. Haiku passed (0.925), llama3.1:8b (0.750) and qwen2.5:7b (0.550) did not and were dropped. The qwen result may reflect the synthetic format. No second judge remains on real claims, which is a weakness.
+Eval, 67 questions, claim-level scoring (v3): a literal pre-check plus one LLM judge, haiku. I calibrated judges on a 40-pair synthetic set with an 85% gate. Haiku passed (0.925), llama3.1:8b (0.750) and qwen2.5:7b (0.550) did not and were dropped. Without the filler text qwen reaches 0.775 and llama 0.775, still below the gate. No second judge remains on real claims, which is a weakness.
 
 Headline: full R1+R2 has a mean claim fraction of 0.24 [0.19, 0.30] on all 67 and 0.21 [0.13, 0.30] on the 28-question test split. Binary accuracy is 0.03 on all 67 and 0.00 on test, so read the claim fraction. Both numbers are from the earlier full run, because no clean R1 reference exists. The clean R2 reference (36 questions) is 0.24 [0.16, 0.32]. Accuracy fell from 0.40 under the earlier two-judge method, almost entirely because I dropped qwen, the lenient judge (0.396 two judges, 0.229 haiku alone, 0.242 v3). The answers did not get worse.
 

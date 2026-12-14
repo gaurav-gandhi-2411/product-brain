@@ -152,7 +152,7 @@ Scoring changed twice. v1 graded whole answers with two judges (`out/results.md`
 | haiku | 0.925 (37/40) | 0.85 | 0.00 | passes |
 | llama3.1:8b | 0.750 (30/40) | 0.55 | 0.05 | dropped |
 | qwen2.5:7b | 0.550 (22/40) | 0.10 | 0.00 | dropped |
-
+ I then re-ran the calibration without the filler (`eval/calibration_claims_v2.yaml`, frozen in 44c109c before any judge saw it; `out/final/judges_v3/calibration_v2.json`): qwen2.5:7b scores 0.775 (31/40), llama3.1:8b 0.775, haiku 0.975 (39/40). The filler explains part of qwen's drop but not all, qwen is still below the 0.85 gate fixed in advance, and haiku plus the pre-check stays the single judge.
 - **Caveat on qwen** (`out/final/judges_v3/calibration.json`). It said yes to only 2 of 20 positives, yet on real answers it said yes to 513 of 999 claims against haiku's 202. Its replies suggest the filler sentences threw it more than real answers do. The set is synthetic and I applied the gate as fixed, without changing the filler or rerunning another format. So qwen's drop is a result of this set, not a proven fact about qwen on real answers.
 - **Literal pre-check** (`brain/precheck.py`, plain code). It settles a claim from literals in the claim: an HTTP status, PUBLIC, PROTECTED or PRIVATE, a release, an endpoint path, a setting or field name. All present in the answer means yes, one missing means no, a negation nearby means unsure and goes to the judge. A claim whose only literal is a release is not pre-checked. On calibration it covers 20 of 40 pairs and is right on 18 (the 2 wrong are release swaps). On the final rescore it settled 1,119 of 2,318 claim-answer pairs (156 yes, 963 no); where haiku and qwen agreed (742), it matched them 601 times (0.81, derived). It says no when the literal is absent even if the answer states the fact in words, so some no verdicts are probably misses. I have not audited them by hand or tuned it on results.
 - **Vote.** A pre-checked claim scores 1 or 0; any other scores the passing judge's verdict. Only haiku passed, so the vote is haiku plus the pre-check. **No second judge remains on real claims, and I count that as a weakness**: one 40-pair synthetic set is all that backs haiku's strictness.
@@ -248,7 +248,7 @@ Sources: `out/m5_demo.md`, `out/m5_retriage.json`, `out/tests/RUN.md`. The v2 tr
 
 ## 13. What I do not defend
 
-- **A single judge.** Haiku alone votes on real claims, validated only on a 40-pair synthetic set whose filler format may also have driven qwen's 0.550. Judges disagree (claim kappa 0.297, answer kappa 0.108 under v2).
+- **A single judge.** Haiku alone votes on real claims, validated only on a 40-pair synthetic set whose filler format drove part of qwen's 0.550 (0.775 without filler, still below the gate). Judges disagree (claim kappa 0.297, answer kappa 0.108 under v2).
 - **Absolute accuracy.** 0.24 depends on one strict judge and an unaudited pre-check. Only differences under one method mean anything.
 - **The three dev fixes.** None was ever statistically supported, and the sign of fix 2 flips under v3. I did not re-adopt it.
 - **The held-out triage set.** Seen once, weak labels, no duplicate, no live repros, and v3 does not beat the majority baseline.
