@@ -5,25 +5,29 @@ The model does two things per report, both cached: (a) it maps the report to a b
 the status the reporter expects) and (b) triage2's gate decides whether a live reproduction is
 possible and writes its goal. Everything after that is code.
 
-Rules, in this order, first one that fires wins. Thresholds are fixed here before the held-out run.
+Rules, in this order, first one that fires wins. Thresholds are fixed here before the held-out run
+(MIN_TOPIC 3, MIN_DUP_TOPIC 4, SIDE_MIN 2, OBJ_MARGIN 1). A "side" is the stems only the expected
+text has, or only the reported text has; an object leans to a side when it shares at least
+SIDE_MIN of its stems and beats the other side by OBJ_MARGIN. A fact is on topic when its subject
+shares a stem with the claim and subject, predicate words and object share at least MIN_TOPIC.
 
 1. regression. The behaviour was OK at R1 and is broken at R2.
-   a. static: a fact retired at R1 (valid R1..R1) whose subject and object share at least
-      MIN_TOPIC stems with the claim and whose object matches the expected value more than the
-      reported one (OBJ_MARGIN). Needs no live run.
+   a. static: an on-topic fact retired at R1 (valid R1..R1) whose object leans to the expected
+      side, and a fact with the same subject and predicate starting at R2 whose object leans to
+      the reported side. Needs no live run.
    b. live: only when (a) found nothing and the gate says the report is reproducible. Both
       releases are run once, the observations become facts created_by=live
-      (triage2.write_live_facts), and the decision reads those facts. With a claim endpoint: the
-      endpoint's observed_response facts must contain the expected status at R1 and, while R2 has
-      the endpoint observed, not at R2. Without one: an observed_finding seen only at R1 matches
-      the expected value more than the reported one, and one seen only at R2 matches the reported
-      value more than the expected one.
-2. expected. A fact valid at R2 that is documented or a maintainer's stated intent (evidence from
-   a doc source, or predicate intended_behavior with doc, issue or pr evidence) shares MIN_TOPIC
-   stems with the claim and whose object matches the reported behaviour more than the expected
-   one (OBJ_MARGIN).
-3. duplicate. A reported_issue fact valid at R1 or R2 from an issue that is not the report's own,
-   sharing MIN_DUP_TOPIC stems with the claim and at least one stem with the reported behaviour.
+      (triage2.write_live_facts), and the decision reads those facts. It needs a claim endpoint,
+      and the goal sent to the investigator ends with a request to call that endpoint, so both
+      releases observe it. The endpoint's observed_response facts must contain the expected
+      status at R1 and, while R2 observed the endpoint, not at R2. observed_finding facts are
+      free text worded differently per release and never decide (a first version used them and
+      produced false regressions).
+2. expected. An on-topic fact valid at R2 that is documented or a maintainer's stated intent
+   (evidence from a doc source, or predicate intended_behavior with doc, issue or pr evidence)
+   whose object leans to the reported side.
+3. duplicate. An on-topic reported_issue fact valid at R1 or R2 with issue evidence (not a fix pr),
+   on topic by MIN_DUP_TOPIC, whose object shares SIDE_MIN stems with the reported side.
 4. otherwise bug_not_regression.
 
 The report's own issue and every fact that has it as evidence are excluded from all rules. Every
@@ -47,9 +51,10 @@ from brain.live import investigator as inv_mod
 from brain.redact import mask
 from brain.retrieve import _STOP, HINT_KINDS, endpoint_hints, release_ok
 
-MIN_TOPIC = 2  # shared stems between claim and fact subject plus object
-MIN_DUP_TOPIC = 3  # a duplicate must be a closer match, v1 over-called it
-OBJ_MARGIN = 1  # object must match one side by at least this many more stems than the other
+MIN_TOPIC = 3  # shared stems between the claim and a fact's subject, predicate words and object
+MIN_DUP_TOPIC = 4  # a duplicate must be a closer match, v1 over-called it
+SIDE_MIN = 2  # the object must share this many stems with the side it is matched to
+OBJ_MARGIN = 1  # and beat the other side by at least this many
 EVAL = db.ROOT / "eval"
 HOLDOUT_OUT = "triage3_holdout.json"
 METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
@@ -205,17 +210,29 @@ def _fires(ids: list[int], why: str) -> dict[str, Any] | None:
     return {"fact_ids": ids, "why": why} if ids else None
 
 
+def _leans(obj: str, win: set[str], lose: set[str]) -> bool:
+    """The object matches the `win` side by at least SIDE_MIN stems and beats `lose` by
+    OBJ_MARGIN."""
+    o = stems(obj)
+    return len(o & win) >= SIDE_MIN and len(o & win) - len(o & lose) >= OBJ_MARGIN
+
+
 def rule_static_regression(c: Claim, facts: list[Fact]) -> dict[str, Any] | None:
+    """A pair of facts about the same subject and predicate: the R1 one (retired at R1) states
+    the expected behaviour and the R2 one (valid at R2) states the reported behaviour."""
     e, a = _sides(c)
     core = c.core()
-    hit = []
-    for f in facts:
-        if f.vf != "R1" or f.vt != "R1" or _topic(f, core) < MIN_TOPIC:
+    hit: list[int] = []
+    for old in facts:
+        if old.vf != "R1" or old.vt != "R1" or _topic(old, core) < MIN_TOPIC:
             continue
-        o = stems(f.obj)
-        if len(o & e) - len(o & a) >= OBJ_MARGIN:
-            hit.append(f.id)
-    return _fires(hit, "fact retired at R1 states the expected behaviour")
+        if not _leans(old.obj, e, a):
+            continue
+        new = [f for f in facts if (f.subj, f.pred) == (old.subj, old.pred) and f.holds_at("R2")
+               and f.vf == "R2" and _leans(f.obj, a, e)]  # fmt: skip
+        if new:
+            hit += [old.id, *[f.id for f in new]]
+    return _fires(hit, "R1 fact states the expected behaviour, its R2 successor the reported one")
 
 
 def _norm_path(p: str) -> str:
@@ -238,24 +255,19 @@ def _endpoint_facts(c: Claim, live: list[Fact]) -> list[Fact]:
 
 
 def rule_live_regression(c: Claim, live: list[Fact]) -> dict[str, Any] | None:
-    """OK at R1 and broken at R2, read from the live facts of this report."""
-    if c.endpoint:
-        fs = _endpoint_facts(c, live)
-        ok = f"status {c.endpoint['expected_status']}"
-        r1_ok = [f for f in fs if f.obj == ok and f.holds_at("R1")]
-        r2_ok = [f for f in fs if f.obj == ok and f.holds_at("R2")]
-        r2_seen = [f for f in fs if f.holds_at("R2")]
-        if r1_ok and r2_seen and not r2_ok:
-            return _fires([f.id for f in [*r1_ok, *r2_seen]],
-                          f"endpoint answered {ok} at R1 and not at R2")  # fmt: skip
+    """OK at R1 and broken at R2, read from the observed_response facts of this report. Needs a
+    claim endpoint. observed_finding facts are free text worded differently per release, so
+    they never decide."""
+    if not c.endpoint:
         return None
-    e, a = _sides(c)
-    r1 = [f for f in live if f.pred == triage2.PRED_FINDING and f.vf == "R1" and f.vt == "R1"
-          and len(stems(f.obj) & e) - len(stems(f.obj) & a) >= OBJ_MARGIN]  # fmt: skip
-    r2 = [f for f in live if f.pred == triage2.PRED_FINDING and f.vf == "R2" and f.vt is None
-          and len(stems(f.obj) & a) - len(stems(f.obj) & e) >= OBJ_MARGIN]  # fmt: skip
-    if r1 and r2:
-        return _fires([f.id for f in [*r1, *r2]], "finding matches expected at R1 only, reported at R2")
+    fs = _endpoint_facts(c, live)
+    ok = f"status {c.endpoint['expected_status']}"
+    r1_ok = [f for f in fs if f.obj == ok and f.holds_at("R1")]
+    r2_ok = [f for f in fs if f.obj == ok and f.holds_at("R2")]
+    r2_seen = [f for f in fs if f.holds_at("R2")]
+    if r1_ok and r2_seen and not r2_ok:
+        return _fires([f.id for f in [*r1_ok, *r2_seen]],
+                      f"endpoint answered {ok} at R1 and not at R2")  # fmt: skip
     return None
 
 
@@ -270,8 +282,7 @@ def rule_expected(c: Claim, facts: list[Fact]) -> dict[str, Any] | None:
         intent = ("doc" in t) or (f.pred == "intended_behavior" and t & {"doc", "issue", "pr"})
         if not intent:
             continue
-        o = stems(f.obj)
-        if len(o & a) - len(o & e) >= OBJ_MARGIN:
+        if _leans(f.obj, a, e):
             hit.append(f.id)
     return _fires(hit, "a documented or stated-intent fact matches the reported behaviour")
 
@@ -283,7 +294,9 @@ def rule_duplicate(c: Claim, facts: list[Fact]) -> dict[str, Any] | None:
     for f in facts:
         if f.pred != "reported_issue" or not (f.holds_at("R1") or f.holds_at("R2")):
             continue
-        if _topic(f, core) >= MIN_DUP_TOPIC and stems(f.obj) & a:
+        if "issue" not in f.types():  # a fix pr describing a bug is not another report of it
+            continue
+        if _topic(f, core) >= MIN_DUP_TOPIC and len(stems(f.obj) & a) >= SIDE_MIN:
             hit.append(f.id)
     return _fires(hit, "another issue's reported_issue fact matches the claim")
 
@@ -302,6 +315,14 @@ def decide(c: Claim, facts: list[Fact], live: list[Fact], static_reg: dict[str, 
                     "why": trace[key]["why"], "trace": trace}  # fmt: skip
     return {"label": "bug_not_regression", "rule": "default", "fact_ids": [],
             "why": "no rule fired", "trace": trace}  # fmt: skip
+
+
+def goal_with_check(goal: str, ep: dict[str, Any]) -> str:
+    """Both releases must observe the endpoint the rule reads, or a missing R2 call would leave
+    the comparison empty. Says nothing about the status that is expected."""
+    who = f" as {ep['actor']}" if ep.get("actor") else ""
+    return (f"{goal} Last, send {ep['method']} {ep['path']}{who} for the resource this is about "
+            "and note the status it answers.")
 
 
 # ---- one bug --------------------------------------------------------------------------------
@@ -345,6 +366,8 @@ def triage_bug3(
                 r.close()
             if claim.endpoint:
                 hints = [f"{claim.endpoint['method']} {claim.endpoint['path']}", *hints][:10]
+                gate = {**gate, "goal": goal_with_check(gate["goal"], claim.endpoint)}
+                live_info["goal"] = gate["goal"]
             invs = triage2.live_pair(bug, gate, hints, c, investigate_fn, inv_llm)
             live_info["investigated"] = True
             live_info["error"] = next((i.error for i in invs.values() if i.error), None)
@@ -488,7 +511,7 @@ LABEL_HEAD = (
 )
 RULES_NOTE = (
     "Rule order is regression (static fact, then live pair), expected, duplicate, otherwise "
-    "bug_not_regression. Thresholds: MIN_TOPIC 2, MIN_DUP_TOPIC 3, OBJ_MARGIN 1. Full per-bug "
+    "bug_not_regression. Thresholds: MIN_TOPIC 3, MIN_DUP_TOPIC 4, SIDE_MIN 2, OBJ_MARGIN 1. Full per-bug "
     "traces, claims and counters are in out/triage3_report.json."
 )
 

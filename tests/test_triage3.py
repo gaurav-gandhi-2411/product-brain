@@ -63,15 +63,19 @@ def test_stems_drop_generic_and_plurals() -> None:
 # ---- rules ----------------------------------------------------------------------------------
 def test_static_regression_needs_a_fact_retired_at_r1_that_states_the_expectation() -> None:
     c = claim()
-    good = fact(1, "comment of deleted memo", "visibility_change_effect", "comments deleted with parent",
+    good = fact(1, "comment of deleted memo", "removed_with_parent", "comments deleted with parent",
                 vt="R1")  # fmt: skip
-    still_open = fact(2, "comment of deleted memo", "visibility_change_effect", "comments deleted with parent")
-    says_reported = fact(3, "comment of deleted memo", "visibility_change_effect", "comments stay orphaned",
+    still_open = fact(2, "comment of deleted memo", "removed_with_parent", "comments deleted with parent")
+    says_reported = fact(3, "comment of deleted memo", "removed_with_parent", "comments stay orphaned",
                          vt="R1")  # fmt: skip
     off_topic = fact(4, "rss feed", "exposes_via", "comments deleted with parent", vt="R1")
-    r = triage3.rule_static_regression(c, [good, still_open, says_reported, off_topic])
-    assert r and r["fact_ids"] == [1]
-    assert triage3.rule_static_regression(c, [still_open, says_reported, off_topic]) is None
+    successor = fact(5, "comment of deleted memo", "removed_with_parent", "comments stay orphaned",
+                     "R2")  # fmt: skip
+    r = triage3.rule_static_regression(c, [good, still_open, says_reported, off_topic, successor])
+    assert r and r["fact_ids"] == [1, 5]
+    # the R1 fact alone, with no R2 fact saying what the reporter sees, is not enough
+    assert triage3.rule_static_regression(c, [good, still_open, says_reported, off_topic]) is None
+    assert triage3.rule_static_regression(c, [still_open, says_reported, successor]) is None
 
 
 def _resp(i: int, status: int, vf: str, vt: str | None, path: str = "/api/v1/memos/{id}",
@@ -93,23 +97,27 @@ def test_live_regression_ok_at_r1_not_at_r2() -> None:
     assert triage3.rule_live_regression(c, [other, _resp(6, 200, "R2", None)]) is None
 
 
-def test_live_regression_from_findings_without_endpoint() -> None:
-    c = claim(endpoint=None)
+def test_findings_never_decide_a_regression() -> None:
     r1 = fact(1, "live check: g", "observed_finding", "comments deleted with the parent", "R1", "R1")
     r2 = fact(2, "live check: g", "observed_finding", "comments stay orphaned", "R2", None)
-    assert triage3.rule_live_regression(c, [r1, r2])
-    assert triage3.rule_live_regression(c, [r1]) is None
+    assert triage3.rule_live_regression(claim(endpoint=None), [r1, r2]) is None
+    assert triage3.rule_live_regression(claim(), [r1, r2]) is None
+
+
+def test_goal_gets_the_endpoint_check_without_the_expected_status() -> None:
+    g = triage3.goal_with_check("Delete a memo.", claim().endpoint or {})
+    assert "GET /api/v1/memos/{id} as alice" in g and "404" not in g
 
 
 def test_expected_needs_doc_or_stated_intent_valid_at_r2() -> None:
     c = claim()
-    doc = fact(1, "comment of deleted memo", "visibility_change_effect", "comments stay orphaned", "R2",
+    doc = fact(1, "comment of deleted memo", "removed_with_parent", "comments stay orphaned", "R2",
                ev=["doc:R2:x.mdx#a"])  # fmt: skip
-    code_only = fact(2, "comment of deleted memo", "visibility_change_effect", "comments stay orphaned",
+    code_only = fact(2, "comment of deleted memo", "removed_with_parent", "comments stay orphaned",
                      "R2", ev=["code:R2:x.go"])  # fmt: skip
-    intent_issue = fact(3, "comment of deleted memo", "intended_behavior", "comments stay orphaned", "R2",
+    intent_issue = fact(3, "comment of deleted memo removed with parent", "intended_behavior", "comments stay orphaned", "R2",
                         ev=["issue:#9"])  # fmt: skip
-    retired = fact(4, "comment of deleted memo", "visibility_change_effect", "comments stay orphaned", "R1",
+    retired = fact(4, "comment of deleted memo", "removed_with_parent", "comments stay orphaned", "R1",
                    "R1", ev=["doc:R1:x.mdx#a"])  # fmt: skip
     r = triage3.rule_expected(c, [doc, code_only, intent_issue, retired])
     assert r and r["fact_ids"] == [1, 3]
@@ -117,17 +125,19 @@ def test_expected_needs_doc_or_stated_intent_valid_at_r2() -> None:
 
 def test_duplicate_needs_a_closer_topic_match() -> None:
     c = claim(subject="comment of deleted memo orphaned", keywords=["memo", "comment", "delete"])
-    dup = fact(1, "comment of deleted memo", "reported_issue", "comments stay orphaned",
+    dup = fact(1, "comment of deleted memo removed with parent", "reported_issue", "comments stay orphaned",
                ev=["issue:#5"])  # fmt: skip
     weak = fact(2, "memo", "reported_issue", "comments stay orphaned", ev=["issue:#6"])
-    r = triage3.rule_duplicate(c, [dup, weak])
+    fix_pr = fact(3, "comment of deleted memo removed with parent", "reported_issue",
+                  "comments stay orphaned", ev=["pr:#7"])  # fmt: skip
+    r = triage3.rule_duplicate(c, [dup, weak, fix_pr])
     assert r and r["fact_ids"] == [1]
 
 
 def test_decide_order_and_default() -> None:
     c = claim(endpoint=None)
-    reg = fact(1, "comment of deleted memo", "x", "comments deleted with parent", vt="R1")
-    doc = fact(2, "comment of deleted memo", "x", "comments stay orphaned", "R2", ev=["doc:R2:a#b"])
+    reg = fact(1, "comment of deleted memo", "removed_with_parent", "comments deleted with parent", vt="R1")
+    doc = fact(2, "comment of deleted memo", "removed_with_parent", "comments stay orphaned", "R2", ev=["doc:R2:a#b"])
     sreg = triage3.rule_static_regression(c, [reg, doc])
     d = triage3.decide(c, [reg, doc], [], sreg)
     assert (d["label"], d["rule"]) == ("regression", "regression_static")
