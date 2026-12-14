@@ -319,3 +319,46 @@ def test_rendered_output_never_contains_a_raw_token(dbp: Path) -> None:
     ]
     a = run(dbp, Fake([plan, ENOUGH], good_answer(claims=claims)))
     assert "SECRETabc999" not in a.rendered and "SECRETabc999" not in json.dumps(a.to_json())
+
+
+def test_live_from_missing_builds_the_goal_from_the_missing_list() -> None:
+    specs = [{"route": "live", "query": "something else", "role": "bob"},
+             {"route": "text", "query": "kept"}]  # fmt: skip
+    out = ag.live_from_missing(specs, ["bob edits the comment", "bob deletes it"])
+    assert out[1] == specs[1] and out[0]["role"] == "bob"
+    assert "bob edits the comment; bob deletes it" in out[0]["query"]
+    assert "something else" not in out[0]["query"]
+    assert [s["route"] for s in ag.live_from_missing(specs, [])] == ["text"]
+    assert ag.live_from_missing("junk", ["x"]) == []
+
+
+def test_planner_is_told_the_live_budget() -> None:
+    args = ("q", ["R1"], {}, ["graph", "live"], {}, 2, 3, "view", [])
+    assert "used up" in ag.planner_prompt(*args, live_left=0)
+    assert "one more live investigation" in ag.planner_prompt(*args, live_left=1)
+    assert "2 live investigation(s) available" in ag.planner_prompt(
+        "q", ["R1"], {}, ["graph", "live"], {}, 1, 3, "", [], live_left=2
+    )
+    no_live = ag.planner_prompt("q", ["R1"], {}, ["graph"], {}, 2, 3, "v", [], live_left=0)
+    assert "LIVE BUDGET" not in no_live
+
+
+def test_live_runs_twice_at_most_and_the_second_goal_comes_from_missing(dbp: Path) -> None:
+    goals: list[str] = []
+
+    def investigator(
+        goal: str, role: str, release: str, mode: str, hints: Any = None
+    ) -> dict[str, Any]:
+        goals.append(goal)
+        return {"observations": [], "error": None}
+
+    live = {"route": "live", "query": "try it", "role": "bob"}
+    r1 = {"routes": [live, {"route": "live", "query": "again", "role": "bob"}]}
+    again = {"have_enough": False, "missing": ["bob deletes it"], "next_routes": [live]}
+    third = {"have_enough": False, "missing": ["more"],
+             "next_routes": [{**live, "query": "third"}]}  # fmt: skip
+    fake = Fake([r1, again, third], good_answer())
+    agent = ag.Agent(Retriever(dbp, investigator=investigator), fake)
+    agent.run("Try it as bob", ["R1"], qid="q-t")
+    assert goals == ["try it", "Find out, trying each step: bob deletes it"]
+    assert "LIVE BUDGET: used up" in fake.prompts[2]

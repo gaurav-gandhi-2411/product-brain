@@ -31,7 +31,9 @@ _STOP_WORDS = (
     "you your not no should would could any"
 )
 _STOP = frozenset(_STOP_WORDS.split())
-LIVE_PER_QUESTION = 1  # one live route call per question; it runs one investigation per release
+# live route calls per question, each runs one investigation per release. The second one only
+# runs on a goal the agent builds from the planner's `missing` list (agent.live_from_missing)
+LIVE_PER_QUESTION = 2
 HINT_KINDS = ("code", "doc", "test")
 _ENDPOINT = re.compile(
     r"(?:\b(?:GET|POST|PUT|PATCH|DELETE)\s+)?/api/v\d/[A-Za-z0-9_./{}:<>%?=&*-]+"
@@ -452,7 +454,7 @@ class Retriever:
         hits: list[Hit] = []
         err: str | None = None
         if self.live_calls >= LIVE_PER_QUESTION:
-            return RouteResult("live", [], "live budget used: one investigation per question")
+            return RouteResult("live", [], "live budget used: two investigations per question")
         self.live_calls += 1
         for rel in releases:
             extra = {"hints": self.live_hints} if self.live_hints else {}

@@ -13,7 +13,15 @@ from brain.live.investigator import NotAvailable
 from brain.ontology import RANK_DOES, source_type
 from brain.pack import BUDGET_ANSWER, Item, Packed, pack
 from brain.redact import mask
-from brain.retrieve import ROUTES, Hit, Retriever, base_conf, endpoint_hints, terms
+from brain.retrieve import (
+    LIVE_PER_QUESTION,
+    ROUTES,
+    Hit,
+    Retriever,
+    base_conf,
+    endpoint_hints,
+    terms,
+)
 
 MIN_CLAIM_CONF = 0.6
 MAX_ROUTES_PER_ROUND = 4
@@ -114,7 +122,8 @@ def preclassify(question: str) -> dict[str, Any]:
     live = bool(
         re.search(
             r"\b(what happens (if|when|to)|what if|when i\b|after i\b|if i\b|try|tries|script\w*|"
-            r"upload\w*|flips?|switches|in a row|the very same|archives|place|each try)\b",
+            r"upload\w*|flips?|switches|in a row|the very same|archives|place|each try|verify|"
+            r"observe|actually (do|does|happen\w*|work\w*))\b",
             s,
         )
     )
@@ -217,6 +226,7 @@ def planner_prompt(
     max_rounds: int,
     view: str,
     history: list[dict[str, Any]],
+    live_left: int | None = None,
 ) -> str:
     lines = [f"QUESTION: {question}", f"RELEASES IN SCOPE: {_release_line(releases)}"]
     lines.append(f"HINTS from a rule-based pre-classifier (may be wrong): {json.dumps(hints)}")
@@ -224,6 +234,17 @@ def planner_prompt(
     lines += [f"- {r}: {ROUTE_HELP[r]}" for r in allowed]
     if disabled:
         lines.append("NOT AVAILABLE: " + "; ".join(f"{r} ({w})" for r, w in disabled.items()))
+    if live_left is not None and "live" in allowed:
+        if live_left <= 0:
+            lines.append("LIVE BUDGET: used up for this question, do not plan another live route.")
+        elif rnd > 1 and live_left < LIVE_PER_QUESTION:
+            lines.append(
+                "LIVE BUDGET: one more live investigation is available. A live route in "
+                "next_routes runs with a goal built from your `missing` list, so make `missing` "
+                "concrete: what to try, as which role, at which release."
+            )
+        else:
+            lines.append(f"LIVE BUDGET: {live_left} live investigation(s) available.")
     lines.append(f"ROUND {rnd} of {max_rounds}.")
     if rnd == 1:
         lines.append(
@@ -247,7 +268,10 @@ def planner_prompt(
             '"next_routes": [{"route", "query", "role"?, "why"}]}. Set have_enough true when the '
             "results answer the question for every release in scope, or show that the thing the "
             "question asks about is absent (a not_found probe). Otherwise give next_routes with "
-            "queries you have not tried yet; do not repeat a route+query."
+            "queries you have not tried yet; do not repeat a route+query. If the question asks "
+            "to try, verify or observe behaviour, the results do not show the needed fact at the "
+            "release it needs (absent, or confidence below 0.6) and a live investigation is "
+            "still available, do not set have_enough: put a live route in next_routes."
         )
     return "\n".join(lines)
 
@@ -294,6 +318,21 @@ Return exactly:
 {{"status": "answer|unknown|ask_human", "answer_line": "one or two sentences",
  "claims": [{{"text": "...", "evidence_ids": ["..."]}}], "conflict_note": "" ,
  "missing": [], "ab_question": "", "confidence_hint": "low|medium|high"}}"""
+
+
+def live_from_missing(specs: Any, missing: Any) -> list[Any]:
+    """A later live route runs on a goal built from the planner's `missing` list, not on whatever
+    query it wrote, so the extra investigation targets what is still unknown. No missing items
+    means no second investigation: the live spec is dropped."""
+    goal = "; ".join(str(m).strip() for m in (missing if isinstance(missing, list) else []) if m)
+    out: list[Any] = []
+    for s in specs if isinstance(specs, list) else []:
+        if isinstance(s, dict) and s.get("route") == "live":
+            if not goal:
+                continue
+            s = {**s, "query": f"Find out, trying each step: {goal}"[:700]}
+        out.append(s)
+    return out
 
 
 # ---------------------------------------------------------------- evidence packing --------------
@@ -648,8 +687,11 @@ class Agent:
             view = ""
             if rnd > 1:
                 view = self._planner_view(list(hits.values()))
+            live_left = LIVE_PER_QUESTION - self.r.live_calls
+            # a refused live call only burns a round, so the route is dropped once it is used up
+            usable = allowed if live_left > 0 else [r for r in allowed if r != "live"]
             prompt = planner_prompt(question, releases, hints, allowed, disabled, rnd,
-                                    self.cfg.max_rounds, view, history)  # fmt: skip
+                                    self.cfg.max_rounds, view, history, live_left)  # fmt: skip
             plan = parse_json(self._call(prompt, PLANNER_SYSTEM, f"planner{rnd}", acc))
             if plan is None:
                 self._trace("plan_unparseable", round=rnd)
@@ -666,7 +708,9 @@ class Agent:
             self._trace("plan", **decision)
             if done:
                 break
-            todo = self._clean_specs(specs, allowed, ran)
+            if rnd > 1:
+                specs = live_from_missing(specs, plan.get("missing"))
+            todo = self._clean_specs(specs, usable, ran)
             if rnd == 1 and not todo:
                 todo = self._clean_specs(self._default_routes(question, allowed), allowed, ran)
             if rnd == 1 and "text" in allowed:
@@ -675,6 +719,9 @@ class Agent:
                 auto = {"route": "text", "kinds": ["ui"], "why": "auto",
                         "query": " ".join(terms(question, 10))}  # fmt: skip
                 todo += self._clean_specs([auto], allowed, ran)
+            if rnd == 1:  # round 1 spends at most one live call, the other is for `missing`
+                lives = [s for s in todo if s.get("route") == "live"]
+                todo = [s for s in todo if s.get("route") != "live"] + lives[:1]
             if not todo:
                 break
             rounds = rnd
