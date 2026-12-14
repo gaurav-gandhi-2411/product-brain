@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import subprocess
 import threading
 import time
@@ -124,6 +125,31 @@ def _load_done(path: Path) -> dict[tuple[str, int], dict[str, Any]]:
     return out
 
 
+def check_learn_target(db_path: str | Path | None) -> None:
+    """--learn writes into the db, so it needs a named working copy, never the real or public db."""
+    from brain import cli
+
+    if db_path is None:
+        raise SystemExit("--learn needs --db with a working copy of brain.db")
+    p = Path(db_path).resolve()
+    if p in (cli.PUBLIC_DB.resolve(), db.DEFAULT_DB.resolve()):
+        raise SystemExit(f"--learn refuses {p}: copy it and pass the copy with --db")
+
+
+def learn_retry(db_path: str | Path | None, invs: list[Any], goal: str) -> dict[str, int]:
+    """learn_live with a few retries: two eval processes may write the same working copy."""
+    from brain import learn
+
+    for k in range(6):
+        try:
+            return learn.learn_live(db_path or db.DEFAULT_DB, invs, goal)
+        except sqlite3.OperationalError:
+            if k == 5:
+                raise
+            time.sleep(2 + k)
+    return {"sources": 0, "facts": 0}
+
+
 def run_eval(
     release: str,
     config_name: str = "full",
@@ -136,8 +162,11 @@ def run_eval(
     out_root: Path | None = None,
     traces_root: Path | None = None,
     questions: list[dict[str, Any]] | None = None,
+    learn: bool = False,
 ) -> dict[str, Any]:
     cfg = ag.config_from_name(config_name)
+    if learn:
+        check_learn_target(db_path)
     have = available_releases(db_path, release)
     qs, skipped = select_questions(questions or load_questions(), split, have, release)
     if skipped:
@@ -157,6 +186,7 @@ def run_eval(
     dev_ids = set(load_split()["dev"])
     code_sha = subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--short",
                                "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+    learn_lock = threading.Lock()  # one writer at a time into the learned db
     halt = threading.Event()  # set when the subscription window runs out; the rest would just fail
 
     def work(task: tuple[dict[str, Any], int]) -> dict[str, Any]:
@@ -172,8 +202,12 @@ def run_eval(
             halt.set()
             raise
         finally:
+            invs = list(agent.r.investigations)
             agent.r.close()
         row = ans.to_json()
+        if learn:
+            with learn_lock:
+                row["learned"] = learn_retry(db_path, invs, q["question"])
         row.update({"qid": q["id"], "kind": q["kind"], "scope": q["release_scope"],
                     "split": "dev" if q["id"] in dev_ids else "test"})  # fmt: skip
         return row

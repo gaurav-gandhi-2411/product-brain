@@ -210,3 +210,14 @@ def test_runstats_reads_window_and_cache_rate(tmp_path: Path) -> None:
     s = runstats.summarise(run, log)
     assert s["calls_not_cached"] == 2 and s["cache_hit_rate"] == round(1 / 3, 3)
     assert s["calls_per_question_mean"] == 4.0 and s["call_wall_p50_s"] in (10.0, 20.0)
+
+
+def test_learn_target_refuses_real_and_public_db(tmp_path: Path) -> None:
+    import pytest
+
+    from brain import cli, db
+
+    for bad in (None, cli.PUBLIC_DB, db.DEFAULT_DB):
+        with pytest.raises(SystemExit):
+            evalrun.check_learn_target(bad)
+    evalrun.check_learn_target(tmp_path / "copy.db")

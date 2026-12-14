@@ -168,6 +168,8 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("--repeats", type=int, default=1)
     e.add_argument("--workers", type=int, default=3)
     e.add_argument("--run-name", default="run")
+    e.add_argument("--learn", action="store_true",
+                   help="persist live findings into --db (a working copy) as the run goes")
     e.add_argument("--db", default=None)
     tr = sub.add_parser("triage", help="label the 21 frozen bug reports from the R2 brain")
     tr.add_argument("--db", default=None)
@@ -208,7 +210,7 @@ def main(argv: list[str] | None = None) -> None:
         from brain.evalrun import run_eval
 
         run_eval(args.release, args.config, args.split, args.repeats, args.workers,
-                 args.run_name, args.db)  # fmt: skip
+                 args.run_name, args.db, learn=args.learn)  # fmt: skip
     elif args.cmd == "triage":
         from brain import triage
         from brain.redact import mask
