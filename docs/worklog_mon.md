@@ -183,3 +183,43 @@ not evidence either way, and only fix-by-fix reverts were possible under the rul
 not run or read. Process note: while this step ran, another session edited brain/cli.py and committed
 triage3 files; my 3b commit 0699d42 carried its staged triage3.py and tests/test_triage3.py by accident
 (content unchanged).
+
+## Step 3c and 5: memory protocol and final eval
+
+Partly done. Pass 1 finished and is scored. Pass 2 (full, no-memory, no-graph, no-live on the learned
+db) did not finish: the 5-hour usage limit hit during pass 2 (message: resets 1:40pm Asia/Kolkata), after
+which every uncached call failed. There is no headline, no ablation table, no McNemar and no memory
+effect from this task. Not estimated.
+
+Code: sha 80df912 (adds `eval --learn`, `scripts/run_final.sh`, one test; agent, retrieve, pack, render, llm
+untouched). Chain: `scripts/run_final.sh p1`, `p2a`, `p2b`, `rescore`.
+
+Pass 1 (learn while answering), db copy out/eval/brain_learned.db, brain.db and data/brain_public.db not
+touched (brain.db: 722 ingest facts, 0 live, unchanged). R2 (36 q) and R1 (31 q) ran at the same time,
+3 workers each, so live facts written by one question were visible to later questions of both runs, in
+completion order, not a fixed order. Writes were serialised with a lock per process and a retry for the
+other process.
+- fin_p1_r2: 36 answered, 0 errors, wall 392.9 s, 3.72 calls per question, 206419 tokens in and 2167 out
+  per question, 31.1 s mean per question, cache hit rate 0.336.
+- fin_p1_r1: 31 answered, 0 errors (10 R2-only questions skipped), wall 306.0 s, 3.68 calls per question,
+  98012 in and 1904 out per question, 28.1 s mean, cache hit rate 0.346.
+- Facts written created_by=live: 299 (181 at R2, 118 at R1), from 192 live_observation sources.
+  Snapshot out/eval/brain_learned_p1.db: 722 ingest, 299 live facts.
+- Accuracy (step-1 method, out/final/results_final.json and .md, claim level, 0.7 binary, 2 judges):
+  R2 binary 0.11 [0.03, 0.22], claim fraction 0.35 [0.27, 0.43] (n=36); R1 0.13 [0.03, 0.26], 0.35
+  [0.26, 0.44] (n=31); all 67: 0.12 [0.04, 0.21], 0.35 [0.29, 0.41]; test split (n=28): 0.11 [0.00, 0.21],
+  0.35 [0.26, 0.44]. For orientation only, the M6 full runs (v2 method, out/results_claims.md) were 0.09
+  [0.03, 0.16] and 0.36 [0.30, 0.42] on 67. The difference is far inside the intervals, and pass 1 is not
+  a held-out comparison anyway.
+
+Pass 2: out/eval/fin_full_r2 has 26 of 36 answers and fin_full_r1 has 26 of 31; the rest are error rows
+(usage limit). fin_nomem_r2, fin_nograph_r2, fin_nolive_r2, fin_nomem_r1 are all error rows, nothing
+answered. Those partial dirs must not be scored. Rerunning `run_final.sh p2a` and `p2b` after the limit
+resets resumes from the answers already written (the db copies out/eval/db_*.db are already made).
+The ablation runs finished in seconds because every uncached call failed once the limit was hit. Wall
+times above are real model time; about a third of calls were cache hits from earlier runs with identical
+prompts, so they understate a cold run.
+
+Not done: the five pass-2 configs, the test-split headline, the ablation table with McNemar and calls and
+tokens deltas, and the memory result. When they run, the ablations share the learned db, so no-graph and
+no-live are confounded with memory; no-memory isolates memory. Diagnosis reference: docs/diagnosis.md.
