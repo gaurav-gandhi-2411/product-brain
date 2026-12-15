@@ -1,0 +1,5 @@
+ea vs base, split dev, n=39
+before 0.195 after 0.200 diff +0.005 [-0.054, +0.065] up/down 7/8
+biggest drops: q-036 -0.33, q-041 -0.33, q-006 -0.25, q-016 -0.25, q-040 -0.25
+biggest gains: q-028 +0.50, q-027 +0.40, q-047 +0.33, q-034 +0.33, q-031 +0.25
+cost {"n": 39, "calls": 3.82, "tokens_in": 107074.44, "tokens_out": 2073.9, "answer_wall_s": 50.75, "anchor_items": 34.97, "run_wall_s": 370.5, "errors": 0}

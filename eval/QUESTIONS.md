@@ -54,6 +54,18 @@ in the git status and printed the top of the repo `.gitignore`; I opened nothing
 | live | 10 | 8 | 2 | 20 |
 | all | 31 | 26 | 10 | 67 |
 
+The brief names six kinds of question. They overlap, so the counts do not sum to 67. Each is
+computed from `eval/questions.yaml`:
+
+| Brief kind | Rule | Count |
+| --- | --- | --- |
+| Joins 3 or more source types | distinct `gold_evidence` types (doc, code, app, pr, issue) at least 3 | 25 |
+| Scoped in time | `release_scope` is R1 | 31 |
+| Changed R1 to R2 | kind `change` or scope R1->R2, each counted once | 10 (8 change, 2 live) |
+| Docs and app disagree | kind `conflict` | 9 |
+| Only answerable live | kind `live`, all with `needs_live` true | 20 |
+| Unknown | kind `unknown`, expected behaviour unknown | 7 |
+
 The scope mix is 46% R1, 39% R2 and 15% R1->R2. That is off my first plan of about 40/40/20,
 on purpose: the revision below added R1 live questions.
 
