@@ -1,0 +1,320 @@
+{
+ "qid": "q-058",
+ "question": "On 0.31: alice creates a Space, invites bob, bob accepts, and alice posts a Space-only memo with a file. Then she removes bob and later deletes the Space. What can bob, another user (carol), the admin and a stranger see at each step? What happens to the memo and file in the end?",
+ "releases": [
+  "R2"
+ ],
+ "status": "ask_human",
+ "answer_line": "Space members (alice, and bob while he is a member) can see the memo, and bob loses access once removed. When the Space is deleted, the memo and its file are permanently deleted. The evidence disagrees on whether a signed-in non-member like carol could see it, and the invite, accept and remove steps could not be run live.",
+ "claims": [
+  {
+   "text": "On 0.31, alice creating a Space worked live: she became its only admin with one member.",
+   "evidence_ids": [
+    "live:R2:dcf075:3",
+    "live:R2:2de758:2"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "text": "On 0.31, live attempts to invite or add bob through the API failed (invites returned 404, adding a member returned 501), so the invite, accept, post and remove steps were not observed live.",
+   "evidence_ids": [
+    "live:R2:2de758:3",
+    "live:R2:2de758:4"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "text": "On 0.31, docs and code say a Space-only memo is visible to active Space members, so bob sees it only after accepting. A pending invitation is not a membership, and a former member no longer sees it.",
+   "evidence_ids": [
+    "code:R2:store/db/sqlite/memo_access.go@d51c4d1#sqliteMemoAccessPredicate",
+    "doc:R2:usage/spaces.mdx#leave-or-delete-a-space",
+    "test:R2:store/test/space_test.go#TestSpaceStoreInvitationLifecycle"
+   ],
+   "confidence": 0.9
+  },
+  {
+   "text": "On 0.31, a signed-in non-member such as carol is described as unable to see a Space-audience memo, while a stranger who is not signed in gets 401 on Space member lists. The admin's ability to read the memo is not clearly shown.",
+   "evidence_ids": [
+    "code:R2:store/memo_relation.go@c031127#ValidateMemoRelationEndpointRead",
+    "ui:R2:pub:guest:route_api_v1_spaces_default_members"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "text": "On 0.31, deleting the Space permanently deletes every memo placed in it, and its attachments are deleted with storage cleanup. It does not follow links to memos outside the Space.",
+   "evidence_ids": [
+    "code:R2:store/db/sqlite/space_delete.go@d21141f#DB.DeleteSpace",
+    "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeleteSpace"
+   ],
+   "confidence": 0.85
+  }
+ ],
+ "conflict_note": "A test line says a signed-in non-member can see a Space-placed memo, because placement adds no extra read gate. The access code and docs say a non-member cannot see a Space-audience memo. The test may be about memos with other visibility settings that happen to sit in a Space.",
+ "missing": [
+  "Live run of invite, accept, post with file, remove member and delete Space",
+  "Whether the admin can read another Space's Space-only memo",
+  "What bob, carol and the stranger actually see at each step"
+ ],
+ "ab_question": "A: A signed-in non-member (carol) can see a Space-only memo. B: Only active Space members can see it, so carol cannot.",
+ "confidence": 0.85,
+ "confidence_hint": "low",
+ "absent_probe_ids": [],
+ "rejected": [
+  {
+   "claim": "On 0.31, deleting the Space permanently deletes every memo placed in it, and its attachments are deleted with storage cleanup. It does not follow links to memos",
+   "id": "proto:placeholder",
+   "reason": "not_in_db"
+  }
+ ],
+ "rewritten_sentences": 0,
+ "rendered": "I need a human to decide. Space members (alice, and bob while he is a member) can see the memo, and bob loses access once removed. When the Space is deleted, the memo and its file are permanently deleted. The evidence disagrees on whether a signed-in non-member like carol could see it, and the invite, accept and remove steps could not be run live.\nQuestion: A: A signed-in non-member (carol) can see a Space-only memo. B: Only active Space members can see it, so carol cannot.\nEvidence:\n- live | live R2 admin PATCH /api/v1/users/alice -> 400 | R2 | \"Not tested: deleting a non-admin Space member, or alice after leaving the Space. No supported path for adding members or leaving was found.\"  (live:R2:dcf075:3)\n- live |  |  | \"live probe R2 pub: as alice POST /api/v1/spaces json {\"title\": \"TestSpace\"} -> 200; body: {\"name\":\"spaces/99c8b7a5-6540-4313-89f7-f3bd782...\"  (live:R2:2de758:2)\n- live |  |  | \"live probe R2 pub: as alice POST /api/v1/spaces/99c8b7a5-6540-4313-89f7-f3bd782f5ca6/invites json {\"user\": \"bob\"} -> 404; body: {\"code\":5...\"  (live:R2:2de758:3)\n- live |  |  | \"live probe R2 pub: as alice POST /api/v1/spaces/99c8b7a5-6540-4313-89f7-f3bd782f5ca6/members json {\"user\": \"bob\"} -> 501; body: {\"code\":1...\"  (live:R2:2de758:4)\n- code | store/db/sqlite/memo_access.go:10 sqliteMemoAccessPredicate | R2 | \"store/db/sqlite/memo_access.go:27: authenticatedClauses = append(authenticatedClauses, \"(\"+memoAlias+\".`visibility` = 'SPACE' AND EXISTS...\"  (code:R2:store/db/sqlite/memo_access.go@d51c4d1#sqliteMemoAccessPredicate)\n- docs | usage/spaces.mdx | R2 | \"A former member loses members-only read access.\"  (doc:R2:usage/spaces.mdx#leave-or-delete-a-space)\n- test | store/test/space_test.go | R2 | \"store/test/space_test.go TestSpaceStoreInvitationLifecycle: ... store.ErrLastSpaceAdmin, \"a pending ADMIN invitation must not satisfy the...\"  (test:R2:store/test/space_test.go#TestSpaceStoreInvitationLifecycle)\n- code | store/memo_relation.go:39 ValidateMemoRelationEndpointRead | R2 | \"if !snapshot.EndpointMemberActive {\"  (code:R2:store/memo_relation.go@c031127#ValidateMemoRelationEndpointRead)\n- ui | pub/guest: GET /api/v1/spaces/default/members -> 401 | R2 | \"pub/guest: GET /api/v1/spaces/default/members -> 401: GET /api/v1/spaces/default/members as guest (pub) -> 401 {\"code\": 16, \"message\": \"a...\"  (ui:R2:pub:guest:route_api_v1_spaces_default_members)\n- code | store/db/sqlite/space_delete.go:12 DB.DeleteSpace | R2 | \"store/db/sqlite/space_delete.go DB.DeleteSpace: // DeleteSpace hard-deletes only memos directly placed in the Space. Relations // are rem...\"  (code:R2:store/db/sqlite/space_delete.go@d21141f#DB.DeleteSpace)\n- code | server/api/v1/space_service.go:236 APIV1Service.DeleteSpace | R2 | \"server/api/v1/space_service.go APIV1Service.DeleteSpace: ... currentUser.ID}) if err != nil { return nil, mapSpaceMutationError(err, \"fai...\"  (code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeleteSpace)\nConfidence: 0.85 | Release: R2\nConflict: A test line says a signed-in non-member can see a Space-placed memo, because placement adds no extra read gate. The access code and docs say a non-member cannot see a Space-audience memo. The test may be about memos with other visibility settings that happen to sit in a Space.",
+ "evidence_ids": [
+  "live:R2:dcf075:3",
+  "live:R2:2de758:2",
+  "live:R2:2de758:3",
+  "live:R2:2de758:4",
+  "code:R2:store/db/sqlite/memo_access.go@d51c4d1#sqliteMemoAccessPredicate",
+  "doc:R2:usage/spaces.mdx#leave-or-delete-a-space",
+  "test:R2:store/test/space_test.go#TestSpaceStoreInvitationLifecycle",
+  "code:R2:store/memo_relation.go@c031127#ValidateMemoRelationEndpointRead",
+  "ui:R2:pub:guest:route_api_v1_spaces_default_members",
+  "code:R2:store/db/sqlite/space_delete.go@d21141f#DB.DeleteSpace",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeleteSpace"
+ ],
+ "retrieved_ids": [
+  "code:R2:core/access/memo.go@a2a9a91#CheckMemoReadContext",
+  "code:R2:proto/api/v1/memo_service.proto@abe9f7f#MemoService.SetMemoAttachments",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#DeleteSpaceMemberRequest",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#SpaceMember",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#SpaceService.CreateSpaceInvitation",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#SpaceService.DeleteSpace",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#SpaceService.DeleteSpaceMember",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#SpaceService.ListSpaceInvitations",
+  "code:R2:proto/api/v1/space_service.proto@7cb0a73#SpaceService.UpdateSpaceMember",
+  "code:R2:server/api/v1/acl_config.go@f0e69ab#PublicMethods",
+  "code:R2:server/api/v1/attachment_service.go@2e317f5#APIV1Service.deleteAttachmentsAtomically",
+  "code:R2:server/api/v1/attachment_service.go@2e317f5#APIV1Service.prepareAttachment",
+  "code:R2:server/api/v1/memo_service.go@2334ac7#APIV1Service.DeleteMemo",
+  "code:R2:server/api/v1/memo_service_converter.go@0a4da46#APIV1Service.projectMemoCollaborationContext",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.AcceptSpaceInvitation",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.CreateSpaceInvitation",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeclineSpaceInvitation",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeleteSpace",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeleteSpaceInvitation",
+  "code:R2:server/api/v1/space_service.go@c012997#APIV1Service.DeleteSpaceMember",
+  "code:R2:server/api/v1/space_service_notifications.go@9dfff08#APIV1Service.createSpaceInvitationNotification",
+  "code:R2:server/api/v1/space_service_notifications.go@9dfff08#APIV1Service.deleteSpaceInvitationNotifications",
+  "code:R2:server/api/v1/space_service_notifications.go@9dfff08#APIV1Service.loadSpaceInvitationNotificationContext",
+  "code:R2:store/db/sqlite/memo_access.go@d51c4d1#sqliteMemoAccessPredicate",
+  "code:R2:store/db/sqlite/memo_attachment.go@20c049d#DB.ApplyMemoMutation",
+  "code:R2:store/db/sqlite/memo_delete_policy.go@0332fa7#DB.DeleteMemoWithPolicy",
+  "code:R2:store/db/sqlite/space.go@b59d22b#DB.CreateSpaceInvitation",
+  "code:R2:store/db/sqlite/space.go@b59d22b#DB.ListSpaceInvitations",
+  "code:R2:store/db/sqlite/space.go@b59d22b#DB.ListSpaceMembers",
+  "code:R2:store/db/sqlite/space_delete.go@d21141f#DB.DeleteSpace",
+  "code:R2:store/memo.go@59311f3#const_block_L32",
+  "code:R2:store/memo_relation.go@c031127#ValidateMemoRelationEndpointRead",
+  "doc:R2:CHANGELOG.md#highlights",
+  "doc:R2:admin/users-roles.mdx#instance-roles-and-space-roles",
+  "doc:R2:docs/design/multi-spaces.md#api-shape",
+  "doc:R2:docs/design/multi-spaces.md#goals",
+  "doc:R2:docs/design/multi-spaces.md#lifecycle",
+  "doc:R2:docs/design/multi-spaces.md#participation-and-governance",
+  "doc:R2:docs/design/multi-spaces.md#read-access-and-distribution",
+  "doc:R2:docs/design/multi-spaces.md#security-invariants",
+  "doc:R2:docs/design/multi-spaces.md#ui-shape",
+  "doc:R2:getting-started.mdx#5-understand-visibility",
+  "doc:R2:usage/index.mdx#choose-the-question-you-need-to-answer",
+  "doc:R2:usage/sharing.mdx#visibility-levels",
+  "doc:R2:usage/spaces.mdx#browse-in-context",
+  "doc:R2:usage/spaces.mdx#leave-or-delete-a-space",
+  "doc:R2:usage/spaces.mdx#roles-and-authorship",
+  "live:R2:2de758:1",
+  "live:R2:2de758:2",
+  "live:R2:2de758:3",
+  "live:R2:2de758:4",
+  "live:R2:2de758:5",
+  "live:R2:2de758:6",
+  "live:R2:dcf075:1",
+  "live:R2:dcf075:2",
+  "live:R2:dcf075:3",
+  "live:R2:dcf075:4",
+  "pr:#6232",
+  "pr:#6234",
+  "pr:#6266",
+  "probe:25",
+  "probe:30",
+  "probe:34",
+  "probe:35",
+  "test:R2:server/api/v1/space_service_test.go#TestSpaceServiceHardDeleteLifecycle",
+  "test:R2:server/api/v1/space_service_test.go#TestSpaceServiceMembershipVisibilityAndGovernance",
+  "test:R2:server/api/v1/test/memo_service_test.go#TestAssignedMemoCommentListingUsesMemoLocalReadAccess",
+  "test:R2:store/test/space_test.go#TestListSpacesByIDList",
+  "test:R2:store/test/space_test.go#TestSpaceStoreInvitationLifecycle",
+  "ui:R2:priv:admin:setting_member",
+  "ui:R2:priv:alice:archived",
+  "ui:R2:priv:alice:create_share_expiring",
+  "ui:R2:priv:alice:create_share_past_expiry",
+  "ui:R2:priv:alice:setting_account",
+  "ui:R2:priv:alice:share_panel_created",
+  "ui:R2:priv:alice:spaces_list",
+  "ui:R2:priv:guest:route_api_v1_spaces_default_members",
+  "ui:R2:priv:guest:route_api_v1_users_alice_spaces",
+  "ui:R2:pub:admin:setting_member",
+  "ui:R2:pub:alice:archived",
+  "ui:R2:pub:alice:create_share_expiring",
+  "ui:R2:pub:alice:create_share_past_expiry",
+  "ui:R2:pub:alice:setting_account",
+  "ui:R2:pub:alice:share_panel_created",
+  "ui:R2:pub:alice:spaces_list",
+  "ui:R2:pub:guest:list_attachments_private_memo",
+  "ui:R2:pub:guest:route_api_v1_spaces_default_members",
+  "ui:R2:pub:guest:route_api_v1_users_alice_spaces"
+ ],
+ "served_facts": [
+  {
+   "fact_id": 1078,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 735,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 395,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 439,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 449,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 528,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 695,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 558,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 420,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 466,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 469,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 587,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 1073,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 1074,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 1075,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 1076,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 1077,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 638,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 738,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 739,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 479,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  },
+  {
+   "fact_id": 555,
+   "release": "R2",
+   "valid_from": "R2",
+   "valid_to": null
+  }
+ ],
+ "rounds": 3,
+ "calls": 4,
+ "cached_calls": 1,
+ "tokens_in": 126923,
+ "tokens_out": 3412,
+ "wall_s": 59.58,
+ "config": "full",
+ "repeat": 0,
+ "behaviour": "ask_human",
+ "kind": "live",
+ "scope": "R2",
+ "split": "test"
+}
